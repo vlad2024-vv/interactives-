@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Навчальні матеріали зі створення графічних інтерфейсів користувача мовою Python.">
+<title>Графічний інтерфейс користувача на мові Python</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #eaf2ff;
+    background:
+        radial-gradient(circle at 15% 10%, #15345a 0, transparent 35%),
+        radial-gradient(circle at 85% 85%, #281b52 0, transparent 35%),
+        #071426;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* ШАПКА */
+header {
+    text-align: center;
+    padding: 45px 15px 35px;
+}
+
+.logo {
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 22px;
+    border-radius: 22px;
+    font-size: 38px;
+    background: linear-gradient(135deg, #2563eb, #7045c5);
+    box-shadow: 0 10px 35px rgba(37, 99, 235, 0.3);
+}
+
+h1 {
+    max-width: 900px;
+    margin: 0 auto 18px;
+    font-size: clamp(25px, 4.5vw, 39px);
+    line-height: 1.3;
+    letter-spacing: -0.7px;
+}
+
+.subtitle {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #aabbd3;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* НАВІГАЦІЯ */
+.navigation {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0 35px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 19px;
+    border: 1px solid #35577f;
+    border-radius: 9px;
+    color: #dceaff;
+    background: rgba(17, 35, 61, 0.8);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.25s ease;
+}
+
+.back-link:hover {
+    border-color: #60a5fa;
+    background: rgba(37, 99, 235, 0.2);
+    box-shadow: 0 0 16px rgba(59, 130, 246, 0.2);
+}
+
+/* РОЗДІЛИ */
+.section {
+    margin-top: 38px;
+}
+
+.section-title {
+    margin: 0 0 22px;
+    padding-left: 13px;
+    border-left: 4px solid #5285c7;
+    font-size: 21px;
+    line-height: 1.4;
+}
+
+/* СІТКА КАРТОК */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+/* КАРТКИ */
+.card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 255px;
+    padding: 25px;
+    border: 1px solid #29466c;
+    border-radius: 16px;
+    background: rgba(17, 35, 61, 0.88);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #60a5fa;
+    background: rgba(20, 42, 73, 0.96);
+    box-shadow:
+        0 0 12px rgba(59, 130, 246, 0.35),
+        0 0 28px rgba(59, 130, 246, 0.22),
+        0 0 45px rgba(124, 58, 237, 0.13),
+        0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* ІКОНКИ */
+.card-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    font-size: 29px;
+    background: linear-gradient(135deg, #174a82, #392d75);
+    transition:
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.card:hover .card-icon {
+    transform: scale(1.05);
+    box-shadow:
+        0 0 12px rgba(59, 130, 246, 0.35),
+        0 0 22px rgba(124, 58, 237, 0.2);
+}
+
+/* ТЕКСТ КАРТОК */
+.card h3 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.card p {
+    margin: 0 0 22px;
+    color: #aabbd3;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ПОСИЛАННЯ */
+.card a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: auto;
+    padding: 12px 17px;
+    border-radius: 8px;
+    color: white;
+    background: linear-gradient(135deg, #2563eb, #5140a9);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition:
+        filter 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.card a:hover {
+    filter: brightness(1.15);
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.35);
+}
+
+.card a span {
+    transition: transform 0.2s ease;
+}
+
+.card a:hover span {
+    transform: translateX(4px);
+}
+
+/* ЗАПЛАНОВАНІ ТЕМИ */
+.card.planned {
+    border-style: dashed;
+    border-color: #30445f;
+    opacity: 0.75;
+}
+
+.card.planned:hover {
+    transform: none;
+    border-color: #46617f;
+    background: rgba(17, 35, 61, 0.88);
+    box-shadow: none;
+}
+
+.status {
+    display: inline-block;
+    width: fit-content;
+    margin-top: auto;
+    padding: 7px 11px;
+    border: 1px solid #40536d;
+    border-radius: 20px;
+    color: #9fb0c7;
+    font-size: 12px;
+}
+
+/* ІНФОРМАЦІЙНИЙ БЛОК */
+.info {
+    margin-top: 45px;
+    padding: 22px 25px;
+    border: 1px solid #29466c;
+    border-radius: 14px;
+    background: rgba(12, 29, 52, 0.7);
+}
+
+.info h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+}
+
+.info p {
+    margin: 0;
+    color: #aabbd3;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ПІДВАЛ */
+footer {
+    margin-top: 55px;
+    padding: 20px 10px;
+    border-top: 1px solid #203955;
+    color: #8297b2;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* МОБІЛЬНІ ПРИСТРОЇ */
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+
+    header {
+        padding: 35px 5px 30px;
+    }
+
+    .section {
+        margin-top: 32px;
+    }
+
+    .card {
+        min-height: 235px;
+    }
+
+    .info {
+        padding: 18px;
+    }
+}
+
+/* ЗМЕНШЕННЯ АНІМАЦІЇ */
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .card-icon,
+    .card a,
+    .card a span,
+    .back-link {
+        transition: none;
+    }
+
+    .card:hover,
+    .card:hover .card-icon {
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">🖥️</div>
+
+    <h1>
+        ГРАФІЧНИЙ ІНТЕРФЕЙС КОРИСТУВАЧА
+        НА МОВІ PYTHON
+    </h1>
+
+    <div class="subtitle">
+        Навчальні матеріали зі створення програм
+        з графічним інтерфейсом. Знайомство з бібліотекою
+        Tkinter, робота з вікнами, кнопками, написами,
+        полями введення та іншими елементами керування.
+    </div>
+</header>
+
+<nav class="navigation">
+    <a class="back-link" href="index.html">
+        ← На головну сторінку
+    </a>
+</nav>
+
+<main>
+
+    <!-- НАВЧАЛЬНІ ТЕМИ -->
+    <section class="section">
+
+        <h2 class="section-title">
+            Навчальні теми
+        </h2>
+
+        <div class="cards">
+
+            <article class="card">
+                <div class="card-icon">🪟</div>
+
+                <h3>
+                    1. Знайомство з графічним інтерфейсом. Бібліотека Tkinter
+                </h3>
+
+                <p>
+                    Що таке графічний інтерфейс користувача,
+                    для чого він потрібний та як створити
+                    першу програму з використанням Tkinter.
+                </p>
+
+                <a href="gui-01.html">
+                    Відкрити матеріал
+                    <span>→</span>
+                </a>
+            </article>
+
+            <article class="card planned">
+                <div class="card-icon">🖥️</div>
+
+                <h3>
+                    2. Створення головного вікна програми
+                </h3>
+
+                <p>
+                    Створення вікна, налаштування його розмірів,
+                    заголовка, кольору та інших властивостей.
+                </p>
+
+                <div class="status">
+                    Матеріал буде додано
+                </div>
+            </article>
+
+            <article class="card planned">
+                <div class="card-icon">🔤</div>
+
+                <h3>
+                    3. Написи та поля введення
+                </h3>
+
+                <p>
+                    Використання елементів Label та Entry.
+                    Відображення тексту та отримання даних
+                    від користувача.
+                </p>
+
+                <div class="status">
+                    Матеріал буде додано
+                </div>
+            </article>
+
+            <article class="card planned">
+                <div class="card-icon">🔘</div>
+
+                <h3>
+                    4. Кнопки та обробка подій
+                </h3>
+
+                <p>
+                    Створення кнопок, призначення команд
+                    та виконання дій у відповідь
+                    на натискання користувача.
+                </p>
+
+                <div class="status">
+                    Матеріал буде додано
+                </div>
+            </article>
+
+            <article class="card planned">
+                <div class="card-icon">📐</div>
+
+                <h3>
+                    5. Розміщення елементів у вікні
+                </h3>
+
+                <p>
+                    Розташування елементів інтерфейсу
+                    за допомогою pack(), grid() та інших
+                    способів компонування.
+                </p>
+
+                <div class="status">
+                    Матеріал буде додано
+                </div>
+            </article>
+
+            <article class="card planned">
+                <div class="card-icon">🎨</div>
+
+                <h3>
+                    6. Оформлення графічного інтерфейсу
+                </h3>
+
+                <p>
+                    Налаштування кольорів, шрифтів,
+                    розмірів елементів та зовнішнього
+                    вигляду програми.
+                </p>
+
+                <div class="status">
+                    Матеріал буде додано
+                </div>
+            </article>
+
+            <article class="card planned">
+                <div class="card-icon">💻</div>
+
+                <h3>
+                    7. Створення власних програм
+                </h3>
+
+                <p>
+                    Поєднання вивчених елементів
+                    для створення повноцінних програм
+                    із графічним інтерфейсом.
+                </p>
+
+                <div class="status">
+                    Матеріал буде додано
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ПРАКТИЧНІ РОБОТИ -->
+    <section class="section">
+
+        <h2 class="section-title">
+            Практичні роботи та проєкти
+        </h2>
+
+        <div class="cards">
+
+            <article class="card planned">
+                <div class="card-icon">🧪</div>
+
+                <h3>
+                    Практичні завдання
+                </h3>
+
+                <p>
+                    Вправи для закріплення вивчених команд,
+                    самостійне створення та вдосконалення
+                    програм із графічним інтерфейсом.
+                </p>
+
+                <div class="status">
+                    Матеріали будуть додані
+                </div>
+            </article>
+
+            <article class="card planned">
+                <div class="card-icon">🚀</div>
+
+                <h3>
+                    Підсумковий проєкт
+                </h3>
+
+                <p>
+                    Розробка власної програми з графічним
+                    інтерфейсом на основі вивчених
+                    можливостей бібліотеки Tkinter.
+                </p>
+
+                <div class="status">
+                    Матеріали будуть додані
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ПРО РОЗДІЛ -->
+    <section class="info">
+
+        <h2>
+            Про навчальний розділ
+        </h2>
+
+        <p>
+            Розділ поступово наповнюватиметься навчальними
+            матеріалами. Кожна тема матиме окрему сторінку
+            з поясненнями, прикладами програм, інтерактивними
+            вправами та практичними завданнями.
+        </p>
+
+    </section>
+
+</main>
+
+<nav class="navigation">
+    <a class="back-link" href="index.html">
+        ← Повернутися на головну
+    </a>
+</nav>
+
+<footer>
+    © 2026 Кабінет інформатики 1.7
+</footer>
+
+</div>
+
+</body>
+</html>
