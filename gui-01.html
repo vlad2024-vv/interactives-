@@ -1,0 +1,1129 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Знайомство з графічним інтерфейсом користувача та бібліотекою Tkinter у Python.">
+<title>Знайомство з графічним інтерфейсом — Python</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #eaf2ff;
+    background:
+        radial-gradient(circle at 15% 10%, #15345a 0, transparent 35%),
+        radial-gradient(circle at 85% 85%, #281b52 0, transparent 35%),
+        #071426;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 25px 20px;
+}
+
+/* ШАПКА */
+header {
+    text-align: center;
+    padding: 35px 15px 30px;
+}
+
+.logo {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 20px;
+    font-size: 35px;
+    background: linear-gradient(135deg, #2563eb, #7045c5);
+    box-shadow: 0 10px 35px rgba(37, 99, 235, 0.3);
+}
+
+h1 {
+    margin: 0 0 15px;
+    font-size: clamp(25px, 4vw, 36px);
+    line-height: 1.3;
+}
+
+.subtitle {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #aabbd3;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* НАВІГАЦІЯ */
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 10px 0 30px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1px solid #35577f;
+    border-radius: 9px;
+    color: #dceaff;
+    background: rgba(17, 35, 61, 0.8);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.25s ease;
+}
+
+.back-link:hover {
+    border-color: #60a5fa;
+    background: rgba(37, 99, 235, 0.2);
+    box-shadow: 0 0 16px rgba(59, 130, 246, 0.2);
+}
+
+/* ЗАГАЛЬНІ БЛОКИ */
+.section {
+    margin-top: 32px;
+}
+
+.section-title {
+    margin: 0 0 18px;
+    padding-left: 13px;
+    border-left: 4px solid #5285c7;
+    font-size: 22px;
+    line-height: 1.4;
+}
+
+.content-card {
+    margin-bottom: 18px;
+    padding: 23px 25px;
+    border: 1px solid #29466c;
+    border-radius: 15px;
+    background: rgba(17, 35, 61, 0.88);
+}
+
+.content-card h3 {
+    margin: 0 0 13px;
+    color: #eaf2ff;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.content-card p {
+    margin: 0 0 12px;
+    color: #b7c7dc;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.content-card p:last-child {
+    margin-bottom: 0;
+}
+
+.content-card ul,
+.content-card ol {
+    margin: 10px 0 0;
+    padding-left: 23px;
+    color: #b7c7dc;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+strong {
+    color: #eaf2ff;
+}
+
+/* ВИДІЛЕНІ БЛОКИ */
+.note {
+    margin: 17px 0;
+    padding: 16px 19px;
+    border-left: 4px solid #3b82f6;
+    border-radius: 8px;
+    background: rgba(37, 99, 235, 0.12);
+    color: #c9dcf5;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.warning {
+    margin: 17px 0;
+    padding: 16px 19px;
+    border-left: 4px solid #d69b42;
+    border-radius: 8px;
+    background: rgba(180, 120, 30, 0.12);
+    color: #e8d4ae;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.success {
+    margin: 17px 0;
+    padding: 16px 19px;
+    border-left: 4px solid #35b88a;
+    border-radius: 8px;
+    background: rgba(30, 150, 110, 0.12);
+    color: #b9e8d6;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ПОРІВНЯННЯ */
+.compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    margin-top: 18px;
+}
+
+.compare-item {
+    padding: 19px;
+    border: 1px solid #29466c;
+    border-radius: 12px;
+    background: rgba(8, 24, 44, 0.65);
+}
+
+.compare-item h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+    color: #8fc4ff;
+}
+
+.compare-item p {
+    margin: 0;
+    color: #b7c7dc;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* КОД */
+.code-box {
+    position: relative;
+    margin: 15px 0;
+    overflow: hidden;
+    border: 1px solid #29466c;
+    border-radius: 12px;
+    background: #081321;
+}
+
+.code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 15px;
+    border-bottom: 1px solid #29466c;
+    color: #9db5d2;
+    background: #10233b;
+    font-size: 13px;
+}
+
+.copy-btn {
+    padding: 7px 11px;
+    border: 1px solid #45658c;
+    border-radius: 6px;
+    color: #eaf2ff;
+    background: #1b3658;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.copy-btn:hover {
+    background: #28518a;
+}
+
+pre {
+    margin: 0;
+    padding: 19px;
+    overflow-x: auto;
+    color: #d9e8ff;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.8;
+    tab-size: 4;
+}
+
+code {
+    font-family: Consolas, monospace;
+}
+
+.inline-code {
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: #9ed0ff;
+    background: rgba(59, 130, 246, 0.15);
+    font-family: Consolas, monospace;
+}
+
+/* РОЗБІР КОМАНД */
+.command-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.command {
+    display: grid;
+    grid-template-columns: minmax(150px, 220px) 1fr;
+    gap: 15px;
+    padding: 14px 16px;
+    border: 1px solid #29466c;
+    border-radius: 9px;
+    background: rgba(8, 24, 44, 0.55);
+}
+
+.command code {
+    color: #8fc4ff;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.command span {
+    color: #b7c7dc;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ПРИКЛАД ВІКНА */
+.window-example {
+    max-width: 430px;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 1px solid #6385ae;
+    border-radius: 9px;
+    background: #e8edf5;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.window-title {
+    padding: 10px 13px;
+    color: white;
+    background: #24558b;
+    font-size: 13px;
+}
+
+.window-body {
+    min-height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #172b43;
+    text-align: center;
+    font-size: 15px;
+}
+
+.window-caption {
+    margin-top: 8px;
+    color: #8fa5c0;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* ЗАПИТАННЯ */
+.question {
+    margin-bottom: 16px;
+    padding: 17px;
+    border: 1px solid #29466c;
+    border-radius: 11px;
+    background: rgba(8, 24, 44, 0.6);
+}
+
+.question p {
+    margin: 0 0 12px;
+    color: #eaf2ff;
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: bold;
+}
+
+.question label {
+    display: block;
+    margin: 9px 0;
+    color: #b7c7dc;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.question input {
+    margin-right: 8px;
+    accent-color: #3b82f6;
+}
+
+.check-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background: linear-gradient(135deg, #2563eb, #5140a9);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.check-btn:hover {
+    filter: brightness(1.15);
+}
+
+.result {
+    display: none;
+    margin-top: 17px;
+    padding: 16px;
+    border: 1px solid #35577f;
+    border-radius: 9px;
+    color: #c9dcf5;
+    background: rgba(37, 99, 235, 0.12);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ПРАКТИЧНА РОБОТА */
+.task-step {
+    margin: 13px 0;
+    padding: 14px 16px;
+    border: 1px solid #29466c;
+    border-radius: 9px;
+    background: rgba(8, 24, 44, 0.55);
+    color: #b7c7dc;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.task-step strong {
+    color: #8fc4ff;
+}
+
+/* ПІДВАЛ */
+footer {
+    margin-top: 50px;
+    padding: 20px 10px;
+    border-top: 1px solid #203955;
+    color: #8297b2;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* МОБІЛЬНІ ПРИСТРОЇ */
+@media (max-width: 650px) {
+    .container {
+        padding: 15px;
+    }
+
+    header {
+        padding: 30px 5px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .compare {
+        grid-template-columns: 1fr;
+    }
+
+    .command {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    .back-link {
+        justify-content: center;
+    }
+
+    pre {
+        font-size: 13px;
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">🪟</div>
+
+    <h1>
+        Знайомство з графічним інтерфейсом.
+        Бібліотека Tkinter
+    </h1>
+
+    <div class="subtitle">
+        Навчимося створювати перші вікна програм
+        мовою Python та познайомимося з бібліотекою Tkinter.
+    </div>
+</header>
+
+<nav class="navigation">
+    <a class="back-link" href="python-gui.html">
+        ← До змісту розділу
+    </a>
+
+    <a class="back-link" href="index.html">
+        На головну сторінку
+    </a>
+</nav>
+
+<main>
+
+<!-- 1. ВСТУП -->
+<section class="section">
+
+<h2 class="section-title">1. Що таке графічний інтерфейс?</h2>
+
+<div class="content-card">
+
+    <p>
+        Коли ми запускаємо звичайну програму Python, вона часто
+        працює у вікні консолі. Користувач вводить команди
+        з клавіатури, а програма виводить результат у вигляді тексту.
+    </p>
+
+    <p>
+        Але більшість звичних нам програм мають зовсім інший вигляд:
+        вікна, кнопки, меню, поля для введення тексту, списки
+        та інші елементи.
+    </p>
+
+    <p>
+        Такий спосіб взаємодії користувача з програмою називається
+        <strong>графічним інтерфейсом користувача</strong>
+        (GUI — Graphical User Interface).
+    </p>
+
+    <div class="compare">
+
+        <div class="compare-item">
+            <h3>Консольна програма</h3>
+            <p>
+                Взаємодія відбувається переважно через текст:
+                користувач вводить дані та отримує текстові відповіді.
+            </p>
+        </div>
+
+        <div class="compare-item">
+            <h3>Програма з GUI</h3>
+            <p>
+                Користувач взаємодіє з програмою за допомогою
+                вікон, кнопок, полів введення та інших елементів.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="note">
+        <strong>Запам'ятайте:</strong>
+        графічний інтерфейс робить взаємодію з програмою
+        наочною та зручною для користувача.
+    </div>
+
+</div>
+</section>
+
+<!-- 2. TKINTER -->
+<section class="section">
+
+<h2 class="section-title">2. Бібліотека Tkinter</h2>
+
+<div class="content-card">
+
+    <p>
+        У Python є спеціальна бібліотека
+        <strong>Tkinter</strong>, яка дає змогу створювати
+        програми з графічним інтерфейсом.
+    </p>
+
+    <p>
+        За її допомогою можна створювати вікна, додавати до них
+        написи, кнопки, поля введення, списки та інші елементи.
+    </p>
+
+    <p>
+        Tkinter входить до стандартної бібліотеки Python.
+        У звичайному встановленні Python для Windows вона
+        зазвичай уже доступна.
+    </p>
+
+    <div class="note">
+        <strong>Важливо:</strong>
+        для роботи з Tkinter потрібно мати встановлений Python
+        із підтримкою цієї бібліотеки. У деяких онлайн-редакторах
+        графічні вікна не відкриваються, тому приклади краще
+        запускати на комп'ютері.
+    </div>
+
+</div>
+</section>
+
+<!-- 3. ПЕРША ПРОГРАМА -->
+<section class="section">
+
+<h2 class="section-title">3. Створюємо перше вікно</h2>
+
+<div class="content-card">
+
+    <p>
+        Почнемо з найпростішої програми. Вона створить порожнє
+        вікно на екрані комп'ютера.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Перша програма на Tkinter</span>
+            <button class="copy-btn" onclick="copyCode(this)">
+                Копіювати код
+            </button>
+        </div>
+
+<pre><code>import tkinter as tk
+
+root = tk.Tk()
+
+root.title("Моя перша програма")
+root.geometry("400x300")
+
+root.mainloop()</code></pre>
+    </div>
+
+    <p>
+        Після запуску програми на екрані з'явиться вікно
+        з назвою «Моя перша програма».
+    </p>
+
+    <div class="window-example">
+        <div class="window-title">
+            Моя перша програма
+        </div>
+        <div class="window-body">
+            Це приклад вікна, яке створює програма Python
+        </div>
+    </div>
+
+    <div class="window-caption">
+        Приблизний вигляд вікна програми
+    </div>
+
+</div>
+</section>
+
+<!-- 4. РОЗБІР КОДУ -->
+<section class="section">
+
+<h2 class="section-title">4. Розбираємо програму по рядках</h2>
+
+<div class="content-card">
+
+    <p>
+        Розглянемо, за що відповідає кожна команда нашої програми.
+    </p>
+
+    <div class="command-list">
+
+        <div class="command">
+            <code>import tkinter as tk</code>
+            <span>
+                Підключає бібліотеку Tkinter.
+                Скорочення <strong>tk</strong> дає змогу
+                звертатися до її команд коротше.
+            </span>
+        </div>
+
+        <div class="command">
+            <code>root = tk.Tk()</code>
+            <span>
+                Створює головне вікно програми.
+                У змінній <strong>root</strong> зберігається
+                створене вікно.
+            </span>
+        </div>
+
+        <div class="command">
+            <code>root.title("Моя перша програма")</code>
+            <span>
+                Встановлює назву вікна, яка відображається
+                у верхній частині.
+            </span>
+        </div>
+
+        <div class="command">
+            <code>root.geometry("400x300")</code>
+            <span>
+                Встановлює розмір вікна: 400 пікселів завширшки
+                та 300 пікселів заввишки.
+            </span>
+        </div>
+
+        <div class="command">
+            <code>root.mainloop()</code>
+            <span>
+                Запускає головний цикл програми.
+                Завдяки цьому вікно залишається відкритим
+                і може реагувати на дії користувача.
+            </span>
+        </div>
+
+    </div>
+
+    <div class="warning">
+        <strong>Зверніть увагу!</strong>
+        Команду <span class="inline-code">mainloop()</span>
+        потрібно залишати в кінці програми.
+        Без неї вікно може відразу закритися.
+    </div>
+
+</div>
+</section>
+
+<!-- 5. ПОРЯДОК ВИКОНАННЯ -->
+<section class="section">
+
+<h2 class="section-title">5. Як запустити програму?</h2>
+
+<div class="content-card">
+
+    <ol>
+        <li>
+            Відкрийте середовище програмування Python
+            (наприклад, IDLE, Thonny або інше встановлене середовище).
+        </li>
+        <li>
+            Створіть новий файл програми.
+        </li>
+        <li>
+            Скопіюйте код першої програми та вставте його у файл.
+        </li>
+        <li>
+            Збережіть файл, наприклад, під назвою
+            <span class="inline-code">first_window.py</span>.
+        </li>
+        <li>
+            Запустіть програму.
+        </li>
+        <li>
+            Переконайтеся, що на екрані з'явилося нове вікно.
+        </li>
+    </ol>
+
+    <div class="success">
+        <strong>Результат:</strong>
+        ви створили свою першу програму з графічним інтерфейсом!
+    </div>
+
+</div>
+</section>
+
+<!-- 6. ТИПОВІ ПОМИЛКИ -->
+<section class="section">
+
+<h2 class="section-title">6. Типові помилки початківців</h2>
+
+<div class="content-card">
+
+    <h3>Помилка 1. Забули підключити бібліотеку</h3>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Неправильно</span>
+        </div>
+<pre><code>root = tk.Tk()</code></pre>
+    </div>
+
+    <p>
+        Якщо не підключити Tkinter, Python не знатиме,
+        що означає скорочення <span class="inline-code">tk</span>.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Правильно</span>
+        </div>
+<pre><code>import tkinter as tk
+
+root = tk.Tk()</code></pre>
+    </div>
+
+    <h3>Помилка 2. Неправильно записали розмір вікна</h3>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Неправильно</span>
+        </div>
+<pre><code>root.geometry(400, 300)</code></pre>
+    </div>
+
+    <p>
+        Розмір потрібно передавати як текстовий рядок,
+        у якому ширина та висота розділені символом x.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Правильно</span>
+        </div>
+<pre><code>root.geometry("400x300")</code></pre>
+    </div>
+
+    <h3>Помилка 3. Забули запустити головний цикл</h3>
+
+    <p>
+        Якщо не додати <span class="inline-code">root.mainloop()</span>,
+        програма не перейде до звичайного режиму роботи вікна.
+    </p>
+
+</div>
+</section>
+
+<!-- 7. КОНТРОЛЬНІ ЗАПИТАННЯ -->
+<section class="section">
+
+<h2 class="section-title">7. Перевірте себе</h2>
+
+<div class="content-card">
+
+    <p>
+        Оберіть правильні відповіді на запитання.
+        Після завершення натисніть кнопку перевірки.
+    </p>
+
+    <form id="quiz">
+
+        <div class="question">
+            <p>1. Що означає скорочення GUI?</p>
+
+            <label>
+                <input type="radio" name="q1" value="a">
+                Головна утиліта інтернету
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="b">
+                Графічний інтерфейс користувача
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="c">
+                Головна умова інтерпретатора
+            </label>
+        </div>
+
+        <div class="question">
+            <p>2. Яка бібліотека Python використовується для створення графічних вікон у нашому прикладі?</p>
+
+            <label>
+                <input type="radio" name="q2" value="a">
+                random
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="b">
+                math
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="c">
+                tkinter
+            </label>
+        </div>
+
+        <div class="question">
+            <p>3. Яка команда створює головне вікно?</p>
+
+            <label>
+                <input type="radio" name="q3" value="a">
+                root = tk.Tk()
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="b">
+                root.title()
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="c">
+                root.mainloop()
+            </label>
+        </div>
+
+        <div class="question">
+            <p>4. Для чого використовується команда geometry()?</p>
+
+            <label>
+                <input type="radio" name="q4" value="a">
+                Для підключення бібліотеки
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="b">
+                Для встановлення розміру вікна
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="c">
+                Для закриття програми
+            </label>
+        </div>
+
+        <div class="question">
+            <p>5. Для чого потрібна команда mainloop()?</p>
+
+            <label>
+                <input type="radio" name="q5" value="a">
+                Для створення змінної
+            </label>
+
+            <label>
+                <input type="radio" name="q5" value="b">
+                Для зміни назви вікна
+            </label>
+
+            <label>
+                <input type="radio" name="q5" value="c">
+                Для запуску головного циклу вікна
+            </label>
+        </div>
+
+        <button class="check-btn" type="button" onclick="checkQuiz()">
+            Перевірити відповіді
+        </button>
+
+        <div class="result" id="quizResult"></div>
+
+    </form>
+
+</div>
+</section>
+
+<!-- 8. ПРАКТИЧНА РОБОТА -->
+<section class="section">
+
+<h2 class="section-title">8. Практична робота «Моє перше вікно»</h2>
+
+<div class="content-card">
+
+    <p>
+        <strong>Мета:</strong> навчитися створювати вікно
+        програми за допомогою бібліотеки Tkinter та змінювати
+        його основні властивості.
+    </p>
+
+    <p>
+        Створіть програму, яка відкриває вікно з такими параметрами:
+    </p>
+
+    <div class="task-step">
+        <strong>Завдання 1.</strong>
+        Підключіть бібліотеку Tkinter та створіть головне вікно програми.
+    </div>
+
+    <div class="task-step">
+        <strong>Завдання 2.</strong>
+        Установіть назву вікна:
+        «Моя перша GUI-програма».
+    </div>
+
+    <div class="task-step">
+        <strong>Завдання 3.</strong>
+        Установіть розмір вікна 500 на 350 пікселів.
+    </div>
+
+    <div class="task-step">
+        <strong>Завдання 4.</strong>
+        Запустіть програму та перевірте, чи відповідає
+        створене вікно заданим параметрам.
+    </div>
+
+    <div class="note">
+        <strong>Додаткове завдання:</strong>
+        змініть розмір вікна на 600 на 400 пікселів.
+        Придумайте власну назву програми та перевірте результат.
+    </div>
+
+    <h3>Критерії виконання</h3>
+
+    <ul>
+        <li>Бібліотеку Tkinter підключено правильно.</li>
+        <li>Головне вікно створено.</li>
+        <li>Назву вікна встановлено відповідно до умови.</li>
+        <li>Розмір вікна відповідає завданню.</li>
+        <li>Програма запускається без помилок.</li>
+    </ul>
+
+</div>
+</section>
+
+<!-- 9. ПІДСУМОК -->
+<section class="section">
+
+<h2 class="section-title">9. Підсумок уроку</h2>
+
+<div class="content-card">
+
+    <p>Сьогодні ви дізналися:</p>
+
+    <ul>
+        <li>що таке графічний інтерфейс користувача;</li>
+        <li>чим графічні програми відрізняються від консольних;</li>
+        <li>для чого використовується бібліотека Tkinter;</li>
+        <li>як створити головне вікно програми;</li>
+        <li>як задати назву та розмір вікна;</li>
+        <li>для чого потрібна команда mainloop().</li>
+    </ul>
+
+    <div class="success">
+        <strong>Наступна тема:</strong>
+        «Створення та налаштування головного вікна програми».
+        Навчимося детальніше змінювати властивості вікна
+        та керувати його зовнішнім виглядом.
+    </div>
+
+</div>
+</section>
+
+</main>
+
+<nav class="navigation">
+    <a class="back-link" href="python-gui.html">
+        ← Повернутися до змісту розділу
+    </a>
+
+    <a class="back-link" href="index.html">
+        На головну сторінку
+    </a>
+</nav>
+
+<footer>
+    © 2026 Кабінет інформатики 1.7
+</footer>
+
+</div>
+
+<script>
+function copyCode(button) {
+    const code = button.closest(".code-box").querySelector("code").innerText;
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code).then(function() {
+            showCopyMessage(button);
+        }).catch(function() {
+            fallbackCopy(code, button);
+        });
+    } else {
+        fallbackCopy(code, button);
+    }
+}
+
+function fallbackCopy(text, button) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+
+    try {
+        document.execCommand("copy");
+        showCopyMessage(button);
+    } catch (error) {
+        button.textContent = "Не вдалося";
+    }
+
+    document.body.removeChild(area);
+}
+
+function showCopyMessage(button) {
+    const oldText = button.textContent;
+    button.textContent = "Скопійовано!";
+
+    setTimeout(function() {
+        button.textContent = oldText;
+    }, 1500);
+}
+
+function checkQuiz() {
+    const answers = {
+        q1: "b",
+        q2: "c",
+        q3: "a",
+        q4: "b",
+        q5: "c"
+    };
+
+    let score = 0;
+    let answered = 0;
+    const total = Object.keys(answers).length;
+
+    for (const question in answers) {
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected) {
+            answered++;
+
+            if (selected.value === answers[question]) {
+                score++;
+            }
+        }
+    }
+
+    const result = document.getElementById("quizResult");
+    result.style.display = "block";
+
+    if (answered < total) {
+        result.innerHTML =
+            "Ви відповіли на " + answered + " із " + total +
+            " запитань. Дайте відповідь на всі запитання, щоб перевірити результат.";
+        return;
+    }
+
+    result.innerHTML =
+        "<strong>Ваш результат: " + score + " із " + total + ".</strong><br>" +
+        (score === total
+            ? "Чудово! Ви правильно відповіли на всі запитання."
+            : score >= 3
+                ? "Непогано! Перегляньте матеріал і зверніть увагу на помилки."
+                : "Варто ще раз уважно опрацювати матеріал.");
+
+    document.querySelectorAll("#quiz input").forEach(function(input) {
+        input.disabled = true;
+    });
+
+    document.querySelector(".check-btn").disabled = true;
+    document.querySelector(".check-btn").style.opacity = "0.6";
+    document.querySelector(".check-btn").style.cursor = "default";
+}
+</script>
+
+</body>
+</html>
