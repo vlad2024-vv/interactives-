@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="Знайомство з графічним інтерфейсом користувача та бібліотекою Tkinter у Python.">
+<meta name="description" content="Знайомство з графічним інтерфейсом користувача та створення перших вікон за допомогою Tkinter у Python.">
 <title>Знайомство з графічним інтерфейсом — Python</title>
 
 <style>
@@ -30,7 +30,6 @@ body {
     padding: 25px 20px;
 }
 
-/* ШАПКА */
 header {
     text-align: center;
     padding: 35px 15px 30px;
@@ -63,7 +62,6 @@ h1 {
     line-height: 1.7;
 }
 
-/* НАВІГАЦІЯ */
 .navigation {
     display: flex;
     flex-wrap: wrap;
@@ -93,7 +91,6 @@ h1 {
     box-shadow: 0 0 16px rgba(59, 130, 246, 0.2);
 }
 
-/* ЗАГАЛЬНІ БЛОКИ */
 .section {
     margin-top: 32px;
 }
@@ -115,10 +112,14 @@ h1 {
 }
 
 .content-card h3 {
-    margin: 0 0 13px;
+    margin: 18px 0 12px;
     color: #eaf2ff;
-    font-size: 19px;
+    font-size: 18px;
     line-height: 1.4;
+}
+
+.content-card h3:first-child {
+    margin-top: 0;
 }
 
 .content-card p {
@@ -145,41 +146,47 @@ strong {
     color: #eaf2ff;
 }
 
-/* ВИДІЛЕНІ БЛОКИ */
-.note {
-    margin: 17px 0;
-    padding: 16px 19px;
-    border-left: 4px solid #3b82f6;
-    border-radius: 8px;
-    background: rgba(37, 99, 235, 0.12);
-    color: #c9dcf5;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.warning {
-    margin: 17px 0;
-    padding: 16px 19px;
-    border-left: 4px solid #d69b42;
-    border-radius: 8px;
-    background: rgba(180, 120, 30, 0.12);
-    color: #e8d4ae;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
+.note,
+.warning,
 .success {
     margin: 17px 0;
     padding: 16px 19px;
-    border-left: 4px solid #35b88a;
+    border-left: 4px solid;
     border-radius: 8px;
-    background: rgba(30, 150, 110, 0.12);
-    color: #b9e8d6;
     font-size: 14px;
     line-height: 1.7;
 }
 
-/* ПОРІВНЯННЯ */
+.note {
+    border-color: #3b82f6;
+    background: rgba(37, 99, 235, 0.12);
+    color: #c9dcf5;
+}
+
+.warning {
+    border-color: #d69b42;
+    background: rgba(180, 120, 30, 0.12);
+    color: #e8d4ae;
+}
+
+.success {
+    border-color: #35b88a;
+    background: rgba(30, 150, 110, 0.12);
+    color: #b9e8d6;
+}
+
+.inline-code {
+    display: inline-block;
+    padding: 2px 7px;
+    border: 1px solid rgba(96, 165, 250, 0.22);
+    border-radius: 5px;
+    color: #9ed0ff;
+    background: rgba(59, 130, 246, 0.15);
+    font-family: Consolas, monospace;
+    font-size: 0.95em;
+    font-weight: bold;
+}
+
 .compare {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -196,8 +203,8 @@ strong {
 
 .compare-item h3 {
     margin: 0 0 12px;
-    font-size: 17px;
     color: #8fc4ff;
+    font-size: 17px;
 }
 
 .compare-item p {
@@ -207,7 +214,85 @@ strong {
     line-height: 1.7;
 }
 
-/* КОД */
+.example-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.example-card {
+    padding: 15px;
+    border: 1px solid #29466c;
+    border-radius: 12px;
+    background: rgba(8, 24, 44, 0.55);
+}
+
+.example-card p {
+    margin: 12px 0 0;
+    color: #aebfd5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mini-window {
+    overflow: hidden;
+    border: 1px solid #6c8bb1;
+    border-radius: 8px;
+    background: #e9eef5;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.mini-titlebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    color: white;
+    background: #24558b;
+    font-size: 12px;
+}
+
+.mini-controls {
+    display: flex;
+    gap: 9px;
+    color: white;
+}
+
+.mini-body {
+    min-height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    color: #172b43;
+    text-align: center;
+    font-size: 13px;
+}
+
+.mini-body.blue {
+    background: lightblue;
+}
+
+.mini-body.green {
+    background: lightgreen;
+}
+
+.mini-body.purple {
+    background: #d9c8f5;
+}
+
+.mini-body.white {
+    background: #f5f5f5;
+}
+
+.example-caption {
+    margin-top: 9px;
+    color: #8fa5c0;
+    text-align: center;
+    font-size: 12px;
+}
+
 .code-box {
     position: relative;
     margin: 15px 0;
@@ -258,15 +343,6 @@ code {
     font-family: Consolas, monospace;
 }
 
-.inline-code {
-    padding: 2px 6px;
-    border-radius: 5px;
-    color: #9ed0ff;
-    background: rgba(59, 130, 246, 0.15);
-    font-family: Consolas, monospace;
-}
-
-/* РОЗБІР КОМАНД */
 .command-list {
     display: grid;
     gap: 12px;
@@ -275,7 +351,7 @@ code {
 
 .command {
     display: grid;
-    grid-template-columns: minmax(150px, 220px) 1fr;
+    grid-template-columns: minmax(175px, 245px) 1fr;
     gap: 15px;
     padding: 14px 16px;
     border: 1px solid #29466c;
@@ -286,6 +362,7 @@ code {
 .command code {
     color: #8fc4ff;
     font-size: 14px;
+    font-weight: bold;
     overflow-wrap: anywhere;
 }
 
@@ -295,7 +372,45 @@ code {
     line-height: 1.6;
 }
 
-/* ПРИКЛАД ВІКНА */
+.step-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.step-item {
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border: 1px solid #29466c;
+    border-radius: 10px;
+    background: rgba(8, 24, 44, 0.55);
+}
+
+.step-number {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    color: white;
+    background: #285a98;
+    font-weight: bold;
+}
+
+.step-text {
+    color: #b7c7dc;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.step-text strong {
+    color: #8fc4ff;
+}
+
 .window-example {
     max-width: 430px;
     margin: 20px auto;
@@ -307,6 +422,8 @@ code {
 }
 
 .window-title {
+    display: flex;
+    justify-content: space-between;
     padding: 10px 13px;
     color: white;
     background: #24558b;
@@ -314,7 +431,7 @@ code {
 }
 
 .window-body {
-    min-height: 125px;
+    min-height: 150px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -331,7 +448,6 @@ code {
     font-size: 12px;
 }
 
-/* ЗАПИТАННЯ */
 .question {
     margin-bottom: 16px;
     padding: 17px;
@@ -381,6 +497,11 @@ code {
     filter: brightness(1.15);
 }
 
+.check-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
 .result {
     display: none;
     margin-top: 17px;
@@ -393,10 +514,9 @@ code {
     line-height: 1.7;
 }
 
-/* ПРАКТИЧНА РОБОТА */
 .task-step {
     margin: 13px 0;
-    padding: 14px 16px;
+    padding: 15px 17px;
     border: 1px solid #29466c;
     border-radius: 9px;
     background: rgba(8, 24, 44, 0.55);
@@ -409,7 +529,17 @@ code {
     color: #8fc4ff;
 }
 
-/* ПІДВАЛ */
+.task-step h3 {
+    margin: 0 0 9px;
+    color: #8fc4ff;
+    font-size: 16px;
+}
+
+.task-step ul,
+.task-step ol {
+    margin-top: 8px;
+}
+
 footer {
     margin-top: 50px;
     padding: 20px 10px;
@@ -419,7 +549,6 @@ footer {
     font-size: 13px;
 }
 
-/* МОБІЛЬНІ ПРИСТРОЇ */
 @media (max-width: 650px) {
     .container {
         padding: 15px;
@@ -433,7 +562,8 @@ footer {
         padding: 18px;
     }
 
-    .compare {
+    .compare,
+    .example-grid {
         grid-template-columns: 1fr;
     }
 
@@ -468,7 +598,6 @@ footer {
 </head>
 
 <body>
-
 <div class="container">
 
 <header>
@@ -480,8 +609,8 @@ footer {
     </h1>
 
     <div class="subtitle">
-        Навчимося створювати перші вікна програм
-        мовою Python та познайомимося з бібліотекою Tkinter.
+        Дізнаємося, як створюються графічні програми,
+        навчимося відкривати вікна та налаштовувати їхній вигляд.
     </div>
 </header>
 
@@ -497,289 +626,830 @@ footer {
 
 <main>
 
-<!-- 1. ВСТУП -->
+<!-- 1. ІНТЕРФЕЙС -->
 <section class="section">
-
-<h2 class="section-title">1. Що таке графічний інтерфейс?</h2>
+<h2 class="section-title">1. Що таке інтерфейс програми?</h2>
 
 <div class="content-card">
 
     <p>
-        Коли ми запускаємо звичайну програму Python, вона часто
-        працює у вікні консолі. Користувач вводить команди
-        з клавіатури, а програма виводить результат у вигляді тексту.
+        Кожна комп'ютерна програма призначена для виконання певних
+        завдань. Але користувачеві потрібно мати можливість
+        взаємодіяти з нею: запускати команди, вводити дані,
+        отримувати результати та керувати її роботою.
     </p>
 
     <p>
-        Але більшість звичних нам програм мають зовсім інший вигляд:
-        вікна, кнопки, меню, поля для введення тексту, списки
-        та інші елементи.
+        <strong>Інтерфейс програми</strong> — це засоби,
+        за допомогою яких користувач взаємодіє з програмою.
     </p>
 
     <p>
-        Такий спосіб взаємодії користувача з програмою називається
-        <strong>графічним інтерфейсом користувача</strong>
-        (GUI — Graphical User Interface).
+        Існують різні способи взаємодії з програмами.
+        Розглянемо два найпоширеніші.
     </p>
 
     <div class="compare">
 
         <div class="compare-item">
-            <h3>Консольна програма</h3>
+            <h3>Командний інтерфейс</h3>
             <p>
-                Взаємодія відбувається переважно через текст:
-                користувач вводить дані та отримує текстові відповіді.
+                Користувач вводить команди текстом за допомогою
+                клавіатури. Програма відповідає повідомленнями
+                у консолі.
             </p>
+            <div class="code-box">
+                <div class="code-header">
+                    <span>Приклад консолі</span>
+                </div>
+<pre><code>Введіть своє ім'я:
+Олена
+Привіт, Олено!</code></pre>
+            </div>
         </div>
 
         <div class="compare-item">
-            <h3>Програма з GUI</h3>
+            <h3>Графічний інтерфейс</h3>
             <p>
                 Користувач взаємодіє з програмою за допомогою
-                вікон, кнопок, полів введення та інших елементів.
+                вікон, кнопок, меню, полів введення та інших
+                графічних елементів.
             </p>
+            <div class="mini-window">
+                <div class="mini-titlebar">
+                    <span>Моя програма</span>
+                    <span class="mini-controls">— □ ×</span>
+                </div>
+                <div class="mini-body white">
+                    Вітаємо!<br>
+                    <button style="margin-left:8px;padding:6px 13px;border:0;border-radius:5px;background:#2563eb;color:white;">
+                        Почати
+                    </button>
+                </div>
+            </div>
         </div>
 
     </div>
 
     <div class="note">
         <strong>Запам'ятайте:</strong>
-        графічний інтерфейс робить взаємодію з програмою
-        наочною та зручною для користувача.
+        GUI — це скорочення від англійського
+        <em>Graphical User Interface</em>, тобто
+        графічний інтерфейс користувача.
     </div>
+
+    <p>
+        Графічний інтерфейс робить роботу з програмою наочною:
+        користувач бачить елементи керування та може взаємодіяти
+        з ними за допомогою миші або клавіатури.
+    </p>
 
 </div>
 </section>
 
-<!-- 2. TKINTER -->
+<!-- 2. ВІДЖЕТИ -->
 <section class="section">
-
-<h2 class="section-title">2. Бібліотека Tkinter</h2>
+<h2 class="section-title">2. З чого складається графічний інтерфейс?</h2>
 
 <div class="content-card">
 
     <p>
-        У Python є спеціальна бібліотека
-        <strong>Tkinter</strong>, яка дає змогу створювати
-        програми з графічним інтерфейсом.
+        Графічна програма складається з окремих елементів,
+        які називають <strong>віджетами</strong>
+        (від англійського слова widget).
     </p>
 
     <p>
-        За її допомогою можна створювати вікна, додавати до них
-        написи, кнопки, поля введення, списки та інші елементи.
+        Віджет — це окремий елемент графічного інтерфейсу,
+        який має певне призначення. Наприклад, вікно,
+        кнопка, напис або поле введення.
     </p>
 
-    <p>
-        Tkinter входить до стандартної бібліотеки Python.
-        У звичайному встановленні Python для Windows вона
-        зазвичай уже доступна.
-    </p>
+    <div class="example-grid">
+
+        <div class="example-card">
+            <div class="mini-window">
+                <div class="mini-titlebar">
+                    <span>Вікно програми</span>
+                    <span>□ ×</span>
+                </div>
+                <div class="mini-body white">
+                    Головне вікно
+                </div>
+            </div>
+            <p><strong>Вікно</strong> — основна область, у якій розміщується інтерфейс програми.</p>
+        </div>
+
+        <div class="example-card">
+            <div class="mini-window">
+                <div class="mini-titlebar">
+                    <span>Кнопка</span>
+                    <span>□ ×</span>
+                </div>
+                <div class="mini-body white">
+                    <button style="padding:9px 22px;border:0;border-radius:6px;background:#2563eb;color:white;font-weight:bold;">
+                        Натисни мене
+                    </button>
+                </div>
+            </div>
+            <p><strong>Кнопка</strong> — елемент, який використовують для виконання певної дії.</p>
+        </div>
+
+        <div class="example-card">
+            <div class="mini-window">
+                <div class="mini-titlebar">
+                    <span>Напис</span>
+                    <span>□ ×</span>
+                </div>
+                <div class="mini-body white">
+                    Введіть своє ім'я
+                </div>
+            </div>
+            <p><strong>Напис</strong> — елемент для відображення текстової інформації.</p>
+        </div>
+
+        <div class="example-card">
+            <div class="mini-window">
+                <div class="mini-titlebar">
+                    <span>Поле введення</span>
+                    <span>□ ×</span>
+                </div>
+                <div class="mini-body white">
+                    <input value="Олена" readonly style="width:150px;padding:8px;border:1px solid #8ba4c0;border-radius:4px;">
+                </div>
+            </div>
+            <p><strong>Поле введення</strong> — елемент, у який користувач може вводити текст або числа.</p>
+        </div>
+
+    </div>
 
     <div class="note">
         <strong>Важливо:</strong>
-        для роботи з Tkinter потрібно мати встановлений Python
-        із підтримкою цієї бібліотеки. У деяких онлайн-редакторах
-        графічні вікна не відкриваються, тому приклади краще
-        запускати на комп'ютері.
+        у наступних темах ми навчимося створювати такі елементи
+        програмно та розміщувати їх у вікні.
     </div>
 
 </div>
 </section>
 
-<!-- 3. ПЕРША ПРОГРАМА -->
+<!-- 3. TKINTER -->
 <section class="section">
-
-<h2 class="section-title">3. Створюємо перше вікно</h2>
+<h2 class="section-title">3. Графічні бібліотеки Python</h2>
 
 <div class="content-card">
 
     <p>
-        Почнемо з найпростішої програми. Вона створить порожнє
-        вікно на екрані комп'ютера.
+        Для створення графічних програм мовою Python
+        використовують спеціальні бібліотеки.
+        Вони містять готові інструменти для створення вікон,
+        кнопок, меню та інших елементів.
     </p>
 
-    <div class="code-box">
-        <div class="code-header">
-            <span>Перша програма на Tkinter</span>
-            <button class="copy-btn" onclick="copyCode(this)">
-                Копіювати код
-            </button>
-        </div>
-
-<pre><code>import tkinter as tk
-
-root = tk.Tk()
-
-root.title("Моя перша програма")
-root.geometry("400x300")
-
-root.mainloop()</code></pre>
-    </div>
-
     <p>
-        Після запуску програми на екрані з'явиться вікно
-        з назвою «Моя перша програма».
-    </p>
-
-    <div class="window-example">
-        <div class="window-title">
-            Моя перша програма
-        </div>
-        <div class="window-body">
-            Це приклад вікна, яке створює програма Python
-        </div>
-    </div>
-
-    <div class="window-caption">
-        Приблизний вигляд вікна програми
-    </div>
-
-</div>
-</section>
-
-<!-- 4. РОЗБІР КОДУ -->
-<section class="section">
-
-<h2 class="section-title">4. Розбираємо програму по рядках</h2>
-
-<div class="content-card">
-
-    <p>
-        Розглянемо, за що відповідає кожна команда нашої програми.
+        Серед відомих бібліотек можна назвати:
     </p>
 
     <div class="command-list">
 
         <div class="command">
-            <code>import tkinter as tk</code>
+            <code>Tkinter</code>
             <span>
-                Підключає бібліотеку Tkinter.
-                Скорочення <strong>tk</strong> дає змогу
-                звертатися до її команд коротше.
+                Бібліотека для створення графічних програм.
+                Входить до стандартної бібліотеки Python
+                та підходить для початкового вивчення GUI.
             </span>
         </div>
 
         <div class="command">
-            <code>root = tk.Tk()</code>
+            <code>PyQt</code>
             <span>
-                Створює головне вікно програми.
-                У змінній <strong>root</strong> зберігається
-                створене вікно.
+                Потужний інструмент для створення складних
+                настільних програм із розвиненим інтерфейсом.
             </span>
         </div>
 
         <div class="command">
-            <code>root.title("Моя перша програма")</code>
+            <code>wxPython</code>
             <span>
-                Встановлює назву вікна, яка відображається
+                Бібліотека для створення графічних програм
+                із використанням елементів інтерфейсу операційної системи.
+            </span>
+        </div>
+
+    </div>
+
+    <p>
+        Для нашого знайомства з графічним програмуванням
+        ми використовуватимемо <strong>Tkinter</strong>.
+        Він має зрозумілу структуру та дає змогу поступово
+        вивчати основні елементи графічного інтерфейсу.
+    </p>
+
+    <div class="note">
+        <strong>Зверніть увагу:</strong>
+        Tkinter зазвичай уже входить до стандартного встановлення
+        Python для Windows. Проте в деяких онлайн-редакторах
+        графічні вікна не підтримуються. Тому наші програми
+        запускатимемо в середовищі Python на комп'ютері.
+    </div>
+
+</div>
+</section>
+
+<!-- 4. ЕТАПИ -->
+<section class="section">
+<h2 class="section-title">4. Як створюють графічну програму?</h2>
+
+<div class="content-card">
+
+    <p>
+        Створення програми з графічним інтерфейсом відбувається
+        послідовно. Зазвичай робота складається з кількох етапів.
+    </p>
+
+    <div class="step-list">
+
+        <div class="step-item">
+            <div class="step-number">1</div>
+            <div class="step-text">
+                <strong>Підключення бібліотеки.</strong><br>
+                Підключаємо інструменти Tkinter, які потрібні
+                для створення графічного інтерфейсу.
+            </div>
+        </div>
+
+        <div class="step-item">
+            <div class="step-number">2</div>
+            <div class="step-text">
+                <strong>Створення головного вікна.</strong><br>
+                Створюємо основне вікно, у якому працюватиме програма.
+            </div>
+        </div>
+
+        <div class="step-item">
+            <div class="step-number">3</div>
+            <div class="step-text">
+                <strong>Налаштування вікна.</strong><br>
+                Визначаємо назву, розмір, положення та зовнішній вигляд.
+            </div>
+        </div>
+
+        <div class="step-item">
+            <div class="step-number">4</div>
+            <div class="step-text">
+                <strong>Додавання елементів.</strong><br>
+                Розміщуємо у вікні написи, кнопки, поля введення
+                та інші віджети.
+            </div>
+        </div>
+
+        <div class="step-item">
+            <div class="step-number">5</div>
+            <div class="step-text">
+                <strong>Запуск головного циклу.</strong><br>
+                Запускаємо програму, щоб вікно відображалося
+                та реагувало на дії користувача.
+            </div>
+        </div>
+
+    </div>
+
+    <div class="note">
+        На цьому уроці ми зосередимося на перших трьох етапах:
+        навчимося створювати головне вікно та налаштовувати його.
+        Додавати віджети будемо в наступних темах.
+    </div>
+
+</div>
+</section>
+
+<!-- 5. ПЕРША ПРОГРАМА -->
+<section class="section">
+<h2 class="section-title">5. Створюємо перше вікно</h2>
+
+<div class="content-card">
+
+    <p>
+        Почнемо з найпростішої програми, яка відкриває
+        порожнє графічне вікно.
+    </p>
+
+    <p>
+        Для підключення бібліотеки Tkinter використаємо команду:
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Підключення бібліотеки</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>from tkinter import *</code></pre>
+    </div>
+
+    <p>
+        Конструкція <span class="inline-code">from tkinter import *</span>
+        підключає імена команд бібліотеки, щоб ми могли
+        використовувати їх без написання назви модуля перед кожною командою.
+    </p>
+
+    <p>
+        Тепер створимо головне вікно:
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Створення вікна</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>from tkinter import *
+
+Window1 = Tk()
+
+Window1.mainloop()</code></pre>
+    </div>
+
+    <p>
+        Після запуску програми з'явиться порожнє вікно.
+        Його початкову назву та розмір визначає операційна система.
+    </p>
+
+    <div class="window-example">
+        <div class="window-title">
+            Tk
+            <span>— □ ×</span>
+        </div>
+        <div class="window-body" style="background:#f0f0f0;">
+            Порожнє вікно програми
+        </div>
+    </div>
+
+    <div class="window-caption">
+        Приблизний вигляд вікна після виконання програми
+    </div>
+
+    <div class="note">
+        <strong>Запам'ятайте:</strong>
+        <span class="inline-code">Tk()</span> створює головне вікно.
+        У змінній <span class="inline-code">Window1</span>
+        зберігається посилання на це вікно.
+    </div>
+
+</div>
+</section>
+
+<!-- 6. РОЗБІР КОМАНД -->
+<section class="section">
+<h2 class="section-title">6. Розбираємо основні команди</h2>
+
+<div class="content-card">
+
+    <p>
+        Розглянемо команди, які використовуються для створення
+        та налаштування вікна.
+    </p>
+
+    <div class="command-list">
+
+        <div class="command">
+            <code>from tkinter import *</code>
+            <span>
+                Підключає бібліотеку Tkinter та дає змогу
+                використовувати її команди у програмі.
+            </span>
+        </div>
+
+        <div class="command">
+            <code>Window1 = Tk()</code>
+            <span>
+                Створює головне вікно програми та зберігає
+                його у змінній <strong>Window1</strong>.
+            </span>
+        </div>
+
+        <div class="command">
+            <code>Window1.mainloop()</code>
+            <span>
+                Запускає головний цикл програми. Вікно залишається
+                відкритим і може реагувати на дії користувача.
+            </span>
+        </div>
+
+        <div class="command">
+            <code>Window1.title("Моя програма")</code>
+            <span>
+                Встановлює заголовок вікна, який відображається
                 у верхній частині.
             </span>
         </div>
 
         <div class="command">
-            <code>root.geometry("400x300")</code>
+            <code>Window1.geometry("500x300")</code>
             <span>
-                Встановлює розмір вікна: 400 пікселів завширшки
+                Встановлює розмір вікна: 500 пікселів завширшки
                 та 300 пікселів заввишки.
             </span>
         </div>
 
         <div class="command">
-            <code>root.mainloop()</code>
+            <code>Window1.minsize(300, 200)</code>
             <span>
-                Запускає головний цикл програми.
-                Завдяки цьому вікно залишається відкритим
-                і може реагувати на дії користувача.
+                Встановлює мінімальний розмір вікна:
+                300 пікселів завширшки та 200 заввишки.
+            </span>
+        </div>
+
+        <div class="command">
+            <code>Window1.maxsize(800, 600)</code>
+            <span>
+                Встановлює максимальний розмір вікна:
+                800 пікселів завширшки та 600 заввишки.
+            </span>
+        </div>
+
+        <div class="command">
+            <code>Window1.resizable(0, 0)</code>
+            <span>
+                Забороняє змінювати розмір вікна.
+                Перший параметр відповідає за ширину,
+                другий — за висоту.
+            </span>
+        </div>
+
+        <div class="command">
+            <code>Window1["bg"] = "lightblue"</code>
+            <span>
+                Змінює колір фону вікна. Параметр
+                <strong>bg</strong> означає background — фон.
             </span>
         </div>
 
     </div>
 
     <div class="warning">
-        <strong>Зверніть увагу!</strong>
-        Команду <span class="inline-code">mainloop()</span>
-        потрібно залишати в кінці програми.
-        Без неї вікно може відразу закритися.
+        <strong>Важливо:</strong>
+        команди налаштування потрібно записувати після створення
+        вікна <span class="inline-code">Tk()</span>,
+        але перед запуском
+        <span class="inline-code">mainloop()</span>.
     </div>
 
 </div>
 </section>
 
-<!-- 5. ПОРЯДОК ВИКОНАННЯ -->
+<!-- 7. ВЛАСТИВОСТІ ВІКНА -->
 <section class="section">
+<h2 class="section-title">7. Налаштовуємо зовнішній вигляд вікна</h2>
 
-<h2 class="section-title">5. Як запустити програму?</h2>
+<div class="content-card">
+
+    <h3>7.1. Назва вікна — title()</h3>
+
+    <p>
+        За допомогою методу <span class="inline-code">title()</span>
+        можна встановити назву, яка відображатиметься
+        у верхній частині вікна.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Приклад</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>Window1.title("Моя перша програма")</code></pre>
+    </div>
+
+    <div class="window-example">
+        <div class="window-title">
+            Моя перша програма
+            <span>— □ ×</span>
+        </div>
+        <div class="window-body" style="background:#f0f0f0;">
+            Вікно з новою назвою
+        </div>
+    </div>
+
+    <h3>7.2. Розмір вікна — geometry()</h3>
+
+    <p>
+        Метод <span class="inline-code">geometry()</span>
+        задає ширину та висоту вікна в пікселях.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Приклад</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>Window1.geometry("500x300")</code></pre>
+    </div>
+
+    <p>
+        У записі <span class="inline-code">500x300</span>:
+    </p>
+
+    <ul>
+        <li><strong>500</strong> — ширина вікна;</li>
+        <li><strong>300</strong> — висота вікна;</li>
+        <li>символ <strong>x</strong> розділяє ці значення.</li>
+    </ul>
+
+    <div class="note">
+        Можна також задати положення вікна на екрані.
+        Наприклад, <span class="inline-code">"500x300+100+80"</span>:
+        перші два числа задають розмір, а наступні — відстань
+        від лівого та верхнього країв екрана.
+    </div>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Розмір і положення</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>Window1.geometry("500x300+100+80")</code></pre>
+    </div>
+
+    <h3>7.3. Мінімальний та максимальний розмір</h3>
+
+    <p>
+        Методи <span class="inline-code">minsize()</span> та
+        <span class="inline-code">maxsize()</span> дають змогу
+        обмежити розмір вікна.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Приклад</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>Window1.minsize(300, 200)
+Window1.maxsize(800, 600)</code></pre>
+    </div>
+
+    <p>
+        У цьому прикладі користувач не зможе зменшити вікно
+        менш ніж до 300 × 200 пікселів або збільшити його
+        понад 800 × 600 пікселів.
+    </p>
+
+    <div class="example-grid">
+        <div class="example-card">
+            <div class="mini-window">
+                <div class="mini-titlebar">
+                    <span>Мінімальний розмір</span>
+                    <span>□ ×</span>
+                </div>
+                <div class="mini-body white">
+                    <div style="width:115px;height:60px;border:2px solid #2563eb;display:flex;align-items:center;justify-content:center;font-size:11px;">
+                        300 × 200
+                    </div>
+                </div>
+            </div>
+            <p>Вікно не можна зменшити нижче встановленої межі.</p>
+        </div>
+
+        <div class="example-card">
+            <div class="mini-window">
+                <div class="mini-titlebar">
+                    <span>Максимальний розмір</span>
+                    <span>□ ×</span>
+                </div>
+                <div class="mini-body white">
+                    <div style="width:180px;height:75px;border:2px solid #35a879;display:flex;align-items:center;justify-content:center;font-size:11px;">
+                        800 × 600
+                    </div>
+                </div>
+            </div>
+            <p>Вікно не можна збільшити понад встановлену межу.</p>
+        </div>
+    </div>
+
+    <h3>7.4. Заборона змінювати розмір — resizable()</h3>
+
+    <p>
+        Метод <span class="inline-code">resizable()</span>
+        визначає, чи може користувач змінювати ширину та висоту вікна.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Заборона зміни розміру</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>Window1.resizable(0, 0)</code></pre>
+    </div>
+
+    <p>
+        Значення <span class="inline-code">0</span> означає,
+        що змінювати відповідний параметр не можна.
+        Значення <span class="inline-code">1</span> дозволяє
+        змінювати його.
+    </p>
+
+    <div class="note">
+        Наприклад,
+        <span class="inline-code">Window1.resizable(1, 0)</span>
+        дозволяє змінювати ширину, але забороняє змінювати висоту.
+    </div>
+
+    <h3>7.5. Колір фону — bg</h3>
+
+    <p>
+        Для зміни кольору фону використовують параметр
+        <span class="inline-code">bg</span> (background).
+        Назву кольору записують англійською мовою в лапках.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Приклади кольорів</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>Window1["bg"] = "lightblue"
+Window1["bg"] = "lightgreen"
+Window1["bg"] = "yellow"</code></pre>
+    </div>
+
+    <div class="example-grid">
+
+        <div class="example-card">
+            <div class="mini-window">
+                <div class="mini-titlebar">
+                    <span>lightblue</span>
+                    <span>□ ×</span>
+                </div>
+                <div class="mini-body blue">Світло-блакитний фон</div>
+            </div>
+            <p>Колір: <span class="inline-code">lightblue</span></p>
+        </div>
+
+        <div class="example-card">
+            <div class="mini-window">
+                <div class="mini-titlebar">
+                    <span>lightgreen</span>
+                    <span>□ ×</span>
+                </div>
+                <div class="mini-body green">Світло-зелений фон</div>
+            </div>
+            <p>Колір: <span class="inline-code">lightgreen</span></p>
+        </div>
+
+        <div class="example-card">
+            <div class="mini-window">
+                <div class="mini-titlebar">
+                    <span>lavender</span>
+                    <span>□ ×</span>
+                </div>
+                <div class="mini-body purple">Світло-фіолетовий фон</div>
+            </div>
+            <p>Колір: <span class="inline-code">lavender</span></p>
+        </div>
+
+        <div class="example-card">
+            <div class="mini-window">
+                <div class="mini-titlebar">
+                    <span>white</span>
+                    <span>□ ×</span>
+                </div>
+                <div class="mini-body white">Білий фон</div>
+            </div>
+            <p>Колір: <span class="inline-code">white</span></p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- 8. ПОВНА ПРОГРАМА -->
+<section class="section">
+<h2 class="section-title">8. Об'єднуємо команди в одну програму</h2>
+
+<div class="content-card">
+
+    <p>
+        Тепер використаємо вивчені команди разом.
+        Створимо вікно з назвою, певним розміром,
+        кольором фону та забороною змінювати його розмір.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Повна програма</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>from tkinter import *
+
+Window1 = Tk()
+
+Window1.title("Моє перше вікно")
+Window1.geometry("400x250")
+Window1.resizable(0, 0)
+Window1["bg"] = "lightblue"
+
+Window1.mainloop()</code></pre>
+    </div>
+
+    <p>
+        Після запуску отримаємо вікно з такими властивостями:
+    </p>
+
+    <div class="window-example">
+        <div class="window-title">
+            Моє перше вікно
+            <span>— □ ×</span>
+        </div>
+        <div class="window-body" style="background:lightblue;">
+            Моє перше графічне вікно
+        </div>
+    </div>
+
+    <div class="window-caption">
+        Приблизний вигляд результату виконання програми
+    </div>
+
+    <div class="success">
+        <strong>Підсумок:</strong>
+        ми створили головне вікно та налаштували його назву,
+        розмір, можливість зміни розмірів і колір фону.
+    </div>
+
+</div>
+</section>
+
+<!-- 9. ЗАПУСК -->
+<section class="section">
+<h2 class="section-title">9. Як запустити програму?</h2>
 
 <div class="content-card">
 
     <ol>
         <li>
             Відкрийте середовище програмування Python
-            (наприклад, IDLE, Thonny або інше встановлене середовище).
+            (наприклад, IDLE або Thonny).
         </li>
         <li>
             Створіть новий файл програми.
         </li>
         <li>
-            Скопіюйте код першої програми та вставте його у файл.
+            Скопіюйте код із попереднього прикладу.
         </li>
         <li>
-            Збережіть файл, наприклад, під назвою
+            Збережіть файл під назвою
             <span class="inline-code">first_window.py</span>.
         </li>
         <li>
             Запустіть програму.
         </li>
         <li>
-            Переконайтеся, що на екрані з'явилося нове вікно.
+            Перевірте, чи з'явилося вікно з потрібними властивостями.
         </li>
     </ol>
 
-    <div class="success">
-        <strong>Результат:</strong>
-        ви створили свою першу програму з графічним інтерфейсом!
+    <div class="warning">
+        Якщо програма запускається, але вікно не з'являється,
+        перевірте, чи підтримує ваше середовище графічні програми.
+        Також переконайтеся, що Tkinter доступний у встановленому Python.
     </div>
 
 </div>
 </section>
 
-<!-- 6. ТИПОВІ ПОМИЛКИ -->
+<!-- 10. ПОМИЛКИ -->
 <section class="section">
-
-<h2 class="section-title">6. Типові помилки початківців</h2>
+<h2 class="section-title">10. Типові помилки початківців</h2>
 
 <div class="content-card">
 
-    <h3>Помилка 1. Забули підключити бібліотеку</h3>
+    <h3>Помилка 1. Не підключили бібліотеку</h3>
 
     <div class="code-box">
         <div class="code-header">
             <span>Неправильно</span>
         </div>
-<pre><code>root = tk.Tk()</code></pre>
+<pre><code>Window1 = Tk()</code></pre>
     </div>
 
     <p>
-        Якщо не підключити Tkinter, Python не знатиме,
-        що означає скорочення <span class="inline-code">tk</span>.
+        Якщо бібліотеку не підключити, Python не знатиме,
+        що означає команда <span class="inline-code">Tk()</span>.
     </p>
 
     <div class="code-box">
         <div class="code-header">
             <span>Правильно</span>
         </div>
-<pre><code>import tkinter as tk
+<pre><code>from tkinter import *
 
-root = tk.Tk()</code></pre>
+Window1 = Tk()</code></pre>
     </div>
 
-    <h3>Помилка 2. Неправильно записали розмір вікна</h3>
+    <h3>Помилка 2. Неправильно записали розмір</h3>
 
     <div class="code-box">
         <div class="code-header">
             <span>Неправильно</span>
         </div>
-<pre><code>root.geometry(400, 300)</code></pre>
+<pre><code>Window1.geometry(400, 250)</code></pre>
     </div>
 
     <p>
@@ -791,23 +1461,63 @@ root = tk.Tk()</code></pre>
         <div class="code-header">
             <span>Правильно</span>
         </div>
-<pre><code>root.geometry("400x300")</code></pre>
+<pre><code>Window1.geometry("400x250")</code></pre>
     </div>
 
-    <h3>Помилка 3. Забули запустити головний цикл</h3>
+    <h3>Помилка 3. Команда mainloop() записана перед налаштуваннями</h3>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Неправильно</span>
+        </div>
+<pre><code>from tkinter import *
+
+Window1 = Tk()
+Window1.mainloop()
+
+Window1.title("Моя програма")
+Window1.geometry("400x250")</code></pre>
+    </div>
 
     <p>
-        Якщо не додати <span class="inline-code">root.mainloop()</span>,
-        програма не перейде до звичайного режиму роботи вікна.
+        Після запуску головного циклу програма переходить
+        до обробки подій. Тому налаштування вікна потрібно
+        виконати до команди <span class="inline-code">mainloop()</span>.
     </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Правильно</span>
+        </div>
+<pre><code>from tkinter import *
+
+Window1 = Tk()
+Window1.title("Моя програма")
+Window1.geometry("400x250")
+
+Window1.mainloop()</code></pre>
+    </div>
+
+    <h3>Помилка 4. Неправильно написали назву кольору</h3>
+
+    <p>
+        Назва кольору має бути записана в лапках
+        і англійською мовою.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Правильно</span>
+        </div>
+<pre><code>Window1["bg"] = "lightblue"</code></pre>
+    </div>
 
 </div>
 </section>
 
-<!-- 7. КОНТРОЛЬНІ ЗАПИТАННЯ -->
+<!-- 11. ТЕСТ -->
 <section class="section">
-
-<h2 class="section-title">7. Перевірте себе</h2>
+<h2 class="section-title">11. Перевірте себе</h2>
 
 <div class="content-card">
 
@@ -821,96 +1531,57 @@ root = tk.Tk()</code></pre>
         <div class="question">
             <p>1. Що означає скорочення GUI?</p>
 
-            <label>
-                <input type="radio" name="q1" value="a">
-                Головна утиліта інтернету
-            </label>
-
-            <label>
-                <input type="radio" name="q1" value="b">
-                Графічний інтерфейс користувача
-            </label>
-
-            <label>
-                <input type="radio" name="q1" value="c">
-                Головна умова інтерпретатора
-            </label>
+            <label><input type="radio" name="q1" value="a"> Головна утиліта інтернету</label>
+            <label><input type="radio" name="q1" value="b"> Графічний інтерфейс користувача</label>
+            <label><input type="radio" name="q1" value="c"> Головна умова інтерпретатора</label>
         </div>
 
         <div class="question">
-            <p>2. Яка бібліотека Python використовується для створення графічних вікон у нашому прикладі?</p>
+            <p>2. Що називають віджетом?</p>
 
-            <label>
-                <input type="radio" name="q2" value="a">
-                random
-            </label>
-
-            <label>
-                <input type="radio" name="q2" value="b">
-                math
-            </label>
-
-            <label>
-                <input type="radio" name="q2" value="c">
-                tkinter
-            </label>
+            <label><input type="radio" name="q2" value="a"> Окремий елемент графічного інтерфейсу</label>
+            <label><input type="radio" name="q2" value="b"> Назву мови програмування</label>
+            <label><input type="radio" name="q2" value="c"> Тип комп'ютерного файлу</label>
         </div>
 
         <div class="question">
-            <p>3. Яка команда створює головне вікно?</p>
+            <p>3. Яка команда створює головне вікно Tkinter?</p>
 
-            <label>
-                <input type="radio" name="q3" value="a">
-                root = tk.Tk()
-            </label>
-
-            <label>
-                <input type="radio" name="q3" value="b">
-                root.title()
-            </label>
-
-            <label>
-                <input type="radio" name="q3" value="c">
-                root.mainloop()
-            </label>
+            <label><input type="radio" name="q3" value="a"> Window1 = Tk()</label>
+            <label><input type="radio" name="q3" value="b"> Window1.title()</label>
+            <label><input type="radio" name="q3" value="c"> Window1.mainloop()</label>
         </div>
 
         <div class="question">
             <p>4. Для чого використовується команда geometry()?</p>
 
-            <label>
-                <input type="radio" name="q4" value="a">
-                Для підключення бібліотеки
-            </label>
-
-            <label>
-                <input type="radio" name="q4" value="b">
-                Для встановлення розміру вікна
-            </label>
-
-            <label>
-                <input type="radio" name="q4" value="c">
-                Для закриття програми
-            </label>
+            <label><input type="radio" name="q4" value="a"> Для підключення бібліотеки</label>
+            <label><input type="radio" name="q4" value="b"> Для встановлення розміру вікна</label>
+            <label><input type="radio" name="q4" value="c"> Для зміни кольору фону</label>
         </div>
 
         <div class="question">
-            <p>5. Для чого потрібна команда mainloop()?</p>
+            <p>5. Що робить команда resizable(0, 0)?</p>
 
-            <label>
-                <input type="radio" name="q5" value="a">
-                Для створення змінної
-            </label>
+            <label><input type="radio" name="q5" value="a"> Збільшує вікно</label>
+            <label><input type="radio" name="q5" value="b"> Змінює колір вікна</label>
+            <label><input type="radio" name="q5" value="c"> Забороняє змінювати розмір вікна</label>
+        </div>
 
-            <label>
-                <input type="radio" name="q5" value="b">
-                Для зміни назви вікна
-            </label>
+        <div class="question">
+            <p>6. Яка команда встановлює колір фону?</p>
 
-            <label>
-                <input type="radio" name="q5" value="c">
-                Для запуску головного циклу вікна
-            </label>
+            <label><input type="radio" name="q6" value="a"> Window1["bg"] = "lightblue"</label>
+            <label><input type="radio" name="q6" value="b"> Window1.geometry("blue")</label>
+            <label><input type="radio" name="q6" value="c"> Window1.title("lightblue")</label>
+        </div>
+
+        <div class="question">
+            <p>7. Для чого потрібна команда mainloop()?</p>
+
+            <label><input type="radio" name="q7" value="a"> Для створення змінної</label>
+            <label><input type="radio" name="q7" value="b"> Для запуску головного циклу вікна</label>
+            <label><input type="radio" name="q7" value="c"> Для зміни назви вікна</label>
         </div>
 
         <button class="check-btn" type="button" onclick="checkQuiz()">
@@ -920,91 +1591,174 @@ root = tk.Tk()</code></pre>
         <div class="result" id="quizResult"></div>
 
     </form>
-
 </div>
 </section>
 
-<!-- 8. ПРАКТИЧНА РОБОТА -->
+<!-- 12. ПРАКТИЧНА РОБОТА -->
 <section class="section">
-
-<h2 class="section-title">8. Практична робота «Моє перше вікно»</h2>
+<h2 class="section-title">12. Практична робота «Створи вікно власної програми»</h2>
 
 <div class="content-card">
 
     <p>
-        <strong>Мета:</strong> навчитися створювати вікно
-        програми за допомогою бібліотеки Tkinter та змінювати
-        його основні властивості.
+        <strong>Мета:</strong> навчитися створювати графічне вікно
+        за допомогою Tkinter, налаштовувати його властивості
+        та експериментувати із зовнішнім виглядом.
     </p>
 
     <p>
-        Створіть програму, яка відкриває вікно з такими параметрами:
+        Уявіть, що ви розробляєте власну програму.
+        Це може бути планувальник справ, шкільний помічник,
+        калькулятор оцінок або музична колекція.
+        Ваше завдання — підготувати головне вікно майбутньої програми.
     </p>
 
     <div class="task-step">
-        <strong>Завдання 1.</strong>
-        Підключіть бібліотеку Tkinter та створіть головне вікно програми.
+        <h3>Завдання 1. Створіть основу програми</h3>
+        <ol>
+            <li>Відкрийте середовище програмування Python.</li>
+            <li>Створіть новий файл.</li>
+            <li>Підключіть бібліотеку Tkinter.</li>
+            <li>Створіть головне вікно та запустіть головний цикл.</li>
+        </ol>
+        <p>
+            Перевірте, чи відкривається порожнє вікно.
+        </p>
     </div>
 
     <div class="task-step">
-        <strong>Завдання 2.</strong>
-        Установіть назву вікна:
-        «Моя перша GUI-програма».
+        <h3>Завдання 2. Придумайте назву програми</h3>
+        <p>
+            Оберіть тему власної програми та встановіть
+            відповідну назву вікна за допомогою
+            <span class="inline-code">title()</span>.
+        </p>
+        <p>Наприклад:</p>
+        <ul>
+            <li>«Мій планувальник»;</li>
+            <li>«Шкільний помічник»;</li>
+            <li>«Музична колекція»;</li>
+            <li>«Калькулятор оцінок».</li>
+        </ul>
     </div>
 
     <div class="task-step">
-        <strong>Завдання 3.</strong>
-        Установіть розмір вікна 500 на 350 пікселів.
+        <h3>Завдання 3. Налаштуйте розмір вікна</h3>
+        <p>
+            Установіть розмір вікна
+            <strong>500 × 350 пікселів</strong>.
+        </p>
+        <p>
+            Додатково встановіть мінімальний розмір
+            <strong>400 × 300</strong>, а максимальний —
+            <strong>700 × 500</strong>.
+        </p>
+        <p>
+            Запустіть програму та перевірте, як змінюється
+            розмір вікна під час перетягування його меж.
+        </p>
     </div>
 
     <div class="task-step">
-        <strong>Завдання 4.</strong>
-        Запустіть програму та перевірте, чи відповідає
-        створене вікно заданим параметрам.
+        <h3>Завдання 4. Попрацюйте із зовнішнім виглядом</h3>
+        <p>
+            Виберіть колір фону вікна та встановіть його
+            за допомогою параметра <span class="inline-code">bg</span>.
+        </p>
+        <p>
+            Спробуйте щонайменше два різні кольори.
+            Порівняйте отримані результати.
+        </p>
+    </div>
+
+    <div class="task-step">
+        <h3>Завдання 5. Перевірте зміну розмірів</h3>
+        <p>
+            Забороніть змінювати розміри вікна за допомогою
+            <span class="inline-code">resizable(0, 0)</span>.
+        </p>
+        <p>
+            Запустіть програму та спробуйте змінити розмір вікна.
+            Порівняйте результат із попереднім варіантом.
+        </p>
+    </div>
+
+    <div class="task-step">
+        <h3>Завдання 6. Творчий експеримент</h3>
+        <p>
+            Створіть ще один варіант вікна, у якому самостійно
+            змініть усі властивості:
+        </p>
+        <ul>
+            <li>назву програми;</li>
+            <li>ширину та висоту;</li>
+            <li>положення вікна на екрані;</li>
+            <li>колір фону;</li>
+            <li>можливість змінювати розміри.</li>
+        </ul>
+        <p>
+            Порівняйте два варіанти та оберіть той,
+            який вам подобається більше.
+        </p>
     </div>
 
     <div class="note">
-        <strong>Додаткове завдання:</strong>
-        змініть розмір вікна на 600 на 400 пікселів.
-        Придумайте власну назву програми та перевірте результат.
+        <strong>Підказка.</strong>
+        Для виконання роботи використовуйте команди:
+        <span class="inline-code">Tk()</span>,
+        <span class="inline-code">title()</span>,
+        <span class="inline-code">geometry()</span>,
+        <span class="inline-code">minsize()</span>,
+        <span class="inline-code">maxsize()</span>,
+        <span class="inline-code">resizable()</span>,
+        <span class="inline-code">["bg"]</span> та
+        <span class="inline-code">mainloop()</span>.
     </div>
 
-    <h3>Критерії виконання</h3>
+    <h3>Критерії оцінювання</h3>
 
     <ul>
-        <li>Бібліотеку Tkinter підключено правильно.</li>
-        <li>Головне вікно створено.</li>
-        <li>Назву вікна встановлено відповідно до умови.</li>
-        <li>Розмір вікна відповідає завданню.</li>
-        <li>Програма запускається без помилок.</li>
+        <li>Головне вікно створено та програма запускається.</li>
+        <li>Заголовок відповідає обраній темі програми.</li>
+        <li>Розмір вікна встановлено правильно.</li>
+        <li>Налаштовано колір фону.</li>
+        <li>Перевірено роботу обмежень розміру.</li>
+        <li>Створено другий варіант вікна з іншими властивостями.</li>
     </ul>
+
+    <div class="success">
+        <strong>Результат роботи:</strong>
+        збережений файл Python та два варіанти власного
+        графічного вікна.
+    </div>
 
 </div>
 </section>
 
-<!-- 9. ПІДСУМОК -->
+<!-- 13. ПІДСУМОК -->
 <section class="section">
-
-<h2 class="section-title">9. Підсумок уроку</h2>
+<h2 class="section-title">13. Підсумок уроку</h2>
 
 <div class="content-card">
 
     <p>Сьогодні ви дізналися:</p>
 
     <ul>
-        <li>що таке графічний інтерфейс користувача;</li>
-        <li>чим графічні програми відрізняються від консольних;</li>
-        <li>для чого використовується бібліотека Tkinter;</li>
-        <li>як створити головне вікно програми;</li>
-        <li>як задати назву та розмір вікна;</li>
+        <li>що таке інтерфейс програми та GUI;</li>
+        <li>чим командний інтерфейс відрізняється від графічного;</li>
+        <li>що таке віджети та для чого вони потрібні;</li>
+        <li>які бібліотеки використовують для створення GUI у Python;</li>
+        <li>як підключити Tkinter та створити головне вікно;</li>
+        <li>як налаштувати назву, розмір і положення вікна;</li>
+        <li>як обмежити зміну розміру та змінити колір фону;</li>
         <li>для чого потрібна команда mainloop().</li>
     </ul>
 
     <div class="success">
         <strong>Наступна тема:</strong>
         «Створення та налаштування головного вікна програми».
-        Навчимося детальніше змінювати властивості вікна
-        та керувати його зовнішнім виглядом.
+        Продовжимо працювати з вікнами та перейдемо до створення
+        графічних елементів.
     </div>
 
 </div>
@@ -1073,10 +1827,12 @@ function showCopyMessage(button) {
 function checkQuiz() {
     const answers = {
         q1: "b",
-        q2: "c",
+        q2: "a",
         q3: "a",
         q4: "b",
-        q5: "c"
+        q5: "c",
+        q6: "a",
+        q7: "b"
     };
 
     let score = 0;
@@ -1111,7 +1867,7 @@ function checkQuiz() {
         "<strong>Ваш результат: " + score + " із " + total + ".</strong><br>" +
         (score === total
             ? "Чудово! Ви правильно відповіли на всі запитання."
-            : score >= 3
+            : score >= 5
                 ? "Непогано! Перегляньте матеріал і зверніть увагу на помилки."
                 : "Варто ще раз уважно опрацювати матеріал.");
 
@@ -1119,9 +1875,8 @@ function checkQuiz() {
         input.disabled = true;
     });
 
-    document.querySelector(".check-btn").disabled = true;
-    document.querySelector(".check-btn").style.opacity = "0.6";
-    document.querySelector(".check-btn").style.cursor = "default";
+    const button = document.querySelector(".check-btn");
+    button.disabled = true;
 }
 </script>
 
