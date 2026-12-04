@@ -1,1 +1,323 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Навчальні матеріали та практичні роботи з курсу Штучний інтелект і суспільство.">
+<title>Штучний інтелект — Кабінет інформатики</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #eaf2ff;
+    background:
+        radial-gradient(circle at 15% 10%, #15345a 0, transparent 35%),
+        radial-gradient(circle at 85% 85%, #281b52 0, transparent 35%),
+        #071426;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+header {
+    text-align: center;
+    padding: 45px 15px 40px;
+}
+
+.logo {
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 22px;
+    border-radius: 22px;
+    font-size: 38px;
+    background: linear-gradient(135deg, #2563eb, #7045c5);
+    box-shadow: 0 10px 35px rgba(37, 99, 235, 0.3);
+}
+
+h1 {
+    margin: 0 0 15px;
+    font-size: clamp(28px, 5vw, 42px);
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #aabbd3;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 10px 16px;
+    border: 1px solid #29466c;
+    border-radius: 9px;
+    color: #c8dcf8;
+    background: rgba(17, 35, 61, 0.75);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.back:hover {
+    border-color: #60a5fa;
+    background: rgba(37, 99, 235, 0.2);
+}
+
+.section {
+    margin-top: 42px;
+}
+
+.section-title {
+    margin: 0 0 22px;
+    padding-left: 13px;
+    border-left: 4px solid #5285c7;
+    font-size: 21px;
+    line-height: 1.4;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    min-height: 260px;
+    padding: 25px;
+    border: 1px solid #29466c;
+    border-radius: 16px;
+    background: rgba(17, 35, 61, 0.88);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #60a5fa;
+    background: rgba(20, 42, 73, 0.96);
+    box-shadow:
+        0 0 12px rgba(59, 130, 246, 0.35),
+        0 0 28px rgba(59, 130, 246, 0.22),
+        0 0 45px rgba(124, 58, 237, 0.13),
+        0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.card-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    font-size: 29px;
+    background: linear-gradient(135deg, #174a82, #392d75);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.card:hover .card-icon {
+    transform: scale(1.05);
+    box-shadow:
+        0 0 12px rgba(59, 130, 246, 0.35),
+        0 0 22px rgba(124, 58, 237, 0.2);
+}
+
+.card h3 {
+    margin: 0 0 12px;
+    font-size: 21px;
+    line-height: 1.35;
+}
+
+.card p {
+    margin: 0 0 22px;
+    color: #aabbd3;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.card a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: auto;
+    padding: 12px 17px;
+    border-radius: 8px;
+    color: white;
+    background: linear-gradient(135deg, #2563eb, #5140a9);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card a:hover {
+    filter: brightness(1.15);
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.35);
+}
+
+.card a span {
+    transition: transform 0.2s ease;
+}
+
+.card a:hover span {
+    transform: translateX(4px);
+}
+
+.info {
+    margin-top: 45px;
+    padding: 22px 25px;
+    border: 1px solid #29466c;
+    border-radius: 14px;
+    background: rgba(12, 29, 52, 0.7);
+}
+
+.info h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+}
+
+.info p {
+    margin: 0;
+    color: #aabbd3;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+footer {
+    margin-top: 55px;
+    padding: 20px 10px;
+    border-top: 1px solid #203955;
+    color: #8297b2;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+
+    header {
+        padding: 35px 5px;
+    }
+
+    .section {
+        margin-top: 35px;
+    }
+
+    .card {
+        min-height: 240px;
+    }
+
+    .info {
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .card-icon,
+    .card a,
+    .card a span {
+        transition: none;
+    }
+
+    .card:hover,
+    .card:hover .card-icon {
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <a class="back" href="index.html">← На головну</a>
+
+        <div class="logo">🤖</div>
+
+        <h1>Штучний інтелект</h1>
+
+        <div class="subtitle">
+            Навчання, дослідження та практичне використання
+            систем штучного інтелекту. Від роботи з промптами
+            до створення власних цифрових проєктів.
+        </div>
+    </header>
+
+    <main>
+
+        <section class="section">
+            <h2 class="section-title">Навчальний курс</h2>
+
+            <div class="cards">
+
+                <article class="card">
+                    <div class="card-icon">🧠</div>
+
+                    <h3>Штучний інтелект і суспільство</h3>
+
+                    <p>
+                        Навчальна платформа курсу.
+                        Теоретичні матеріали, практичні завдання,
+                        дослідження можливостей ШІ та робота
+                        над навчальними проєктами.
+                    </p>
+
+                    <a href="https://ai-mnp.fractal.partners/" target="_blank" rel="noopener noreferrer">
+                        Перейти до курсу
+                        <span>→</span>
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="info">
+            <h2>Напрями роботи</h2>
+            <p>
+                У розділі поступово збиратимуться практичні
+                роботи, експерименти з різними інструментами ШІ,
+                завдання зі створення зображень і відео,
+                робота з промптами та учнівські проєкти.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 Кабінет інформатики 1.7
+    </footer>
+
+</div>
+
+</body>
+</html>
