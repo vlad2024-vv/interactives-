@@ -39,7 +39,7 @@ header p {
 }
 
 .container {
-    max-width: 1050px;
+    max-width: 850px;
     margin: auto;
     padding: 20px;
 }
@@ -108,41 +108,11 @@ button:disabled {
     color: #ff9292;
 }
 
-.mission {
-    border: 1px solid rgba(130, 170, 220, .22);
-    border-radius: 14px;
-    padding: 18px;
-    margin-bottom: 15px;
-    background: rgba(8, 24, 46, .65);
-}
-
-.mission h3 {
-    margin-top: 0;
-    color: #b5d7ff;
-}
-
-.mission-status {
-    float: right;
-    font-size: 13px;
-    color: #a8bdd8;
-}
-
-.question {
-    margin: 18px 0;
-    padding: 15px;
-    background: rgba(255,255,255,.035);
-    border-radius: 10px;
-}
-
-.question p {
-    line-height: 1.5;
-    margin-top: 0;
-}
-
 .feedback {
     min-height: 20px;
     font-size: 14px;
-    margin-top: 8px;
+    line-height: 1.5;
+    margin-top: 12px;
 }
 
 .progress-wrap {
@@ -186,11 +156,89 @@ button:disabled {
     display: none;
 }
 
-footer {
-    text-align: center;
-    padding: 25px 15px;
-    color: #91a8c7;
-    font-size: 13px;
+.question-card {
+    border: 1px solid rgba(130, 170, 220, .25);
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 20px;
+    background: rgba(8, 24, 46, .65);
+}
+
+.question-number {
+    color: #8fc5ff;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.question-text {
+    font-size: 19px;
+    line-height: 1.5;
+    margin: 0 0 20px;
+}
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(130, 170, 220, .25);
+    border-radius: 10px;
+    background: rgba(255,255,255,.035);
+    cursor: pointer;
+    line-height: 1.4;
+    transition: .2s;
+}
+
+.option:hover {
+    background: rgba(70, 130, 210, .15);
+    border-color: #649fe0;
+}
+
+.option input {
+    width: auto;
+    margin: 2px 0 0;
+    accent-color: #3988e5;
+    flex-shrink: 0;
+}
+
+.option.disabled {
+    cursor: default;
+    opacity: .8;
+}
+
+.option.correct {
+    border-color: #35bd7a;
+    background: rgba(35, 160, 100, .15);
+}
+
+.option.incorrect {
+    border-color: #d65b68;
+    background: rgba(190, 55, 70, .15);
+}
+
+.explanation {
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 18px;
+    line-height: 1.5;
+    background: rgba(255,255,255,.05);
+}
+
+.explanation.correct {
+    border-left: 4px solid #35bd7a;
+}
+
+.explanation.incorrect {
+    border-left: 4px solid #d65b68;
+}
+
+.question-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
 .back-link {
@@ -204,6 +252,28 @@ footer {
     text-decoration: underline;
 }
 
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #91a8c7;
+    font-size: 13px;
+}
+
+.result-score {
+    font-size: 42px;
+    font-weight: bold;
+    color: #8fc5ff;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.result-details {
+    background: #0c203b;
+    padding: 18px;
+    border-radius: 12px;
+    line-height: 1.7;
+}
+
 @media (max-width: 600px) {
     header h1 {
         font-size: 24px;
@@ -213,8 +283,16 @@ footer {
         padding: 17px;
     }
 
-    .mission {
-        padding: 13px;
+    .question-card {
+        padding: 15px;
+    }
+
+    .question-text {
+        font-size: 17px;
+    }
+
+    .question-actions button {
+        width: 100%;
     }
 }
 </style>
@@ -224,13 +302,13 @@ footer {
 
 <header>
     <h1>Тренажер текстового процесора</h1>
-    <p>Виконай 10 місій і перевір свої практичні знання</p>
+    <p>12 запитань для перевірки практичних знань</p>
 </header>
 
 <div class="container">
 
-<a class="back-link" href="https://vlad2024-vv.github.io/interactives-/pilot-10.html">
-    ← Повернутися до практичних робіт
+<a class="back-link" href="text-editor.html">
+    ← Повернутися до розділу «Текстовий процесор»
 </a>
 
 <section class="panel" id="registration">
@@ -250,36 +328,39 @@ footer {
     <div class="field">
         <label for="className">Клас</label>
         <select id="className">
-        <option value="">Обери клас</option>
-        <option>10-А/П</option>
-        <option>10-П/П</option>
-        <option>9-А</option>
-        <option>8-А</option>
-        <option>8-Б</option>
-        <option>10-У</option>
-        <option>10-Х</option>
-        <option>10-А</option>
+            <option value="">Обери клас</option>
+            <option>10-А/П</option>
+            <option>10-П/П</option>
+            <option>9-А</option>
+            <option>8-А</option>
+            <option>8-Б</option>
+            <option>10-У</option>
+            <option>10-Х</option>
+            <option>10-А</option>
         </select>
     </div>
 
-    <button onclick="startTraining()">Розпочати тренажер</button>
+    <button onclick="startTraining()">Розпочати тест</button>
     <p class="feedback error" id="registrationError"></p>
 </section>
 
 <section class="panel hidden" id="training">
-    <h2>Твій прогрес</h2>
+
+    <h2>Перевір свої знання</h2>
 
     <div class="stats">
         <div class="stat">
-            <strong id="completedCount">0/10</strong>
-            Виконано місій
+            <strong id="questionCounter">0/12</strong>
+            Опрацьовано запитань
         </div>
+
         <div class="stat">
             <strong id="score">0</strong>
             Набрано балів
         </div>
+
         <div class="stat">
-            <strong>100</strong>
+            <strong>12</strong>
             Максимум балів
         </div>
     </div>
@@ -288,14 +369,22 @@ footer {
         <div class="progress-bar" id="progressBar"></div>
     </div>
 
-    <div id="missions"></div>
+    <div id="questionArea"></div>
 
-    <div class="panel hidden" id="finishPanel">
-        <h2>Тренажер завершено!</h2>
-        <p id="finalMessage"></p>
-        <p id="sendStatus" class="feedback"></p>
-        <button onclick="sendResults()" id="sendButton">Надіслати результат</button>
-    </div>
+</section>
+
+<section class="panel hidden" id="finishPanel">
+    <h2>Тест завершено!</h2>
+
+    <div class="result-score" id="finalScore"></div>
+
+    <div class="result-details" id="finalMessage"></div>
+
+    <p id="sendStatus" class="feedback"></p>
+
+    <button onclick="sendResults()" id="sendButton">
+        Надіслати результат повторно
+    </button>
 </section>
 
 </div>
@@ -308,216 +397,174 @@ footer {
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwI6jESt5PyQp5Zei4ZNFGjiAYC7RwUcW9n4uYUGMHRh9xOCrKluwsAbO2ewjlqXw0P/exec";
 
-const TOTAL_MISSIONS = 10;
-const MAX_POINTS = 100;
-const POINTS_PER_MISSION = 10;
+const TOTAL_QUESTIONS = 12;
+const MAX_POINTS = 12;
 
-const missionsData = [
+const questions = [
+
 {
-    title: "Місія 1. Робоче середовище",
-    questions: [
-        {
-            text: "Ти відкрив текстовий процесор. У верхній частині вікна розміщені інструменти для роботи з текстом. Як називається ця частина?",
-            options: ["Рядок стану", "Стрічка інструментів", "Робоча область"],
-            answer: 1
-        },
-        {
-            text: "Потрібно побачити, де починається і закінчується текст на сторінці. Який елемент допоможе зорієнтуватися в розташуванні тексту?",
-            options: ["Лінійка", "Панель завдань", "Буфер обміну"],
-            answer: 0
-        },
-        {
-            text: "Кожен абзац у документі має починатися з невеликого відступу. Який параметр потрібно встановити?",
-            options: ["Міжрядковий інтервал", "Відступ першого рядка", "Розмір шрифту"],
-            answer: 1
-        }
-    ]
+    topic: "Робоче середовище",
+    text: "У верхній частині вікна текстового процесора розміщені вкладки та інструменти для роботи з документом. Як називається ця частина інтерфейсу?",
+    options: [
+        "Рядок стану",
+        "Стрічка інструментів",
+        "Робоча область",
+        "Панель завдань"
+    ],
+    answer: 1,
+    explanation: "Стрічка інструментів містить вкладки та команди для створення, редагування й оформлення документа."
 },
+
 {
-    title: "Місія 2. Створення та збереження документа",
-    questions: [
-        {
-            text: "Ти починаєш роботу над новим текстом. Що потрібно зробити, щоб створити порожній документ?",
-            options: ["Створити новий документ", "Відкрити список зображень", "Змінити масштаб сторінки"],
-            answer: 0
-        },
-        {
-            text: "Ти завершив роботу над документом і хочеш зберегти його на комп'ютері. Яку команду потрібно обрати?",
-            options: ["Друк", "Зберегти як зображення", "Зберегти"],
-            answer: 2
-        },
-        {
-            text: "Потрібно зберегти документ під новою назвою, не змінюючи початковий файл. Яку команду слід використати?",
-            options: ["Зберегти як", "Закрити документ", "Попередній перегляд"],
-            answer: 0
-        }
-    ]
+    topic: "Створення та збереження",
+    text: "Ти завершив роботу над документом і хочеш зберегти його під новою назвою, не змінюючи початковий файл. Яку команду потрібно використати?",
+    options: [
+        "Друк",
+        "Закрити",
+        "Зберегти як",
+        "Попередній перегляд"
+    ],
+    answer: 2,
+    explanation: "Команда «Зберегти як» дає змогу створити окремий файл, указавши нову назву та місце збереження."
 },
+
 {
-    title: "Місія 3. Редагування тексту",
-    questions: [
-        {
-            text: "У документі є речення, яке потрібно повністю змінити. Що спочатку слід зробити з цим реченням?",
-            options: ["Змінити орієнтацію сторінки", "Виділити речення", "Вставити таблицю"],
-            answer: 1
-        },
-        {
-            text: "Ти хочеш перемістити абзац з кінця документа на початок. Яку послідовність дій потрібно виконати?",
-            options: ["Змінити шрифт і розмір", "Видалити весь документ", "Вирізати абзац і вставити в потрібне місце"],
-            answer: 2
-        },
-        {
-            text: "Ти випадково видалив важливе речення. Як найкраще повернути попередній стан документа?",
-            options: ["Скасувати останню дію", "Змінити поля сторінки", "Створити новий документ"],
-            answer: 0
-        }
-    ]
+    topic: "Редагування тексту",
+    text: "Ти хочеш перемістити абзац із кінця документа на початок. Яку послідовність дій потрібно виконати?",
+    options: [
+        "Виділити абзац, вирізати його та вставити на початку",
+        "Змінити розмір шрифту",
+        "Скопіювати весь документ",
+        "Змінити орієнтацію сторінки"
+    ],
+    answer: 0,
+    explanation: "Для переміщення фрагмента використовують команди «Вирізати» та «Вставити». На відміну від копіювання, вирізаний фрагмент забирається з попереднього місця."
 },
+
 {
-    title: "Місія 4. Оформлення символів",
-    questions: [
-        {
-            text: "Заголовок документа має бути помітнішим за основний текст. Яку властивість доцільно змінити?",
-            options: ["Розмір шрифту", "Міжрядковий інтервал", "Кількість сторінок"],
-            answer: 0
-        },
-        {
-            text: "У документі потрібно виділити важливе слово товстішим накресленням. Яке форматування обрати?",
-            options: ["Курсив", "Підкреслення", "Напівжирний"],
-            answer: 2
-        },
-        {
-            text: "Назву книги в тексті потрібно виділити похилим накресленням. Який стиль символів використати?",
-            options: ["Напівжирний", "Курсив", "Закреслений"],
-            answer: 1
-        }
-    ]
+    topic: "Форматування символів",
+    text: "У документі потрібно виділити важливе слово товстішим накресленням. Який інструмент слід використати?",
+    options: [
+        "Курсив",
+        "Підкреслення",
+        "Напівжирний",
+        "Закреслення"
+    ],
+    answer: 2,
+    explanation: "Напівжирне накреслення робить символи візуально товстішими та допомагає виділити важливу інформацію."
 },
+
 {
-    title: "Місія 5. Форматування абзаців",
-    questions: [
-        {
-            text: "Текст документа має рівні краї зліва і справа. Який тип вирівнювання потрібно встановити?",
-            options: ["За шириною", "За правим краєм", "За центром"],
-            answer: 0
-        },
-        {
-            text: "Потрібно розмістити заголовок точно посередині рядка. Яке вирівнювання обрати?",
-            options: ["За лівим краєм", "За центром", "За шириною"],
-            answer: 1
-        },
-        {
-            text: "Основний текст документа має починатися трохи правіше від лівого краю абзацу. Що потрібно налаштувати?",
-            options: ["Колір сторінки", "Розмір паперу", "Відступ першого рядка"],
-            answer: 2
-        }
-    ]
+    topic: "Форматування абзаців",
+    text: "Потрібно оформити основний текст документа так, щоб його краї були рівними одночасно зліва і справа. Яке вирівнювання потрібно встановити?",
+    options: [
+        "За лівим краєм",
+        "За центром",
+        "За правим краєм",
+        "За шириною"
+    ],
+    answer: 3,
+    explanation: "Вирівнювання за шириною розподіляє пробіли між словами так, щоб текст утворював рівні лівий і правий краї."
 },
+
 {
-    title: "Місія 6. Списки",
-    questions: [
-        {
-            text: "Ти складаєш перелік необхідних речей для подорожі. Порядок речей не має значення. Який список краще використати?",
-            options: ["Маркований", "Нумерований", "Зміст"],
-            answer: 0
-        },
-        {
-            text: "Потрібно оформити інструкцію з послідовними кроками 1, 2, 3. Який список обрати?",
-            options: ["Маркований", "Нумерований", "Алфавітний покажчик"],
-            answer: 1
-        },
-        {
-            text: "Ти вже маєш кілька абзаців і хочеш перетворити їх на перелік із позначками перед кожним пунктом. Який інструмент використати?",
-            options: ["Вставити зображення", "Змінити поля", "Маркований список"],
-            answer: 2
-        }
-    ]
+    topic: "Списки",
+    text: "Ти створюєш інструкцію, у якій потрібно виконати п'ять дій у чіткій послідовності. Який тип списку найкраще використати?",
+    options: [
+        "Маркований",
+        "Нумерований",
+        "Звичайний абзац",
+        "Алфавітний покажчик"
+    ],
+    answer: 1,
+    explanation: "Нумерований список підходить для послідовних дій, оскільки кожен пункт отримує свій номер."
 },
+
 {
-    title: "Місія 7. Параметри сторінки",
-    questions: [
-        {
-            text: "Ти готуєш звичайний текстовий документ для друку. Який формат паперу найчастіше використовують?",
-            options: ["A4", "A1", "A0"],
-            answer: 0
-        },
-        {
-            text: "Потрібно розмістити широку таблицю на сторінці. Яку орієнтацію краще обрати?",
-            options: ["Книжкову", "Альбомну", "Автоматичну нумерацію"],
-            answer: 1
-        },
-        {
-            text: "Текст розташований надто близько до країв аркуша. Які параметри потрібно змінити?",
-            options: ["Шрифт", "Маркери списку", "Поля сторінки"],
-            answer: 2
-        }
-    ]
+    topic: "Параметри сторінки",
+    text: "Ти готуєш документ із широкою таблицею, яка не поміщається на сторінці у звичайному вигляді. Що доцільно змінити?",
+    options: [
+        "Колір шрифту",
+        "Міжрядковий інтервал",
+        "Орієнтацію сторінки на альбомну",
+        "Накреслення заголовка"
+    ],
+    answer: 2,
+    explanation: "Альбомна орієнтація робить сторінку ширшою, тому на ній зручніше розміщувати широкі таблиці."
 },
+
 {
-    title: "Місія 8. Таблиці в документі",
-    questions: [
-        {
-            text: "Ти створюєш таблицю розкладу з трьома стовпцями: «День», «Предмет», «Кабінет». Скільки стовпців потрібно створити?",
-            options: ["2", "3", "4"],
-            answer: 1
-        },
-        {
-            text: "У таблиці потрібно додати ще один навчальний день унизу. Що потрібно вставити?",
-            options: ["Новий рядок", "Новий стовпець", "Нове поле сторінки"],
-            answer: 0
-        },
-        {
-            text: "Ти хочеш змінити текст лише в одній комірці таблиці. Як називається окрема комірка на перетині рядка і стовпця?",
-            options: ["Абзац", "Сторінка", "Клітинка"],
-            answer: 2
-        }
-    ]
+    topic: "Таблиці",
+    text: "У таблиці розкладу є стовпці «День», «Предмет», «Кабінет». Потрібно додати ще один навчальний день унизу таблиці. Що слід вставити?",
+    options: [
+        "Новий рядок",
+        "Новий стовпець",
+        "Новий абзац поза таблицею",
+        "Нову сторінку"
+    ],
+    answer: 0,
+    explanation: "Новий рядок додає ще один горизонтальний запис таблиці. Саме так можна внести інформацію про наступний навчальний день."
 },
+
 {
-    title: "Місія 9. Робота із зображеннями",
-    questions: [
-        {
-            text: "Ти хочеш додати до реферату фотографію. Яку дію потрібно виконати?",
-            options: ["Вставити зображення", "Змінити міжрядковий інтервал", "Створити нумерований список"],
-            answer: 0
-        },
-        {
-            text: "Після вставлення зображення текст потрібно розташувати поруч із ним. Який параметр допоможе це зробити?",
-            options: ["Розмір шрифту", "Обтікання текстом", "Нумерація сторінок"],
-            answer: 1
-        },
-        {
-            text: "Фотографія займає надто багато місця в документі. Що потрібно зробити?",
-            options: ["Змінити орієнтацію всього документа", "Видалити заголовок", "Змінити розмір зображення"],
-            answer: 2
-        }
-    ]
+    topic: "Зображення",
+    text: "Після вставлення фотографії в документ ти хочеш розташувати текст поруч із нею, а не лише над або під нею. Який параметр потрібно налаштувати?",
+    options: [
+        "Розмір шрифту",
+        "Поля сторінки",
+        "Нумерацію сторінок",
+        "Обтікання текстом"
+    ],
+    answer: 3,
+    explanation: "Обтікання текстом визначає, як текст розташовуватиметься відносно зображення."
 },
+
 {
-    title: "Місія 10. Заголовки та гіперпосилання",
-    questions: [
-        {
-            text: "У великому документі є розділи. Щоб вони мали однакове оформлення та могли потрапити до автоматичного змісту, що потрібно застосувати?",
-            options: ["Стилі заголовків", "Маркери списку", "Колір сторінки"],
-            answer: 0
-        },
-        {
-            text: "Ти хочеш, щоб натискання на слово в документі відкривало потрібний вебсайт. Що потрібно вставити?",
-            options: ["Таблицю", "Гіперпосилання", "Колонтитул"],
-            answer: 1
-        },
-        {
-            text: "У документі правильно оформлені заголовки розділів. Тепер потрібно автоматично створити перелік розділів із номерами сторінок. Що слід додати?",
-            options: ["Маркований список", "Звичайний абзац", "Зміст"],
-            answer: 2
-        }
-    ]
+    topic: "Стилі заголовків",
+    text: "У великому документі є кілька розділів. Ти хочеш однаково оформити їхні назви та згодом автоматично створити зміст. Що потрібно застосувати?",
+    options: [
+        "Звичайне ручне форматування",
+        "Стилі заголовків",
+        "Маркований список",
+        "Колір сторінки"
+    ],
+    answer: 1,
+    explanation: "Стилі заголовків дають змогу однаково оформлювати назви розділів і використовуються для автоматичного створення змісту."
+},
+
+{
+    topic: "Гіперпосилання",
+    text: "Ти хочеш, щоб натискання на слово в документі відкривало потрібний вебсайт. Який елемент потрібно додати?",
+    options: [
+        "Колонтитул",
+        "Таблицю",
+        "Гіперпосилання",
+        "Нумерацію сторінок"
+    ],
+    answer: 2,
+    explanation: "Гіперпосилання пов'язує текст або інший об'єкт із вебсторінкою, файлом чи певним місцем у документі."
+},
+
+{
+    topic: "Друк документа",
+    text: "Перед друком документа потрібно перевірити, як він виглядатиме на папері, чи не переходять окремі рядки на зайву сторінку та чи правильно розміщені зображення. Що потрібно відкрити?",
+    options: [
+        "Попередній перегляд друку",
+        "Буфер обміну",
+        "Список шрифтів",
+        "Панель пошуку"
+    ],
+    answer: 0,
+    explanation: "Попередній перегляд друку дає змогу оцінити вигляд сторінок перед друком і за потреби виправити помилки оформлення."
 }
+
 ];
 
 let student = {};
-let missionResults = Array(TOTAL_MISSIONS).fill(null);
+let currentQuestion = 0;
 let currentScore = 0;
+let answeredCount = 0;
+let selectedAnswers = Array(TOTAL_QUESTIONS).fill(null);
 
 let attemptId = "";
 let startedAt = null;
@@ -539,17 +586,25 @@ function startTraining() {
     const firstname = document.getElementById("firstname").value.trim();
     const className = document.getElementById("className").value;
 
+    const error = document.getElementById("registrationError");
+
     if (!surname || !firstname || !className) {
-        document.getElementById("registrationError").textContent =
-            "Заповни всі поля реєстрації.";
+        error.textContent = "Заповни всі поля реєстрації.";
         return;
     }
 
+    error.textContent = "";
+
     student = {
-        surname,
-        firstname,
-        className
+        surname: surname,
+        firstname: firstname,
+        className: className
     };
+
+    currentQuestion = 0;
+    currentScore = 0;
+    answeredCount = 0;
+    selectedAnswers = Array(TOTAL_QUESTIONS).fill(null);
 
     attemptId = createAttemptId();
     startedAt = Date.now();
@@ -559,7 +614,7 @@ function startTraining() {
     document.getElementById("registration").classList.add("hidden");
     document.getElementById("training").classList.remove("hidden");
 
-    renderMissions();
+    renderQuestion();
     updateProgress();
 
     sendProgress("У процесі");
@@ -567,171 +622,211 @@ function startTraining() {
     window.scrollTo({top: 0, behavior: "smooth"});
 }
 
-function renderMissions() {
-    const container = document.getElementById("missions");
-    container.innerHTML = "";
+function renderQuestion() {
+    const question = questions[currentQuestion];
+    const area = document.getElementById("questionArea");
 
-    missionsData.forEach((mission, missionIndex) => {
-        const missionElement = document.createElement("div");
-        missionElement.className = "mission";
+    let optionsHTML = "";
 
-        const status = missionResults[missionIndex] === null
-            ? "Не виконано"
-            : "Виконано";
-
-        let html = `
-            <span class="mission-status" id="status-${missionIndex}">${status}</span>
-            <h3>${mission.title}</h3>
+    question.options.forEach(function(option, index) {
+        optionsHTML += `
+            <label class="option" id="option-${index}">
+                <input
+                    type="radio"
+                    name="answer"
+                    value="${index}"
+                >
+                <span>${option}</span>
+            </label>
         `;
-
-        mission.questions.forEach((question, questionIndex) => {
-            const optionsHTML = question.options.map((option, optionIndex) =>
-                `<option value="${optionIndex}">${option}</option>`
-            ).join("");
-
-            html += `
-                <div class="question">
-                    <p><strong>${questionIndex + 1}. ${question.text}</strong></p>
-                    <select id="answer-${missionIndex}-${questionIndex}">
-                        <option value="">Обери відповідь</option>
-                        ${optionsHTML}
-                    </select>
-                    <div class="feedback" id="feedback-${missionIndex}-${questionIndex}"></div>
-                </div>
-            `;
-        });
-
-        html += `
-            <button id="check-${missionIndex}" onclick="checkMission(${missionIndex})">
-                Перевірити місію
-            </button>
-            <p class="feedback" id="result-${missionIndex}"></p>
-        `;
-
-        missionElement.innerHTML = html;
-        container.appendChild(missionElement);
     });
+
+    area.innerHTML = `
+        <div class="question-card">
+            <div class="question-number">
+                ЗАПИТАННЯ ${currentQuestion + 1} ІЗ ${TOTAL_QUESTIONS}
+                · ${question.topic}
+            </div>
+
+            <p class="question-text">
+                <strong>${question.text}</strong>
+            </p>
+
+            <div id="optionsArea">
+                ${optionsHTML}
+            </div>
+
+            <div id="explanationArea"></div>
+
+            <div class="question-actions">
+                <button id="answerButton" onclick="checkAnswer()">
+                    Відповісти
+                </button>
+
+                <button
+                    id="nextButton"
+                    class="secondary hidden"
+                    onclick="nextQuestion()"
+                >
+                    Наступне запитання →
+                </button>
+            </div>
+
+            <p class="feedback error hidden" id="questionError">
+                Спочатку обери один варіант відповіді.
+            </p>
+        </div>
+    `;
+
+    updateProgress();
 }
 
-function checkMission(missionIndex) {
-    const mission = missionsData[missionIndex];
-    let correct = 0;
-    let unanswered = false;
-
-    mission.questions.forEach((question, questionIndex) => {
-        const select = document.getElementById(
-            `answer-${missionIndex}-${questionIndex}`
-        );
-
-        const feedback = document.getElementById(
-            `feedback-${missionIndex}-${questionIndex}`
-        );
-
-        const selected = select.value;
-
-        if (selected === "") {
-            unanswered = true;
-            feedback.textContent = "Оберіть відповідь.";
-            feedback.className = "feedback error";
-            return;
-        }
-
-        if (Number(selected) === question.answer) {
-            correct++;
-            feedback.textContent = "Правильно!";
-            feedback.className = "feedback success";
-        } else {
-            feedback.textContent = "Неправильно. Спробуй ще раз.";
-            feedback.className = "feedback error";
-        }
-    });
-
-    if (unanswered) {
-        document.getElementById(`result-${missionIndex}`).textContent =
-            "Спочатку дай відповідь на всі три запитання.";
-        document.getElementById(`result-${missionIndex}`).className =
-            "feedback error";
+function checkAnswer() {
+    if (selectedAnswers[currentQuestion] !== null) {
         return;
     }
 
-    if (correct === 3) {
-        if (missionResults[missionIndex] === null) {
-            missionResults[missionIndex] = true;
-            currentScore += POINTS_PER_MISSION;
+    const selected = document.querySelector(
+        'input[name="answer"]:checked'
+    );
+
+    if (!selected) {
+        document.getElementById("questionError").classList.remove("hidden");
+        return;
+    }
+
+    const selectedIndex = Number(selected.value);
+    const question = questions[currentQuestion];
+    const isCorrect = selectedIndex === question.answer;
+
+    selectedAnswers[currentQuestion] = selectedIndex;
+    answeredCount++;
+
+    if (isCorrect) {
+        currentScore++;
+    }
+
+    document.querySelectorAll('input[name="answer"]').forEach(function(input) {
+        input.disabled = true;
+    });
+
+    document.querySelectorAll(".option").forEach(function(option, index) {
+        option.classList.add("disabled");
+
+        if (index === question.answer) {
+            option.classList.add("correct");
         }
 
-        document.getElementById(`result-${missionIndex}`).textContent =
-            "Вітаємо! Місію виконано. +10 балів.";
-        document.getElementById(`result-${missionIndex}`).className =
-            "feedback success";
+        if (index === selectedIndex && !isCorrect) {
+            option.classList.add("incorrect");
+        }
+    });
 
-        document.getElementById(`status-${missionIndex}`).textContent =
-            "Виконано";
+    const explanationArea = document.getElementById("explanationArea");
 
-        document.getElementById(`check-${missionIndex}`).disabled = true;
-
-        mission.questions.forEach((question, questionIndex) => {
-            document.getElementById(
-                `answer-${missionIndex}-${questionIndex}`
-            ).disabled = true;
-        });
+    if (isCorrect) {
+        explanationArea.innerHTML = `
+            <div class="explanation correct success">
+                <strong>Правильно! +1 бал.</strong><br>
+                ${question.explanation}
+            </div>
+        `;
     } else {
-        document.getElementById(`result-${missionIndex}`).textContent =
-            `Правильних відповідей: ${correct} з 3. Виправ помилки та перевір ще раз.`;
+        explanationArea.innerHTML = `
+            <div class="explanation incorrect error">
+                <strong>Неправильно. Бал за це запитання не нараховується.</strong><br>
+                Правильна відповідь: <strong>${question.options[question.answer]}</strong>.<br>
+                ${question.explanation}
+            </div>
+        `;
+    }
 
-        document.getElementById(`result-${missionIndex}`).className =
-            "feedback error";
+    document.getElementById("answerButton").classList.add("hidden");
+
+    const nextButton = document.getElementById("nextButton");
+    nextButton.classList.remove("hidden");
+
+    if (currentQuestion === TOTAL_QUESTIONS - 1) {
+        nextButton.textContent = "Показати результат";
     }
 
     updateProgress();
 
-    // Зберігаємо прогрес лише після успішного виконання місії.
-    if (correct === 3 && !unanswered) {
-        const completed = missionResults.filter(value => value === true).length;
+    sendProgress("У процесі");
+}
 
-        if (completed === TOTAL_MISSIONS) {
-            attemptFinished = true;
-            sendProgress("Завершено");
-        } else {
-            sendProgress("У процесі");
-        }
+function nextQuestion() {
+    if (selectedAnswers[currentQuestion] === null) {
+        return;
+    }
+
+    if (currentQuestion < TOTAL_QUESTIONS - 1) {
+        currentQuestion++;
+        renderQuestion();
+
+        window.scrollTo({top: 0, behavior: "smooth"});
+    } else {
+        finishTraining();
     }
 }
 
 function updateProgress() {
-    const completed = missionResults.filter(value => value === true).length;
-
-    document.getElementById("completedCount").textContent =
-        `${completed}/10`;
+    document.getElementById("questionCounter").textContent =
+        `${answeredCount}/${TOTAL_QUESTIONS}`;
 
     document.getElementById("score").textContent = currentScore;
 
     document.getElementById("progressBar").style.width =
-        `${completed / TOTAL_MISSIONS * 100}%`;
+        `${answeredCount / TOTAL_QUESTIONS * 100}%`;
+}
 
-    if (completed === TOTAL_MISSIONS) {
-        document.getElementById("finishPanel").classList.remove("hidden");
-
-        document.getElementById("finalMessage").textContent =
-            `${student.surname} ${student.firstname}, ${student.className}. Твій результат: ${currentScore} зі ${MAX_POINTS} балів.`;
-
-        document.getElementById("finishPanel").scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
+function finishTraining() {
+    if (answeredCount !== TOTAL_QUESTIONS || attemptFinished) {
+        return;
     }
+
+    attemptFinished = true;
+
+    document.getElementById("training").classList.add("hidden");
+    document.getElementById("finishPanel").classList.remove("hidden");
+
+    document.getElementById("finalScore").textContent =
+        `${currentScore} / ${MAX_POINTS}`;
+
+    let message = "";
+
+    if (currentScore >= 11) {
+        message = "Відмінний результат! Ти дуже добре орієнтуєшся в роботі з текстовим процесором.";
+    } else if (currentScore >= 9) {
+        message = "Дуже добре! Більшість завдань виконано правильно.";
+    } else if (currentScore >= 7) {
+        message = "Непоганий результат! Варто ще раз повторити окремі можливості текстового процесора.";
+    } else if (currentScore >= 5) {
+        message = "Є над чим попрацювати. Переглянь пояснення до запитань і повтори матеріал.";
+    } else {
+        message = "Радимо повторити основні можливості текстового процесора та звернути увагу на пояснення до відповідей.";
+    }
+
+    document.getElementById("finalMessage").innerHTML = `
+        <strong>${student.surname} ${student.firstname}</strong><br>
+        Клас: ${student.className}<br>
+        Правильних відповідей: ${currentScore} із ${TOTAL_QUESTIONS}<br>
+        ${message}
+    `;
+
+    sendProgress("Завершено");
+
+    window.scrollTo({top: 0, behavior: "smooth"});
 }
 
 function createPayload(status) {
-    const completed = missionResults.filter(value => value === true).length;
-
     return {
         surname: student.surname,
         firstName: student.firstname,
         studentClass: student.className,
         exercise: "Тренажер текстового процесора",
-        completed: completed,
-        total: TOTAL_MISSIONS,
+        completed: answeredCount,
+        total: TOTAL_QUESTIONS,
         points: currentScore,
         maxPoints: MAX_POINTS,
         duration: startedAt
@@ -749,8 +844,6 @@ function sendProgress(status) {
 
     const payload = createPayload(status);
 
-    // Послідовна черга не дозволяє старому запиту
-    // перезаписати новіший результат.
     saveQueue = saveQueue
         .catch(function() {})
         .then(function() {
@@ -772,41 +865,41 @@ function sendRequest(payload) {
         mode: "no-cors",
         body: body
     }).then(function() {
-        // no-cors не дозволяє прочитати відповідь сервера.
-        // Тому повідомляємо лише про відправлення запиту.
-        if (payload.status === "Завершено") {
-            sendStatus.textContent =
-                "Запит на збереження завершеного результату надіслано. Перевір запис у журналі.";
-        } else {
-            sendStatus.textContent =
-                `Прогрес збереження надіслано: ${payload.completed} із ${TOTAL_MISSIONS} місій.`;
+        if (sendStatus) {
+            if (payload.status === "Завершено") {
+                sendStatus.textContent =
+                    "Запит на збереження завершеного результату надіслано. Перевір запис у журналі.";
+            } else {
+                sendStatus.textContent =
+                    `Запит на збереження надіслано. Опрацьовано запитань: ${payload.completed} із ${TOTAL_QUESTIONS}.`;
+            }
+
+            sendStatus.className = "feedback success";
         }
 
-        sendStatus.className = "feedback success";
-
-        if (payload.status === "Завершено") {
-            sendButton.textContent = "Надіслати повторно";
+        if (sendButton && payload.status === "Завершено") {
+            sendButton.textContent = "Надіслати результат повторно";
             sendButton.disabled = false;
         }
 
     }).catch(function(error) {
         console.error("Помилка надсилання:", error);
 
-        sendStatus.textContent =
-            "Не вдалося надіслати запит. Перевір з'єднання та спробуй ще раз.";
+        if (sendStatus) {
+            sendStatus.textContent =
+                "Не вдалося надіслати запит. Перевір з'єднання та спробуй ще раз.";
 
-        sendStatus.className = "feedback error";
+            sendStatus.className = "feedback error";
+        }
 
-        sendButton.disabled = false;
+        if (sendButton) {
+            sendButton.disabled = false;
+        }
     });
 }
 
 async function sendResults() {
-    if (isSending) return;
-
-    const completed = missionResults.filter(value => value === true).length;
-
-    if (completed !== TOTAL_MISSIONS) {
+    if (isSending || !attemptFinished) {
         return;
     }
 
