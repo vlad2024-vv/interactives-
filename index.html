@@ -1,11 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="Інтерактивні навчальні інструменти та вправи.">
-<title>Інтерактивні матеріали</title>
+<meta name="description" content="Навчальні розділи, інтерактивні інструменти та практичні матеріали з інформатики.">
+<title>Кабінет інформатики — Інтерактивні матеріали</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -21,14 +22,12 @@ body {
         #071426;
 }
 
-/* КОНТЕЙНЕР */
 .container {
     max-width: 1150px;
     margin: 0 auto;
     padding: 30px 20px;
 }
 
-/* ШАПКА */
 header {
     text-align: center;
     padding: 55px 15px 45px;
@@ -54,20 +53,15 @@ h1 {
 }
 
 .subtitle {
-    max-width: 650px;
+    max-width: 700px;
     margin: 0 auto;
     color: #aabbd3;
     font-size: 16px;
     line-height: 1.7;
 }
 
-/* РОЗДІЛИ */
 .section {
     margin-top: 42px;
-}
-
-.section:first-child {
-    margin-top: 0;
 }
 
 .section-title {
@@ -78,14 +72,12 @@ h1 {
     line-height: 1.4;
 }
 
-/* СІТКА КАРТОК */
 .cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
     gap: 20px;
 }
 
-/* КАРТКИ */
 .card {
     position: relative;
     overflow: hidden;
@@ -103,7 +95,6 @@ h1 {
         background 0.3s ease;
 }
 
-/* ЕФЕКТ СВІТІННЯ ПРИ НАВЕДЕННІ */
 .card:hover {
     transform: translateY(-7px);
     border-color: #60a5fa;
@@ -115,7 +106,6 @@ h1 {
         0 15px 35px rgba(0, 0, 0, 0.3);
 }
 
-/* ІКОНКИ */
 .card-icon {
     width: 58px;
     height: 58px;
@@ -138,7 +128,6 @@ h1 {
         0 0 22px rgba(124, 58, 237, 0.2);
 }
 
-/* ТЕКСТ КАРТОК */
 .card h3 {
     margin: 0 0 12px;
     font-size: 21px;
@@ -152,7 +141,6 @@ h1 {
     line-height: 1.6;
 }
 
-/* КНОПКИ */
 .card a {
     display: inline-flex;
     align-items: center;
@@ -185,7 +173,6 @@ h1 {
     transform: translateX(4px);
 }
 
-/* ІНФОРМАЦІЙНИЙ БЛОК */
 .info {
     margin-top: 45px;
     padding: 22px 25px;
@@ -206,7 +193,17 @@ h1 {
     line-height: 1.7;
 }
 
-/* ПІДВАЛ */
+.info a {
+    color: #8bbcff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(139, 188, 255, 0.4);
+}
+
+.info a:hover {
+    color: #c4dcff;
+    border-bottom-color: #c4dcff;
+}
+
 footer {
     margin-top: 55px;
     padding: 20px 10px;
@@ -216,7 +213,6 @@ footer {
     font-size: 13px;
 }
 
-/* МОБІЛЬНІ ПРИСТРОЇ */
 @media (max-width: 600px) {
     .container {
         padding: 15px;
@@ -239,7 +235,6 @@ footer {
     }
 }
 
-/* ЗМЕНШЕННЯ АНІМАЦІЇ ЗА НАЛАШТУВАННЯМИ ПРИСТРОЮ */
 @media (prefers-reduced-motion: reduce) {
     .card,
     .card-icon,
@@ -262,109 +257,134 @@ footer {
 
     <header>
         <div class="logo">✦</div>
-        <h1>Інтерактивні матеріали</h1>
+
+        <h1>Кабінет інформатики</h1>
+
         <div class="subtitle">
-            Навчальні інструменти для практичної роботи,
-            експериментів та інтерактивного навчання.
+            Навчальні матеріали, інтерактивні тренажери
+            та практичні завдання для вивчення інформатики.
+            Оберіть потрібний напрям роботи.
         </div>
     </header>
 
     <main>
 
-        <!-- НАВЧАЛЬНІ ІНСТРУМЕНТИ -->
         <section class="section">
-            <h2 class="section-title">Навчальні інструменти</h2>
 
-            <div class="cards">
-                <article class="card">
-                    <div class="card-icon">🐍</div>
-                    <h3>Python Online</h3>
-                    <p>
-                        Онлайн-середовище для написання,
-                        редагування та запуску програм мовою Python.
-                        Працюйте з кодом без встановлення додаткових програм.
-                    </p>
-                    <a href="python.html">
-                        Відкрити редактор
-                        <span>→</span>
-                    </a>
-                </article>
-            </div>
-        </section>
-
-        <!-- 8–9 КЛАСИ НУШ -->
-        <section class="section">
-            <h2 class="section-title">8–9 класи НУШ</h2>
+            <h2 class="section-title">Навчальні розділи</h2>
 
             <div class="cards">
 
+                <!-- ТЕКСТОВИЙ ПРОЦЕСОР -->
                 <article class="card">
                     <div class="card-icon">📝</div>
-                    <h3>Тренажер: Текстовий процесор</h3>
+
+                    <h3>Текстовий процесор</h3>
+
                     <p>
-                        Інтерактивні місії для повторення роботи з текстовими
-                        документами: редагування та форматування тексту,
-                        списки, таблиці, зображення, параметри сторінки
-                        та гіперпосилання.
+                        Робота з текстовими документами:
+                        редагування та форматування тексту,
+                        списки, таблиці, зображення,
+                        параметри сторінки та гіперпосилання.
                     </p>
-                    <a href="text-processor.html">
-                        Відкрити тренажер
+
+                    <a href="text-editor.html">
+                        Відкрити розділ
                         <span>→</span>
                     </a>
                 </article>
 
+                <!-- ЕЛЕКТРОННІ ТАБЛИЦІ -->
                 <article class="card">
-                    <div class="card-icon">🧩</div>
-                    <h3>Повторення: алгоритми та виконавці. Python</h3>
+                    <div class="card-icon">📊</div>
+
+                    <h3>Електронні таблиці</h3>
+
                     <p>
-                        Навчальний тренажер для повторення основ
-                        програмування, аналізу умов задач,
-                        побудови алгоритмів та складання програм мовою Python.
+                        Введення та опрацювання даних,
+                        форматування таблиць, формули,
+                        функції, обчислення та практична робота
+                        з електронними таблицями.
                     </p>
-                    <a href="math-8.html">
-                        Відкрити матеріали
+
+                    <a href="spreadsheets.html">
+                        Відкрити розділ
                         <span>→</span>
                     </a>
                 </article>
 
+                <!-- ПРЕЗЕНТАЦІЇ -->
+                <article class="card">
+                    <div class="card-icon">🖥️</div>
+
+                    <h3>Редактор презентацій</h3>
+
+                    <p>
+                        Створення та оформлення презентацій,
+                        робота зі слайдами й об'єктами,
+                        анімація, гіперпосилання,
+                        кнопки дій та тригери.
+                    </p>
+
+                    <a href="presentations_golowna.html">
+                        Відкрити розділ
+                        <span>→</span>
+                    </a>
+                </article>
+
+                <!-- PYTHON -->
                 <article class="card">
                     <div class="card-icon">🐍</div>
-                    <h3>Python Lab — Місія: алгоритм</h3>
+
+                    <h3>Програмування мовою Python</h3>
+
                     <p>
-                        Інтерактивний тренажер у стилі середовища
-                        програмування Python. Практичні місії,
-                        робота зі змінними, введенням і виведенням
-                        даних та арифметичними операціями.
+                        Основи алгоритмізації та програмування,
+                        лінійні алгоритми, розгалуження,
+                        цикли, випадкові величини,
+                        практичні завдання та створення ігор.
                     </p>
-                    <a href="python-lab-8.html">
-                        Відкрити тренажер
+
+                    <a href="programming.html">
+                        Відкрити розділ
                         <span>→</span>
                     </a>
                 </article>
 
+                <!-- АНАЛІЗ ДАНИХ -->
                 <article class="card">
-                    <div class="card-icon">🧮</div>
-                    <h3>Python Lab 2 — Лінійні алгоритми</h3>
+                    <div class="card-icon">📈</div>
+
+                    <h3>Аналіз даних та їх візуалізація</h3>
+
                     <p>
-                        Практичний тренажер для складання програм
-                        із лінійними алгоритмами: змінні, введення
-                        та виведення даних, арифметичні обчислення.
+                        Робота з інформацією та даними,
+                        їх упорядкування, аналіз,
+                        представлення у вигляді таблиць,
+                        діаграм та інших візуальних форм.
                     </p>
-                    <a href="https://vlad2024-vv.github.io/interactives-/python-lab-linear.html">
-                        Відкрити тренажер
+
+                    <a href="data-analysis.html">
+                        Відкрити розділ
                         <span>→</span>
                     </a>
                 </article>
+
+                <!-- ШТУЧНИЙ ІНТЕЛЕКТ -->
                 <article class="card">
-                    <div class="card-icon">🧮</div>
-                    <h3>Python Lab 3 — Тести та Лінійні алгоритми</h3>
+                    <div class="card-icon">🤖</div>
+
+                    <h3>Штучний інтелект</h3>
+
                     <p>
-                        Практичний тренажер для складання програм
-                        із лінійними алгоритмами: змінні, введення
-                        та виведення даних, арифметичні обчислення.
+                        Дослідження можливостей ШІ,
+                        робота з промптами, генерація
+                        зображень і відео, практичні
+                        експерименти та учнівські проєкти.
                     </p>
-                    <a href="https://vlad2024-vv.github.io/interactives-/python-lab-3.html">
-                        Відкрити тренажер
+
+                    <a href="artificial-intelligence.html">
+                        Відкрити розділ
                         <span>→</span>
                     </a>
                 </article>
@@ -372,170 +392,28 @@ footer {
             </div>
         </section>
 
-        <!-- 10 КЛАС: ПІЛОТНІ КЛАСИ -->
-        <section class="section">
-            <h2 class="section-title">
-                10 клас · Пілотні класи (рівень стандарту)
-            </h2>
+        <!-- ДОДАТКОВИЙ ДОСТУП ДО ПІЛОТНИХ МАТЕРІАЛІВ -->
+        <section class="info">
+            <h2>Додаткові навчальні матеріали · 10 клас</h2>
 
-            <div class="cards">
-                <article class="card">
-                    <div class="card-icon">🎓</div>
-                    <h3>Навчальні теми 10 класу</h3>
-                    <p>
-                        Теоретичні матеріали, приклади,
-                        інтерактивні вправи та практичні завдання
-                        відповідно до навчальної програми.
-                    </p>
-                    <a href="pilot-10.html">
-                        Переглянути теми
-                        <span>→</span>
-                    </a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">🧩</div>
-                    <h3>Від умови до програми</h3>
-                    <p>
-                        Інтерактивний тренажер для розвитку навичок
-                        аналізу задач, вибору математичних виразів,
-                        побудови алгоритмів та складання програм Python.
-                    </p>
-                    <a href="math.html">
-                        Відкрити тренажер
-                        <span>→</span>
-                    </a>
-                </article>
-            </div>
-        </section>
-
-        <!-- 10 КЛАС: СТАНДАРТ, ДВОРІЧНЕ НАВЧАННЯ -->
-        <section class="section">
-            <h2 class="section-title">
-                10 клас · Стандарт (2-річне навчання)
-            </h2>
-
-            <div class="cards">
-                <article class="card">
-                    <div class="card-icon">🖥️</div>
-                    <h3>Тренажер: Редактор презентацій</h3>
-                    <p>
-                        Практичні місії для повторення роботи з редактором
-                        презентацій: оформлення слайдів, робота з об'єктами,
-                        кнопки дій, гіперпосилання та тригери.
-                    </p>
-                    <a href="https://vlad2024-vv.github.io/interactives-/presentations.html">
-                        Відкрити тренажер
-                        <span>→</span>
-                    </a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">📝</div>
-                    <h3>Тест «Редактор презентацій»</h3>
-                    <p>
-                        Підсумкова перевірка знань з роботи з редактором презентацій:
-                        планування, оформлення слайдів, анімація,
-                        кнопки дій, гіперпосилання та тригери анімації.
-                    </p>
-                    <a href="https://vlad2024-vv.github.io/interactives-/presentations_pidsumok.html">
-                        Пройти тест
-                        <span>→</span>
-                    </a>
-                </article>
-            </div>
-        </section>
-
-        <!-- ОКРЕМІ ТЕМИ PYTHON -->
-        <section class="section">
-            <h2 class="section-title">Програмування на Python</h2>
-
-            <div class="cards">
-
-                <article class="card">
-                    <div class="card-icon">🔁</div>
-                    <h3>Цикл for з параметром</h3>
-                    <p>
-                        Пояснення та візуалізація range(),
-                        покрокове виконання циклу, готові приклади,
-                        вправи «Що виведе програма?» та практичні
-                        завдання з автоматичною перевіркою.
-                    </p>
-                    <a href="cykly-for.html">
-                        Відкрити матеріал
-                        <span>→</span>
-                    </a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">🎲</div>
-                    <h3>Випадкові величини в Python</h3>
-                    <p>
-                        Знайомство з модулем random, командами
-                        randint() і choice(), створення випадкових
-                        значень та їх використання в розгалуженнях.
-                        Приклади, інтерактивні вправи й практичні завдання.
-                    </p>
-                    <a href="random.html">
-                        Відкрити матеріал
-                        <span>→</span>
-                    </a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">🔀</div>
-                    <h3>Python Lab — Розгалуження</h3>
-                    <p>
-                        Практичний тренажер для повторення умовних
-                        конструкцій if, elif та else. П’ять місій,
-                        робота з кодом, підказки й автоматична перевірка.
-                    </p>
-                    <a href="python-branching-10.html">
-                        Відкрити тренажер
-                        <span>→</span>
-                    </a>
-                </article>
-
-                <!-- ІГРОВА ПРАКТИКА PYTHON -->
-                <article class="card">
-                    <div class="card-icon">🎮</div>
-                    <h3>Ігрова практика Python</h3>
-                    <p>
-                        Практичні завдання у форматі ігор.
-                        Пенальті та космічна місія, використання
-                        модуля random і розгалужень у Python.
-                    </p>
-                    <a href="python-games.html">
-                        Відкрити ігри
-                        <span>→</span>
-                    </a>
-                </article>
-
-                <!-- НОВИЙ РОЗДІЛ: ГРАФІЧНИЙ ІНТЕРФЕЙС PYTHON -->
-                <article class="card">
-                    <div class="card-icon">🖥️</div>
-                    <h3>Графічний інтерфейс користувача на Python</h3>
-                    <p>
-                        Створення графічних програм за допомогою бібліотеки Tkinter.
-                        Робота з вікнами, написами, полями введення, кнопками
-                        та обробкою подій.
-                    </p>
-                    <a href="python-gui.html">
-                        Відкрити матеріали
-                        <span>→</span>
-                    </a>
-                </article>
-
-            </div>
+            <p>
+                Окремий навчальний модуль для пілотних класів:
+                <a href="pilot-10.html">переглянути теми 10 класу</a>.
+                Також доступний тренажер
+                <a href="math.html">«Від умови до програми»</a>.
+            </p>
         </section>
 
         <!-- ПРО ПЛАТФОРМУ -->
         <section class="info">
             <h2>Про платформу</h2>
+
             <p>
-                Тут збиратимуться окремі інтерактивні інструменти
-                та навчальні матеріали, створені для практичного
-                використання на уроках.
+                «Кабінет інформатики» — це простір навчальних
+                матеріалів та інтерактивних інструментів
+                для практичної роботи на уроках.
+                Кожен розділ містить тематичні матеріали,
+                тренажери та завдання.
             </p>
         </section>
 
