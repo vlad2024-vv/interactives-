@@ -1,0 +1,1803 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Малювання геометричних фігур, ліній і тексту за допомогою віджета Canvas() у Python Tkinter.">
+<title>Малювання на полотні — Canvas() у Python</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #eaf2ff;
+    background:
+        radial-gradient(circle at 15% 10%, #15345a 0, transparent 35%),
+        radial-gradient(circle at 85% 85%, #281b52 0, transparent 35%),
+        #071426;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 25px 20px;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px 30px;
+}
+
+.logo {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 20px;
+    font-size: 35px;
+    background: linear-gradient(135deg, #2563eb, #7045c5);
+    box-shadow: 0 10px 35px rgba(37, 99, 235, 0.3);
+}
+
+h1 {
+    margin: 0 0 15px;
+    font-size: clamp(25px, 4vw, 36px);
+    line-height: 1.3;
+}
+
+.subtitle {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #aabbd3;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 10px 0 30px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1px solid #35577f;
+    border-radius: 9px;
+    color: #dceaff;
+    background: rgba(17, 35, 61, 0.8);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.25s ease;
+}
+
+.back-link:hover {
+    border-color: #60a5fa;
+    background: rgba(37, 99, 235, 0.2);
+    box-shadow: 0 0 16px rgba(59, 130, 246, 0.2);
+}
+
+.section {
+    margin-top: 32px;
+}
+
+.section-title {
+    margin: 0 0 18px;
+    padding-left: 13px;
+    border-left: 4px solid #5285c7;
+    font-size: 22px;
+    line-height: 1.4;
+}
+
+.content-card {
+    margin-bottom: 18px;
+    padding: 23px 25px;
+    border: 1px solid #29466c;
+    border-radius: 15px;
+    background: rgba(17, 35, 61, 0.88);
+}
+
+.content-card h3 {
+    margin: 18px 0 12px;
+    color: #eaf2ff;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.content-card h3:first-child {
+    margin-top: 0;
+}
+
+.content-card p {
+    margin: 0 0 12px;
+    color: #b7c7dc;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.content-card p:last-child {
+    margin-bottom: 0;
+}
+
+.content-card ul,
+.content-card ol {
+    margin: 10px 0 0;
+    padding-left: 23px;
+    color: #b7c7dc;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+strong {
+    color: #eaf2ff;
+}
+
+.note,
+.warning,
+.success {
+    margin: 17px 0;
+    padding: 16px 19px;
+    border-left: 4px solid;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.note {
+    border-color: #3b82f6;
+    background: rgba(37, 99, 235, 0.12);
+    color: #c9dcf5;
+}
+
+.warning {
+    border-color: #d69b42;
+    background: rgba(180, 120, 30, 0.12);
+    color: #e8d4ae;
+}
+
+.success {
+    border-color: #35b88a;
+    background: rgba(30, 150, 110, 0.12);
+    color: #b9e8d6;
+}
+
+.inline-code {
+    display: inline-block;
+    padding: 2px 7px;
+    border: 1px solid rgba(96, 165, 250, 0.22);
+    border-radius: 5px;
+    color: #9ed0ff;
+    background: rgba(59, 130, 246, 0.15);
+    font-family: Consolas, monospace;
+    font-size: 0.95em;
+    font-weight: bold;
+}
+
+.compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    margin-top: 18px;
+}
+
+.compare-item {
+    padding: 19px;
+    border: 1px solid #29466c;
+    border-radius: 12px;
+    background: rgba(8, 24, 44, 0.65);
+}
+
+.compare-item h3 {
+    margin: 0 0 12px;
+    color: #8fc4ff;
+    font-size: 17px;
+}
+
+.compare-item p {
+    margin: 0;
+    color: #b7c7dc;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.example-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.example-card {
+    padding: 15px;
+    border: 1px solid #29466c;
+    border-radius: 12px;
+    background: rgba(8, 24, 44, 0.55);
+}
+
+.example-card p {
+    margin: 12px 0 0;
+    color: #aebfd5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.drawing {
+    width: 100%;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border-radius: 8px;
+    background: #f5f7fb;
+}
+
+.drawing svg {
+    width: 100%;
+    max-width: 300px;
+    height: 145px;
+}
+
+.drawing-caption {
+    margin-top: 9px;
+    color: #8fa5c0;
+    text-align: center;
+    font-size: 12px;
+}
+
+.code-box {
+    position: relative;
+    margin: 15px 0;
+    overflow: hidden;
+    border: 1px solid #29466c;
+    border-radius: 12px;
+    background: #081321;
+}
+
+.code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 15px;
+    border-bottom: 1px solid #29466c;
+    color: #9db5d2;
+    background: #10233b;
+    font-size: 13px;
+}
+
+.copy-btn {
+    padding: 7px 11px;
+    border: 1px solid #45658c;
+    border-radius: 6px;
+    color: #eaf2ff;
+    background: #1b3658;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.copy-btn:hover {
+    background: #28518a;
+}
+
+pre {
+    margin: 0;
+    padding: 19px;
+    overflow-x: auto;
+    color: #d9e8ff;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.8;
+    tab-size: 4;
+}
+
+code {
+    font-family: Consolas, monospace;
+}
+
+.command-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.command {
+    display: grid;
+    grid-template-columns: minmax(175px, 260px) 1fr;
+    gap: 15px;
+    padding: 14px 16px;
+    border: 1px solid #29466c;
+    border-radius: 9px;
+    background: rgba(8, 24, 44, 0.55);
+}
+
+.command code {
+    color: #8fc4ff;
+    font-size: 14px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.command span {
+    color: #b7c7dc;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.step-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.step-item {
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border: 1px solid #29466c;
+    border-radius: 10px;
+    background: rgba(8, 24, 44, 0.55);
+}
+
+.step-number {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    color: white;
+    background: #285a98;
+    font-weight: bold;
+}
+
+.step-text {
+    color: #b7c7dc;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.step-text strong {
+    color: #8fc4ff;
+}
+
+.question {
+    margin-bottom: 16px;
+    padding: 17px;
+    border: 1px solid #29466c;
+    border-radius: 11px;
+    background: rgba(8, 24, 44, 0.6);
+}
+
+.question p {
+    margin: 0 0 12px;
+    color: #eaf2ff;
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: bold;
+}
+
+.question label {
+    display: block;
+    margin: 9px 0;
+    color: #b7c7dc;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.question input {
+    margin-right: 8px;
+    accent-color: #3b82f6;
+}
+
+.check-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background: linear-gradient(135deg, #2563eb, #5140a9);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.check-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+.check-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+    transform: none;
+}
+
+.result {
+    display: none;
+    margin-top: 17px;
+    padding: 16px;
+    border: 1px solid #35577f;
+    border-radius: 9px;
+    color: #c9dcf5;
+    background: rgba(37, 99, 235, 0.12);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.task-step {
+    margin: 13px 0;
+    padding: 15px 17px;
+    border: 1px solid #29466c;
+    border-radius: 9px;
+    background: rgba(8, 24, 44, 0.55);
+    color: #b7c7dc;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.task-step strong {
+    color: #8fc4ff;
+}
+
+.task-step h3 {
+    margin: 0 0 9px;
+    color: #8fc4ff;
+    font-size: 16px;
+}
+
+.task-step ul,
+.task-step ol {
+    margin-top: 8px;
+}
+
+footer {
+    margin-top: 50px;
+    padding: 20px 10px;
+    border-top: 1px solid #203955;
+    color: #8297b2;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .container {
+        padding: 15px;
+    }
+
+    header {
+        padding: 30px 5px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .compare,
+    .example-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .command {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    .back-link {
+        justify-content: center;
+    }
+
+    pre {
+        font-size: 13px;
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div class="logo">🎨</div>
+
+    <h1>
+        Малювання на полотні.
+        Віджет Canvas() у Tkinter
+    </h1>
+
+    <div class="subtitle">
+        Навчимося створювати полотно, малювати геометричні фігури,
+        проводити лінії, додавати текст і змінювати створені об'єкти.
+    </div>
+</header>
+
+<nav class="navigation">
+    <a class="back-link" href="python-gui.html">
+        ← До змісту розділу
+    </a>
+
+    <a class="back-link" href="index.html">
+        На головну сторінку
+    </a>
+</nav>
+
+<main>
+
+<!-- 1 -->
+<section class="section">
+<h2 class="section-title">1. Що таке Canvas?</h2>
+
+<div class="content-card">
+
+    <p>
+        У попередній темі ми навчилися створювати головне вікно
+        програми за допомогою бібліотеки Tkinter та змінювати
+        його властивості: назву, розмір і колір фону.
+    </p>
+
+    <p>
+        Але поки що наше вікно порожнє. Щоб створювати малюнки,
+        розміщувати геометричні фігури та інші графічні об'єкти,
+        у Tkinter використовують спеціальний віджет —
+        <strong>Canvas</strong>.
+    </p>
+
+    <p>
+        <strong>Canvas</strong> — це графічне полотно, на якому
+        можна малювати лінії, прямокутники, овали, багатокутники,
+        розміщувати текст та зображення.
+    </p>
+
+    <div class="drawing">
+        <svg viewBox="0 0 300 145">
+            <rect x="8" y="8" width="284" height="129" rx="5"
+                  fill="#ffffff" stroke="#8da5c2" stroke-width="2"/>
+            <line x1="25" y1="110" x2="275" y2="110"
+                  stroke="#2563eb" stroke-width="3"/>
+            <rect x="35" y="30" width="65" height="50"
+                  fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+            <circle cx="160" cy="55" r="27"
+                    fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+            <polygon points="220,85 250,30 280,85"
+                     fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+            <text x="150" y="130" font-size="11" fill="#334155"
+                  text-anchor="middle">Графічне полотно Canvas</text>
+        </svg>
+    </div>
+    <div class="drawing-caption">Приклад об'єктів, які можна створити на полотні</div>
+
+    <div class="note">
+        <strong>Запам'ятайте:</strong>
+        Canvas — це не окреме вікно, а віджет, який розміщується
+        всередині головного вікна програми.
+    </div>
+
+</div>
+</section>
+
+<!-- 2 -->
+<section class="section">
+<h2 class="section-title">2. Створення графічного полотна</h2>
+
+<div class="content-card">
+
+    <p>
+        Для створення полотна використовують команду
+        <span class="inline-code">Canvas()</span>.
+        У дужках можна вказати вікно, у якому розміщуватиметься
+        полотно, його ширину, висоту та колір фону.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Створення полотна</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>from tkinter import *
+
+Window1 = Tk()
+Window1.title("Малювання")
+Window1.geometry("500x400")
+
+canvas = Canvas(Window1, width=400, height=300, bg="white")
+canvas.pack()
+
+Window1.mainloop()</code></pre>
+    </div>
+
+    <p>
+        Розглянемо основні частини команди:
+    </p>
+
+    <div class="command-list">
+
+        <div class="command">
+            <code>Canvas()</code>
+            <span>Створює графічне полотно.</span>
+        </div>
+
+        <div class="command">
+            <code>Window1</code>
+            <span>Вказує, у якому вікні потрібно розмістити полотно.</span>
+        </div>
+
+        <div class="command">
+            <code>width=400</code>
+            <span>Встановлює ширину полотна — 400 пікселів.</span>
+        </div>
+
+        <div class="command">
+            <code>height=300</code>
+            <span>Встановлює висоту полотна — 300 пікселів.</span>
+        </div>
+
+        <div class="command">
+            <code>bg="white"</code>
+            <span>Встановлює білий колір фону полотна.</span>
+        </div>
+
+        <div class="command">
+            <code>canvas.pack()</code>
+            <span>Розміщує створене полотно у головному вікні.</span>
+        </div>
+
+    </div>
+
+    <div class="note">
+        Зверніть увагу: змінна <span class="inline-code">canvas</span>
+        зберігає створене полотно. Через неї ми надалі будемо
+        створювати графічні об'єкти.
+    </div>
+
+</div>
+</section>
+
+<!-- 3 -->
+<section class="section">
+<h2 class="section-title">3. Система координат Canvas</h2>
+
+<div class="content-card">
+
+    <p>
+        Щоб намалювати фігуру, потрібно вказати її положення
+        на полотні. Для цього використовується
+        <strong>система координат</strong>.
+    </p>
+
+    <p>
+        На відміну від звичайної математичної системи координат,
+        на полотні Tkinter точка початку координат розташована
+        у <strong>лівому верхньому куті</strong>.
+    </p>
+
+    <div class="drawing">
+        <svg viewBox="0 0 320 180">
+            <rect x="45" y="18" width="245" height="140"
+                  fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="45" y1="18" x2="300" y2="18"
+                  stroke="#2563eb" stroke-width="2"/>
+            <line x1="45" y1="18" x2="45" y2="165"
+                  stroke="#2563eb" stroke-width="2"/>
+            <path d="M285 13 L295 18 L285 23" fill="none"
+                  stroke="#2563eb" stroke-width="2"/>
+            <path d="M40 153 L45 163 L50 153" fill="none"
+                  stroke="#2563eb" stroke-width="2"/>
+            <circle cx="45" cy="18" r="4" fill="#dc2626"/>
+            <text x="54" y="13" font-size="11" fill="#dc2626">(0, 0)</text>
+            <text x="300" y="34" font-size="12" fill="#2563eb">X</text>
+            <text x="58" y="168" font-size="12" fill="#2563eb">Y</text>
+            <circle cx="145" cy="75" r="5" fill="#16a34a"/>
+            <line x1="145" y1="75" x2="145" y2="18"
+                  stroke="#16a34a" stroke-dasharray="4 3"/>
+            <line x1="145" y1="75" x2="45" y2="75"
+                  stroke="#16a34a" stroke-dasharray="4 3"/>
+            <text x="151" y="70" font-size="11" fill="#15803d">(100, 57)</text>
+            <text x="168" y="151" font-size="10" fill="#64748b">Полотно</text>
+        </svg>
+    </div>
+    <div class="drawing-caption">Початок координат — лівий верхній кут полотна</div>
+
+    <p>Основні правила:</p>
+
+    <ul>
+        <li><strong>X</strong> — координата по горизонталі, зліва направо;</li>
+        <li><strong>Y</strong> — координата по вертикалі, зверху вниз;</li>
+        <li><strong>(0, 0)</strong> — початок координат;</li>
+        <li>чим більше значення X, тим правіше розташована точка;</li>
+        <li>чим більше значення Y, тим нижче розташована точка.</li>
+    </ul>
+
+    <div class="note">
+        Наприклад, точка <span class="inline-code">(100, 50)</span>
+        розташована на відстані 100 пікселів від лівого краю
+        та 50 пікселів від верхнього краю полотна.
+    </div>
+
+</div>
+</section>
+
+<!-- 4 -->
+<section class="section">
+<h2 class="section-title">4. Малювання ліній — create_line()</h2>
+
+<div class="content-card">
+
+    <p>
+        Для малювання прямої лінії використовують метод
+        <span class="inline-code">create_line()</span>.
+        У ньому потрібно вказати координати початкової
+        та кінцевої точок.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Приклад створення лінії</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>canvas.create_line(50, 50, 300, 200)</code></pre>
+    </div>
+
+    <p>
+        У цьому прикладі лінія починається в точці
+        <span class="inline-code">(50, 50)</span>
+        та закінчується в точці
+        <span class="inline-code">(300, 200)</span>.
+    </p>
+
+    <div class="drawing">
+        <svg viewBox="0 0 300 150">
+            <rect x="8" y="8" width="284" height="134"
+                  fill="#ffffff" stroke="#94a3b8"/>
+            <line x1="50" y1="35" x2="250" y2="115"
+                  stroke="#2563eb" stroke-width="4"/>
+            <circle cx="50" cy="35" r="4" fill="#dc2626"/>
+            <circle cx="250" cy="115" r="4" fill="#dc2626"/>
+            <text x="24" y="27" font-size="11" fill="#dc2626">(50, 50)</text>
+            <text x="204" y="133" font-size="11" fill="#dc2626">(300, 200)</text>
+        </svg>
+    </div>
+
+    <p>
+        Щоб змінити колір і товщину лінії, використовують
+        додаткові параметри:
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Колір і товщина лінії</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>canvas.create_line(50, 50, 300, 200,
+                   fill="blue", width=4)</code></pre>
+    </div>
+
+    <div class="command-list">
+        <div class="command">
+            <code>fill="blue"</code>
+            <span>Встановлює синій колір лінії.</span>
+        </div>
+        <div class="command">
+            <code>width=4</code>
+            <span>Встановлює товщину лінії — 4 пікселі.</span>
+        </div>
+    </div>
+
+    <div class="note">
+        Метод <span class="inline-code">create_line()</span>
+        може використовувати декілька пар координат.
+        Так можна намалювати ламану лінію.
+    </div>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Ламана лінія</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>canvas.create_line(30, 150, 100, 40, 180, 120,
+                   fill="red", width=3)</code></pre>
+    </div>
+
+</div>
+</section>
+
+<!-- 5 -->
+<section class="section">
+<h2 class="section-title">5. Малювання прямокутників — create_rectangle()</h2>
+
+<div class="content-card">
+
+    <p>
+        Для створення прямокутника використовують метод
+        <span class="inline-code">create_rectangle()</span>.
+        У дужках вказують координати двох протилежних кутів:
+        лівого верхнього та правого нижнього.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Приклад прямокутника</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>canvas.create_rectangle(50, 40, 250, 150)</code></pre>
+    </div>
+
+    <div class="drawing">
+        <svg viewBox="0 0 300 150">
+            <rect x="8" y="8" width="284" height="134"
+                  fill="#ffffff" stroke="#94a3b8"/>
+            <rect x="65" y="35" width="170" height="85"
+                  fill="#93c5fd" stroke="#1d4ed8" stroke-width="3"/>
+            <text x="65" y="27" font-size="11" fill="#dc2626">(50, 40)</text>
+            <text x="203" y="136" font-size="11" fill="#dc2626">(250, 150)</text>
+        </svg>
+    </div>
+
+    <p>
+        За замовчуванням прямокутник має чорний контур
+        та білу заливку. Їх можна змінити за допомогою параметрів
+        <span class="inline-code">fill</span> та
+        <span class="inline-code">outline</span>.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Кольоровий прямокутник</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>canvas.create_rectangle(50, 40, 250, 150,
+                        fill="lightblue",
+                        outline="blue",
+                        width=3)</code></pre>
+    </div>
+
+    <div class="command-list">
+        <div class="command">
+            <code>fill="lightblue"</code>
+            <span>Колір внутрішньої частини фігури.</span>
+        </div>
+        <div class="command">
+            <code>outline="blue"</code>
+            <span>Колір контуру прямокутника.</span>
+        </div>
+        <div class="command">
+            <code>width=3</code>
+            <span>Товщина контуру — 3 пікселі.</span>
+        </div>
+    </div>
+
+    <div class="note">
+        Якщо потрібно створити прямокутник без заливки,
+        можна використати <span class="inline-code">fill=""</span>.
+    </div>
+
+</div>
+</section>
+
+<!-- 6 -->
+<section class="section">
+<h2 class="section-title">6. Малювання овалів і кіл — create_oval()</h2>
+
+<div class="content-card">
+
+    <p>
+        Для створення овалів та кіл використовують метод
+        <span class="inline-code">create_oval()</span>.
+        Він працює за принципом прямокутника: потрібно вказати
+        координати області, у якій буде розміщено овал.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Приклад овалу</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>canvas.create_oval(50, 40, 250, 140,
+                   fill="lightgreen",
+                   outline="green",
+                   width=3)</code></pre>
+    </div>
+
+    <div class="drawing">
+        <svg viewBox="0 0 300 150">
+            <rect x="8" y="8" width="284" height="134"
+                  fill="#ffffff" stroke="#94a3b8"/>
+            <rect x="55" y="30" width="190" height="90"
+                  fill="none" stroke="#94a3b8" stroke-dasharray="4 4"/>
+            <ellipse cx="150" cy="75" rx="95" ry="45"
+                     fill="#86efac" stroke="#15803d" stroke-width="3"/>
+        </svg>
+    </div>
+
+    <p>
+        Якщо область має однакову ширину та висоту,
+        утворюється коло. Якщо ширина та висота різні —
+        утворюється овал.
+    </p>
+
+    <div class="example-grid">
+        <div class="example-card">
+            <div class="drawing">
+                <svg viewBox="0 0 180 120">
+                    <circle cx="90" cy="60" r="43"
+                            fill="#fcd34d" stroke="#d97706" stroke-width="3"/>
+                </svg>
+            </div>
+            <p><strong>Коло</strong> — однакова ширина та висота області.</p>
+        </div>
+
+        <div class="example-card">
+            <div class="drawing">
+                <svg viewBox="0 0 180 120">
+                    <ellipse cx="90" cy="60" rx="75" ry="35"
+                             fill="#c4b5fd" stroke="#6d28d9" stroke-width="3"/>
+                </svg>
+            </div>
+            <p><strong>Овал</strong> — ширина та висота області різні.</p>
+        </div>
+    </div>
+
+    <div class="note">
+        Щоб намалювати коло діаметром 100 пікселів,
+        можна використати команду
+        <span class="inline-code">canvas.create_oval(50, 50, 150, 150)</span>.
+    </div>
+
+</div>
+</section>
+
+<!-- 7 -->
+<section class="section">
+<h2 class="section-title">7. Додавання тексту — create_text()</h2>
+
+<div class="content-card">
+
+    <p>
+        На полотні можна розміщувати не лише геометричні фігури,
+        а й текстові написи. Для цього використовують метод
+        <span class="inline-code">create_text()</span>.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Створення текстового напису</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>canvas.create_text(200, 100,
+                   text="Привіт, Python!",
+                   fill="blue",
+                   font=("Arial", 20))</code></pre>
+    </div>
+
+    <div class="drawing">
+        <svg viewBox="0 0 300 130">
+            <rect x="8" y="8" width="284" height="114"
+                  fill="#ffffff" stroke="#94a3b8"/>
+            <text x="150" y="70" text-anchor="middle"
+                  font-family="Arial" font-size="23"
+                  font-weight="bold" fill="#2563eb">
+                Привіт, Python!
+            </text>
+        </svg>
+    </div>
+
+    <p>Розглянемо параметри команди:</p>
+
+    <div class="command-list">
+        <div class="command">
+            <code>200, 100</code>
+            <span>Координати точки розміщення тексту.</span>
+        </div>
+        <div class="command">
+            <code>text="Привіт, Python!"</code>
+            <span>Текст, який потрібно відобразити.</span>
+        </div>
+        <div class="command">
+            <code>fill="blue"</code>
+            <span>Колір тексту.</span>
+        </div>
+        <div class="command">
+            <code>font=("Arial", 20)</code>
+            <span>Шрифт та розмір символів.</span>
+        </div>
+    </div>
+
+    <div class="note">
+        Координати у <span class="inline-code">create_text()</span>
+        визначають положення напису. За замовчуванням текст
+        розміщується так, щоб його центр знаходився у вказаній точці.
+    </div>
+
+</div>
+</section>
+
+<!-- 8 -->
+<section class="section">
+<h2 class="section-title">8. Малювання багатокутників — create_polygon()</h2>
+
+<div class="content-card">
+
+    <p>
+        Для створення трикутників та інших багатокутників
+        використовують метод
+        <span class="inline-code">create_polygon()</span>.
+        У ньому послідовно записують координати вершин фігури.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Приклад трикутника</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>canvas.create_polygon(150, 30, 50, 150, 250, 150,
+                      fill="yellow",
+                      outline="orange",
+                      width=3)</code></pre>
+    </div>
+
+    <div class="drawing">
+        <svg viewBox="0 0 300 150">
+            <rect x="8" y="8" width="284" height="134"
+                  fill="#ffffff" stroke="#94a3b8"/>
+            <polygon points="150,25 55,125 245,125"
+                     fill="#fde047" stroke="#d97706" stroke-width="3"/>
+            <circle cx="150" cy="25" r="4" fill="#dc2626"/>
+            <circle cx="55" cy="125" r="4" fill="#dc2626"/>
+            <circle cx="245" cy="125" r="4" fill="#dc2626"/>
+        </svg>
+    </div>
+
+    <p>
+        Для створення багатокутника потрібно вказати координати
+        щонайменше трьох вершин. Python автоматично з'єднає
+        їх лініями та замкне фігуру.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Приклад чотирикутника</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>canvas.create_polygon(50, 50, 200, 50,
+                      230, 130, 80, 130,
+                      fill="lightblue",
+                      outline="blue",
+                      width=3)</code></pre>
+    </div>
+
+    <div class="note">
+        Координати вершин записують парами:
+        спочатку X, потім Y. Для кожної наступної вершини
+        додають ще одну пару чисел.
+    </div>
+
+</div>
+</section>
+
+<!-- 9 -->
+<section class="section">
+<h2 class="section-title">9. Зміна та видалення об'єктів</h2>
+
+<div class="content-card">
+
+    <p>
+        Кожен створений на полотні об'єкт отримує власний
+        ідентифікатор. Його можна зберегти у змінній,
+        щоб надалі змінювати або переміщувати об'єкт.
+    </p>
+
+    <h3>9.1. Збереження ідентифікатора</h3>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Створення об'єкта зі збереженням ID</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>rectangle = canvas.create_rectangle(
+    50, 50, 200, 130,
+    fill="lightblue"
+)</code></pre>
+    </div>
+
+    <p>
+        У змінній <span class="inline-code">rectangle</span>
+        зберігається ідентифікатор створеного прямокутника.
+        Він потрібний, щоб звертатися саме до цього об'єкта.
+    </p>
+
+    <h3>9.2. Зміна кольору — itemconfig()</h3>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Зміна кольору прямокутника</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>canvas.itemconfig(rectangle, fill="red")</code></pre>
+    </div>
+
+    <p>
+        Метод <span class="inline-code">itemconfig()</span>
+        змінює властивості вже створеного об'єкта.
+        У прикладі колір прямокутника змінюється на червоний.
+    </p>
+
+    <h3>9.3. Переміщення об'єкта — move()</h3>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Переміщення прямокутника</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>canvas.move(rectangle, 50, 30)</code></pre>
+    </div>
+
+    <p>
+        Метод <span class="inline-code">move()</span>
+        переміщує об'єкт на вказану кількість пікселів.
+    </p>
+
+    <ul>
+        <li>перше число — зміщення по горизонталі;</li>
+        <li>друге число — зміщення по вертикалі.</li>
+    </ul>
+
+    <p>
+        У прикладі прямокутник переміститься на 50 пікселів
+        праворуч і на 30 пікселів униз.
+    </p>
+
+    <h3>9.4. Видалення об'єктів — delete()</h3>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Видалення одного об'єкта</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>canvas.delete(rectangle)</code></pre>
+    </div>
+
+    <p>
+        Команда видаляє об'єкт, ідентифікатор якого збережено
+        у змінній <span class="inline-code">rectangle</span>.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Очищення всього полотна</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>canvas.delete("all")</code></pre>
+    </div>
+
+    <div class="warning">
+        Будьте уважні: команда
+        <span class="inline-code">canvas.delete("all")</span>
+        видаляє всі графічні об'єкти з полотна.
+    </div>
+
+</div>
+</section>
+
+<!-- 10 -->
+<section class="section">
+<h2 class="section-title">10. Створюємо малюнок із декількох об'єктів</h2>
+
+<div class="content-card">
+
+    <p>
+        Тепер об'єднаємо вивчені команди та створимо простий
+        малюнок будиночка. Для цього використаємо прямокутник,
+        багатокутник, вікна та двері.
+    </p>
+
+    <div class="drawing">
+        <svg viewBox="0 0 300 190">
+            <rect x="8" y="8" width="284" height="174"
+                  fill="#e0f2fe" stroke="#94a3b8"/>
+            <circle cx="245" cy="38" r="19" fill="#facc15"/>
+            <rect x="30" y="145" width="240" height="25" fill="#86efac"/>
+            <polygon points="150,35 65,100 235,100"
+                     fill="#dc7655" stroke="#923c29" stroke-width="3"/>
+            <rect x="82" y="98" width="136" height="65"
+                  fill="#fef3c7" stroke="#92400e" stroke-width="3"/>
+            <rect x="105" y="112" width="30" height="28"
+                  fill="#7dd3fc" stroke="#0369a1" stroke-width="2"/>
+            <rect x="165" y="112" width="30" height="28"
+                  fill="#7dd3fc" stroke="#0369a1" stroke-width="2"/>
+            <rect x="140" y="125" width="25" height="38"
+                  fill="#a16207" stroke="#713f12" stroke-width="2"/>
+            <circle cx="159" cy="145" r="2" fill="#fef3c7"/>
+        </svg>
+    </div>
+    <div class="drawing-caption">Приклад малюнка, створеного за допомогою Canvas</div>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Повна програма «Будиночок»</span>
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати код</button>
+        </div>
+<pre><code>from tkinter import *
+
+Window1 = Tk()
+Window1.title("Мій будиночок")
+Window1.geometry("450x350")
+
+canvas = Canvas(Window1, width=400, height=300, bg="lightblue")
+canvas.pack()
+
+# Сонце
+canvas.create_oval(300, 20, 350, 70,
+                   fill="yellow", outline="orange")
+
+# Земля
+canvas.create_rectangle(0, 250, 400, 300,
+                        fill="lightgreen", outline="lightgreen")
+
+# Дах
+canvas.create_polygon(200, 50, 80, 150, 320, 150,
+                      fill="brown", outline="black")
+
+# Стіни
+canvas.create_rectangle(110, 145, 290, 260,
+                        fill="wheat", outline="black")
+
+# Вікна
+canvas.create_rectangle(130, 170, 175, 210,
+                        fill="lightblue", outline="blue")
+canvas.create_rectangle(225, 170, 270, 210,
+                        fill="lightblue", outline="blue")
+
+# Двері
+canvas.create_rectangle(185, 205, 220, 260,
+                        fill="saddlebrown", outline="black")
+
+Window1.mainloop()</code></pre>
+    </div>
+
+    <p>
+        У програмі кожен елемент малюнка створюється окремою
+        командою. Порядок команд має значення: об'єкти,
+        які створюються пізніше, можуть перекривати ті,
+        що були створені раніше.
+    </p>
+
+    <div class="note">
+        Спробуйте змінити координати, кольори та розміри
+        окремих фігур. Так можна створити власний варіант будиночка.
+    </div>
+
+</div>
+</section>
+
+<!-- 11 -->
+<section class="section">
+<h2 class="section-title">11. Основні команди Canvas</h2>
+
+<div class="content-card">
+
+    <p>
+        Під час роботи з графічним полотном найчастіше
+        використовують такі методи:
+    </p>
+
+    <div class="command-list">
+        <div class="command">
+            <code>Canvas(Window1, ...)</code>
+            <span>Створює графічне полотно у вікні.</span>
+        </div>
+
+        <div class="command">
+            <code>canvas.pack()</code>
+            <span>Розміщує полотно у вікні.</span>
+        </div>
+
+        <div class="command">
+            <code>create_line()</code>
+            <span>Малює пряму або ламану лінію.</span>
+        </div>
+
+        <div class="command">
+            <code>create_rectangle()</code>
+            <span>Створює прямокутник або квадрат.</span>
+        </div>
+
+        <div class="command">
+            <code>create_oval()</code>
+            <span>Створює овал або коло.</span>
+        </div>
+
+        <div class="command">
+            <code>create_text()</code>
+            <span>Розміщує текст на полотні.</span>
+        </div>
+
+        <div class="command">
+            <code>create_polygon()</code>
+            <span>Створює багатокутник.</span>
+        </div>
+
+        <div class="command">
+            <code>itemconfig()</code>
+            <span>Змінює властивості створеного об'єкта.</span>
+        </div>
+
+        <div class="command">
+            <code>move()</code>
+            <span>Переміщує об'єкт на полотні.</span>
+        </div>
+
+        <div class="command">
+            <code>delete()</code>
+            <span>Видаляє один або декілька об'єктів.</span>
+        </div>
+    </div>
+
+    <div class="note">
+        Пам'ятайте: для роботи з об'єктами Canvas
+        потрібно використовувати назву змінної,
+        у якій збережено полотно. У наших прикладах це
+        <span class="inline-code">canvas</span>.
+    </div>
+
+</div>
+</section>
+
+<!-- 12 -->
+<section class="section">
+<h2 class="section-title">12. Типові помилки початківців</h2>
+
+<div class="content-card">
+
+    <h3>Помилка 1. Забули розмістити полотно</h3>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Неправильно</span>
+        </div>
+<pre><code>canvas = Canvas(Window1, width=400, height=300)</code></pre>
+    </div>
+
+    <p>
+        Полотно створено, але його ще потрібно розмістити
+        у вікні за допомогою методу
+        <span class="inline-code">pack()</span>.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Правильно</span>
+        </div>
+<pre><code>canvas = Canvas(Window1, width=400, height=300)
+canvas.pack()</code></pre>
+    </div>
+
+    <h3>Помилка 2. Переплутали координати</h3>
+
+    <p>
+        Спочатку вказують координату X, а потім координату Y.
+        Для прямокутника потрібно вказати дві пари координат.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Правильно</span>
+        </div>
+<pre><code>canvas.create_rectangle(50, 40, 200, 150)</code></pre>
+    </div>
+
+    <h3>Помилка 3. Забули лапки для назви кольору</h3>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Неправильно</span>
+        </div>
+<pre><code>canvas.create_oval(50, 50, 150, 150, fill=red)</code></pre>
+    </div>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Правильно</span>
+        </div>
+<pre><code>canvas.create_oval(50, 50, 150, 150, fill="red")</code></pre>
+    </div>
+
+    <h3>Помилка 4. Неправильно вказали назву полотна</h3>
+
+    <p>
+        Якщо полотно збережене у змінній
+        <span class="inline-code">canvas</span>,
+        потрібно використовувати саме цю назву.
+    </p>
+
+    <div class="code-box">
+        <div class="code-header">
+            <span>Правильно</span>
+        </div>
+<pre><code>canvas = Canvas(Window1, width=400, height=300)
+canvas.pack()
+
+canvas.create_rectangle(50, 50, 150, 120)</code></pre>
+    </div>
+
+</div>
+</section>
+
+<!-- 13 -->
+<section class="section">
+<h2 class="section-title">13. Перевірте себе</h2>
+
+<div class="content-card">
+
+    <p>
+        Оберіть правильні відповіді на запитання.
+        Після завершення натисніть кнопку перевірки.
+    </p>
+
+    <form id="quiz">
+
+        <div class="question">
+            <p>1. Для чого призначений віджет Canvas?</p>
+            <label><input type="radio" name="q1" value="a"> Для введення тексту з клавіатури</label>
+            <label><input type="radio" name="q1" value="b"> Для створення графічних об'єктів і малювання</label>
+            <label><input type="radio" name="q1" value="c"> Для запуску головного циклу</label>
+        </div>
+
+        <div class="question">
+            <p>2. Яка команда створює графічне полотно?</p>
+            <label><input type="radio" name="q2" value="a"> Tk()</label>
+            <label><input type="radio" name="q2" value="b"> create_line()</label>
+            <label><input type="radio" name="q2" value="c"> Canvas()</label>
+        </div>
+
+        <div class="question">
+            <p>3. Де розташований початок координат Canvas?</p>
+            <label><input type="radio" name="q3" value="a"> У лівому верхньому куті</label>
+            <label><input type="radio" name="q3" value="b"> У центрі полотна</label>
+            <label><input type="radio" name="q3" value="c"> У правому нижньому куті</label>
+        </div>
+
+        <div class="question">
+            <p>4. Який метод використовують для малювання прямокутника?</p>
+            <label><input type="radio" name="q4" value="a"> create_oval()</label>
+            <label><input type="radio" name="q4" value="b"> create_rectangle()</label>
+            <label><input type="radio" name="q4" value="c"> create_text()</label>
+        </div>
+
+        <div class="question">
+            <p>5. Яка команда створює коло або овал?</p>
+            <label><input type="radio" name="q5" value="a"> create_line()</label>
+            <label><input type="radio" name="q5" value="b"> create_polygon()</label>
+            <label><input type="radio" name="q5" value="c"> create_oval()</label>
+        </div>
+
+        <div class="question">
+            <p>6. Для чого використовують параметр fill?</p>
+            <label><input type="radio" name="q6" value="a"> Для встановлення кольору заливки</label>
+            <label><input type="radio" name="q6" value="b"> Для зміни розміру полотна</label>
+            <label><input type="radio" name="q6" value="c"> Для переміщення об'єкта</label>
+        </div>
+
+        <div class="question">
+            <p>7. Яка команда переміщує створений об'єкт?</p>
+            <label><input type="radio" name="q7" value="a"> delete()</label>
+            <label><input type="radio" name="q7" value="b"> move()</label>
+            <label><input type="radio" name="q7" value="c"> pack()</label>
+        </div>
+
+        <div class="question">
+            <p>8. Що робить команда canvas.delete("all")?</p>
+            <label><input type="radio" name="q8" value="a"> Створює нове полотно</label>
+            <label><input type="radio" name="q8" value="b"> Змінює колір фону</label>
+            <label><input type="radio" name="q8" value="c"> Видаляє всі об'єкти з полотна</label>
+        </div>
+
+        <button class="check-btn" type="button" onclick="checkQuiz()">
+            Перевірити відповіді
+        </button>
+
+        <div class="result" id="quizResult"></div>
+
+    </form>
+</div>
+</section>
+
+<!-- 14 -->
+<section class="section">
+<h2 class="section-title">14. Практична робота «Малюємо за допомогою Canvas»</h2>
+
+<div class="content-card">
+
+    <p>
+        <strong>Мета:</strong> навчитися створювати графічне полотно,
+        використовувати координати та малювати геометричні фігури
+        за допомогою бібліотеки Tkinter.
+    </p>
+
+    <p>
+        Створіть власну графічну програму. Усі малюнки потрібно
+        виконувати на полотні Canvas, використовуючи команди,
+        розглянуті на уроці.
+    </p>
+
+    <div class="task-step">
+        <h3>Завдання 1. Створіть графічне полотно</h3>
+        <ol>
+            <li>Створіть головне вікно програми.</li>
+            <li>Установіть назву «Моя перша картина».</li>
+            <li>Створіть полотно розміром 400 × 300 пікселів.</li>
+            <li>Установіть білий колір фону.</li>
+            <li>Розмістіть полотно у вікні за допомогою pack().</li>
+        </ol>
+        <p>
+            Перевірте, чи правильно відкривається вікно
+            з порожнім полотном.
+        </p>
+    </div>
+
+    <div class="task-step">
+        <h3>Завдання 2. Створіть геометричну композицію</h3>
+        <p>
+            Намалюйте на полотні композицію, яка складається
+            з таких елементів:
+        </p>
+        <ul>
+            <li>два прямокутники різного кольору;</li>
+            <li>два кола різного розміру;</li>
+            <li>один трикутник;</li>
+            <li>дві лінії різної товщини.</li>
+        </ul>
+        <p>
+            Самостійно оберіть координати, кольори та розміри фігур.
+        </p>
+    </div>
+
+    <div class="task-step">
+        <h3>Завдання 3. Створіть малюнок «Мій будинок»</h3>
+        <p>
+            Використовуючи вивчені методи, створіть зображення
+            будинку. На малюнку мають бути:
+        </p>
+        <ul>
+            <li>стіни будинку;</li>
+            <li>дах;</li>
+            <li>двері та щонайменше два вікна;</li>
+            <li>сонце або хмари;</li>
+            <li>земля або доріжка.</li>
+        </ul>
+        <p>
+            Для створення малюнка використовуйте
+            <span class="inline-code">create_rectangle()</span>,
+            <span class="inline-code">create_polygon()</span>,
+            <span class="inline-code">create_oval()</span> та
+            <span class="inline-code">create_line()</span>.
+        </p>
+    </div>
+
+    <div class="task-step">
+        <h3>Завдання 4. Додайте назву та змініть об'єкт</h3>
+        <ol>
+            <li>Додайте на полотно напис із назвою вашого малюнка.</li>
+            <li>Збережіть ідентифікатор одного зі створених об'єктів у змінній.</li>
+            <li>Змініть його колір за допомогою itemconfig().</li>
+            <li>Перемістіть цей об'єкт за допомогою move().</li>
+        </ol>
+        <p>
+            Перевірте, як змінився вигляд вашого малюнка.
+        </p>
+    </div>
+
+    <div class="note">
+        <strong>Підказка.</strong>
+        Використовуйте команди:
+        <span class="inline-code">Canvas()</span>,
+        <span class="inline-code">pack()</span>,
+        <span class="inline-code">create_line()</span>,
+        <span class="inline-code">create_rectangle()</span>,
+        <span class="inline-code">create_oval()</span>,
+        <span class="inline-code">create_text()</span>,
+        <span class="inline-code">create_polygon()</span>,
+        <span class="inline-code">itemconfig()</span> та
+        <span class="inline-code">move()</span>.
+    </div>
+
+    <h3>Критерії оцінювання</h3>
+
+    <ul>
+        <li>Створено головне вікно та графічне полотно.</li>
+        <li>Правильно використано координати.</li>
+        <li>Створено композицію з геометричних фігур.</li>
+        <li>Створено малюнок будинку з необхідними елементами.</li>
+        <li>Додано текстовий напис.</li>
+        <li>Виконано зміну кольору та переміщення об'єкта.</li>
+    </ul>
+
+    <div class="success">
+        <strong>Результат роботи:</strong>
+        файл Python із власним малюнком, створеним за допомогою Canvas.
+    </div>
+
+</div>
+</section>
+
+<!-- 15 -->
+<section class="section">
+<h2 class="section-title">15. Підсумок уроку</h2>
+
+<div class="content-card">
+
+    <p>Сьогодні ви дізналися:</p>
+
+    <ul>
+        <li>що таке Canvas та для чого він використовується;</li>
+        <li>як створити графічне полотно у вікні Tkinter;</li>
+        <li>як працює система координат Canvas;</li>
+        <li>як малювати лінії, прямокутники, овали та багатокутники;</li>
+        <li>як додавати текстові написи;</li>
+        <li>як змінювати колір створених об'єктів;</li>
+        <li>як переміщувати та видаляти графічні об'єкти;</li>
+        <li>як створювати малюнки з декількох графічних елементів.</li>
+    </ul>
+
+    <div class="success">
+        <strong>Наступний крок:</strong>
+        використання графічних елементів для створення
+        повноцінних програм із графічним інтерфейсом.
+    </div>
+
+</div>
+</section>
+
+</main>
+
+<nav class="navigation">
+    <a class="back-link" href="python-gui.html">
+        ← Повернутися до змісту розділу
+    </a>
+
+    <a class="back-link" href="index.html">
+        На головну сторінку
+    </a>
+</nav>
+
+<footer>
+    © 2026 Кабінет інформатики 1.7
+</footer>
+
+</div>
+
+<script>
+function copyCode(button) {
+    const code = button.closest(".code-box").querySelector("code").innerText;
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code).then(function() {
+            showCopyMessage(button);
+        }).catch(function() {
+            fallbackCopy(code, button);
+        });
+    } else {
+        fallbackCopy(code, button);
+    }
+}
+
+function fallbackCopy(text, button) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+
+    try {
+        document.execCommand("copy");
+        showCopyMessage(button);
+    } catch (error) {
+        button.textContent = "Не вдалося";
+    }
+
+    document.body.removeChild(area);
+}
+
+function showCopyMessage(button) {
+    const oldText = button.textContent;
+    button.textContent = "Скопійовано!";
+
+    setTimeout(function() {
+        button.textContent = oldText;
+    }, 1500);
+}
+
+function checkQuiz() {
+    const answers = {
+        q1: "b",
+        q2: "c",
+        q3: "a",
+        q4: "b",
+        q5: "c",
+        q6: "a",
+        q7: "b",
+        q8: "c"
+    };
+
+    let score = 0;
+    let answered = 0;
+    const total = Object.keys(answers).length;
+
+    for (const question in answers) {
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected) {
+            answered++;
+
+            if (selected.value === answers[question]) {
+                score++;
+            }
+        }
+    }
+
+    const result = document.getElementById("quizResult");
+    result.style.display = "block";
+
+    if (answered < total) {
+        result.innerHTML =
+            "Ви відповіли на " + answered + " із " + total +
+            " запитань. Дайте відповідь на всі запитання, щоб перевірити результат.";
+        return;
+    }
+
+    result.innerHTML =
+        "<strong>Ваш результат: " + score + " із " + total + ".</strong><br>" +
+        (score === total
+            ? "Чудово! Ви правильно відповіли на всі запитання."
+            : score >= 5
+                ? "Непогано! Перегляньте матеріал і зверніть увагу на помилки."
+                : "Варто ще раз уважно опрацювати матеріал.");
+
+    document.querySelectorAll("#quiz input").forEach(function(input) {
+        input.disabled = true;
+    });
+
+    const button = document.querySelector(".check-btn");
+    button.disabled = true;
+}
+</script>
+
+</body>
+</html>
