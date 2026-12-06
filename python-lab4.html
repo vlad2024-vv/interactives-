@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -198,6 +199,63 @@ footer {
     font-size: 14px;
 }
 
+/* Анімоване віконце з реакцією на результат тесту */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(9, 27, 43, 0.72);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.modal-overlay.show {
+    display: flex;
+    animation: fadeIn 0.25s ease;
+}
+
+.modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 30px 24px 24px;
+    border-radius: 20px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 18px 55px rgba(0,0,0,0.3);
+    animation: popIn 0.4s cubic-bezier(.2,.8,.2,1);
+    overflow: hidden;
+}
+
+.modal-box.success { border-top: 7px solid #198754; }
+.modal-box.try-again { border-top: 7px solid #f0ad28; }
+.modal-emoji { font-size: 58px; line-height: 1.2; margin-bottom: 12px; }
+.modal-box h2 { margin: 8px 0; color: #15324b; font-size: 25px; }
+.modal-box p { margin: 10px 0 22px; font-size: 17px; color: #405466; }
+.modal-box button { min-width: 150px; }
+.modal-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    padding: 5px 10px;
+    background: transparent;
+    color: #647789;
+    font-size: 25px;
+}
+.modal-close:hover { background: #edf2f6; }
+.confetti {
+    position: absolute;
+    top: -30px;
+    font-size: 23px;
+    pointer-events: none;
+    animation: confettiFall 1.8s ease-in forwards;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { from { opacity: 0; transform: scale(.75) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes confettiFall { to { transform: translateY(470px) rotate(500deg); opacity: 0; } }
+
 @media (max-width: 600px) {
     header h1 {
         font-size: 27px;
@@ -379,129 +437,121 @@ else:
 
         <div class="task">
             <span class="task-label">Завдання 1 · Лінійний алгоритм</span>
-            <h3>Покупки до шкільного заходу</h3>
+            <h3>Підготовка до шкільної екскурсії</h3>
 
             <p>
-                Учні готують шкільний захід і купують необхідні матеріали.
-                Потрібно визначити загальну вартість покупки.
+                Клас вирушає на екскурсію. Учитель планує витрати на поїздку
+                та хоче заздалегідь дізнатися загальну суму.
             </p>
 
             <p>Користувач вводить:</p>
             <ul>
-                <li>кількість зошитів та ціну одного зошита;</li>
-                <li>кількість ручок та ціну однієї ручки;</li>
-                <li>кількість альбомів та ціну одного альбому.</li>
+                <li>кількість учнів;</li>
+                <li>вартість квитка для одного учня;</li>
+                <li>вартість обіду для одного учня;</li>
+                <li>загальну вартість оренди автобуса.</li>
             </ul>
 
             <p>
-                Створи програму, яка обчислить вартість кожного виду товару
-                та загальну суму покупки.
+                Створи програму, яка обчислить загальну вартість екскурсії
+                та витрати на одного учня.
             </p>
 
             <p><strong>Використай змінні:</strong></p>
             <p>
-                <code>notebooks</code> — кількість зошитів;<br>
-                <code>notebook_price</code> — ціна зошита;<br>
-                <code>pens</code> — кількість ручок;<br>
-                <code>pen_price</code> — ціна ручки;<br>
-                <code>albums</code> — кількість альбомів;<br>
-                <code>album_price</code> — ціна альбому;<br>
-                <code>total</code> — загальна вартість.
+                <strong>students</strong> — кількість учнів;<br>
+                <strong>ticket</strong> — вартість квитка для одного учня;<br>
+                <strong>lunch</strong> — вартість обіду для одного учня;<br>
+                <strong>bus</strong> — загальна вартість автобуса;<br>
+                <strong>total</strong> — загальна вартість екскурсії;<br>
+                <strong>per_student</strong> — витрати на одного учня.
             </p>
 
             <p><strong>Приклад введення:</strong></p>
-            <pre>5
-12
-3
-18
-2
-25</pre>
+            <pre>20
+80
+120
+2000</pre>
 
             <p><strong>Приклад результату:</strong></p>
-            <pre>Вартість зошитів: 60
-Вартість ручок: 54
-Вартість альбомів: 50
-Загальна сума: 164</pre>
+            <pre>Загальна вартість: 6000 грн
+Витрати на одного учня: 300 грн</pre>
         </div>
 
         <div class="task">
-            <span class="task-label">Завдання 2 · Розгалуження</span>
-            <h3>Чи вистачить заряду?</h3>
+            <span class="task-label">Завдання 2 · Розгалуження if / else</span>
+            <h3>Чи можна грати у футбол?</h3>
 
             <p>
-                Перед виходом з дому потрібно перевірити заряд акумулятора
-                смартфона. Якщо заряд становить не менше ніж 30%,
-                його вистачить для звичайного використання протягом дня.
-                Якщо заряд менший — смартфон потрібно зарядити.
+                Друзі домовилися пограти у футбол після уроків. Але перед виходом
+                потрібно перевірити погоду. Якщо температура повітря становить
+                не менше ніж 15 градусів, можна йти грати. Якщо температура нижча —
+                краще залишитися вдома.
             </p>
 
             <p>
-                Створи програму, яка отримує від користувача відсоток заряду
-                акумулятора та виводить відповідне повідомлення.
+                Створи програму, яка отримує температуру повітря та визначає,
+                чи підходить погода для гри у футбол.
             </p>
 
-            <p><strong>Використай змінні:</strong></p>
-            <p>
-                <code>charge</code> — відсоток заряду акумулятора.
-            </p>
+            <p><strong>Використай змінну:</strong></p>
+            <p><strong>temperature</strong> — температура повітря.</p>
 
             <p><strong>Приклад 1. Введення:</strong></p>
-            <pre>75</pre>
+            <pre>21</pre>
             <p><strong>Результат:</strong></p>
-            <pre>Заряду достатньо</pre>
+            <pre>Час грати у футбол!</pre>
 
             <p><strong>Приклад 2. Введення:</strong></p>
-            <pre>18</pre>
+            <pre>10</pre>
             <p><strong>Результат:</strong></p>
-            <pre>Потрібно зарядити смартфон</pre>
+            <pre>Сьогодні краще залишитися вдома.</pre>
         </div>
 
         <div class="task">
-            <span class="task-label">Завдання 3 · Розгалуження</span>
-            <h3>Визначення вартості квитка</h3>
+            <span class="task-label">Завдання 3 · Розгалуження if / elif / else</span>
+            <h3>Скільки коштуватиме доставка?</h3>
 
             <p>
-                Кінотеатр пропонує різну вартість квитків залежно від віку
-                відвідувача:
+                Інтернет-магазин пропонує різну вартість доставки залежно
+                від суми замовлення:
             </p>
 
             <ul>
-                <li>діти віком до 12 років включно — 80 грн;</li>
-                <li>відвідувачі віком від 13 до 17 років — 120 грн;</li>
-                <li>дорослі віком від 18 років — 180 грн.</li>
+                <li>якщо сума замовлення менша за 500 грн — доставка коштує 80 грн;</li>
+                <li>якщо сума від 500 до 999 грн включно — доставка коштує 40 грн;</li>
+                <li>якщо сума становить 1000 грн або більше — доставка безкоштовна.</li>
             </ul>
 
             <p>
-                Створи програму, яка отримує вік відвідувача та визначає
-                вартість квитка.
-            </p>
-
-            <p>
-                Якщо вік менший за 0 або більший за 120,
-                програма повинна вивести повідомлення
-                «Некоректний вік».
+                Створи програму, яка отримує суму замовлення, визначає вартість
+                доставки та обчислює загальну суму до оплати.
             </p>
 
             <p><strong>Використай змінні:</strong></p>
             <p>
-                <code>age</code> — вік відвідувача;<br>
-                <code>ticket</code> — вартість квитка.
+                <strong>order</strong> — сума замовлення;<br>
+                <strong>delivery</strong> — вартість доставки;<br>
+                <strong>total</strong> — загальна сума до оплати.
             </p>
 
             <p><strong>Приклад 1. Введення:</strong></p>
-            <pre>10</pre>
+            <pre>350</pre>
             <p><strong>Результат:</strong></p>
-            <pre>Вартість квитка: 80 грн</pre>
+            <pre>Вартість доставки: 80 грн
+До оплати: 430 грн</pre>
 
             <p><strong>Приклад 2. Введення:</strong></p>
-            <pre>16</pre>
+            <pre>750</pre>
             <p><strong>Результат:</strong></p>
-            <pre>Вартість квитка: 120 грн</pre>
+            <pre>Вартість доставки: 40 грн
+До оплати: 790 грн</pre>
 
             <p><strong>Приклад 3. Введення:</strong></p>
-            <pre>25</pre>
+            <pre>1200</pre>
             <p><strong>Результат:</strong></p>
-            <pre>Вартість квитка: 180 грн</pre>
+            <pre>Вартість доставки: 0 грн
+До оплати: 1200 грн</pre>
         </div>
     </section>
 
@@ -515,6 +565,17 @@ else:
         </ul>
     </section>
 
+</div>
+
+<!-- Віконце з анімованою реакцією на результат тесту -->
+<div class="modal-overlay" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box" id="modalBox">
+        <button class="modal-close" type="button" onclick="closeFeedback()" aria-label="Закрити">×</button>
+        <div class="modal-emoji" id="modalEmoji">🎉</div>
+        <h2 id="modalTitle">Чудова робота!</h2>
+        <p id="modalMessage"></p>
+        <button class="primary" type="button" onclick="closeFeedback()">Продовжити</button>
+    </div>
 </div>
 
 <footer>
@@ -551,7 +612,6 @@ function checkQuiz() {
 
         if (selected) {
             answered++;
-
             if (selected.value === correctAnswers["q" + i]) {
                 score++;
             }
@@ -562,27 +622,100 @@ function checkQuiz() {
         result.style.display = "block";
         result.style.background = "#fff4d6";
         result.style.borderLeftColor = "#e0a800";
-        result.innerHTML =
-            "Ти відповів на " + answered +
-            " із 12 запитань. Дай відповідь на всі запитання.";
+        result.innerHTML = "Ти відповів на " + answered +
+            " із 12 запитань. Заверши тест, а тоді перевір результат.";
+        showFeedback("incomplete", answered);
+        result.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
     }
 
     const percent = Math.round(score / 12 * 100);
-
     result.style.display = "block";
-    result.style.background = "#e8f5ec";
-    result.style.borderLeftColor = "#198754";
 
-    result.innerHTML =
-        "Результат: " + score + " із 12 правильних відповідей (" +
+    if (score >= 9) {
+        result.style.background = "#e8f5ec";
+        result.style.borderLeftColor = "#198754";
+    } else {
+        result.style.background = "#fff4d6";
+        result.style.borderLeftColor = "#e0a800";
+    }
+
+    result.innerHTML = "Результат: " + score + " із 12 правильних відповідей (" +
         percent + "%).";
-    
-    result.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
+
+    showFeedback("score", score);
+    result.scrollIntoView({ behavior: "smooth", block: "center" });
 }
+
+const successMessages = [
+    ["Оце так програміст!", "Код працює, логіка на висоті. Навіть Python тобі аплодує! 👏"],
+    ["Блискуче!", "Схоже, сьогодні баги обходять тебе десятою дорогою! 🐞"],
+    ["Рівень: майстер коду!", "Ти майже змусив комп’ютер сказати: «Сам би я так не зміг!» 😎"]
+];
+
+const retryMessages = [
+    ["Баги помічені!", "Нічого страшного. Навіть досвідчені програмісти іноді шукають помилку довше, ніж пишуть код. 🐛"],
+    ["Python трохи задумався…", "Є над чим попрацювати. Переглянь відповіді — наступна спроба може бути значно кращою! 😄"],
+    ["Не здавайся!", "Помилка — це не кінець програми. Це підказка, куди подивитися уважніше. 🔍"]
+];
+
+function showFeedback(type, value) {
+    const overlay = document.getElementById("feedbackModal");
+    const box = document.getElementById("modalBox");
+    const emoji = document.getElementById("modalEmoji");
+    const title = document.getElementById("modalTitle");
+    const message = document.getElementById("modalMessage");
+
+    box.classList.remove("success", "try-again");
+    document.querySelectorAll(".confetti").forEach(item => item.remove());
+
+    if (type === "incomplete") {
+        box.classList.add("try-again");
+        emoji.textContent = "🧐";
+        title.textContent = "Зачекай, тест ще не готовий!";
+        message.textContent = "Ти відповів на " + value + " із 12 запитань. Дай відповідь на решту — і повертайся за оплесками!";
+    } else if (value >= 9) {
+        box.classList.add("success");
+        const item = successMessages[Math.floor(Math.random() * successMessages.length)];
+        emoji.textContent = value === 12 ? "🏆🎉" : "🎉😎";
+        title.textContent = item[0];
+        message.textContent = "" + value + " із 12 правильних відповідей! " + item[1];
+        addConfetti();
+    } else {
+        box.classList.add("try-again");
+        const item = retryMessages[Math.floor(Math.random() * retryMessages.length)];
+        emoji.textContent = "🤔🐛";
+        title.textContent = item[0];
+        message.textContent = value + " із 12 правильних відповідей. " + item[1];
+    }
+
+    overlay.classList.add("show");
+}
+
+function addConfetti() {
+    const box = document.getElementById("modalBox");
+    const pieces = ["🎉", "⭐", "✨", "🎊", "💻"];
+    for (let i = 0; i < 18; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.textContent = pieces[Math.floor(Math.random() * pieces.length)];
+        piece.style.left = (Math.random() * 94 + 2) + "%";
+        piece.style.animationDelay = (Math.random() * 0.6) + "s";
+        box.appendChild(piece);
+    }
+}
+
+function closeFeedback() {
+    document.getElementById("feedbackModal").classList.remove("show");
+}
+
+document.getElementById("feedbackModal").addEventListener("click", function(event) {
+    if (event.target === this) closeFeedback();
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") closeFeedback();
+});
 
 function resetQuiz() {
     const result = document.getElementById("result");
@@ -590,6 +723,7 @@ function resetQuiz() {
     result.innerHTML = "";
     result.style.background = "#e8f5ec";
     result.style.borderLeftColor = "#198754";
+    closeFeedback();
 }
 </script>
 
