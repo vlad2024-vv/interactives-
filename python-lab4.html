@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Python Lab 4</title>
+
+<style>
+:root {
+    --blue: #1769aa;
+    --dark: #15324b;
+    --yellow: #ffd447;
+    --bg: #f2f6fa;
+    --white: #ffffff;
+    --green: #198754;
+    --red: #dc3545;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: #263746;
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(135deg, #123b5d, #1769aa);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+    border-bottom: 5px solid var(--yellow);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 34px;
+}
+
+header p {
+    margin: 10px 0 0;
+    font-size: 17px;
+    color: #e5f1fb;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 0 16px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.section h2 {
+    color: var(--blue);
+    margin-top: 0;
+    border-bottom: 2px solid #e5edf4;
+    padding-bottom: 10px;
+}
+
+.info {
+    background: #eaf4fc;
+    border-left: 5px solid var(--blue);
+    padding: 13px 17px;
+    border-radius: 7px;
+    margin: 15px 0;
+}
+
+.question {
+    padding: 17px;
+    margin: 17px 0;
+    background: #f8fafc;
+    border: 1px solid #e1e8ef;
+    border-radius: 10px;
+}
+
+.question h3 {
+    font-size: 17px;
+    margin: 0 0 12px;
+    color: var(--dark);
+}
+
+.option {
+    display: block;
+    padding: 8px 10px;
+    margin: 5px 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #eaf4fc;
+}
+
+.option input {
+    margin-right: 9px;
+    accent-color: var(--blue);
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary {
+    background: var(--blue);
+    color: white;
+}
+
+.primary:hover {
+    background: #10558d;
+}
+
+.secondary {
+    background: #e8edf2;
+    color: #263746;
+}
+
+.secondary:hover {
+    background: #d7e0e8;
+}
+
+.result {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 10px;
+    background: #e8f5ec;
+    border-left: 5px solid var(--green);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.task {
+    border: 1px solid #dce5ed;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    background: #fbfdff;
+}
+
+.task h3 {
+    color: var(--dark);
+    margin-top: 0;
+}
+
+.task-label {
+    display: inline-block;
+    background: #fff1bd;
+    color: #705400;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+code {
+    background: #edf1f5;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #174c78;
+}
+
+pre {
+    background: #172b3c;
+    color: #e8f3fc;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+    line-height: 1.5;
+}
+
+.task ul {
+    padding-left: 22px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #637587;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+
+    .question {
+        padding: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Python Lab 4</h1>
+    <p>Лінійні алгоритми — тестування та розгалуження в Python</p>
+</header>
+
+<div class="container">
+
+    <section class="section">
+        <h2>Навчальна робота</h2>
+        <p>
+            Перевір свої знання з основ програмування мовою Python.
+            Спочатку виконай тестові завдання, а потім перейди до практичної частини.
+        </p>
+
+        <div class="info">
+            <strong>Зверни увагу:</strong> у тесті 12 запитань.
+            Кожне запитання має лише одну правильну відповідь.
+            Після завершення натисни кнопку «Перевірити відповіді».
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Частина 1. Тестування</h2>
+
+        <form id="quizForm">
+
+            <div class="question">
+                <h3>1. Яка команда використовується для виведення інформації на екран?</h3>
+                <label class="option"><input type="radio" name="q1" value="a"> input()</label>
+                <label class="option"><input type="radio" name="q1" value="b"> print()</label>
+                <label class="option"><input type="radio" name="q1" value="c"> int()</label>
+                <label class="option"><input type="radio" name="q1" value="d"> float()</label>
+            </div>
+
+            <div class="question">
+                <h3>2. Яка команда дає змогу отримати дані від користувача?</h3>
+                <label class="option"><input type="radio" name="q2" value="a"> print()</label>
+                <label class="option"><input type="radio" name="q2" value="b"> input()</label>
+                <label class="option"><input type="radio" name="q2" value="c"> int()</label>
+                <label class="option"><input type="radio" name="q2" value="d"> if</label>
+            </div>
+
+            <div class="question">
+                <h3>3. Що означає знак = у команді <code>age = 15</code>?</h3>
+                <label class="option"><input type="radio" name="q3" value="a"> Перевірку рівності</label>
+                <label class="option"><input type="radio" name="q3" value="b"> Ділення чисел</label>
+                <label class="option"><input type="radio" name="q3" value="c"> Присвоєння значення змінній</label>
+                <label class="option"><input type="radio" name="q3" value="d"> Виведення результату</label>
+            </div>
+
+            <div class="question">
+                <h3>4. Для чого використовують функцію int()?</h3>
+                <label class="option"><input type="radio" name="q4" value="a"> Для перетворення значення на ціле число</label>
+                <label class="option"><input type="radio" name="q4" value="b"> Для виведення тексту</label>
+                <label class="option"><input type="radio" name="q4" value="c"> Для створення змінної</label>
+                <label class="option"><input type="radio" name="q4" value="d"> Для перетворення числа на дробове</label>
+            </div>
+
+            <div class="question">
+                <h3>5. Який результат обчислення виразу <code>17 // 5</code>?</h3>
+                <label class="option"><input type="radio" name="q5" value="a"> 3.4</label>
+                <label class="option"><input type="radio" name="q5" value="b"> 2</label>
+                <label class="option"><input type="radio" name="q5" value="c"> 3</label>
+                <label class="option"><input type="radio" name="q5" value="d"> 4</label>
+            </div>
+
+            <div class="question">
+                <h3>6. Який результат обчислення виразу <code>17 % 5</code>?</h3>
+                <label class="option"><input type="radio" name="q6" value="a"> 3</label>
+                <label class="option"><input type="radio" name="q6" value="b"> 2</label>
+                <label class="option"><input type="radio" name="q6" value="c"> 5</label>
+                <label class="option"><input type="radio" name="q6" value="d"> 0</label>
+            </div>
+
+            <div class="question">
+                <h3>7. Що буде виведено після виконання програми?</h3>
+                <pre>a = 8
+b = 3
+c = a + b * 2
+print(c)</pre>
+                <label class="option"><input type="radio" name="q7" value="a"> 22</label>
+                <label class="option"><input type="radio" name="q7" value="b"> 14</label>
+                <label class="option"><input type="radio" name="q7" value="c"> 19</label>
+                <label class="option"><input type="radio" name="q7" value="d"> 11</label>
+            </div>
+
+            <div class="question">
+                <h3>8. Який тип даних отримаємо після виконання команди <code>price = float(input())</code>?</h3>
+                <label class="option"><input type="radio" name="q8" value="a"> Ціле число</label>
+                <label class="option"><input type="radio" name="q8" value="b"> Текст</label>
+                <label class="option"><input type="radio" name="q8" value="c"> Дробове число</label>
+                <label class="option"><input type="radio" name="q8" value="d"> Логічне значення</label>
+            </div>
+
+            <div class="question">
+                <h3>9. Який результат матиме змінна x після виконання програми?</h3>
+                <pre>x = 12
+x = x - 5
+x = x * 2</pre>
+                <label class="option"><input type="radio" name="q9" value="a"> 7</label>
+                <label class="option"><input type="radio" name="q9" value="b"> 14</label>
+                <label class="option"><input type="radio" name="q9" value="c"> 24</label>
+                <label class="option"><input type="radio" name="q9" value="d"> 19</label>
+            </div>
+
+            <div class="question">
+                <h3>10. Яке ключове слово використовують для перевірки умови в Python?</h3>
+                <label class="option"><input type="radio" name="q10" value="a"> print</label>
+                <label class="option"><input type="radio" name="q10" value="b"> input</label>
+                <label class="option"><input type="radio" name="q10" value="c"> if</label>
+                <label class="option"><input type="radio" name="q10" value="d"> int</label>
+            </div>
+
+            <div class="question">
+                <h3>11. Яка команда виконається, якщо умова в конструкції if є хибною?</h3>
+                <pre>if temperature > 20:
+    print("Тепло")
+else:
+    print("Прохолодно")</pre>
+                <label class="option"><input type="radio" name="q11" value="a"> print("Тепло")</label>
+                <label class="option"><input type="radio" name="q11" value="b"> print("Прохолодно")</label>
+                <label class="option"><input type="radio" name="q11" value="c"> Обидві команди</label>
+                <label class="option"><input type="radio" name="q11" value="d"> Жодна команда</label>
+            </div>
+
+            <div class="question">
+                <h3>12. Що буде виведено на екран?</h3>
+                <pre>score = 45
+
+if score >= 50:
+    print("Зараховано")
+else:
+    print("Спробуй ще")</pre>
+                <label class="option"><input type="radio" name="q12" value="a"> Зараховано</label>
+                <label class="option"><input type="radio" name="q12" value="b"> 45</label>
+                <label class="option"><input type="radio" name="q12" value="c"> Спробуй ще</label>
+                <label class="option"><input type="radio" name="q12" value="d"> Помилка</label>
+            </div>
+
+            <button type="button" class="primary" onclick="checkQuiz()">
+                Перевірити відповіді
+            </button>
+
+            <button type="reset" class="secondary" onclick="resetQuiz()">
+                Очистити відповіді
+            </button>
+
+            <div id="result" class="result"></div>
+
+        </form>
+    </section>
+
+    <section class="section">
+        <h2>Частина 2. Практичні завдання</h2>
+
+        <div class="info">
+            Створи окрему програму Python для кожного завдання.
+            Уважно прочитай умову, визнач потрібні змінні,
+            організуй введення даних і виведення результату.
+        </div>
+
+        <div class="task">
+            <span class="task-label">Завдання 1 · Лінійний алгоритм</span>
+            <h3>Покупки до шкільного заходу</h3>
+
+            <p>
+                Учні готують шкільний захід і купують необхідні матеріали.
+                Потрібно визначити загальну вартість покупки.
+            </p>
+
+            <p>Користувач вводить:</p>
+            <ul>
+                <li>кількість зошитів та ціну одного зошита;</li>
+                <li>кількість ручок та ціну однієї ручки;</li>
+                <li>кількість альбомів та ціну одного альбому.</li>
+            </ul>
+
+            <p>
+                Створи програму, яка обчислить вартість кожного виду товару
+                та загальну суму покупки.
+            </p>
+
+            <p><strong>Використай змінні:</strong></p>
+            <p>
+                <code>notebooks</code> — кількість зошитів;<br>
+                <code>notebook_price</code> — ціна зошита;<br>
+                <code>pens</code> — кількість ручок;<br>
+                <code>pen_price</code> — ціна ручки;<br>
+                <code>albums</code> — кількість альбомів;<br>
+                <code>album_price</code> — ціна альбому;<br>
+                <code>total</code> — загальна вартість.
+            </p>
+
+            <p><strong>Приклад введення:</strong></p>
+            <pre>5
+12
+3
+18
+2
+25</pre>
+
+            <p><strong>Приклад результату:</strong></p>
+            <pre>Вартість зошитів: 60
+Вартість ручок: 54
+Вартість альбомів: 50
+Загальна сума: 164</pre>
+        </div>
+
+        <div class="task">
+            <span class="task-label">Завдання 2 · Розгалуження</span>
+            <h3>Чи вистачить заряду?</h3>
+
+            <p>
+                Перед виходом з дому потрібно перевірити заряд акумулятора
+                смартфона. Якщо заряд становить не менше ніж 30%,
+                його вистачить для звичайного використання протягом дня.
+                Якщо заряд менший — смартфон потрібно зарядити.
+            </p>
+
+            <p>
+                Створи програму, яка отримує від користувача відсоток заряду
+                акумулятора та виводить відповідне повідомлення.
+            </p>
+
+            <p><strong>Використай змінні:</strong></p>
+            <p>
+                <code>charge</code> — відсоток заряду акумулятора.
+            </p>
+
+            <p><strong>Приклад 1. Введення:</strong></p>
+            <pre>75</pre>
+            <p><strong>Результат:</strong></p>
+            <pre>Заряду достатньо</pre>
+
+            <p><strong>Приклад 2. Введення:</strong></p>
+            <pre>18</pre>
+            <p><strong>Результат:</strong></p>
+            <pre>Потрібно зарядити смартфон</pre>
+        </div>
+
+        <div class="task">
+            <span class="task-label">Завдання 3 · Розгалуження</span>
+            <h3>Визначення вартості квитка</h3>
+
+            <p>
+                Кінотеатр пропонує різну вартість квитків залежно від віку
+                відвідувача:
+            </p>
+
+            <ul>
+                <li>діти віком до 12 років включно — 80 грн;</li>
+                <li>відвідувачі віком від 13 до 17 років — 120 грн;</li>
+                <li>дорослі віком від 18 років — 180 грн.</li>
+            </ul>
+
+            <p>
+                Створи програму, яка отримує вік відвідувача та визначає
+                вартість квитка.
+            </p>
+
+            <p>
+                Якщо вік менший за 0 або більший за 120,
+                програма повинна вивести повідомлення
+                «Некоректний вік».
+            </p>
+
+            <p><strong>Використай змінні:</strong></p>
+            <p>
+                <code>age</code> — вік відвідувача;<br>
+                <code>ticket</code> — вартість квитка.
+            </p>
+
+            <p><strong>Приклад 1. Введення:</strong></p>
+            <pre>10</pre>
+            <p><strong>Результат:</strong></p>
+            <pre>Вартість квитка: 80 грн</pre>
+
+            <p><strong>Приклад 2. Введення:</strong></p>
+            <pre>16</pre>
+            <p><strong>Результат:</strong></p>
+            <pre>Вартість квитка: 120 грн</pre>
+
+            <p><strong>Приклад 3. Введення:</strong></p>
+            <pre>25</pre>
+            <p><strong>Результат:</strong></p>
+            <pre>Вартість квитка: 180 грн</pre>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Перед завершенням роботи</h2>
+        <ul>
+            <li>Перевір, чи всі 12 тестових запитань мають відповідь.</li>
+            <li>Створи три окремі програми Python.</li>
+            <li>Перевір роботу програм на прикладах із завдань.</li>
+            <li>Переконайся, що результати відповідають умові.</li>
+        </ul>
+    </section>
+
+</div>
+
+<footer>
+    Кабінет інформатики · Python Lab 4
+</footer>
+
+<script>
+const correctAnswers = {
+    q1: "b",
+    q2: "b",
+    q3: "c",
+    q4: "a",
+    q5: "c",
+    q6: "b",
+    q7: "b",
+    q8: "c",
+    q9: "b",
+    q10: "c",
+    q11: "b",
+    q12: "c"
+};
+
+function checkQuiz() {
+    const form = document.getElementById("quizForm");
+    const result = document.getElementById("result");
+
+    let score = 0;
+    let answered = 0;
+
+    for (let i = 1; i <= 12; i++) {
+        const selected = form.querySelector(
+            'input[name="q' + i + '"]:checked'
+        );
+
+        if (selected) {
+            answered++;
+
+            if (selected.value === correctAnswers["q" + i]) {
+                score++;
+            }
+        }
+    }
+
+    if (answered < 12) {
+        result.style.display = "block";
+        result.style.background = "#fff4d6";
+        result.style.borderLeftColor = "#e0a800";
+        result.innerHTML =
+            "Ти відповів на " + answered +
+            " із 12 запитань. Дай відповідь на всі запитання.";
+        return;
+    }
+
+    const percent = Math.round(score / 12 * 100);
+
+    result.style.display = "block";
+    result.style.background = "#e8f5ec";
+    result.style.borderLeftColor = "#198754";
+
+    result.innerHTML =
+        "Результат: " + score + " із 12 правильних відповідей (" +
+        percent + "%).";
+    
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+function resetQuiz() {
+    const result = document.getElementById("result");
+    result.style.display = "none";
+    result.innerHTML = "";
+    result.style.background = "#e8f5ec";
+    result.style.borderLeftColor = "#198754";
+}
+</script>
+
+</body>
+</html>
