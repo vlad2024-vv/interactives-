@@ -3,945 +3,529 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<title>Python Lab 4 — Лінійні алгоритми та розгалуження</title>
-
-<script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
-
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Python Lab 4 — тестування знань, лінійні алгоритми та розгалуження.">
+<title>Python Lab 4 — Тестування та розгалуження</title>
 <style>
-:root {
-  --bg:#07111f;
-  --panel:#101e30;
-  --panel2:#15263b;
-  --border:#263b54;
-  --text:#e8f0fa;
-  --muted:#9aadc3;
-  --green:#55d68b;
-  --blue:#55aaff;
-  --orange:#ffbd69;
-  --red:#ff7777;
-}
+:root{--bg:#07111f;--panel:#101e30;--panel2:#15263b;--border:#263b54;--text:#e8f0fa;--muted:#9aadc3;--green:#55d68b;--blue:#55aaff;--orange:#ffbd69;--red:#ff7777}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;line-height:1.55;
-}
-header{
-  background:#0b192b;border-bottom:1px solid var(--border);
-  padding:18px 5%;display:flex;align-items:center;
-  justify-content:space-between;gap:15px;flex-wrap:wrap;
-}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{
-  width:45px;height:45px;border-radius:13px;
-  background:linear-gradient(135deg,#2689dc,#55d68b);
-  display:grid;place-items:center;font-size:22px;font-weight:bold;color:#061321;
-}
-header h1{font-size:19px;margin:0}
-header small{color:var(--muted)}
-a{color:var(--blue);text-decoration:none}
-a:hover{text-decoration:underline}
-main{max-width:1200px;margin:auto;padding:25px 18px 55px}
-.card{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:16px;padding:22px;margin-bottom:20px;
-}
-h2{font-size:22px;margin:0 0 15px}
-h3{margin:0 0 10px}
-p{margin:8px 0}
-.muted{color:var(--muted)}
-.small{font-size:13px;color:var(--muted)}
-label{display:block;margin:12px 0 5px;color:#c8d8e9}
-input,select,textarea{
-  width:100%;background:#091727;color:var(--text);
-  border:1px solid var(--border);border-radius:9px;
-  padding:12px;font-size:15px;outline:none;
-}
-input:focus,select:focus,textarea:focus{border-color:var(--blue)}
-button{
-  border:0;border-radius:9px;padding:11px 17px;
-  font-size:14px;font-weight:bold;cursor:pointer;
-  transition:.2s; margin:4px 3px 4px 0;
-}
-button:hover{transform:translateY(-2px);filter:brightness(1.1)}
-button:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.primary{background:var(--blue);color:#061321}
-.success{background:var(--green);color:#062016}
-.warning{background:var(--orange);color:#261500}
-.danger{background:#7b3540;color:white}
-.secondary{background:#263b54;color:var(--text)}
-.hidden{display:none!important}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.progress-wrap{
-  height:10px;background:#091727;border-radius:20px;
-  overflow:hidden;margin:12px 0;
-}
-.progress-bar{
-  height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--green));
-  border-radius:20px;transition:width .5s;
-}
-.stats{display:flex;gap:10px;flex-wrap:wrap}
-.stat{
-  background:var(--panel2);padding:9px 13px;border-radius:9px;
-  font-size:13px;color:var(--muted);
-}
-.stat b{color:var(--text)}
-.question{
-  padding:17px;background:var(--panel2);
-  border:1px solid var(--border);border-radius:12px;margin:13px 0;
-}
-.question p{font-weight:bold;margin:0 0 12px}
-.option{
-  display:flex;align-items:flex-start;gap:9px;
-  padding:9px;margin:5px 0;background:#0d1a2a;
-  border-radius:8px;cursor:pointer;
-}
-.option input{width:auto;margin-top:4px}
-.option span{flex:1}
-.feedback{
-  padding:12px;border-radius:9px;margin-top:12px;
-  background:#0b1a2a;border:1px solid var(--border);
-}
-.good{color:var(--green)}
-.bad{color:var(--red)}
-.mission-layout{
-  display:grid;grid-template-columns:260px 1fr;gap:18px;
-}
-.mission-list button{
-  display:block;width:100%;text-align:left;
-  background:var(--panel2);color:var(--text);
-  border:1px solid var(--border);padding:13px;margin:7px 0;
-}
-.mission-list button.active{border-color:var(--blue);background:#1b3551}
-.mission-list button.done{border-color:var(--green)}
-.editor{
-  width:100%;min-height:260px;resize:vertical;
-  font-family:Consolas,monospace;font-size:14px;
-  line-height:1.6;tab-size:4;white-space:pre;
-}
-.console{
-  background:#050d17;border:1px solid #263b54;
-  border-radius:10px;padding:14px;min-height:85px;
-  white-space:pre-wrap;font-family:Consolas,monospace;
-  font-size:13px;color:#b9d4ed;overflow-wrap:anywhere;
-}
-.hint{
-  background:#192b40;border-left:4px solid var(--orange);
-  border-radius:7px;padding:13px;margin:13px 0;
-}
-.tag{
-  display:inline-block;padding:4px 9px;border-radius:20px;
-  background:#1d3b59;color:#8bc8ff;font-size:12px;margin-bottom:9px;
-}
-.mission-status{font-size:13px;color:var(--muted);margin:8px 0}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
-#celebrationLayer{
-  position:fixed;inset:0;pointer-events:none;z-index:1000;
-  overflow:hidden;display:none;
-}
-.confetti{
-  position:absolute;top:-20px;width:10px;height:16px;
-  animation:confettiFall linear forwards;
-}
-@keyframes confettiFall{
-  0%{transform:translateY(-20px) rotate(0deg);opacity:1}
-  100%{transform:translateY(110vh) rotate(850deg);opacity:0}
-}
-@keyframes popIn{
-  0%{transform:scale(.5);opacity:0}
-  70%{transform:scale(1.08);opacity:1}
-  100%{transform:scale(1);opacity:1}
-}
-@keyframes wiggle{
-  0%,100%{transform:rotate(0)}
-  25%{transform:rotate(-3deg)}
-  75%{transform:rotate(3deg)}
-}
-@keyframes bounce{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-9px)}
-}
-.animated-message{
-  animation:popIn .55s ease-out;
-  border:1px solid var(--green);
-  background:#102b29;padding:16px;border-radius:12px;
-  margin:14px 0;text-align:center;
-}
-.encouragement{
-  animation:popIn .5s ease-out,w iggle 1s ease-in-out .5s;
-  border:1px solid var(--orange);
-  background:#302719;padding:15px;border-radius:12px;
-  margin:14px 0;text-align:center;
-}
-.celebration-emoji{font-size:35px;display:inline-block;animation:bounce 1s infinite}
-#toast{
-  position:fixed;bottom:20px;right:20px;z-index:1200;
-  background:#19324b;border:1px solid var(--blue);
-  color:white;padding:12px 17px;border-radius:10px;
-  display:none;max-width:320px;
-}
-@media(max-width:750px){
-  .grid2,.mission-layout{grid-template-columns:1fr}
-  .mission-list{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-  .mission-list button{font-size:12px}
-  main{padding:15px 10px 40px}
-  .card{padding:16px}
-}
+body{margin:0;background:radial-gradient(circle at 15% 10%,#12365b 0,transparent 30%),radial-gradient(circle at 90% 85%,#18284c 0,transparent 28%),var(--bg);color:var(--text);font-family:"Segoe UI",Arial,sans-serif;min-height:100vh}
+header{padding:22px 5%;border-bottom:1px solid var(--border);background:rgba(7,17,31,.85);display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:13px}.python-icon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,#3776ab,#ffd343);color:#102033;font-weight:900}
+.logo h1{margin:0;font-size:23px}.logo p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.home-link{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid #397bb5;border-radius:9px;background:#183b5b;color:#e1f1ff;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap;transition:.2s}.home-link:hover{background:#24547e;border-color:#55aaff;transform:translateY(-2px)}
+.container{max-width:1450px;margin:auto;padding:28px 4%}.intro{margin-bottom:22px}.intro h2{font-size:clamp(25px,4vw,36px);margin:0 0 10px}.intro p{color:var(--muted);line-height:1.6;max-width:950px;margin:0}
+.registration-card{max-width:680px;margin:8px auto 30px;padding:28px;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:0 18px 45px rgba(0,0,0,.22)}
+.registration-card h2{margin:0 0 9px;font-size:25px}.registration-card>p{color:var(--muted);line-height:1.6;margin:0 0 22px}
+.registration-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.registration-field{display:flex;flex-direction:column;gap:7px}
+.registration-field label{color:#c9d9eb;font-size:13px;font-weight:700}
+.registration-field input,.registration-field select{width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--border);border-radius:9px;outline:none;background:#08121e;color:var(--text);font:inherit}
+.registration-field input:focus,.registration-field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(85,170,255,.12)}
+.registration-submit{width:100%;margin-top:20px;min-height:48px;border:0;border-radius:9px;background:linear-gradient(135deg,#3889d6,#2675b9);color:white;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
+.registration-submit:hover{transform:translateY(-2px);filter:brightness(1.1)}.registration-note{margin-top:13px;color:var(--muted);font-size:12px;line-height:1.5}
+.resume-box{display:none;margin:0 0 18px;padding:14px;border:1px solid #397bb5;border-radius:10px;background:#14283e;color:#c9e5ff;line-height:1.5}
+.resume-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.resume-actions button{border:1px solid #397bb5;border-radius:8px;padding:9px 13px;background:#183b5b;color:#e1f1ff;font-weight:700;cursor:pointer}.resume-actions .new-attempt{background:#29384b;border-color:#53677e}
+.progress-area{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:17px 20px;margin-bottom:22px}
+.progress-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.progress-top strong{color:var(--green)}
+.progress-track{height:9px;background:#26364a;border-radius:20px;overflow:hidden}.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#3889d6,#55d68b);transition:width .3s}
+.save-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.save-button{border:1px solid #397bb5;border-radius:9px;padding:10px 16px;background:#183b5b;color:#e1f1ff;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}.save-button:hover{background:#24547e}.save-button:disabled{opacity:.55;cursor:not-allowed}
+.save-message{font-size:12px;color:var(--muted);line-height:1.5;flex:1;min-width:180px}
+.workspace{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.sidebar,.main-panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.sidebar-title{padding:18px;border-bottom:1px solid var(--border);font-weight:700}.mission-list{padding:10px}
+.mission{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text);padding:13px 11px;cursor:pointer;margin-bottom:5px;transition:.2s}
+.mission:hover{background:var(--panel2)}.mission.active{background:#183452;border-color:#3679b7}.mission.done .mission-number{background:#1d6949;color:#a9ffd0}
+.mission-number{width:32px;height:32px;flex-shrink:0;display:grid;place-items:center;border-radius:9px;background:#263b54;color:#b9d9fa;font-weight:700}
+.mission-name{font-size:14px;font-weight:600}.mission-status{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.sidebar-note{margin:10px;padding:13px;border-radius:10px;background:#122a3c;color:#b8d5ed;font-size:12px;line-height:1.5}
+.main-panel{min-width:0}.task-header{padding:21px 23px;border-bottom:1px solid var(--border)}
+.task-label{color:var(--green);text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:1.2px}
+.task-header h2{margin:7px 0;font-size:25px}.task-header p{color:var(--muted);line-height:1.6;margin:0}
+.task-content{padding:22px}.instruction{padding:15px 17px;background:#14283e;border-left:4px solid var(--blue);border-radius:8px;line-height:1.7;margin-bottom:20px}
+.instruction strong{color:#8ecaff}.instruction .var{color:#ffd58b;font-weight:800;font-family:Consolas,monospace;background:rgba(255,213,139,.09);padding:1px 5px;border-radius:4px}
+.editor-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#0b1725;padding:12px 15px;border:1px solid #263b54;border-bottom:0;border-radius:10px 10px 0 0;color:#b9cce0;font-size:13px}
+.editor-dots{display:flex;gap:6px}.editor-dots span{width:9px;height:9px;border-radius:50%;background:#ff7777}.editor-dots span:nth-child(2){background:#ffbd69}.editor-dots span:nth-child(3){background:#55d68b}
+textarea.code-editor{display:block;width:100%;min-height:290px;resize:vertical;border:1px solid #263b54;border-radius:0 0 10px 10px;background:#08121e;color:#d8eaff;padding:19px;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.7;outline:none;tab-size:4;white-space:pre;overflow:auto}
+textarea:focus{border-color:var(--blue)}.editor-help{color:var(--muted);font-size:12px;margin:9px 0 17px;line-height:1.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}button.action{border:0;padding:12px 19px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s}
+button.action:hover{transform:translateY(-2px);filter:brightness(1.1)}button.action:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.run-btn{background:var(--green);color:#082218}.hint-btn{background:#244667;color:#d8ecff}.clear-btn{background:#29384b;color:#d6e0ec}
+.console{border:1px solid #263b54;border-radius:10px;overflow:hidden;background:#07111b}.console-head{padding:11px 15px;background:#132235;color:#b8cce1;font-size:13px;font-weight:700}
+.console-body{padding:17px;min-height:110px;color:#a9f2c4;font-family:Consolas,monospace;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.feedback{display:none;margin-top:17px;padding:15px;border-radius:9px;line-height:1.6}.feedback.success{display:block;background:#123b2c;border:1px solid #27784f;color:#b5f5d0}.feedback.error{display:block;background:#3c2228;border:1px solid #82404b;color:#ffc2c8}.feedback.info{display:block;background:#14283e;border:1px solid #3679b7;color:#c9e5ff}
+.hint{display:none;margin-top:15px;background:#332d1e;border:1px solid #75603a;color:#ffe0a7;padding:15px;border-radius:9px;line-height:1.6}
+.bottom-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:20px}.info-card{background:var(--panel2);border:1px solid var(--border);border-radius:11px;padding:16px}
+.info-card h3{margin:0 0 9px;font-size:15px}.info-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+code{color:#ffd58b;font-family:Consolas,monospace}footer{text-align:center;padding:25px 15px;color:#71869d;font-size:12px}
+.quiz-wrap{display:grid;gap:13px}.quiz-question{padding:16px;background:#122338;border:1px solid var(--border);border-radius:11px}
+.quiz-question h3{font-size:15px;margin:0 0 10px;line-height:1.5}.quiz-question pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#08121e;border:1px solid #263b54;border-radius:8px;padding:12px;color:#d8eaff;font:14px/1.6 Consolas,monospace;margin:9px 0}
+.quiz-question select{width:100%;max-width:560px;min-height:43px;padding:9px 12px;border:1px solid #36516d;border-radius:8px;background:#08121e;color:var(--text);font:inherit}
+.quiz-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.quiz-submit{border:0;border-radius:9px;padding:12px 19px;background:var(--green);color:#082218;font-weight:800;cursor:pointer}
+.quiz-result{display:none;margin-top:15px;padding:15px;border-radius:9px;background:#14283e;border:1px solid #3679b7;color:#c9e5ff;line-height:1.6}
+body:not(.started) .intro,body:not(.started) .progress-area,body:not(.started) .workspace{display:none}
+body.started #registrationCard{display:none}body.quiz-mode #practicalWorkspace{display:none}body.practice-mode #quizWorkspace{display:none}
+body.quiz-mode #quizWorkspace{display:block}body.practice-mode #practicalWorkspace{display:grid}
+body:not(.started) #quizWorkspace,body:not(.started) #practicalWorkspace{display:none}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;z-index:9999;animation:confettiFall 3.2s linear forwards}
+@keyframes confettiFall{to{transform:translateY(110vh) rotate(760deg);opacity:.15}}
+@keyframes popIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.mission-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){header{padding:15px 4%}.logo h1{font-size:19px}.container{padding:20px 3%}.task-content{padding:15px}.mission-list{grid-template-columns:1fr}.bottom-info{grid-template-columns:1fr}.registration-card{padding:20px 16px}.registration-grid{grid-template-columns:1fr}textarea.code-editor{font-size:13px;min-height:250px}}
 </style>
 </head>
-
 <body>
-<div id="celebrationLayer"></div>
-<div id="toast"></div>
-
 <header>
-  <div class="brand">
-    <div class="logo">Py</div>
-    <div>
-      <h1>Python Lab 4</h1>
-      <small>Лінійні алгоритми та розгалуження</small>
+    <div class="logo">
+        <div class="python-icon">Py</div>
+        <div>
+            <h1>Python Lab 4 — Тестування та розгалуження</h1>
+            <p>12 запитань · 3 практичні задачі</p>
+        </div>
     </div>
-  </div>
-  <a href="https://vlad2024-vv.github.io/interactives-/programming.html" target="_blank">← До навчальних матеріалів</a>
+    <a class="home-link" href="https://vlad2024-vv.github.io/interactives-/programming.html/" target="_blank">← До навчальних матеріалів</a>
 </header>
 
-<main>
-
-<section id="registration" class="card">
-  <h2>Вітаємо у Python Lab 4!</h2>
-  <p class="muted">Повтори лінійні алгоритми, перевір свої знання та виконай практичні завдання з Python.</p>
-
-  <div id="resumeBox" class="hint hidden">
-    <b>Знайдено збережену роботу.</b>
-    <p>Можеш продовжити з того місця, де зупинився.</p>
-    <button class="success" onclick="resumeWork()">Продовжити роботу</button>
-    <button class="secondary" onclick="discardWork()">Почати нову спробу</button>
-  </div>
-
-  <div id="registrationForm">
-    <div class="grid2">
-      <div>
-        <label for="surname">Прізвище</label>
-        <input id="surname" autocomplete="family-name" placeholder="Введи прізвище">
-      </div>
-      <div>
-        <label for="firstName">Ім'я</label>
-        <input id="firstName" autocomplete="given-name" placeholder="Введи ім'я">
-      </div>
-    </div>
-    <label for="studentClass">Клас</label>
-    <select id="studentClass">
-      <option value="">Обери клас</option>
-      <option>8-А</option>
-      <option>8-Б</option>
-      <option>9-А</option>
-      <option>10-А/П</option>
-      <option>10-П/П</option>
-      <option>10-Т/П</option>
-    </select>
-    <p class="small">Результат роботи буде збережено в електронному журналі.</p>
-    <button class="primary" onclick="startWork()">Розпочати роботу</button>
-  </div>
-</section>
-
-<section id="workspace" class="hidden">
-  <div class="card">
-    <div class="stats">
-      <div class="stat">Учень: <b id="studentLabel">—</b></div>
-      <div class="stat">Клас: <b id="classLabel">—</b></div>
-      <div class="stat">Тест: <b id="quizScoreLabel">0 / 12</b></div>
-      <div class="stat">Задачі: <b id="missionCountLabel">0 / 3</b></div>
-      <div class="stat">Бали: <b id="pointsLabel">0 / 42</b></div>
-    </div>
-    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-    <div class="small" id="progressText">Роботу розпочато</div>
-  </div>
-
-  <section id="quizSection" class="card">
-    <h2>Частина 1. Перевір свої знання</h2>
-    <p class="muted">12 запитань. Перші 8 — лінійні алгоритми, останні 4 — розгалуження. За кожну правильну відповідь — 1 бал.</p>
-    <div id="quizContainer"></div>
-    <button class="primary" onclick="checkQuiz()">Перевірити відповіді</button>
-    <button class="secondary" onclick="saveWork()">Зберегти відповіді</button>
-    <div id="quizFeedback"></div>
-  </section>
-
-  <section id="practicalSection" class="card">
-    <h2>Частина 2. Практичні завдання</h2>
-    <p class="muted">Напиши програму, запусти її та перевір результат на контрольних прикладах.</p>
-
-    <div class="mission-layout">
-      <aside class="mission-list" id="missionList"></aside>
-
-      <div>
-        <div id="missionContent">
-          <h3>Обери практичне завдання</h3>
-          <p class="muted">Вибери завдання зі списку ліворуч.</p>
+<div class="container">
+    <section class="registration-card" id="registrationCard">
+        <h2>Початок роботи</h2>
+        <p>Вкажи свої дані. Спочатку буде короткий тест, а потім — три практичні задачі. Практична частина відкриється незалежно від результату тесту.</p>
+        <div class="resume-box" id="resumeBox">
+            <strong>Знайдено збережену роботу на цьому пристрої.</strong>
+            <div id="resumeInfo"></div>
+            <div class="resume-actions">
+                <button type="button" onclick="resumeSavedWork()">Продовжити роботу</button>
+                <button type="button" class="new-attempt" onclick="discardSavedWork()">Почати нову спробу</button>
+            </div>
         </div>
-      </div>
+        <form id="studentForm" onsubmit="startLab(event)">
+            <div class="registration-grid">
+                <div class="registration-field">
+                    <label for="studentSurname">Прізвище</label>
+                    <input id="studentSurname" name="surname" type="text" maxlength="60" autocomplete="family-name" required>
+                </div>
+                <div class="registration-field">
+                    <label for="studentFirstName">Ім’я</label>
+                    <input id="studentFirstName" name="firstName" type="text" maxlength="60" autocomplete="given-name" required>
+                </div>
+                <div class="registration-field">
+                    <label for="studentClass">Клас</label>
+                    <select id="studentClass" name="studentClass" required>
+                        <option value="">Оберіть клас</option>
+                        <option value="8-А">8-А</option>
+                        <option value="8-Б">8-Б</option>
+                        <option value="9-А">9-А</option>
+                        <option value="10-А/П">10-А/П</option>
+                        <option value="10-П/П">10-П/П</option>
+                        <option value="10-Т/П">10-Т/П</option>
+                    </select>
+                </div>
+            </div>
+            <button class="registration-submit" type="submit">Почати Python Lab 4 →</button>
+            <div class="registration-note">Відповіді та написані програми автоматично зберігаються в пам’яті цього браузера на цьому пристрої. Після завершення підсумок надсилається до журналу вчителя.</div>
+        </form>
+    </section>
+
+    <section class="intro">
+        <h2>Python Lab 4</h2>
+        <p>Спочатку дай відповіді на 12 запитань про лінійні алгоритми та розгалуження. Потім переходь до трьох практичних задач. Не хвилюйся, якщо тест виявиться неідеальним: практична частина відкриється в будь-якому разі.</p>
+    </section>
+
+    <section class="progress-area">
+        <div class="progress-top">
+            <span>Твій прогрес</span>
+            <strong id="progressText">Тест не завершено · 0 балів</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="save-controls">
+            <span class="save-message" id="saveMessage">Після початку роботи відповіді зберігатимуться автоматично.</span>
+            <button type="button" class="save-button" id="saveButton" onclick="manualSave()" disabled>💾 Зберегти результат</button>
+        </div>
+    </section>
+
+    <section class="main-panel" id="quizWorkspace">
+        <div class="task-header">
+            <div class="task-label">Етап 1 · Тестування</div>
+            <h2>Перевір себе: 12 запитань</h2>
+            <p>У кожному запитанні вибери один варіант зі списку. Після натискання кнопки тест буде оцінено, але практична частина відкриється за будь-якого результату.</p>
+        </div>
+        <div class="task-content">
+            <div class="quiz-wrap" id="quizQuestions"></div>
+            <div class="quiz-actions">
+                <button class="quiz-submit" id="submitQuizButton" type="button" onclick="submitQuiz()">Перевірити тест і перейти до задач →</button>
+                <span class="save-message">1 бал за кожну правильну відповідь · максимум 12 балів</span>
+            </div>
+            <div class="quiz-result" id="quizResult"></div>
+        </div>
+    </section>
+
+    <div class="workspace" id="practicalWorkspace">
+        <aside class="sidebar">
+            <div class="sidebar-title">Практичні задачі</div>
+            <div class="mission-list" id="missionList"></div>
+            <div class="sidebar-note"><strong>Пам’ятай!</strong><br>Можеш використовувати власні повідомлення в <code>input()</code> і <code>print()</code>, а також додавати коментарі. Назви змінних у програмі мають відповідати умові задачі.</div>
+        </aside>
+        <main class="main-panel">
+            <div class="task-header">
+                <div class="task-label" id="taskLabel">Задача 1 із 3</div>
+                <h2 id="taskTitle">Підготовка до шкільної екскурсії</h2>
+                <p id="taskDescription"></p>
+            </div>
+            <div class="task-content">
+                <div class="instruction" id="taskInstruction"></div>
+                <div class="editor-title">
+                    <div class="editor-dots"><span></span><span></span><span></span></div>
+                    <span>main.py</span><span>Python</span>
+                </div>
+                <textarea class="code-editor" id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="# Напиши свою програму тут..."></textarea>
+                <div class="editor-help">Редактор порожній — напиши власну програму. Код автоматично зберігається на цьому пристрої. Клавіша Tab додає чотири пробіли.</div>
+                <div class="actions">
+                    <button class="action run-btn" id="runButton" onclick="checkCode()">▶ Запустити й перевірити</button>
+                    <button class="action hint-btn" onclick="showHint()">💡 Підказка</button>
+                    <button class="action clear-btn" onclick="clearCode()">⌫ Очистити редактор</button>
+                </div>
+                <div class="console">
+                    <div class="console-head">▸ Консоль Python / результат перевірки</div>
+                    <div class="console-body" id="consoleOutput">Напиши програму та натисни «Запустити й перевірити».</div>
+                </div>
+                <div class="feedback" id="feedback"></div>
+                <div class="hint" id="hintBox"></div>
+                <div class="bottom-info">
+                    <div class="info-card">
+                        <h3>⌨ Корисні команди</h3>
+                        <p><code>input()</code> — введення даних.<br><code>int()</code> — ціле число.<br><code>float()</code> — дійсне число.<br><code>print()</code> — виведення результату.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🐍 Як працює перевірка?</h3>
+                        <p>Програма запускається в браузері на Python. Система послідовно підставляє контрольні дані в <code>input()</code>, перевіряє потрібні змінні та порівнює числовий результат. Текстові повідомлення в програмі можуть бути власними.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
     </div>
-  </section>
+</div>
+<footer>Кабінет інформатики · Python Lab 4</footer>
 
-  <section class="card">
-    <h2>Підсумок роботи</h2>
-    <div id="finalSummary">
-      <p class="muted">Після виконання завдань тут з'явиться твій результат.</p>
-    </div>
-    <button class="success" onclick="saveResult()">Зберегти результат у журнал</button>
-    <button class="secondary" onclick="saveWork()">Зберегти чернетку</button>
-  </section>
-</section>
-</main>
-
-<footer>
-  Кабінет інформатики · Python Lab 4
-</footer>
-
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
 <script>
-const RESULTS_WEB_APP_URL =
-"https://script.google.com/macros/s/AKfycbwI6jESt5PyQp5Zei4ZNFGjiAYC7RwUcW9n4uYUGMHRh9xOCrKluwsAbO2ewjlqXw0P/exec";
-
-const EXERCISE_NAME = "Python Lab 4 — Лінійні алгоритми та розгалуження";
+const RESULTS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwI6jESt5PyQp5Zei4ZNFGjiAYC7RwUcW9n4uYUGMHRh9xOCrKluwsAbO2ewjlqXw0P/exec";
+const EXERCISE_NAME = "Python Lab 4 — Тестування та розгалуження";
 const MAX_POINTS = 42;
 const STORAGE_KEY = "python_lab_4_saved_work_v1";
 
-const questions = [
-{
- q:"1. Який алгоритм називають лінійним?",
- a:["Алгоритм, у якому команди виконуються послідовно одна за одною","Алгоритм, у якому обов'язково є цикл","Алгоритм, у якому команди виконуються випадково","Алгоритм, у якому завжди є умова"],
- correct:0
-},
-{
- q:"2. Яка команда використовується для введення даних у Python?",
- a:["print()","input()","int()","type()"],
- correct:1
-},
-{
- q:"3. Що робить команда print()?",
- a:["Вводить число з клавіатури","Перевіряє умову","Виводить інформацію на екран","Створює змінну"],
- correct:2
-},
-{
- q:"4. Яке значення отримає змінна x після виконання x = 7 + 3 * 2?",
- a:["20","13","17","14"],
- correct:1
-},
-{
- q:"5. Для чого використовують int()?",
- a:["Для перетворення значення на ціле число","Для виведення тексту","Для створення умови","Для введення дробового числа"],
- correct:0
-},
-{
- q:"6. Який тип даних доцільно використати для збереження числа 4.75?",
- a:["str","int","float","bool"],
- correct:2
-},
-{
- q:"7. Що означає оператор присвоювання = у команді age = 15?",
- a:["Перевіряє рівність","Зберігає значення 15 у змінній age","Порівнює два числа","Виводить значення"],
- correct:1
-},
-{
- q:"8. Який результат обчислення виразу 18 // 5?",
- a:["3.6","4","3","2"],
- correct:2
-},
-{
- q:"9. Для чого використовують конструкцію if?",
- a:["Для перевірки умови","Для введення даних","Для виведення тексту","Для створення списку"],
- correct:0
-},
-{
- q:"10. Яка частина конструкції if / else виконується, коли умова хибна?",
- a:["if","else","input","print"],
- correct:1
-},
-{
- q:"11. Яке число буде виведено?",
- code:"temperature = 12\nif temperature >= 15:\n    print(1)\nelse:\n    print(0)",
- a:["1","0","12","Помилка"],
- correct:1
-},
-{
- q:"12. Для чого використовують elif?",
- a:["Для повторного введення даних","Для перевірки додаткової умови, якщо попередня не виконалась","Для завершення програми","Для виведення результату"],
- correct:1
-}
+let student=null,startedAt=null,attemptId=null,attemptFinished=false,sendingResult=false;
+let saveQueue=Promise.resolve(),quizAnswers={},quizCompleted=false,quizPoints=0;
+let currentMission=0,completed=new Set(),completionShown=false,codeByMission={};
+let pyodide=null,pyodideLoading=null,savedDraftAvailable=false;
+
+const quizItems=[
+{q:"1. Що називають змінною в програмі?",options:["Команду для виведення тексту","Іменовану ділянку пам’яті для зберігання значення","Будь-який знак у програмі","Назву мови програмування"],answer:"Іменовану ділянку пам’яті для зберігання значення"},
+{q:"2. Яка команда отримує дані від користувача?",options:["print()","input()","int()","if"],answer:"input()"},
+{q:"3. Яка команда перетворює введений текст на ціле число?",options:["str()","float()","int()","print()"],answer:"int()"},
+{q:"4. Який результат обчислить Python?",code:"price = 25\\nquantity = 4\\ntotal = price * quantity",options:["29","100","254","21"],answer:"100"},
+{q:"5. Який оператор використовують для знаходження остачі від ділення?",options:["//","/","%","*"],answer:"%"},
+{q:"6. Що буде виведено?",code:"a = 18\\nb = 6\\nprint(a / b)",options:["3","3.0","108","Помилка"],answer:"3.0"},
+{q:"7. Який запис правильно обчислює середнє арифметичне двох чисел?",options:["average = a + b / 2","average = (a + b) / 2","average = a * b","average = a - b / 2"],answer:"average = (a + b) / 2"},
+{q:"8. У якому порядку виконуються команди лінійного алгоритму?",options:["У випадковому порядку","Лише після перевірки умови","Послідовно, одна за одною","Лише команда print()"],answer:"Послідовно, одна за одною"},
+{q:"9. Яке ключове слово починає розгалуження в Python?",options:["for","if","input","def"],answer:"if"},
+{q:"10. Для чого використовують else?",options:["Для повторення команд","Для опису випадку, коли попередня умова не виконалася","Для введення числа","Для завершення програми"],answer:"Для опису випадку, коли попередня умова не виконалася"},
+{q:"11. Який оператор означає «більше або дорівнює»?",options:["=>",">=","=<","=="],answer:">="},
+{q:"12. Що виведе програма?",code:"temperature = 12\\nif temperature >= 15:\\n    print('Тепло')\\nelse:\\n    print('Прохолодно')",options:["Тепло","Прохолодно","12","Помилка"],answer:"Прохолодно"}
 ];
 
-const missions = [
+const missions=[
 {
- id:1,
- title:"Екскурсія",
- short:"Підготовка до шкільної екскурсії",
- type:"Лінійний алгоритм",
- description:
-"Школа організовує екскурсію для учнів. Потрібно визначити загальну вартість поїздки.\n\nПрограма повинна отримати три значення:\n• вартість одного квитка;\n• кількість учнів;\n• вартість автобуса.\n\nЗагальна вартість складається з вартості всіх квитків та автобуса.",
- variables:"ticket_price — ціна одного квитка;\nstudents — кількість учнів;\nbus_cost — вартість автобуса;\ntotal — загальна вартість.",
+ title:"Підготовка до шкільної екскурсії",
+ description:"Порахуй загальну вартість екскурсії для групи учнів.",
+ variables:["ticket","students","bus","total"],
  inputCount:3,
- required:["ticket_price","students","bus_cost","total"],
- checks:[
-  {input:[120,20,1500],expected:3900},
-  {input:[85,15,1000],expected:2275},
-  {input:[200,10,1800],expected:3800}
- ],
- hint:"Спочатку введи три значення. Потім обчисли total за формулою: ticket_price * students + bus_cost. Наприкінці виведи total.",
- starter:"# Введи вартість одного квитка\nticket_price = int(input())\n\n# Введи кількість учнів\nstudents = int(input())\n\n# Введи вартість автобуса\nbus_cost = int(input())\n\n# Обчисли загальну вартість\ntotal = 0\n\nprint(total)"
+ tests:[{input:["120","20","1500"],expected:[3900]},{input:["80","25","1000"],expected:[3000]},{input:["150","18","1200"],expected:[3900]}],
+ instruction:`Шкільний клас вирушає на екскурсію. Потрібно придбати квитки для всіх учнів і оплатити автобус. Створи програму, яка обчислить загальну вартість поїздки.<br><br>Використай змінні:<ul><li><span class="var">ticket</span> — вартість одного квитка;</li><li><span class="var">students</span> — кількість учнів;</li><li><span class="var">bus</span> — вартість автобуса;</li><li><span class="var">total</span> — загальна вартість екскурсії.</li></ul>Отримай від користувача три значення. Обчисли загальну вартість і виведи результат.`,
+ hint:"Помнож вартість одного квитка на кількість учнів. До отриманої суми додай вартість автобуса. Не забудь перетворити введені значення на числа."
 },
 {
- id:2,
- title:"Футбол",
- short:"Чи можна грати у футбол?",
- type:"if / else",
- description:
-"Учні планують футбольний матч на шкільному майданчику. Але грати можна лише тоді, коли температура повітря не нижча за 15 °C.\n\nСтвори програму, яка отримує температуру та визначає, чи можна проводити матч.\n\nЯкщо температура не нижча за 15 °C, змінна can_play повинна отримати значення 1. В іншому випадку — 0.",
- variables:"temperature — температура повітря;\ncan_play — результат перевірки (1 або 0).",
+ title:"Чи можна грати у футбол?",
+ description:"Використай просте розгалуження, щоб визначити, чи підходить температура для гри.",
+ variables:["temperature","result"],
  inputCount:1,
- required:["temperature","can_play"],
- checks:[
-  {input:[20],expected:1},
-  {input:[10],expected:0},
-  {input:[15],expected:1}
- ],
- hint:"Використай if temperature >= 15:. У гілці if присвой can_play значення 1, а в else — 0. Виведи can_play.",
- starter:"# Отримай температуру\ntemperature = int(input())\n\n# Перевір умову\nif temperature >= 15:\n    can_play = 0\nelse:\n    can_play = 0\n\nprint(can_play)"
+ tests:[{input:["20"],expected:[1]},{input:["10"],expected:[0]},{input:["15"],expected:[1]},{input:["-2"],expected:[0]}],
+ instruction:`Перед грою у футбол учні вирішили перевірити температуру повітря. Якщо температура становить 15 градусів або більше, гра відбудеться. Якщо нижче 15 градусів — гру скасують.<br><br>Створи програму, яка визначить результат за введеною температурою.<br><br>Використай змінні:<ul><li><span class="var">temperature</span> — температура повітря;</li><li><span class="var">result</span> — результат перевірки: 1, якщо гра відбудеться, або 0, якщо гру скасовано.</li></ul>Отримай температуру, перевір умову за допомогою <code>if</code> та <code>else</code>. Виведи значення <strong>result</strong>.`,
+ hint:"Порівняй температуру з числом 15. Якщо умова істинна, установи результат 1. В іншому випадку — 0. Межове значення 15 також підходить для гри."
 },
 {
- id:3,
- title:"Доставка",
- short:"Скільки коштуватиме доставка?",
- type:"if / elif / else",
- description:
-"Інтернет-магазин встановив три умови доставки:\n\n• якщо сума замовлення становить 1000 грн або більше — доставка безкоштовна;\n• якщо сума замовлення від 500 грн до 999 грн — доставка коштує 50 грн;\n• якщо сума замовлення менша за 500 грн — доставка коштує 80 грн.\n\nСтвори програму, яка визначає вартість доставки та загальну суму до оплати.",
- variables:"order_sum — сума замовлення;\ndelivery — вартість доставки;\ntotal — загальна сума до оплати.",
+ title:"Скільки коштуватиме доставка?",
+ description:"Обчисли повну вартість замовлення з урахуванням умов доставки.",
+ variables:["price","delivery","total"],
  inputCount:1,
- required:["order_sum","delivery","total"],
- checks:[
-  {input:[1200],expected:1200},
-  {input:[700],expected:750},
-  {input:[300],expected:380},
-  {input:[500],expected:550},
-  {input:[1000],expected:1000}
- ],
- hint:"Спочатку перевір, чи order_sum >= 1000. Далі використай elif order_sum >= 500. Для всіх інших випадків — else. Після вибору доставки обчисли total.",
- starter:"# Отримай суму замовлення\norder_sum = int(input())\n\n# Визнач вартість доставки\nif order_sum >= 1000:\n    delivery = 0\nelif order_sum >= 500:\n    delivery = 0\nelse:\n    delivery = 0\n\n# Обчисли загальну суму\ntotal = order_sum + delivery\nprint(total)"
+ tests:[{input:["1200"],expected:[1200]},{input:["700"],expected:[750]},{input:["300"],expected:[380]},{input:["500"],expected:[550]},{input:["1000"],expected:[1000]}],
+ instruction:`Інтернет-магазин пропонує різну вартість доставки залежно від суми замовлення:<ul><li>якщо замовлення на 1000 грн або більше — доставка безкоштовна;</li><li>якщо замовлення від 500 грн до 999 грн — доставка коштує 50 грн;</li><li>якщо замовлення менше ніж 500 грн — доставка коштує 80 грн.</li></ul>Створи програму, яка визначить вартість доставки та загальну суму покупки.<br><br>Використай змінні:<ul><li><span class="var">price</span> — вартість замовлення;</li><li><span class="var">delivery</span> — вартість доставки;</li><li><span class="var">total</span> — загальна сума до оплати.</li></ul>Отримай суму замовлення. Використай <code>if</code>, <code>elif</code> та <code>else</code>. Обчисли й виведи <strong>total</strong>.`,
+ hint:"Спочатку перевір найбільшу суму замовлення — від 1000 грн. Потім перевір середню суму — від 500 грн. Для всіх інших випадків установи третю вартість доставки. Після цього додай доставку до ціни замовлення."
 }
 ];
 
-let student = null;
-let startedAt = Date.now();
-let attemptId = "";
-let pyodide = null;
-let pyodideLoading = null;
-let quizAnswers = {};
-let quizChecked = false;
-let quizPoints = 0;
-let completed = new Set();
-let currentMission = 0;
-let missionCodes = {};
-let missionResults = {};
-let sending = false;
+const editor=document.getElementById("codeEditor");
+const consoleOutput=document.getElementById("consoleOutput");
+const feedback=document.getElementById("feedback");
+const hintBox=document.getElementById("hintBox");
 
-function showToast(message){
- const el=document.getElementById("toast");
- el.textContent=message;
- el.style.display="block";
- clearTimeout(showToast.timer);
- showToast.timer=setTimeout(()=>el.style.display="none",3000);
+function getDraft(){
+ return {student,startedAt,attemptId,quizAnswers,quizCompleted,quizPoints,currentMission,completed:Array.from(completed),attemptFinished,codes:codeByMission,updatedAt:Date.now()};
 }
-
-function escapeHtml(value){
- return String(value).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function loadSaved(){
+function saveDraft(){
+ if(!student||!attemptId)return;
  try{
-  const raw=localStorage.getItem(STORAGE_KEY);
-  if(!raw)return null;
-  return JSON.parse(raw);
- }catch(e){return null}
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(getDraft()));
+  const msg=document.getElementById("saveMessage");
+  if(msg)msg.textContent="Відповіді та код автоматично збережено на цьому пристрої.";
+ }catch(e){console.warn("Не вдалося зберегти роботу:",e);}
 }
-
-function startWork(){
- const surname=document.getElementById("surname").value.trim();
- const firstName=document.getElementById("firstName").value.trim();
- const studentClass=document.getElementById("studentClass").value;
- if(!surname||!firstName||!studentClass){
-  showToast("Заповни прізвище, ім'я та обери клас.");
-  return;
- }
- student={surname,firstName,studentClass};
- startedAt=Date.now();
- attemptId="lab4-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
- initializeWorkspace();
- saveWork();
+function readDraft(){
+ try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return null;const data=JSON.parse(raw);return data&&data.student&&data.attemptId?data:null;}
+ catch(e){return null;}
 }
-
-function initializeWorkspace(){
- document.getElementById("registration").classList.add("hidden");
- document.getElementById("workspace").classList.remove("hidden");
- document.getElementById("studentLabel").textContent=student.surname+" "+student.firstName;
- document.getElementById("classLabel").textContent=student.studentClass;
- renderQuiz();
- renderMissionList();
- updateProgress();
+function applyDraft(data){
+ student=data.student;startedAt=data.startedAt||Date.now();attemptId=data.attemptId;
+ quizAnswers=data.quizAnswers||{};quizCompleted=!!data.quizCompleted;quizPoints=Number(data.quizPoints)||0;
+ currentMission=Math.min(Math.max(Number(data.currentMission)||0,0),missions.length-1);
+ completed=new Set(data.completed||[]);attemptFinished=!!data.attemptFinished;codeByMission=data.codes||{};
+ document.body.classList.add("started",quizCompleted?"practice-mode":"quiz-mode");
+ document.getElementById("saveButton").disabled=false;
+ renderQuiz();renderMissionList();updateProgress();
+ if(quizCompleted){showQuizResult();editor.value=codeByMission[currentMission]||"";loadMission(currentMission);}else{document.getElementById("quizWorkspace").style.display="block";}
+ document.getElementById("saveMessage").textContent="Відновлено збережену роботу. Продовжуй із того місця, де зупинився.";
 }
-
-function resumeWork(){
- const data=loadSaved();
- if(!data||!data.student)return;
- student=data.student;
- startedAt=data.startedAt||Date.now();
- attemptId=data.attemptId||("lab4-"+Date.now());
- quizAnswers=data.quizAnswers||{};
- quizChecked=!!data.quizChecked;
- quizPoints=data.quizPoints||0;
- completed=new Set(data.completed||[]);
- missionCodes=data.missionCodes||{};
- missionResults=data.missionResults||{};
- initializeWorkspace();
- if(quizChecked)showQuizResult();
- showToast("Роботу відновлено.");
+function resumeSavedWork(){const data=readDraft();if(!data)return;applyDraft(data);document.getElementById("registrationCard").style.display="none";}
+function discardSavedWork(){
+ if(!confirm("Видалити збережену роботу на цьому пристрої та почати спочатку?"))return;
+ localStorage.removeItem(STORAGE_KEY);document.getElementById("resumeBox").style.display="none";document.getElementById("studentForm").reset();savedDraftAvailable=false;
 }
-
-function discardWork(){
- if(!confirm("Почати нову спробу? Попередня чернетка буде видалена."))return;
- localStorage.removeItem(STORAGE_KEY);
- document.getElementById("resumeBox").classList.add("hidden");
- document.getElementById("registrationForm").classList.remove("hidden");
+function checkForSavedDraft(){
+ const data=readDraft();if(!data)return;savedDraftAvailable=true;
+ document.getElementById("resumeBox").style.display="block";
+ document.getElementById("resumeInfo").textContent="Учень: "+data.student.surname+" "+data.student.firstName+", клас "+data.student.studentClass+". Останнє збереження: "+new Date(data.updatedAt||Date.now()).toLocaleString("uk-UA")+".";
+ document.getElementById("studentSurname").value=data.student.surname||"";
+ document.getElementById("studentFirstName").value=data.student.firstName||"";
+ document.getElementById("studentClass").value=data.student.studentClass||"";
 }
-
-function saveWork(){
- if(!student)return;
- const data={
-  student,startedAt,attemptId,quizAnswers,quizChecked,quizPoints,
-  completed:[...completed],missionCodes,missionResults
- };
- localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
- showToast("Чернетку збережено на цьому пристрої.");
+function startLab(event){
+ event.preventDefault();const form=document.getElementById("studentForm");if(!form.reportValidity())return;
+ if(savedDraftAvailable&&readDraft()&&!confirm("Почати нову спробу? Попередня збережена робота буде замінена."))return;
+ student={surname:document.getElementById("studentSurname").value.trim(),firstName:document.getElementById("studentFirstName").value.trim(),studentClass:document.getElementById("studentClass").value};
+ if(!student.surname||!student.firstName||!student.studentClass){alert("Заповни, будь ласка, усі поля.");return;}
+ startedAt=Date.now();attemptId=createAttemptId();attemptFinished=false;quizAnswers={};quizCompleted=false;quizPoints=0;currentMission=0;completed=new Set();completionShown=false;codeByMission={};
+ document.body.classList.add("started","quiz-mode");document.body.classList.remove("practice-mode");
+ document.getElementById("saveButton").disabled=false;document.getElementById("registrationCard").style.display="none";
+ renderQuiz();renderMissionList();updateProgress();saveDraft();sendProgress("У процесі");
 }
-
+function createAttemptId(){
+ if(window.crypto&&typeof window.crypto.randomUUID==="function")return window.crypto.randomUUID();
+ return "python-lab-4-"+Date.now()+"-"+Math.random().toString(36).substring(2,12);
+}
 function renderQuiz(){
- const container=document.getElementById("quizContainer");
- container.innerHTML=questions.map((q,i)=>`
-  <div class="question">
-   <p>${escapeHtml(q.q)}</p>
-   ${q.code?`<pre class="console">${escapeHtml(q.code)}</pre>`:""}
-   ${q.a.map((option,j)=>`
-    <label class="option">
-     <input type="radio" name="q${i}" value="${j}"
-      ${Number(quizAnswers[i])===j?"checked":""}
-      ${quizChecked?"disabled":""}
-      onchange="setAnswer(${i},${j})">
-     <span>${escapeHtml(option)}</span>
-    </label>
-   `).join("")}
-  </div>
- `).join("");
- if(quizChecked)showQuizResult();
+ const root=document.getElementById("quizQuestions");root.innerHTML="";
+ quizItems.forEach((item,index)=>{
+  const card=document.createElement("div");card.className="quiz-question";
+  const h=document.createElement("h3");h.textContent=item.q;card.appendChild(h);
+  if(item.code){const pre=document.createElement("pre");pre.textContent=item.code.replace(/\\n/g,"\n");card.appendChild(pre);}
+  const select=document.createElement("select");select.id="quizAnswer"+index;
+  const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Оберіть відповідь";select.appendChild(placeholder);
+  item.options.forEach(option=>{const opt=document.createElement("option");opt.value=option;opt.textContent=option;select.appendChild(opt);});
+  select.value=quizAnswers[index]||"";select.disabled=quizCompleted;
+  select.addEventListener("change",()=>{quizAnswers[index]=select.value;saveDraft();});
+  card.appendChild(select);root.appendChild(card);
+ });
+ document.getElementById("submitQuizButton").textContent=quizCompleted?"Тест уже перевірено · перейти до задач":"Перевірити тест і перейти до задач →";
 }
-
-function setAnswer(index,value){
- if(quizChecked)return;
- quizAnswers[index]=value;
- saveSilently();
+function submitQuiz(){
+ if(quizCompleted){document.body.classList.remove("quiz-mode");document.body.classList.add("practice-mode");loadMission(currentMission);return;}
+ const unanswered=quizItems.filter((q,i)=>!quizAnswers[i]);
+ if(unanswered.length&&!confirm("Є запитання без відповіді ("+unanswered.length+"). Перевірити тест із пропущеними відповідями?"))return;
+ quizPoints=0;quizItems.forEach((item,index)=>{if(quizAnswers[index]===item.answer)quizPoints++;});
+ quizCompleted=true;saveDraft();showQuizResult();updateProgress();
+ document.body.classList.remove("quiz-mode");document.body.classList.add("practice-mode");loadMission(0);sendProgress("У процесі");
 }
-
-function saveSilently(){
- if(!student)return;
- const data={
-  student,startedAt,attemptId,quizAnswers,quizChecked,quizPoints,
-  completed:[...completed],missionCodes,missionResults
- };
- localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-}
-
-function checkQuiz(){
- if(quizChecked){
-  showToast("Тест уже перевірено.");
-  return;
- }
- const answered=Object.keys(quizAnswers).length;
- if(answered<questions.length){
-  if(!confirm("Відповіді на всі запитання не позначено. Перевірити наявні відповіді?"))return;
- }
- quizPoints=questions.reduce((sum,q,i)=>sum+(Number(quizAnswers[i])===q.correct?1:0),0);
- quizChecked=true;
- saveSilently();
- renderQuiz();
- showQuizResult();
- updateProgress();
-
- if(quizPoints===12){
-  celebrate("Чудово! Усі 12 відповідей правильні!");
- }else if(quizPoints>=9){
-  celebrate("Чудовий результат! Так тримати!");
- }else if(quizPoints<6){
-  encourage("Не засмучуйся! Помилки — це частина навчання. Спробуй уважно пригадати матеріал.");
- }
-}
-
 function showQuizResult(){
- const feedback=document.getElementById("quizFeedback");
- feedback.innerHTML=`
-  <div class="feedback">
-   <h3>Результат тесту: <span class="${quizPoints>=8?"good":"bad"}">${quizPoints} із 12 балів</span></h3>
-   <p>Правильних відповідей: ${quizPoints} із 12.</p>
-   <p class="small">Відповіді збережені. Тепер переходь до практичних завдань.</p>
-  </div>`;
+ const box=document.getElementById("quizResult");box.style.display="block";
+ box.textContent="Тест завершено! Правильних відповідей: "+quizPoints+" із 12. Набрано "+quizPoints+" балів. Тепер переходь до практичних задач — доступ до них не залежить від результату тесту.";
+ document.getElementById("submitQuizButton").textContent="Тест уже перевірено · перейти до задач";
 }
-
-function renderMissionList(){
- const list=document.getElementById("missionList");
- list.innerHTML=missions.map((m,i)=>`
-  <button class="${currentMission===i?"active":""} ${completed.has(m.id)?"done":""}"
-   onclick="selectMission(${i})">
-   <b>${completed.has(m.id)?"✓ ":""}${i+1}. ${escapeHtml(m.title)}</b><br>
-   <span class="small">${escapeHtml(m.type)}</span>
-  </button>
- `).join("");
+function createPayload(status){
+ return {surname:student.surname,firstName:student.firstName,studentClass:student.studentClass,exercise:EXERCISE_NAME,completed:completed.size,total:missions.length,points:quizPoints+completed.size*10,maxPoints:MAX_POINTS,duration:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),attemptId,status};
 }
-
-function selectMission(index){
- currentMission=index;
- renderMissionList();
- renderMission();
+function sendProgress(status){
+ if(!student||!startedAt||!attemptId)return Promise.resolve();
+ const payload=createPayload(status);saveQueue=saveQueue.catch(()=>{}).then(()=>sendRequest(payload));return saveQueue;
 }
-
-function renderMission(){
- const m=missions[currentMission];
- if(!m)return;
- const code=missionCodes[m.id]??m.starter;
- document.getElementById("missionContent").innerHTML=`
-  <span class="tag">${escapeHtml(m.type)}</span>
-  <h3>${escapeHtml(m.short)}</h3>
-  <p>${escapeHtml(m.description).replace(/\n/g,"<br>")}</p>
-  <div class="hint">
-   <b>Використай змінні:</b>
-   <pre style="white-space:pre-wrap">${escapeHtml(m.variables)}</pre>
-  </div>
-  <label>Твоя програма Python</label>
-  <textarea id="codeEditor" class="editor" spellcheck="false"
-   oninput="updateCode(${m.id},this.value)">${escapeHtml(code)}</textarea>
-  <div style="margin-top:10px">
-   <button class="primary" onclick="runCode()">▶ Запустити програму</button>
-   <button class="warning" onclick="showHint()">Підказка</button>
-   <button class="secondary" onclick="clearCode()">Очистити код</button>
-   <button class="success" onclick="checkMission()">Перевірити завдання</button>
-  </div>
-  <div id="hintArea"></div>
-  <h3 style="margin-top:18px">Результат виконання</h3>
-  <div class="console" id="consoleOutput">Тут з'явиться результат роботи програми.</div>
-  <div id="missionFeedback"></div>
-  <div class="mission-status">
-   ${completed.has(m.id)?"✓ Завдання зараховано":"Завдання ще не зараховано"}
-  </div>
- `;
+function sendRequest(payload){
+ const message=document.getElementById("saveMessage"),button=document.getElementById("saveButton");
+ sendingResult=true;button.disabled=true;button.textContent="Надсилання...";message.textContent="Надсилаємо підсумок до журналу вчителя...";
+ const formData=new URLSearchParams();formData.append("data",JSON.stringify(payload));
+ return fetch(RESULTS_WEB_APP_URL,{method:"POST",mode:"no-cors",body:formData})
+ .then(()=>{message.textContent="Запит на збереження підсумку надіслано. Запис можна перевірити в журналі вчителя.";})
+ .catch(error=>{console.error("Помилка надсилання результату:",error);message.textContent="Не вдалося надіслати підсумок. Перевір Інтернет і спробуй зберегти ще раз.";})
+ .finally(()=>{sendingResult=false;button.disabled=false;button.textContent="💾 Зберегти результат";});
 }
+function manualSave(){if(!student||!attemptId||sendingResult)return;saveDraft();sendProgress(attemptFinished?"Завершено":(quizCompleted?"У процесі":"Тестування"));}
 
-function updateCode(id,value){
- missionCodes[id]=value;
- saveSilently();
-}
-
-function clearCode(){
- if(!confirm("Очистити редактор?"))return;
- const editor=document.getElementById("codeEditor");
- editor.value="";
- updateCode(missions[currentMission].id,"");
- document.getElementById("consoleOutput").textContent="Редактор очищено.";
-}
-
-function showHint(){
- const m=missions[currentMission];
- document.getElementById("hintArea").innerHTML=
- `<div class="hint"><b>Підказка:</b><br>${escapeHtml(m.hint).replace(/\n/g,"<br>")}</div>`;
-}
-
-async function getPyodide(){
- if(pyodide)return pyodide;
- if(pyodideLoading)return pyodideLoading;
+async function loadPythonEngine(){
+ if(pyodide)return pyodide;if(pyodideLoading)return pyodideLoading;
  pyodideLoading=(async()=>{
-  document.getElementById("consoleOutput").textContent="Завантаження Python... Зачекай.";
-  pyodide=await loadPyodide();
-  return pyodide;
+  if(typeof loadPyodide!=="function")throw new Error("Не вдалося завантажити Python. Перевір підключення до Інтернету та онови сторінку.");
+  pyodide=await loadPyodide({indexURL:"https://cdn.jsdelivr.net/pyodide/v0.27.2/full/"});return pyodide;
  })();
- try{return await pyodideLoading}
- catch(e){pyodide=null;pyodideLoading=null;throw e}
+ try{return await pyodideLoading;}catch(error){pyodideLoading=null;throw error;}
 }
 
-async function executePython(code,inputValues){
- const py=await getPyodide();
- py.globals.set("__student_code",code);
- py.globals.set("__input_values",JSON.stringify(inputValues));
-
- const wrapper=`
-import builtins, io, contextlib, json, traceback
-_values = json.loads(__input_values)
-_index = 0
-_output = io.StringIO()
-_namespace = {}
-_original_input = builtins.input
-
-def _fake_input(prompt=""):
-    global _index
-    if _index >= len(_values):
-        raise EOFError("Недостатньо введених даних")
-    value = str(_values[_index])
-    _index += 1
-    return value
-
-try:
-    builtins.input = _fake_input
-    with contextlib.redirect_stdout(_output):
-        exec(compile(__student_code, "<student>", "exec"), _namespace)
-    _result = {
-        "ok": True,
-        "output": _output.getvalue(),
-        "namespace": {
-            k:v for k,v in _namespace.items()
-            if not k.startswith("_") and isinstance(v,(int,float,str,bool))
-        },
-        "inputs_used": _index
-    }
-except Exception:
-    _result = {
-        "ok": False,
-        "output": _output.getvalue(),
-        "error": traceback.format_exc(),
-        "inputs_used": _index
-    }
-finally:
-    builtins.input = _original_input
-
-json.dumps(_result)
-`;
- const raw=await py.runPythonAsync(wrapper);
- return JSON.parse(raw);
-}
-
-async function runCode(){
- const m=missions[currentMission];
- const editor=document.getElementById("codeEditor");
- const code=editor.value;
- missionCodes[m.id]=code;
- saveSilently();
- const output=document.getElementById("consoleOutput");
- output.textContent="Виконання програми...";
+/* Для кожного контрольного запуску створюється окремий набір input().
+   Це той самий принцип, що використаний у робочому тренажері розгалужень. */
+async function executePython(studentCode,inputValues){
+ const engine=await loadPythonEngine();
+ engine.globals.set("__student_source",studentCode);
+ engine.globals.set("__test_cases_json",JSON.stringify([{input:inputValues}]));
  try{
-  const result=await executePython(code,[]);
-  output.textContent=result.ok?result.output||"(Програма виконалась, але нічого не вивела.)":
-   result.output+(result.error||"");
- }catch(e){
-  output.textContent="Не вдалося запустити Python: "+e.message;
+  const rawResult=await engine.runPythonAsync(`
+import builtins, contextlib, io, json
+source = __student_source
+test_cases = json.loads(__test_cases_json)
+results = []
+for test in test_cases:
+    output_buffer = io.StringIO()
+    input_values = iter([str(value) for value in test["input"]])
+    def student_input(prompt=""):
+        try:
+            return next(input_values)
+        except StopIteration:
+            raise EOFError("Програма запросила більше значень, ніж передбачено умовою.")
+    safe_builtins = dict(vars(builtins))
+    safe_builtins["input"] = student_input
+    student_namespace = {"__builtins__": safe_builtins, "__name__": "__main__"}
+    try:
+        with contextlib.redirect_stdout(output_buffer):
+            exec(compile(source, "<student_code>", "exec"), student_namespace)
+        results.append({
+            "ok": True,
+            "output": output_buffer.getvalue().strip(),
+            "assigned": [name for name in student_namespace if not name.startswith("__")],
+            "namespace": {name: value for name, value in student_namespace.items()
+                          if not name.startswith("__") and isinstance(value, (int, float, str, bool))}
+        })
+    except Exception as error:
+        results.append({
+            "ok": False,
+            "error": type(error).__name__ + ": " + str(error),
+            "output": output_buffer.getvalue().strip(),
+            "assigned": [],
+            "namespace": {}
+        })
+json.dumps(results, ensure_ascii=False)
+`);
+  return JSON.parse(rawResult)[0];
+ }finally{
+  engine.globals.delete("__student_source");engine.globals.delete("__test_cases_json");
  }
 }
-
-function hasRequiredCode(code,m){
- const normalized=code.replace(/\s+/g," ");
- for(const name of m.required){
-  const pattern=new RegExp("\\b"+name+"\\b");
-  if(!pattern.test(code))return false;
- }
+function numericOutputValues(output){
+ const matches=String(output).match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g)||[];
+ return matches.map(Number);
+}
+function numberListsMatch(actual,expected){
+ if(actual.length!==expected.length)return false;
+ return actual.every((value,index)=>Number.isFinite(value)&&Math.abs(value-expected[index])<=0.00001*Math.max(1,Math.abs(expected[index])));
+}
+async function validateSolution(code,mission){
+ const first=await executePython(code,mission.tests[0].input);
+ if(!first.ok)return{ok:false,message:"Під час виконання програми виникла помилка:\\n"+first.error};
+ const assigned=new Set(first.assigned);
+ const missing=mission.variables.filter(name=>!assigned.has(name));
+ if(missing.length)return{ok:false,message:"Перевір назви змінних. Потрібно створити та використати: "+missing.join(", ")+"."};
  const inputCount=(code.match(/\binput\s*\(/g)||[]).length;
- const printCount=(code.match(/\bprint\s*\(/g)||[]).length;
- if(inputCount!==m.inputCount||printCount<1)return false;
- if(m.id===2&&!/\bif\b/.test(code)||m.id===2&&!/\belse\b/.test(code))return false;
- if(m.id===3&&!/\bif\b/.test(code)||m.id===3&&!/\belif\b/.test(code)||m.id===3&&!/\belse\b/.test(code))return false;
- return true;
-}
-
-async function checkMission(){
- const m=missions[currentMission];
- const code=document.getElementById("codeEditor").value;
- missionCodes[m.id]=code;
- saveSilently();
-
- const output=document.getElementById("consoleOutput");
- const feedback=document.getElementById("missionFeedback");
- output.textContent="Перевіряємо програму на контрольних прикладах...";
- feedback.innerHTML="";
-
- if(!hasRequiredCode(code,m)){
-  output.textContent="Перевірка не пройдена.";
-  feedback.innerHTML=`<div class="feedback bad">
-   <b>Потрібно перевірити програму.</b>
-   <p>Переконайся, що використав усі потрібні змінні, необхідну кількість input(), команду print() та відповідну конструкцію розгалуження.</p>
-  </div>`;
-  return;
+ if(inputCount<mission.inputCount)return{ok:false,message:"Програма повинна отримати всі потрібні дані за допомогою input()."};
+ if(!/\bprint\s*\(/.test(code))return{ok:false,message:"Виведи результат за допомогою print()."};
+ const results=[first];
+ for(let i=1;i<mission.tests.length;i++){
+  const result=await executePython(code,mission.tests[i].input);
+  if(!result.ok)return{ok:false,message:"На одному з контрольних наборів даних виникла помилка:\\n"+result.error};
+  results.push(result);
  }
-
- try{
-  const results=[];
-  let allPassed=true;
-  for(const test of m.checks){
-   const result=await executePython(code,test.input);
-   let passed=false;
-   let actual="";
-
-   if(result.ok){
-    const value=result.namespace[m.id===1?"total":m.id===2?"can_play":"total"];
-    const numeric=Number(value);
-    const printed=result.output.trim().split(/\s+/).filter(Boolean);
-    const lastPrinted=Number(printed[printed.length-1]);
-    passed=Number.isFinite(numeric)&&numeric===test.expected&&
-      lastPrinted===test.expected&&result.inputs_used===m.inputCount;
-    actual=result.output.trim()||"Немає виведеного результату";
-   }else{
-    actual=result.error||"Помилка виконання";
-   }
-
-   results.push({passed,actual,input:test.input,expected:test.expected});
-   if(!passed)allPassed=false;
-  }
-
-  output.textContent=results.map((r,i)=>
-   "Тест "+(i+1)+": "+(r.passed?"ПРАВИЛЬНО":"НЕПРАВИЛЬНО")+
-   "\nВхідні дані: "+r.input.join(", ")+
-   "\nОчікуваний результат: "+r.expected+
-   "\nВиведено: "+r.actual
-  ).join("\n\n");
-
-  if(allPassed){
-   completed.add(m.id);
-   missionResults[m.id]=true;
-   feedback.innerHTML=`<div class="animated-message">
-    <span class="celebration-emoji">🎉</span>
-    <h3 class="good">Чудова робота! Завдання зараховано!</h3>
-    <p>Програма успішно пройшла всі контрольні перевірки.</p>
-   </div>`;
-   celebrate(m.id===3?"Усі перевірки пройдено! Молодець!":"Практичне завдання виконано!");
-  }else{
-   missionResults[m.id]=false;
-   feedback.innerHTML=`<div class="feedback bad">
-    <b>Поки що не всі перевірки пройдено.</b>
-    <p>Переглянь результати контрольних прикладів, знайди помилку та спробуй ще раз.</p>
-   </div>`;
-  }
-
-  renderMissionList();
-  updateProgress();
-  saveSilently();
- }catch(e){
-  output.textContent="Помилка перевірки: "+e.message;
+ for(let i=0;i<mission.tests.length;i++){
+  const values=numericOutputValues(results[i].output);
+  if(!numberListsMatch(values,mission.tests[i].expected))
+   return{ok:false,message:"Програма запускається, але результат одного або кількох тестів неправильний. Перевір обчислення, умови та порядок виведення.",details:"Перевірено контрольних наборів: "+mission.tests.length+"."};
  }
+ return{ok:true,message:"Усі контрольні тести пройдено!",details:"Перевірено "+mission.tests.length+" набори даних. Назви змінних, введення, обчислення та виведення відповідають умові."};
 }
-
+function renderMissionList(){
+ const list=document.getElementById("missionList");list.innerHTML="";
+ missions.forEach((mission,index)=>{
+  const button=document.createElement("button");button.className="mission";
+  if(index===currentMission)button.classList.add("active");if(completed.has(index))button.classList.add("done");
+  button.innerHTML=`<span class="mission-number">${completed.has(index)?"✓":index+1}</span><span><span class="mission-name">${mission.title}</span><span class="mission-status">${completed.has(index)?"Виконано · 10 балів":"Ще не виконано"}</span></span>`;
+  button.addEventListener("click",()=>loadMission(index));list.appendChild(button);
+ });
+}
+function loadMission(index){
+ if(!quizCompleted)return;
+ codeByMission[currentMission]=editor.value;currentMission=index;const mission=missions[index];
+ document.getElementById("taskLabel").textContent="Задача "+(index+1)+" із "+missions.length;
+ document.getElementById("taskTitle").textContent=mission.title;
+ document.getElementById("taskDescription").textContent=mission.description;
+ document.getElementById("taskInstruction").innerHTML=mission.instruction;
+ editor.value=codeByMission[index]||"";
+ consoleOutput.textContent="Напиши програму та натисни «Запустити й перевірити».";
+ feedback.className="feedback";feedback.textContent="";hintBox.style.display="none";
+ renderMissionList();updateProgress();saveDraft();
+}
 function updateProgress(){
- const done=completed.size;
- const total=quizChecked?quizPoints:0;
- const points=total+done*10;
- const progress=(points/MAX_POINTS)*100;
- document.getElementById("quizScoreLabel").textContent=(quizChecked?quizPoints:"—")+" / 12";
- document.getElementById("missionCountLabel").textContent=done+" / 3";
- document.getElementById("pointsLabel").textContent=points+" / 42";
- document.getElementById("progressBar").style.width=progress+"%";
- document.getElementById("progressText").textContent=
-  "Виконано практичних завдань: "+done+" із 3. Набрано балів: "+points+" із 42.";
- renderSummary();
+ const earned=quizPoints+completed.size*10;
+ document.getElementById("progressText").textContent=(quizCompleted?"Тест: "+quizPoints+"/12 · ":"Тест не завершено · ")+completed.size+" із 3 задач · "+earned+" балів";
+ document.getElementById("progressFill").style.width=((quizCompleted?(12+completed.size*10):0)/MAX_POINTS*100)+"%";
 }
-
-function renderSummary(){
- const points=(quizChecked?quizPoints:0)+completed.size*10;
- const box=document.getElementById("finalSummary");
- box.innerHTML=`
-  <div class="stats">
-   <div class="stat">Тест: <b>${quizChecked?quizPoints:"не перевірено"} / 12</b></div>
-   <div class="stat">Практичні задачі: <b>${completed.size} / 3</b></div>
-   <div class="stat">Загальний результат: <b>${points} / 42</b></div>
-  </div>
-  <p class="muted">За кожну зараховану практичну задачу нараховується 10 балів.</p>
-  ${completed.size===3?'<p class="good"><b>Усі практичні завдання виконано!</b></p>':""}
- `;
-}
-
-function getPayload(status){
- return {
-  surname:student.surname,
-  firstName:student.firstName,
-  studentClass:student.studentClass,
-  exercise:EXERCISE_NAME,
-  completed:completed.size,
-  total:missions.length,
-  points:quizPoints+completed.size*10,
-  maxPoints:MAX_POINTS,
-  duration:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),
-  attemptId,
-  status
- };
-}
-
-async function saveResult(){
- if(!student){showToast("Спочатку розпочни роботу.");return}
- if(sending)return;
- sending=true;
- const payload=getPayload("У процесі");
- await sendPayload(payload);
- sending=false;
-}
-
-async function sendPayload(payload){
+async function checkCode(){
+ const code=editor.value.trim();
+ if(!code){feedback.className="feedback error";feedback.textContent="✗ Спочатку напиши програму в редакторі.";return;}
+ codeByMission[currentMission]=editor.value;saveDraft();
+ const runButton=document.getElementById("runButton");runButton.disabled=true;runButton.textContent="⏳ Виконується...";
+ consoleOutput.textContent="Завантаження Python та виконання контрольних тестів...";
+ feedback.className="feedback info";feedback.textContent="Зачекай, перевіряємо програму.";
  try{
-  const formData=new URLSearchParams();
-  formData.append("data",JSON.stringify(payload));
-  await fetch(RESULTS_WEB_APP_URL,{
-   method:"POST",
-   mode:"no-cors",
-   body:formData
-  });
-  showToast("Результат надіслано до журналу.");
- }catch(e){
-  showToast("Не вдалося надіслати результат. Чернетка залишилася на пристрої.");
- }
+  const result=await validateSolution(code,missions[currentMission]);
+  if(result.ok){
+   consoleOutput.textContent=result.message;feedback.className="feedback success";feedback.textContent="✓ "+result.details;
+   if(!completed.has(currentMission)){
+    completed.add(currentMission);saveDraft();renderMissionList();updateProgress();
+    if(completed.size===missions.length){
+     attemptFinished=true;
+     if(!completionShown){
+      completionShown=true;feedback.textContent+=" Підсумок: "+(quizPoints+completed.size*10)+" із "+MAX_POINTS+" балів.";
+      sendProgress("Завершено");showConfetti();
+      alert("Вітаємо! Ти виконав усі три задачі Python Lab 4. Разом із тестом набрано "+(quizPoints+completed.size*10)+" із "+MAX_POINTS+" балів!");
+     }
+    }else{sendProgress("У процесі");feedback.textContent+=" Задачу зараховано — 10 балів. Можеш переходити до наступної.";}
+   }else{feedback.textContent+=" Цю задачу вже зараховано.";}
+  }else{
+   consoleOutput.textContent=result.message+(result.details?"\\n"+result.details:"");
+   feedback.className="feedback error";feedback.textContent="✗ Задачу ще не зараховано. Прочитай повідомлення в консолі та спробуй ще раз.";
+  }
+ }catch(error){
+  console.error(error);consoleOutput.textContent=error&&error.message?error.message:String(error);
+  feedback.className="feedback error";feedback.textContent="Не вдалося запустити Python. Перевір підключення до Інтернету та спробуй ще раз.";
+ }finally{runButton.disabled=false;runButton.textContent="▶ Запустити й перевірити";}
 }
-
-function celebrate(message){
- const layer=document.getElementById("celebrationLayer");
- layer.innerHTML="";
- layer.style.display="block";
- const colors=["#55d68b","#55aaff","#ffbd69","#ff7777","#d49aff","#fff"];
- for(let i=0;i<90;i++){
-  const piece=document.createElement("div");
-  piece.className="confetti";
-  piece.style.left=Math.random()*100+"%";
-  piece.style.background=colors[Math.floor(Math.random()*colors.length)];
-  piece.style.animationDuration=(2+Math.random()*3)+"s";
-  piece.style.animationDelay=(Math.random()*1.2)+"s";
-  piece.style.transform="rotate("+Math.random()*360+"deg)";
-  layer.appendChild(piece);
- }
- showToast("🎉 "+message);
- setTimeout(()=>{
-  layer.style.display="none";
-  layer.innerHTML="";
- },5500);
-}
-
-function encourage(message){
- const feedback=document.getElementById("quizFeedback");
- feedback.insertAdjacentHTML("beforeend",`
-  <div class="encouragement">
-   <span class="celebration-emoji">🙂</span>
-   <h3>Не здавайся!</h3>
-   <p>${escapeHtml(message)}</p>
-   <p>Навіть досвідчені програмісти не завжди знаходять правильне рішення з першої спроби.</p>
-  </div>
- `);
-}
-
-window.addEventListener("beforeunload",()=>{
- if(student)saveSilently();
+function showHint(){hintBox.textContent="💡 "+missions[currentMission].hint;hintBox.style.display="block";}
+function clearCode(){editor.value="";codeByMission[currentMission]="";saveDraft();consoleOutput.textContent="Редактор очищено. Напиши власну програму.";feedback.className="feedback";feedback.textContent="";hintBox.style.display="none";}
+editor.addEventListener("input",()=>{if(!student||!quizCompleted)return;codeByMission[currentMission]=editor.value;saveDraft();});
+editor.addEventListener("keydown",function(event){
+ if(event.key==="Tab"){event.preventDefault();const start=this.selectionStart,end=this.selectionEnd;this.value=this.value.substring(0,start)+"    "+this.value.substring(end);this.selectionStart=this.selectionEnd=start+4;if(student&&quizCompleted){codeByMission[currentMission]=this.value;saveDraft();}}
 });
-
-(function checkExistingWork(){
- const data=loadSaved();
- if(data&&data.student){
-  document.getElementById("resumeBox").classList.remove("hidden");
-  document.getElementById("registrationForm").classList.add("hidden");
+function showConfetti(){
+ for(let i=0;i<55;i++){
+  const piece=document.createElement("div");piece.className="confetti";
+  piece.style.left=Math.random()*100+"vw";piece.style.background=["#55d68b","#55aaff","#ffbd69","#ff7777","#b69cff"][i%5];
+  piece.style.animationDelay=Math.random()*.8+"s";piece.style.transform="rotate("+Math.random()*360+"deg)";
+  document.body.appendChild(piece);setTimeout(()=>piece.remove(),4300);
  }
-})();
+}
+renderQuiz();renderMissionList();updateProgress();checkForSavedDraft();
 </script>
 </body>
 </html>
