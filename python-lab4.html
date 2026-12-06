@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -15,7 +16,7 @@ header{padding:22px 5%;border-bottom:1px solid var(--border);background:rgba(7,1
 .logo h1{margin:0;font-size:23px}.logo p{margin:4px 0 0;color:var(--muted);font-size:13px}
 .home-link{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid #397bb5;border-radius:9px;background:#183b5b;color:#e1f1ff;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap;transition:.2s}.home-link:hover{background:#24547e;border-color:#55aaff;transform:translateY(-2px)}
 .container{max-width:1450px;margin:auto;padding:28px 4%}.intro{margin-bottom:22px}.intro h2{font-size:clamp(25px,4vw,36px);margin:0 0 10px}.intro p{color:var(--muted);line-height:1.6;max-width:950px;margin:0}
-.registration-card{max-width:680px;margin:8px auto 30px;padding:28px;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:0 18px 45px rgba(0,0,0,.22)}
+.registration-card{max-width:680px;margin:8px auto 30px;padding:28px;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:0 18px 45px rgba(0,0,0,.22);animation:popIn .45s ease both}
 .registration-card h2{margin:0 0 9px;font-size:25px}.registration-card>p{color:var(--muted);line-height:1.6;margin:0 0 22px}
 .registration-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.registration-field{display:flex;flex-direction:column;gap:7px}
 .registration-field label{color:#c9d9eb;font-size:13px;font-weight:700}
@@ -53,16 +54,16 @@ button.action:hover{transform:translateY(-2px);filter:brightness(1.1)}button.act
 .run-btn{background:var(--green);color:#082218}.hint-btn{background:#244667;color:#d8ecff}.clear-btn{background:#29384b;color:#d6e0ec}
 .console{border:1px solid #263b54;border-radius:10px;overflow:hidden;background:#07111b}.console-head{padding:11px 15px;background:#132235;color:#b8cce1;font-size:13px;font-weight:700}
 .console-body{padding:17px;min-height:110px;color:#a9f2c4;font-family:Consolas,monospace;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.feedback{display:none;margin-top:17px;padding:15px;border-radius:9px;line-height:1.6}.feedback.success{display:block;background:#123b2c;border:1px solid #27784f;color:#b5f5d0}.feedback.error{display:block;background:#3c2228;border:1px solid #82404b;color:#ffc2c8}.feedback.info{display:block;background:#14283e;border:1px solid #3679b7;color:#c9e5ff}
-.hint{display:none;margin-top:15px;background:#332d1e;border:1px solid #75603a;color:#ffe0a7;padding:15px;border-radius:9px;line-height:1.6}
-.bottom-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:20px}.info-card{background:var(--panel2);border:1px solid var(--border);border-radius:11px;padding:16px}
+.feedback{display:none;margin-top:17px;padding:15px;border-radius:9px;line-height:1.6}.feedback.success{display:block;background:#123b2c;border:1px solid #27784f;color:#b5f5d0;animation:popIn .25s ease both}.feedback.error{display:block;background:#3c2228;border:1px solid #82404b;color:#ffc2c8;animation:popIn .25s ease both}.feedback.info{display:block;background:#14283e;border:1px solid #3679b7;color:#c9e5ff;animation:popIn .25s ease both}
+.hint{display:none;margin-top:15px;background:#332d1e;border:1px solid #75603a;color:#ffe0a7;padding:15px;border-radius:9px;line-height:1.6;animation:popIn .25s ease both}
+.bottom-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:20px}.info-card{background:var(--panel2);border:1px solid var(--border);border-radius:11px;padding:16px;transition:transform .2s,border-color .2s}.info-card:hover{transform:translateY(-3px);border-color:#397bb5}
 .info-card h3{margin:0 0 9px;font-size:15px}.info-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
 code{color:#ffd58b;font-family:Consolas,monospace}footer{text-align:center;padding:25px 15px;color:#71869d;font-size:12px}
-.quiz-wrap{display:grid;gap:13px}.quiz-question{padding:16px;background:#122338;border:1px solid var(--border);border-radius:11px}
+.quiz-wrap{display:grid;gap:13px}.quiz-question{padding:16px;background:#122338;border:1px solid var(--border);border-radius:11px;animation:popIn .35s ease both}
 .quiz-question h3{font-size:15px;margin:0 0 10px;line-height:1.5}.quiz-question pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#08121e;border:1px solid #263b54;border-radius:8px;padding:12px;color:#d8eaff;font:14px/1.6 Consolas,monospace;margin:9px 0}
 .quiz-question select{width:100%;max-width:560px;min-height:43px;padding:9px 12px;border:1px solid #36516d;border-radius:8px;background:#08121e;color:var(--text);font:inherit}
 .quiz-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.quiz-submit{border:0;border-radius:9px;padding:12px 19px;background:var(--green);color:#082218;font-weight:800;cursor:pointer}
-.quiz-result{display:none;margin-top:15px;padding:15px;border-radius:9px;background:#14283e;border:1px solid #3679b7;color:#c9e5ff;line-height:1.6}
+.quiz-result{display:none;margin-top:15px;padding:15px;border-radius:9px;background:#14283e;border:1px solid #3679b7;color:#c9e5ff;line-height:1.6;animation:popIn .3s ease both}
 body:not(.started) .intro,body:not(.started) .progress-area,body:not(.started) .workspace{display:none}
 body.started #registrationCard{display:none}body.quiz-mode #practicalWorkspace{display:none}body.practice-mode #quizWorkspace{display:none}
 body.quiz-mode #quizWorkspace{display:block}body.practice-mode #practicalWorkspace{display:grid}
@@ -83,7 +84,7 @@ body:not(.started) #quizWorkspace,body:not(.started) #practicalWorkspace{display
             <p>12 запитань · 3 практичні задачі</p>
         </div>
     </div>
-    <a class="home-link" href="https://vlad2024-vv.github.io/interactives-/programming.html" target="_blank">← До навчальних матеріалів</a>
+    <a class="home-link" href="https://vlad2024-vv.github.io/interactives-/programming.html/" target="_blank">← До навчальних матеріалів</a>
 </header>
 
 <div class="container">
@@ -197,7 +198,7 @@ body:not(.started) #quizWorkspace,body:not(.started) #practicalWorkspace{display
                     </div>
                     <div class="info-card">
                         <h3>🐍 Як працює перевірка?</h3>
-                        <p>Програма запускається в браузері на Python. Система послідовно підставляє контрольні дані в <code>input()</code>, перевіряє потрібні змінні та порівнює числовий результат. Текстові повідомлення в програмі можуть бути власними.</p>
+                        <p>Програма запускається в браузері на Python. Система послідовно підставляє контрольні дані в <code>input()</code> та порівнює числовий результат. Текстові повідомлення в програмі можуть бути власними, а результат можна виводити безпосередньо через <code>print()</code>.</p>
                     </div>
                 </div>
             </div>
@@ -246,20 +247,20 @@ const missions=[
 {
  title:"Чи можна грати у футбол?",
  description:"Використай просте розгалуження, щоб визначити, чи підходить температура для гри.",
- variables:["temperature","result"],
+ variables:["temperature"],
  inputCount:1,
  tests:[{input:["20"],expected:[1]},{input:["10"],expected:[0]},{input:["15"],expected:[1]},{input:["-2"],expected:[0]}],
- instruction:`Перед грою у футбол учні вирішили перевірити температуру повітря. Якщо температура становить 15 градусів або більше, гра відбудеться. Якщо нижче 15 градусів — гру скасують.<br><br>Створи програму, яка визначить результат за введеною температурою.<br><br>Використай змінні:<ul><li><span class="var">temperature</span> — температура повітря;</li><li><span class="var">result</span> — результат перевірки: 1, якщо гра відбудеться, або 0, якщо гру скасовано.</li></ul>Отримай температуру, перевір умову за допомогою <code>if</code> та <code>else</code>. Виведи значення <strong>result</strong>.`,
- hint:"Порівняй температуру з числом 15. Якщо умова істинна, установи результат 1. В іншому випадку — 0. Межове значення 15 також підходить для гри."
+ instruction:`Перед грою у футбол учні вирішили перевірити температуру повітря. Якщо температура становить 15 градусів або більше, гра відбудеться. Якщо нижче 15 градусів — гру скасують.<br><br>Створи програму, яка визначить результат за введеною температурою.<br><br>Використай змінну:<ul><li><span class="var">temperature</span> — температура повітря.</li></ul>Отримай температуру за допомогою <code>input()</code>. Перевір умову за допомогою <code>if</code> та <code>else</code>. Виведи <code>1</code>, якщо гра відбудеться, або <code>0</code>, якщо гру скасовано. Можна виводити результат безпосередньо командами <code>print()</code>.`,
+ hint:"Порівняй температуру з числом 15. Для кожної гілки розгалуження передбач окрему команду виведення. Межове значення 15 також підходить для гри."
 },
 {
  title:"Скільки коштуватиме доставка?",
  description:"Обчисли повну вартість замовлення з урахуванням умов доставки.",
- variables:["price","delivery","total"],
+ variables:["price"],
  inputCount:1,
  tests:[{input:["1200"],expected:[1200]},{input:["700"],expected:[750]},{input:["300"],expected:[380]},{input:["500"],expected:[550]},{input:["1000"],expected:[1000]}],
- instruction:`Інтернет-магазин пропонує різну вартість доставки залежно від суми замовлення:<ul><li>якщо замовлення на 1000 грн або більше — доставка безкоштовна;</li><li>якщо замовлення від 500 грн до 999 грн — доставка коштує 50 грн;</li><li>якщо замовлення менше ніж 500 грн — доставка коштує 80 грн.</li></ul>Створи програму, яка визначить вартість доставки та загальну суму покупки.<br><br>Використай змінні:<ul><li><span class="var">price</span> — вартість замовлення;</li><li><span class="var">delivery</span> — вартість доставки;</li><li><span class="var">total</span> — загальна сума до оплати.</li></ul>Отримай суму замовлення. Використай <code>if</code>, <code>elif</code> та <code>else</code>. Обчисли й виведи <strong>total</strong>.`,
- hint:"Спочатку перевір найбільшу суму замовлення — від 1000 грн. Потім перевір середню суму — від 500 грн. Для всіх інших випадків установи третю вартість доставки. Після цього додай доставку до ціни замовлення."
+ instruction:`Інтернет-магазин пропонує різну вартість доставки залежно від суми замовлення:<ul><li>якщо замовлення на 1000 грн або більше — доставка безкоштовна;</li><li>якщо замовлення від 500 грн до 999 грн — доставка коштує 50 грн;</li><li>якщо замовлення менше ніж 500 грн — доставка коштує 80 грн.</li></ul>Створи програму, яка визначить загальну суму покупки з урахуванням доставки.<br><br>Використай змінну:<ul><li><span class="var">price</span> — вартість замовлення.</li></ul>Отримай суму замовлення. Використай <code>if</code>, <code>elif</code> та <code>else</code>. У кожній гілці виведи загальну суму за допомогою <code>print()</code>. Додаткові змінні створювати не обов’язково.`,
+ hint:"Спочатку перевір найбільшу суму замовлення — від 1000 грн. Потім перевір середню суму — від 500 грн. Для кожної умови передбач відповідне значення, яке потрібно вивести."
 }
 ];
 
@@ -324,7 +325,7 @@ function createAttemptId(){
 function renderQuiz(){
  const root=document.getElementById("quizQuestions");root.innerHTML="";
  quizItems.forEach((item,index)=>{
-  const card=document.createElement("div");card.className="quiz-question";
+  const card=document.createElement("div");card.className="quiz-question";card.style.animationDelay=Math.min(index*0.035,0.4)+"s";
   const h=document.createElement("h3");h.textContent=item.q;card.appendChild(h);
   if(item.code){const pre=document.createElement("pre");pre.textContent=item.code.replace(/\\n/g,"\n");card.appendChild(pre);}
   const select=document.createElement("select");select.id="quizAnswer"+index;
@@ -470,6 +471,8 @@ function loadMission(index){
  document.getElementById("taskTitle").textContent=mission.title;
  document.getElementById("taskDescription").textContent=mission.description;
  document.getElementById("taskInstruction").innerHTML=mission.instruction;
+ const taskContent=document.querySelector("#practicalWorkspace .task-content");
+ taskContent.style.animation="none";void taskContent.offsetWidth;taskContent.style.animation="popIn .32s ease both";
  editor.value=codeByMission[index]||"";
  consoleOutput.textContent="Напиши програму та натисни «Запустити й перевірити».";
  feedback.className="feedback";feedback.textContent="";hintBox.style.display="none";
