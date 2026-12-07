@@ -147,7 +147,8 @@ header{
     border-radius:11px;padding:17px;margin-bottom:14px
 }
 .question-title{
-    font-weight:700;line-height:1.55;margin-bottom:13px
+    font-weight:700;line-height:1.55;margin-bottom:13px;
+    white-space:pre-wrap;
 }
 .question-number{color:var(--blue);margin-right:7px}
 .answer-option{
@@ -160,6 +161,8 @@ header{
 .answer-option input{margin-top:4px;accent-color:#55aaff}
 .answer-option.correct{border-color:#32845b;background:#123b2c}
 .answer-option.wrong{border-color:#82404b;background:#3c2228}
+.answer-option.locked{cursor:default}
+.answer-option.locked:hover{background:transparent}
 .question-feedback{font-size:12px;margin-top:9px;color:var(--muted)}
 .quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .primary-btn,.secondary-btn{
@@ -382,8 +385,7 @@ body.practice-started #quizPanel{display:none}
             <div id="quizQuestions"></div>
 
             <div class="quiz-actions">
-                <button class="primary-btn" id="checkQuizButton" onclick="checkQuiz()">Перевірити відповіді</button>
-                <button class="secondary-btn" id="startPracticeButton" onclick="startPractice()" disabled>Перейти до практичних завдань →</button>
+                <button class="primary-btn" id="checkQuizButton" onclick="checkQuiz()">Перевірити тест і перейти до задач</button>
             </div>
 
             <div class="quiz-result" id="quizResult"></div>
@@ -623,6 +625,7 @@ const questions = [
     }
 ];
 
+/* Формування тесту */
 function renderQuiz(){
     const container = document.getElementById("quizQuestions");
     container.innerHTML = "";
@@ -633,9 +636,13 @@ function renderQuiz(){
 
         const title = document.createElement("div");
         title.className = "question-title";
-        title.innerHTML = '<span class="question-number">' +
-            (index + 1) + '.</span>' +
-            question.q.replace(/\n/g,"<br>").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+        const number = document.createElement("span");
+        number.className = "question-number";
+        number.textContent = (index + 1) + ".";
+
+        title.appendChild(number);
+        title.appendChild(document.createTextNode(" " + question.q));
 
         card.appendChild(title);
 
@@ -665,7 +672,13 @@ function renderQuiz(){
     });
 }
 
+/* Перевірка тесту — лише один раз */
 function checkQuiz(){
+    if(quizChecked){
+        startPractice();
+        return;
+    }
+
     let correct = 0;
     let answered = 0;
 
@@ -677,10 +690,6 @@ function checkQuiz(){
         const card = document.querySelectorAll(".question-card")[index];
         const options = card.querySelectorAll(".answer-option");
         const feedbackText = document.getElementById("questionFeedback-" + index);
-
-        options.forEach(function(option){
-            option.classList.remove("correct","wrong");
-        });
 
         if(selected){
             answered++;
@@ -697,6 +706,12 @@ function checkQuiz(){
             options[question.answer].classList.add("correct");
         }
 
+        options.forEach(function(option){
+            option.classList.add("locked");
+            const radio = option.querySelector("input");
+            if(radio) radio.disabled = true;
+        });
+
         feedbackText.textContent = question.explanation;
     });
 
@@ -708,17 +723,18 @@ function checkQuiz(){
     result.textContent =
         "Твій результат: " + correct + " із 12 балів. " +
         "Надано відповідей: " + answered + " із 12. " +
-        "Тепер можеш перейти до практичних завдань.";
+        "Відповіді зафіксовано. Натисни кнопку нижче, щоб перейти до практичних завдань.";
 
-    document.getElementById("startPracticeButton").disabled = false;
-    document.getElementById("checkQuizButton").textContent = "Перевірити ще раз";
+    const button = document.getElementById("checkQuizButton");
+    button.textContent = "Перейти до практичних завдань →";
 
     updateProgress();
     sendProgress("Тест виконано");
 }
 
+/* Перехід до практики */
 function startPractice(){
-    if(!quizChecked) return;
+    if(!quizChecked || practiceStarted) return;
 
     practiceStarted = true;
     document.body.classList.add("practice-started");
@@ -857,7 +873,7 @@ const missions = [
     }
 ];
 
-/* Стан */
+/* Стан практичної частини */
 let currentMission = 0;
 let completed = new Set();
 let points = 0;
@@ -869,7 +885,7 @@ const feedback = document.getElementById("feedback");
 const hintBox = document.getElementById("hintBox");
 const checkButton = document.getElementById("checkButton");
 
-/* Журнал */
+/* Дані для журналу */
 function createPayload(status){
     return {
         surname:student.surname,
@@ -890,9 +906,11 @@ function sendProgress(status){
     if(!student || !startedAt || !attemptId) return Promise.resolve();
 
     const payload = createPayload(status);
+
     saveQueue = saveQueue.catch(function(){}).then(function(){
         return sendRequest(payload);
     });
+
     return saveQueue;
 }
 
@@ -945,6 +963,7 @@ async function getPyodide(){
         if(typeof loadPyodide !== "function"){
             throw new Error("Не вдалося завантажити Python. Перевір підключення до Інтернету.");
         }
+
         const instance = await loadPyodide();
         pyodideInstance = instance;
         return instance;
@@ -1053,7 +1072,7 @@ function compareTestResults(mission,results){
     return {ok:allCorrect,details:details};
 }
 
-/* Місії */
+/* Список практичних місій */
 function renderMissionList(){
     const list = document.getElementById("missionList");
     list.innerHTML = "";
@@ -1070,6 +1089,7 @@ function renderMissionList(){
         number.textContent = completed.has(index) ? "✓" : index+1;
 
         const textWrap = document.createElement("span");
+
         const name = document.createElement("span");
         name.className = "mission-name";
         name.textContent = mission.title;
@@ -1127,7 +1147,7 @@ function updateProgress(){
         (allCount/total*100) + "%";
 }
 
-/* Перевірка коду */
+/* Перевірка практичного завдання */
 async function checkCode(){
     const mission = missions[currentMission];
     const sourceCode = editor.value;
@@ -1167,6 +1187,7 @@ async function checkCode(){
 
                     if(!completionShown){
                         completionShown = true;
+
                         feedback.textContent +=
                             " Загальний результат: " + (quizPoints+points) +
                             " із " + MAX_POINTS + " балів.";
@@ -1180,6 +1201,7 @@ async function checkCode(){
                     }
                 }else{
                     sendProgress("У процесі");
+
                     if(currentMission < missions.length-1){
                         feedback.textContent += " Можеш переходити до наступної місії.";
                     }
@@ -1194,8 +1216,10 @@ async function checkCode(){
         }
     }catch(error){
         console.error("Помилка запуску Python:",error);
+
         consoleOutput.textContent =
             error && error.message ? error.message : "Не вдалося запустити Python.";
+
         feedback.className = "feedback error";
         feedback.textContent =
             "✗ Не вдалося запустити Python. Перевір підключення до Інтернету та спробуй оновити сторінку.";
