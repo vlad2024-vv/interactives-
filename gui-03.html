@@ -1,1 +1,1099 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Python GUI — графічні примітиви та створення зображень на Canvas.">
+<title>Python GUI — Графічні примітиви Canvas</title>
+
+<style>
+:root{
+    --bg:#07111f;
+    --panel:#101e30;
+    --panel2:#15263b;
+    --border:#263b54;
+    --text:#e8f0fa;
+    --muted:#9aadc3;
+    --green:#55d68b;
+    --blue:#55aaff;
+    --orange:#ffbd69;
+    --red:#ff7777;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:
+        radial-gradient(circle at 15% 10%,#12365b 0,transparent 30%),
+        radial-gradient(circle at 90% 85%,#18284c 0,transparent 28%),
+        var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI",Arial,sans-serif;
+    min-height:100vh;
+}
+.snow-layer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:10;
+}
+.snowflake{
+    position:absolute;
+    top:-25px;
+    color:#dceeff;
+    opacity:.65;
+    user-select:none;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg)}
+}
+header{
+    padding:20px 5%;
+    border-bottom:1px solid var(--border);
+    background:rgba(7,17,31,.9);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+}
+.logo{display:flex;align-items:center;gap:13px}
+.python-icon{
+    width:48px;height:48px;border-radius:13px;
+    display:grid;place-items:center;font-size:25px;
+    background:linear-gradient(135deg,#3776ab,#ffd343);
+    color:#102033;font-weight:900;
+}
+.logo h1{margin:0;font-size:23px}
+.logo p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.home-link{
+    text-decoration:none;color:var(--text);
+    border:1px solid var(--border);padding:10px 16px;
+    border-radius:9px;transition:.2s
+}
+.home-link:hover{background:var(--panel2);border-color:var(--blue)}
+.container{max-width:1450px;margin:auto;padding:27px 4%}
+.registration-card{
+    max-width:680px;margin:8px auto 30px;padding:28px;
+    background:var(--panel);border:1px solid var(--border);
+    border-radius:16px;box-shadow:0 18px 45px rgba(0,0,0,.22)
+}
+.registration-card h2{margin:0 0 9px;font-size:25px}
+.registration-card>p{color:var(--muted);line-height:1.6;margin:0 0 22px}
+.registration-grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px
+}
+.registration-field{display:flex;flex-direction:column;gap:7px}
+.registration-field label{color:#c9d9eb;font-size:13px;font-weight:700}
+.registration-field input,.registration-field select{
+    width:100%;min-height:46px;padding:11px 13px;
+    border:1px solid var(--border);border-radius:9px;
+    outline:none;background:#08121e;color:var(--text);font:inherit
+}
+.registration-field input:focus,.registration-field select:focus{
+    border-color:var(--blue);box-shadow:0 0 0 3px rgba(85,170,255,.12)
+}
+.registration-submit{
+    width:100%;margin-top:20px;min-height:48px;border:0;
+    border-radius:9px;background:linear-gradient(135deg,#3889d6,#2675b9);
+    color:white;font-size:15px;font-weight:700;cursor:pointer
+}
+.registration-note{margin-top:13px;color:var(--muted);font-size:12px;line-height:1.5}
+.progress-area{
+    background:var(--panel);border:1px solid var(--border);
+    border-radius:14px;padding:17px 20px;margin-bottom:22px
+}
+.progress-top{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:12px;flex-wrap:wrap;margin-bottom:12px
+}
+.progress-top strong{color:var(--green)}
+.progress-track{height:9px;background:#26364a;border-radius:20px;overflow:hidden}
+.progress-fill{
+    height:100%;width:0%;
+    background:linear-gradient(90deg,#3889d6,#55d68b);
+    transition:width .3s
+}
+.save-controls{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:12px;flex-wrap:wrap;margin-top:14px
+}
+.save-button{
+    border:1px solid #397bb5;border-radius:9px;padding:10px 16px;
+    background:#183b5b;color:#e1f1ff;font-size:13px;
+    font-weight:700;cursor:pointer
+}
+.save-button:disabled{opacity:.55;cursor:not-allowed}
+.save-message{font-size:12px;color:var(--muted);line-height:1.5}
+.workspace{
+    display:grid;grid-template-columns:270px minmax(0,1fr);
+    gap:20px;align-items:start
+}
+.sidebar,.main-panel{
+    background:var(--panel);border:1px solid var(--border);
+    border-radius:14px;overflow:hidden
+}
+.sidebar-title{padding:18px;border-bottom:1px solid var(--border);font-weight:700}
+.mission-list{padding:10px}
+.mission{
+    width:100%;display:flex;align-items:center;gap:12px;
+    text-align:left;border:1px solid transparent;border-radius:10px;
+    background:transparent;color:var(--text);padding:13px 11px;
+    cursor:pointer;margin-bottom:5px;transition:.2s
+}
+.mission:hover{background:var(--panel2)}
+.mission.active{background:#183452;border-color:#3679b7}
+.mission.done .mission-number{background:#1d6949;color:#a9ffd0}
+.mission-number{
+    width:32px;height:32px;flex-shrink:0;display:grid;
+    place-items:center;border-radius:9px;background:#263b54;
+    color:#b9d9fa;font-weight:700
+}
+.mission-name{font-size:14px;font-weight:600}
+.mission-status{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.sidebar-note{
+    margin:10px;padding:13px;border-radius:10px;
+    background:#122a3c;color:#b8d5ed;font-size:12px;line-height:1.6
+}
+.main-panel{min-width:0}
+.task-header{padding:21px 23px;border-bottom:1px solid var(--border)}
+.task-label{
+    color:var(--green);text-transform:uppercase;
+    font-size:11px;font-weight:800;letter-spacing:1.2px
+}
+.task-header h2{margin:7px 0;font-size:25px}
+.task-header p{color:var(--muted);line-height:1.6;margin:0}
+.task-content{padding:22px}
+.instruction{
+    padding:15px 17px;background:#14283e;
+    border-left:4px solid var(--blue);border-radius:8px;
+    line-height:1.7;margin-bottom:20px
+}
+.instruction strong{color:#8ecaff}
+.editor-title{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:10px;flex-wrap:wrap;background:#0b1725;padding:12px 15px;
+    border:1px solid #263b54;border-bottom:0;
+    border-radius:10px 10px 0 0;color:#b9cce0;font-size:13px
+}
+.editor-dots{display:flex;gap:6px}
+.editor-dots span{width:9px;height:9px;border-radius:50%;background:#ff7777}
+.editor-dots span:nth-child(2){background:#ffbd69}
+.editor-dots span:nth-child(3){background:#55d68b}
+textarea{
+    display:block;width:100%;min-height:300px;resize:vertical;
+    border:1px solid #263b54;border-radius:0 0 10px 10px;
+    background:#08121e;color:#d8eaff;padding:19px;
+    font-family:Consolas,"Courier New",monospace;
+    font-size:15px;line-height:1.7;outline:none;
+    tab-size:4;white-space:pre;overflow:auto
+}
+textarea:focus{border-color:var(--blue)}
+.editor-help{color:var(--muted);font-size:12px;margin:9px 0 17px;line-height:1.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
+button.action{
+    border:0;padding:12px 19px;border-radius:9px;
+    font-size:14px;font-weight:700;cursor:pointer;transition:.2s
+}
+button.action:hover{transform:translateY(-2px);filter:brightness(1.1)}
+button.action:disabled{opacity:.55;cursor:wait;transform:none}
+.run-btn{background:var(--green);color:#082218}
+.hint-btn{background:#244667;color:#d8ecff}
+.reset-btn{background:#29384b;color:#d6e0ec}
+.console{border:1px solid #263b54;border-radius:10px;overflow:hidden;background:#07111b}
+.console-head{padding:11px 15px;background:#132235;color:#b8cce1;font-size:13px;font-weight:700}
+.console-body{
+    padding:17px;min-height:95px;color:#a9f2c4;
+    font-family:Consolas,monospace;font-size:14px;
+    line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere
+}
+.feedback{display:none;margin-top:17px;padding:15px;border-radius:9px;line-height:1.6}
+.feedback.success{display:block;background:#123b2c;border:1px solid #27784f;color:#b5f5d0}
+.feedback.error{display:block;background:#3c2228;border:1px solid #82404b;color:#ffc2c8}
+.hint{
+    display:none;margin-top:15px;background:#332d1e;
+    border:1px solid #75603a;color:#ffe0a7;
+    padding:15px;border-radius:9px;line-height:1.6
+}
+.bottom-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:20px}
+.info-card{background:var(--panel2);border:1px solid var(--border);border-radius:11px;padding:16px}
+.info-card h3{margin:0 0 9px;font-size:15px}
+.info-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+code{color:#ffd58b;font-family:Consolas,monospace}
+footer{text-align:center;padding:25px 15px;color:#71869d;font-size:12px}
+body:not(.started) .progress-area,
+body:not(.started) .workspace{display:none}
+body.started #registrationCard{display:none}
+@media(max-width:850px){
+    .workspace{grid-template-columns:1fr}
+    .mission-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+    header{padding:15px 4%}
+    .logo h1{font-size:19px}
+    .container{padding:20px 3%}
+    .registration-card{padding:20px 16px}
+    .registration-grid{grid-template-columns:1fr}
+    .task-content{padding:15px}
+    .mission-list{grid-template-columns:1fr}
+    .bottom-info{grid-template-columns:1fr}
+    textarea{font-size:13px;min-height:260px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow-layer" id="snowLayer"></div>
+
+<header>
+    <div class="logo">
+        <div class="python-icon">Py</div>
+        <div>
+            <h1>Python GUI</h1>
+            <p>Графічні примітиви · Робота з Canvas</p>
+        </div>
+    </div>
+    <a class="home-link" href="python-gui.html">← До змісту розділу</a>
+</header>
+
+<div class="container">
+
+    <section class="registration-card" id="registrationCard">
+        <h2>🎨 Практична лабораторія Canvas</h2>
+        <p>Виконай п'ять завдань із поступовим ускладненням. Створи графічні об'єкти за допомогою Python і перевір результат.</p>
+
+        <form id="studentForm" onsubmit="startLab(event)">
+            <div class="registration-grid">
+                <div class="registration-field">
+                    <label for="studentSurname">Прізвище</label>
+                    <input id="studentSurname" name="surname" type="text" maxlength="60" required>
+                </div>
+
+                <div class="registration-field">
+                    <label for="studentFirstName">Ім’я</label>
+                    <input id="studentFirstName" name="firstName" type="text" maxlength="60" required>
+                </div>
+
+                <div class="registration-field">
+                    <label for="studentClass">Клас</label>
+                    <select id="studentClass" name="studentClass" required>
+                        <option value="">Оберіть клас</option>
+                        <option value="8-А">8-А</option>
+                        <option value="8-Б">8-Б</option>
+                        <option value="9-А">9-А</option>
+                        <option value="10-А/П">10-А/П</option>
+                        <option value="10-П/П">10-П/П</option>
+                        <option value="10-Т/П">10-Т/П</option>
+                        <option value="10-К">10-К</option>
+                        <option value="10-А">10-А</option>
+                        <option value="10-Х">10-Х</option>
+                        <option value="10-У">10-У</option>
+                        <option value="11-Т">11-Т</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="registration-submit" type="submit">Почати роботу →</button>
+            <div class="registration-note">Дані потрібні лише для ідентифікації результатів у журналі вчителя.</div>
+        </form>
+    </section>
+
+    <section class="progress-area">
+        <div class="progress-top">
+            <span>Твій результат</span>
+            <strong id="progressText">Виконано 0 із 5 завдань</strong>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="save-controls">
+            <span class="save-message" id="saveMessage">Після початку роботи результат можна буде зберегти до журналу.</span>
+            <button type="button" class="save-button" id="saveButton" onclick="manualSave()" disabled>💾 Зберегти результат</button>
+        </div>
+    </section>
+
+    <div class="workspace">
+        <aside class="sidebar">
+            <div class="sidebar-title">🎨 Практичні завдання</div>
+            <div class="mission-list" id="missionList"></div>
+            <div class="sidebar-note">
+                <strong>Пам'ятай!</strong><br>
+                Початок координат Canvas розташований у верхньому лівому куті. Вісь X спрямована праворуч, вісь Y — вниз.<br><br>
+                Для малювання використовуй методи <code>create_line()</code>, <code>create_rectangle()</code>, <code>create_oval()</code>, <code>create_polygon()</code> та <code>create_text()</code>.
+            </div>
+        </aside>
+
+        <main class="main-panel">
+            <div class="task-header">
+                <div class="task-label" id="taskLabel">Завдання 1</div>
+                <h2 id="taskTitle"></h2>
+                <p id="taskDescription"></p>
+            </div>
+
+            <div class="task-content">
+                <div class="instruction" id="taskInstruction"></div>
+
+                <div class="editor-title">
+                    <div class="editor-dots"><span></span><span></span><span></span></div>
+                    <span>main.py</span>
+                    <span>Python / Tkinter</span>
+                </div>
+
+                <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Редактор Python-коду"></textarea>
+
+                <div class="editor-help">
+                    Напиши програму самостійно. Enter автоматично зберігає відступ. Якщо рядок закінчується двокрапкою, буде додано ще один рівень. Tab додає чотири пробіли.
+                </div>
+
+                <div class="actions">
+                    <button class="action run-btn" id="checkButton" onclick="checkCode()">▶ Перевірити малюнок</button>
+                    <button class="action hint-btn" onclick="showHint()">💡 Підказка</button>
+                    <button class="action reset-btn" onclick="clearCode()">⌫ Очистити редактор</button>
+                </div>
+
+                <div class="console">
+                    <div class="console-head">▸ Результат перевірки</div>
+                    <div class="console-body" id="consoleOutput">Очікування запуску Python-коду...</div>
+                </div>
+
+                <div class="feedback" id="feedback"></div>
+                <div class="hint" id="hintBox"></div>
+
+                <div class="bottom-info">
+                    <div class="info-card">
+                        <h3>⌨ Основні методи Canvas</h3>
+                        <p>
+                            <code>create_line()</code> — лінія.<br>
+                            <code>create_rectangle()</code> — прямокутник.<br>
+                            <code>create_oval()</code> — овал або коло.<br>
+                            <code>create_polygon()</code> — багатокутник.<br>
+                            <code>create_text()</code> — текст.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🐍 Як працює перевірка?</h3>
+                        <p>Код запускається на Python у браузері. Навчальне середовище фіксує створені об'єкти Canvas і перевіряє їхні типи, координати та властивості. Графічне вікно Tkinter для цього відкривати не потрібно.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<footer>Кабінет інформатики · Python GUI · Графічні примітиви Canvas</footer>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+
+<script>
+/* Сніжинки */
+(function(){
+    const layer = document.getElementById("snowLayer");
+
+    for(let i = 0; i < 28; i++){
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = "❄";
+        flake.style.left = (Math.random() * 100) + "%";
+        flake.style.fontSize = (10 + Math.random() * 12) + "px";
+        flake.style.animationDuration = (9 + Math.random() * 13) + "s";
+        flake.style.animationDelay = (-Math.random() * 20) + "s";
+        layer.appendChild(flake);
+    }
+})();
+
+/* Налаштування журналу */
+const RESULTS_WEB_APP_URL =
+"https://script.google.com/macros/s/AKfycbwI6jESt5PyQp5Zei4ZNFGjiAYC7RwUcW9n4uYUGMHRh9xOCrKluwsAbO2ewjlqXw0P/exec";
+
+const EXERCISE_NAME = "Python GUI — Графічні примітиви Canvas";
+const MAX_POINTS = 50;
+
+let student = null;
+let startedAt = null;
+let attemptId = null;
+let attemptFinished = false;
+let saveQueue = Promise.resolve();
+
+function startLab(event){
+    event.preventDefault();
+
+    const form = document.getElementById("studentForm");
+    if(!form.reportValidity()) return;
+
+    student = {
+        surname:document.getElementById("studentSurname").value.trim(),
+        firstName:document.getElementById("studentFirstName").value.trim(),
+        studentClass:document.getElementById("studentClass").value
+    };
+
+    if(!student.surname || !student.firstName || !student.studentClass){
+        alert("Заповни, будь ласка, усі поля.");
+        return;
+    }
+
+    startedAt = Date.now();
+    attemptId = createAttemptId();
+
+    document.body.classList.add("started");
+    document.getElementById("saveButton").disabled = false;
+
+    loadMission(0);
+    updateProgress();
+
+    document.getElementById("saveMessage").textContent =
+        "Роботу розпочато. Виконуй завдання та зберігай результат.";
+    sendProgress("У процесі");
+}
+
+function createAttemptId(){
+    if(window.crypto && typeof window.crypto.randomUUID === "function"){
+        return window.crypto.randomUUID();
+    }
+
+    return "python-gui-" + Date.now() + "-" +
+        Math.random().toString(36).substring(2,12);
+}
+
+/* П'ять завдань із поступовим ускладненням */
+const missions = [
+    {
+        title:"Перші лінії",
+        description:"Навчися створювати лінії та задавати їхні координати, колір і товщину.",
+        instruction:
+            "<strong>Завдання.</strong> Створи програму, яка малює на полотні дві лінії.<br><br>" +
+            "1. Перша лінія — горизонтальна: від точки (30, 50) до точки (220, 50). Колір — синій, товщина — 4 пікселі.<br>" +
+            "2. Друга лінія — діагональна: від точки (30, 90) до точки (220, 160). Колір — червоний, товщина — 3 пікселі.<br><br>" +
+            "Використай метод <code>create_line()</code>. Створи вікно та полотно Canvas розміром 300 × 200.",
+        hint:"Для створення лінії використовуй чотири координати: x1, y1, x2, y2. Наприклад: canvas.create_line(30, 50, 220, 50, fill='blue', width=4).",
+        expected:[
+            {type:"line",coords:[30,50,220,50],options:{fill:"blue",width:4}},
+            {type:"line",coords:[30,90,220,160],options:{fill:"red",width:3}}
+        ],
+        success:"Чудово! Ти створив дві лінії та правильно задав їхні координати й оформлення."
+    },
+    {
+        title:"Геометричні фігури",
+        description:"Поєднай прямокутник і коло. Навчися задавати контур та заливку.",
+        instruction:
+            "<strong>Завдання.</strong> Створи на полотні дві геометричні фігури.<br><br>" +
+            "1. Прямокутник із координатами (30, 30, 150, 110). Заливка — жовта, контур — синій, товщина контуру — 3.<br>" +
+            "2. Коло в межах прямокутника (170, 30, 270, 130). Заливка — зелена, контур — білий, товщина контуру — 3.<br><br>" +
+            "Для прямокутника використай <code>create_rectangle()</code>, для кола — <code>create_oval()</code>.<br>" +
+            "Полотно — 310 × 170.",
+        hint:"Коло створюється методом create_oval(). Якщо ширина та висота області однакові, утворюється коло. Для кольору заливки використовуй fill, для контуру — outline.",
+        expected:[
+            {type:"rectangle",coords:[30,30,150,110],options:{fill:"yellow",outline:"blue",width:3}},
+            {type:"oval",coords:[170,30,270,130],options:{fill:"green",outline:"white",width:3}}
+        ],
+        success:"Відмінно! Ти правильно створив прямокутник і коло з потрібними властивостями."
+    },
+    {
+        title:"Багатокутники",
+        description:"Створи трикутник і прямокутник за допомогою послідовності координат.",
+        instruction:
+            "<strong>Завдання.</strong> Побудуй дві фігури на полотні.<br><br>" +
+            "1. Трикутник із вершинами (150, 20), (70, 120), (230, 120). Заливка — помаранчева, контур — білий, товщина — 3.<br>" +
+            "2. Прямокутник із координатами (70, 130, 230, 180). Заливка — коричнева, контур — білий, товщина — 2.<br><br>" +
+            "Трикутник потрібно створити методом <code>create_polygon()</code>, прямокутник — методом <code>create_rectangle()</code>.<br>" +
+            "Полотно — 300 × 210.",
+        hint:"Метод create_polygon() отримує координати всіх вершин по черзі: x1, y1, x2, y2, x3, y3. Для трикутника потрібно передати шість чисел.",
+        expected:[
+            {type:"polygon",coords:[150,20,70,120,230,120],options:{fill:"orange",outline:"white",width:3}},
+            {type:"rectangle",coords:[70,130,230,180],options:{fill:"brown",outline:"white",width:2}}
+        ],
+        success:"Гарна робота! Ти навчився будувати багатокутник за координатами його вершин."
+    },
+    {
+        title:"Малюнок із написом",
+        description:"Поєднай кілька графічних примітивів і додай текстовий напис.",
+        instruction:
+            "<strong>Завдання.</strong> Створи святкову композицію — сонце над землею.<br><br>" +
+            "1. Сонце — жовте коло в області (190, 25, 260, 95), контур помаранчевий, товщина 2.<br>" +
+            "2. Земля — зелений прямокутник (20, 145, 280, 175), контур зелений, товщина 1.<br>" +
+            "3. Додай напис <strong>«Сонячний день»</strong> у точці (150, 115). Колір тексту — білий, розмір шрифту — 16.<br><br>" +
+            "Використай <code>create_oval()</code>, <code>create_rectangle()</code> та <code>create_text()</code>.<br>" +
+            "Полотно — 300 × 200.",
+        hint:"Для напису використовуй canvas.create_text(x, y, text='...', fill='white', font=('Arial', 16)). Координати x та y задають центр текстового напису.",
+        expected:[
+            {type:"oval",coords:[190,25,260,95],options:{fill:"yellow",outline:"orange",width:2}},
+            {type:"rectangle",coords:[20,145,280,175],options:{fill:"green",outline:"green",width:1}},
+            {type:"text",coords:[150,115],options:{text:"Сонячний день",fill:"white",fontSize:16}}
+        ],
+        success:"Чудово! Ти поєднав геометричні фігури з текстовим написом."
+    },
+    {
+        title:"Будиночок на галявині",
+        description:"Фінальне завдання — створи цілісну композицію з різних графічних примітивів.",
+        instruction:
+            "<strong>Завдання.</strong> Намалюй будиночок на галявині. Усі об'єкти мають бути розташовані на одному полотні.<br><br>" +
+            "1. Стіни будинку — прямокутник (90, 100, 230, 220), заливка жовта, контур білий, товщина 3.<br>" +
+            "2. Дах — трикутник із вершинами (75, 105), (160, 30), (245, 105). Заливка червона, контур білий, товщина 3.<br>" +
+            "3. Двері — прямокутник (145, 155, 185, 220), заливка коричнева, контур білий, товщина 2.<br>" +
+            "4. Сонце — жовте коло в області (245, 20, 295, 70), контур помаранчевий, товщина 2.<br>" +
+            "5. Земля — зелена лінія від (20, 220) до (310, 220), товщина 4.<br>" +
+            "6. Напис «Мій будиночок» у точці (160, 255), колір білий, розмір шрифту 16.<br><br>" +
+            "Використай <code>create_rectangle()</code>, <code>create_polygon()</code>, <code>create_oval()</code>, <code>create_line()</code> та <code>create_text()</code>.<br>" +
+            "Полотно — 330 × 280.",
+        hint:"Спочатку створи стіни, потім дах, двері, сонце, лінію землі та напис. Не забувай, що координати вершин багатокутника передаються послідовно. Для тексту використовуй параметр font.",
+        expected:[
+            {type:"rectangle",coords:[90,100,230,220],options:{fill:"yellow",outline:"white",width:3}},
+            {type:"polygon",coords:[75,105,160,30,245,105],options:{fill:"red",outline:"white",width:3}},
+            {type:"rectangle",coords:[145,155,185,220],options:{fill:"brown",outline:"white",width:2}},
+            {type:"oval",coords:[245,20,295,70],options:{fill:"yellow",outline:"orange",width:2}},
+            {type:"line",coords:[20,220,310,220],options:{fill:"green",width:4}},
+            {type:"text",coords:[160,255],options:{text:"Мій будиночок",fill:"white",fontSize:16}}
+        ],
+        success:"Вітаємо! Ти створив повноцінну композицію та завершив усі п'ять завдань."
+    }
+];
+
+/* Стан практичної роботи */
+let currentMission = 0;
+let completed = new Set();
+let points = 0;
+let completionShown = false;
+const missionCodes = missions.map(function(){return "";});
+
+const editor = document.getElementById("codeEditor");
+const consoleOutput = document.getElementById("consoleOutput");
+const feedback = document.getElementById("feedback");
+const hintBox = document.getElementById("hintBox");
+const checkButton = document.getElementById("checkButton");
+
+/* Дані для журналу */
+function createPayload(status){
+    return {
+        surname:student.surname,
+        firstName:student.firstName,
+        studentClass:student.studentClass,
+        exercise:EXERCISE_NAME,
+        completed:completed.size,
+        total:missions.length,
+        points:points,
+        maxPoints:MAX_POINTS,
+        duration:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),
+        attemptId:attemptId,
+        status:status
+    };
+}
+
+function sendProgress(status){
+    if(!student || !startedAt || !attemptId) return Promise.resolve();
+
+    const payload = createPayload(status);
+
+    saveQueue = saveQueue.catch(function(){}).then(function(){
+        return sendRequest(payload);
+    });
+
+    return saveQueue;
+}
+
+function sendRequest(payload){
+    const message = document.getElementById("saveMessage");
+    const button = document.getElementById("saveButton");
+
+    button.disabled = true;
+    button.textContent = "Надсилання...";
+    message.textContent = "Надсилаємо запит до журналу...";
+
+    const formData = new URLSearchParams();
+    formData.append("data",JSON.stringify(payload));
+
+    return fetch(RESULTS_WEB_APP_URL,{
+        method:"POST",
+        mode:"no-cors",
+        body:formData
+    })
+    .then(function(){
+        message.textContent =
+            "Запит на збереження надіслано. Перевірити запис можна в журналі.";
+    })
+    .catch(function(error){
+        console.error("Помилка надсилання:",error);
+        message.textContent =
+            "Не вдалося надіслати запит. Перевір підключення та спробуй зберегти ще раз.";
+    })
+    .finally(function(){
+        button.disabled = false;
+        button.textContent = "💾 Зберегти результат";
+    });
+}
+
+function manualSave(){
+    if(!student || !attemptId) return;
+    const status = attemptFinished ? "Завершено" : "У процесі";
+    sendProgress(status);
+}
+
+/* Завантаження Python */
+let pyodideInstance = null;
+let pyodideLoading = null;
+
+async function getPyodide(){
+    if(pyodideInstance) return pyodideInstance;
+    if(pyodideLoading) return pyodideLoading;
+
+    pyodideLoading = (async function(){
+        if(typeof loadPyodide !== "function"){
+            throw new Error("Не вдалося завантажити Python. Перевір підключення до Інтернету.");
+        }
+
+        const instance = await loadPyodide();
+        pyodideInstance = instance;
+        return instance;
+    })();
+
+    try{
+        return await pyodideLoading;
+    }catch(error){
+        pyodideLoading = null;
+        throw error;
+    }
+}
+
+/*
+Навчальна реалізація Tkinter Canvas.
+Вона дає змогу виконувати звичайний синтаксис Tkinter
+і фіксувати створені графічні об'єкти.
+*/
+async function runPythonCode(sourceCode){
+    const pyodide = await getPyodide();
+
+    pyodide.globals.set("__student_source",sourceCode);
+
+    const pythonRunner = `
+import sys
+import types
+import json
+
+created_items = []
+
+class FakeTk:
+    def title(self, value):
+        pass
+
+    def geometry(self, value):
+        pass
+
+    def mainloop(self):
+        pass
+
+class FakeCanvas:
+    def __init__(self, master=None, **kwargs):
+        self.settings = kwargs
+
+    def pack(self, **kwargs):
+        pass
+
+    def create_line(self, *coords, **kwargs):
+        created_items.append({
+            "type": "line",
+            "coords": list(coords),
+            "options": kwargs
+        })
+
+    def create_rectangle(self, *coords, **kwargs):
+        created_items.append({
+            "type": "rectangle",
+            "coords": list(coords),
+            "options": kwargs
+        })
+
+    def create_oval(self, *coords, **kwargs):
+        created_items.append({
+            "type": "oval",
+            "coords": list(coords),
+            "options": kwargs
+        })
+
+    def create_polygon(self, *coords, **kwargs):
+        created_items.append({
+            "type": "polygon",
+            "coords": list(coords),
+            "options": kwargs
+        })
+
+    def create_text(self, *coords, **kwargs):
+        created_items.append({
+            "type": "text",
+            "coords": list(coords),
+            "options": kwargs
+        })
+
+fake_tkinter = types.ModuleType("tkinter")
+fake_tkinter.Tk = FakeTk
+fake_tkinter.Canvas = FakeCanvas
+sys.modules["tkinter"] = fake_tkinter
+
+namespace = {
+    "__name__": "__main__"
+}
+
+try:
+    exec(compile(__student_source, "<student_code>", "exec"), namespace)
+    result = {
+        "ok": True,
+        "items": created_items
+    }
+except Exception as error:
+    result = {
+        "ok": False,
+        "error": type(error).__name__ + ": " + str(error),
+        "items": created_items
+    }
+
+json.dumps(result, ensure_ascii=False)
+`;
+
+    const rawResult = await pyodide.runPythonAsync(pythonRunner);
+    return JSON.parse(rawResult);
+}
+
+/* Перевірка чисел із невеликим допуском */
+function closeEnough(actual,expected){
+    return typeof actual === "number" &&
+           typeof expected === "number" &&
+           Math.abs(actual-expected) <= 5;
+}
+
+function compareCoordinates(actual,expected){
+    if(!Array.isArray(actual) || actual.length !== expected.length){
+        return false;
+    }
+
+    return expected.every(function(value,index){
+        return closeEnough(Number(actual[index]),Number(value));
+    });
+}
+
+function getFontSize(font){
+    if(typeof font === "number") return font;
+    if(Array.isArray(font) && font.length >= 2){
+        return Number(font[1]);
+    }
+    if(typeof font === "string"){
+        const match = font.match(/(\\d+)/);
+        return match ? Number(match[1]) : null;
+    }
+    return null;
+}
+
+function optionMatches(item,expected){
+    const options = item.options || {};
+
+    for(const key in expected.options){
+        const expectedValue = expected.options[key];
+
+        if(key === "fontSize"){
+            if(getFontSize(options.font) !== expectedValue) return false;
+        }else{
+            if(options[key] !== expectedValue) return false;
+        }
+    }
+
+    return true;
+}
+
+function compareDrawing(expectedItems,actualItems){
+    const used = new Set();
+    const details = [];
+    let allCorrect = true;
+
+    expectedItems.forEach(function(expected,index){
+        let foundIndex = -1;
+
+        for(let i=0;i<actualItems.length;i++){
+            if(used.has(i)) continue;
+
+            const actual = actualItems[i];
+
+            if(actual.type !== expected.type) continue;
+            if(!compareCoordinates(actual.coords,expected.coords)) continue;
+            if(!optionMatches(actual,expected)) continue;
+
+            foundIndex = i;
+            break;
+        }
+
+        if(foundIndex >= 0){
+            used.add(foundIndex);
+            details.push("Об'єкт " + (index+1) + " (" + expected.type + ") — правильно ✓");
+        }else{
+            allCorrect = false;
+            details.push("Об'єкт " + (index+1) + " (" + expected.type + ") — не знайдено або має неправильні параметри ✗");
+        }
+    });
+
+    if(actualItems.length > expectedItems.length){
+        details.push("Додатково створено об'єктів: " + (actualItems.length-expectedItems.length) + ".");
+    }
+
+    return {
+        ok:allCorrect,
+        details:details
+    };
+}
+
+/* Список завдань */
+function renderMissionList(){
+    const list = document.getElementById("missionList");
+    list.innerHTML = "";
+
+    missions.forEach(function(mission,index){
+        const button = document.createElement("button");
+        button.className = "mission";
+
+        if(index === currentMission) button.classList.add("active");
+        if(completed.has(index)) button.classList.add("done");
+
+        const number = document.createElement("span");
+        number.className = "mission-number";
+        number.textContent = completed.has(index) ? "✓" : index+1;
+
+        const textWrap = document.createElement("span");
+
+        const name = document.createElement("span");
+        name.className = "mission-name";
+        name.textContent = mission.title;
+
+        const status = document.createElement("span");
+        status.className = "mission-status";
+        status.textContent = completed.has(index) ? "Виконано · 10 балів" : "Ще не виконано";
+
+        textWrap.appendChild(name);
+        textWrap.appendChild(status);
+        button.appendChild(number);
+        button.appendChild(textWrap);
+
+        button.addEventListener("click",function(){
+            loadMission(index);
+        });
+
+        list.appendChild(button);
+    });
+}
+
+/* Перехід між завданнями зі збереженням коду */
+function loadMission(index){
+    missionCodes[currentMission] = editor.value;
+
+    currentMission = index;
+    const mission = missions[index];
+
+    document.getElementById("taskLabel").textContent =
+        "Завдання " + (index+1) + " із " + missions.length;
+
+    document.getElementById("taskTitle").textContent = mission.title;
+    document.getElementById("taskDescription").textContent = mission.description;
+    document.getElementById("taskInstruction").innerHTML = mission.instruction;
+
+    editor.value = missionCodes[index];
+
+    consoleOutput.textContent = "Очікування запуску Python-коду...";
+    feedback.className = "feedback";
+    feedback.textContent = "";
+    hintBox.style.display = "none";
+
+    renderMissionList();
+    updateProgress();
+}
+
+/* Очищення поточного редактора */
+function clearCode(){
+    if(!confirm("Очистити код у цьому завданні?")) return;
+
+    editor.value = "";
+    missionCodes[currentMission] = "";
+
+    consoleOutput.textContent = "Редактор очищено.";
+    feedback.className = "feedback";
+    feedback.textContent = "";
+    hintBox.style.display = "none";
+
+    editor.focus();
+}
+
+/* Прогрес */
+function updateProgress(){
+    const count = completed.size;
+
+    document.getElementById("progressText").textContent =
+        count + "/5 завдань · " + points + "/" + MAX_POINTS + " балів";
+
+    document.getElementById("progressFill").style.width =
+        (count/missions.length*100) + "%";
+}
+
+/* Перевірка поточного малюнка */
+async function checkCode(){
+    missionCodes[currentMission] = editor.value;
+
+    const mission = missions[currentMission];
+    const sourceCode = editor.value;
+
+    if(!sourceCode.trim()){
+        consoleOutput.textContent = "Редактор порожній. Спочатку напиши програму.";
+        feedback.className = "feedback error";
+        feedback.textContent = "✗ Додай код і спробуй ще раз.";
+        return;
+    }
+
+    checkButton.disabled = true;
+    checkButton.textContent = "⏳ Виконання Python...";
+    consoleOutput.textContent = "Завантаження Python та перевірка графічних об'єктів...";
+    feedback.className = "feedback";
+    feedback.textContent = "";
+
+    try{
+        const result = await runPythonCode(sourceCode);
+
+        if(!result.ok){
+            consoleOutput.textContent =
+                "Помилка виконання:\n" + result.error;
+
+            feedback.className = "feedback error";
+            feedback.textContent =
+                "✗ Перевір синтаксис програми, назви методів і відступи.";
+            return;
+        }
+
+        if(!result.items || result.items.length === 0){
+            consoleOutput.textContent =
+                "Програма виконалася, але графічних об'єктів не створено.";
+
+            feedback.className = "feedback error";
+            feedback.textContent =
+                "✗ Перевір, чи викликано методи create_line(), create_rectangle() або інші методи Canvas.";
+            return;
+        }
+
+        const comparison = compareDrawing(mission.expected,result.items);
+        consoleOutput.textContent =
+            "Створено графічних об'єктів: " + result.items.length + "\n\n" +
+            comparison.details.join("\n");
+
+        if(comparison.ok){
+            feedback.className = "feedback success";
+            feedback.textContent = "✓ " + mission.success;
+
+            if(!completed.has(currentMission)){
+                completed.add(currentMission);
+                points += 10;
+
+                renderMissionList();
+                updateProgress();
+
+                if(completed.size === missions.length){
+                    attemptFinished = true;
+
+                    if(!completionShown){
+                        completionShown = true;
+
+                        feedback.textContent +=
+                            " Загальний результат: " + points +
+                            " із " + MAX_POINTS + " балів.";
+
+                        alert(
+                            "Вітаємо! Ти завершив усі п'ять завдань і набрав " +
+                            points + " балів із " + MAX_POINTS + "!"
+                        );
+
+                        sendProgress("Завершено");
+                    }
+                }else{
+                    sendProgress("У процесі");
+
+                    if(currentMission < missions.length-1){
+                        feedback.textContent += " Можеш переходити до наступного завдання.";
+                    }
+                }
+            }else{
+                feedback.textContent += " Це завдання вже зараховано.";
+            }
+        }else{
+            feedback.className = "feedback error";
+            feedback.textContent =
+                "✗ Не всі об'єкти відповідають умові. Перевір координати, кольори та властивості й спробуй ще раз.";
+        }
+    }catch(error){
+        console.error("Помилка запуску Python:",error);
+
+        consoleOutput.textContent =
+            error && error.message ? error.message : "Не вдалося запустити Python.";
+
+        feedback.className = "feedback error";
+        feedback.textContent =
+            "✗ Не вдалося запустити Python. Перевір підключення до Інтернету та онови сторінку.";
+    }finally{
+        checkButton.disabled = false;
+        checkButton.textContent = "▶ Перевірити малюнок";
+    }
+}
+
+function showHint(){
+    hintBox.textContent = "💡 " + missions[currentMission].hint;
+    hintBox.style.display = "block";
+}
+
+/* Редактор: Tab та автоматичні відступи */
+editor.addEventListener("input",function(){
+    missionCodes[currentMission] = editor.value;
+});
+
+editor.addEventListener("keydown",function(event){
+    if(event.key === "Tab"){
+        event.preventDefault();
+
+        const start = this.selectionStart;
+        const end = this.selectionEnd;
+
+        this.value =
+            this.value.substring(0,start) +
+            "    " +
+            this.value.substring(end);
+
+        this.selectionStart = this.selectionEnd = start+4;
+        missionCodes[currentMission] = this.value;
+        return;
+    }
+
+    if(event.key === "Enter"){
+        event.preventDefault();
+
+        const start = this.selectionStart;
+        const end = this.selectionEnd;
+        const before = this.value.substring(0,start);
+        const currentLine = before.split("\n").pop();
+        const currentIndent = (currentLine.match(/^[ \t]*/) || [""])[0];
+        const trimmedLine = currentLine.trim();
+
+        let newIndent = currentIndent;
+
+        if(trimmedLine.endsWith(":")){
+            newIndent += "    ";
+        }else if(trimmedLine === "" && currentIndent.length >= 4){
+            newIndent = currentIndent.substring(0,currentIndent.length-4);
+        }
+
+        const insertion = "\n" + newIndent;
+
+        this.value =
+            this.value.substring(0,start) +
+            insertion +
+            this.value.substring(end);
+
+        const newPosition = start+insertion.length;
+        this.selectionStart = this.selectionEnd = newPosition;
+
+        missionCodes[currentMission] = this.value;
+    }
+});
+</script>
+</body>
+</html>
+
