@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -20,25 +21,17 @@ background:radial-gradient(circle at 15% 10%,#12365b 0,transparent 30%),
 radial-gradient(circle at 90% 85%,#18284c 0,transparent 28%),var(--bg);
 color:var(--text);font-family:"Segoe UI",Arial,sans-serif;min-height:100vh
 }
-
-/* СНІЖИНКИ */
-#snowflakes{
-position:fixed;inset:0;pointer-events:none;overflow:hidden;
-z-index:50
-}
+#snowflakes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
 .snowflake{
-position:absolute;top:-30px;color:#d9edff;opacity:.65;
-font-size:12px;user-select:none;
-text-shadow:0 0 8px rgba(180,220,255,.6);
+position:absolute;top:-30px;color:#d9edff;opacity:.65;font-size:12px;
+user-select:none;text-shadow:0 0 8px rgba(180,220,255,.6);
 animation:snowfall linear infinite
 }
 @keyframes snowfall{
 0%{transform:translateY(-30px) translateX(0) rotate(0deg);opacity:0}
-10%{opacity:.7}
-90%{opacity:.6}
+10%{opacity:.7}90%{opacity:.6}
 100%{transform:translateY(110vh) translateX(45px) rotate(360deg);opacity:0}
 }
-
 header{
 padding:22px 5%;border-bottom:1px solid var(--border);
 background:rgba(7,17,31,.85);display:flex;align-items:center;
@@ -46,19 +39,17 @@ gap:15px;flex-wrap:wrap;position:relative;z-index:2
 }
 .logo{display:flex;align-items:center;gap:13px}
 .python-icon{
-width:48px;height:48px;border-radius:13px;display:grid;
-place-items:center;font-size:25px;
-background:linear-gradient(135deg,#3776ab,#ffd343);
+width:48px;height:48px;border-radius:13px;display:grid;place-items:center;
+font-size:25px;background:linear-gradient(135deg,#3776ab,#ffd343);
 color:#102033;font-weight:900
 }
 .logo h1{margin:0;font-size:23px}
 .logo p{margin:4px 0 0;color:var(--muted);font-size:13px}
 .home-link{
-margin-left:auto;display:inline-flex;align-items:center;
-justify-content:center;gap:8px;padding:10px 16px;
-border:1px solid #397bb5;border-radius:9px;background:#183b5b;
-color:#e1f1ff;text-decoration:none;font-size:13px;font-weight:700;
-transition:.2s;white-space:nowrap
+margin-left:auto;display:inline-flex;align-items:center;justify-content:center;
+gap:8px;padding:10px 16px;border:1px solid #397bb5;border-radius:9px;
+background:#183b5b;color:#e1f1ff;text-decoration:none;font-size:13px;
+font-weight:700;transition:.2s;white-space:nowrap
 }
 .home-link:hover{
 background:#24547e;border-color:#55aaff;transform:translateY(-2px);
@@ -221,18 +212,19 @@ code{color:#ffd58b;font-family:Consolas,monospace}
 footer{text-align:center;padding:25px 15px;color:#71869d;font-size:12px}
 .quiz-wrap{display:grid;gap:13px}
 .quiz-question{padding:16px;background:#122338;border:1px solid var(--border);border-radius:11px}
-.quiz-question h3{font-size:15px;margin:0 0 10px;line-height:1.5}
+.quiz-question h3{font-size:16px;margin:0 0 12px;line-height:1.5}
 .quiz-question pre{
 white-space:pre-wrap;overflow-wrap:anywhere;background:#08121e;
 border:1px solid #263b54;border-radius:8px;padding:12px;color:#d8eaff;
-font:14px/1.6 Consolas,monospace;margin:9px 0
+font:14px/1.6 Consolas,monospace;margin:9px 0 13px
 }
 .quiz-question select{
-width:100%;max-width:560px;min-height:43px;padding:9px 12px;
+width:100%;max-width:650px;min-height:45px;padding:9px 12px;
 border:1px solid #36516d;border-radius:8px;background:#08121e;
 color:var(--text);font:inherit
 }
 .quiz-question select:disabled{opacity:.8;cursor:not-allowed}
+.quiz-counter{color:var(--muted);font-size:13px;margin-bottom:12px}
 .quiz-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
 .quiz-submit{
 border:0;border-radius:9px;padding:12px 19px;background:var(--green);
@@ -243,6 +235,8 @@ color:#082218;font-weight:800;cursor:pointer
 display:none;margin-top:15px;padding:15px;border-radius:9px;
 background:#14283e;border:1px solid #3679b7;color:#c9e5ff;line-height:1.6
 }
+.quiz-result.correct{background:#123b2c;border-color:#27784f;color:#b5f5d0}
+.quiz-result.incorrect{background:#3c2228;border-color:#82404b;color:#ffc2c8}
 body:not(.started) .intro,body:not(.started) .progress-area,body:not(.started) .workspace{display:none}
 body.started #registrationCard{display:none}
 body.quiz-mode #practicalWorkspace{display:none}
@@ -345,13 +339,14 @@ textarea.code-editor{font-size:13px;min-height:250px}
 <div class="task-header">
 <div class="task-label">Етап 1 · Тестування</div>
 <h2>Перевір себе: 12 запитань</h2>
-<p>У кожному запитанні вибери один варіант зі списку. Уважно аналізуй фрагменти програм. Після перевірки відповіді зафіксуються, але практична частина відкриється за будь-якого результату.</p>
+<p>У кожному запитанні вибери один варіант зі списку. Після перевірки відповідь буде зафіксована. Змінити її або повернутися до попереднього запитання не можна.</p>
 </div>
 <div class="task-content">
+<div class="quiz-counter" id="quizCounter">Запитання 1 із 12</div>
 <div class="quiz-wrap" id="quizQuestions"></div>
 <div class="quiz-actions">
-<button class="quiz-submit" id="submitQuizButton" type="button" onclick="submitQuiz()">Перевірити тест і перейти до задач →</button>
-<span class="save-message">1 бал за кожну правильну відповідь · максимум 12 балів</span>
+<button class="quiz-submit" id="submitQuizButton" type="button" onclick="submitQuiz()">Перевірити відповідь →</button>
+<span class="save-message">Одна спроба · 1 бал за правильну відповідь · максимум 12 балів</span>
 </div>
 <div class="quiz-result" id="quizResult"></div>
 </div>
@@ -439,9 +434,14 @@ let attemptId=null;
 let attemptFinished=false;
 let sendingResult=false;
 let saveQueue=Promise.resolve();
+
 let quizAnswers={};
+let quizResults={};
+let currentQuizIndex=0;
 let quizCompleted=false;
 let quizPoints=0;
+let quizFeedbackTimer=null;
+
 let currentMission=0;
 let completed=new Set();
 let points=0;
@@ -607,9 +607,9 @@ const hintBox=document.getElementById("hintBox");
 /* ЛОКАЛЬНЕ ЗБЕРЕЖЕННЯ */
 function getDraft(){
  return {
- student,startedAt,attemptId,quizAnswers,quizCompleted,quizPoints,
- currentMission,completed:Array.from(completed),points,attemptFinished,
- codes:codeByMission,updatedAt:Date.now()
+  student,startedAt,attemptId,quizAnswers,quizResults,currentQuizIndex,
+  quizCompleted,quizPoints,currentMission,completed:Array.from(completed),
+  points,attemptFinished,codes:codeByMission,updatedAt:Date.now()
  };
 }
 
@@ -640,12 +640,34 @@ function applyDraft(data){
  student=data.student;
  startedAt=data.startedAt||Date.now();
  attemptId=data.attemptId;
- quizAnswers=data.quizAnswers||{};
+
  quizCompleted=!!data.quizCompleted;
- quizPoints=Number(data.quizPoints)||0;
+ quizResults=data.quizResults||{};
+
+ /*
+  Старий формат зберігав усі вибрані відповіді без фіксації.
+  Тому старі незавершені відповіді не зараховуємо.
+ */
+ if(data.quizResults){
+  quizAnswers=data.quizAnswers||{};
+  currentQuizIndex=Math.min(
+   Math.max(Number(data.currentQuizIndex)||0,0),quizItems.length
+  );
+  quizPoints=Object.values(quizResults).filter(r=>r&&r.correct).length;
+ }else if(quizCompleted){
+  quizAnswers=data.quizAnswers||{};
+  quizPoints=Number(data.quizPoints)||0;
+  currentQuizIndex=quizItems.length;
+ }else{
+  quizAnswers={};
+  quizResults={};
+  quizPoints=0;
+  currentQuizIndex=0;
+ }
+
  currentMission=Math.min(Math.max(Number(data.currentMission)||0,0),missions.length-1);
  completed=new Set(data.completed||[]);
- points=Number(data.points)||0;
+ points=quizPoints+completed.size*10;
  attemptFinished=!!data.attemptFinished;
  codeByMission=data.codes||{};
 
@@ -661,10 +683,9 @@ function applyDraft(data){
  if(quizCompleted){
   showQuizResult();
   loadMission(currentMission);
- }else{
-  document.getElementById("quizWorkspace").style.display="block";
  }
- document.getElementById("saveMessage").textContent="Відновлено збережену роботу. Продовжуй із того місця, де зупинився.";
+ document.getElementById("saveMessage").textContent=
+ "Відновлено збережену роботу. Продовжуй із того місця, де зупинився.";
 }
 
 function resumeSavedWork(){
@@ -708,9 +729,9 @@ function startLab(event){
  }
 
  student={
- surname:document.getElementById("studentSurname").value.trim(),
- firstName:document.getElementById("studentFirstName").value.trim(),
- studentClass:document.getElementById("studentClass").value
+  surname:document.getElementById("studentSurname").value.trim(),
+  firstName:document.getElementById("studentFirstName").value.trim(),
+  studentClass:document.getElementById("studentClass").value
  };
 
  if(!student.surname||!student.firstName||!student.studentClass){
@@ -721,6 +742,8 @@ function startLab(event){
  attemptId=createAttemptId();
  attemptFinished=false;
  quizAnswers={};
+ quizResults={};
+ currentQuizIndex=0;
  quizCompleted=false;
  quizPoints=0;
  currentMission=0;
@@ -739,7 +762,8 @@ function startLab(event){
  updateProgress();
  saveDraft();
 
- document.getElementById("saveMessage").textContent="Роботу розпочато. Відповіді зберігаються автоматично.";
+ document.getElementById("saveMessage").textContent=
+ "Роботу розпочато. Відповіді зберігаються автоматично.";
  sendProgress("У процесі");
 }
 
@@ -758,94 +782,154 @@ function shuffleOptions(options){
  return result;
 }
 
-/* ТЕСТ */
+/* ТЕСТ: ОДНЕ ЗАПИТАННЯ — ОДНА СПРОБА */
 function renderQuiz(){
  const root=document.getElementById("quizQuestions");
- root.innerHTML="";
-
- quizItems.forEach((item,index)=>{
-  const card=document.createElement("div");
-  card.className="quiz-question";
-
-  const h=document.createElement("h3");
-  h.textContent=item.q;
-  card.appendChild(h);
-
-  if(item.code){
-   const pre=document.createElement("pre");
-   pre.textContent=item.code;
-   card.appendChild(pre);
-  }
-
-  const select=document.createElement("select");
-  select.id="quizAnswer"+index;
-
-  const placeholder=document.createElement("option");
-  placeholder.value="";
-  placeholder.textContent="Оберіть відповідь";
-  select.appendChild(placeholder);
-
-  const options=shuffleOptions(item.options);
-
-  options.forEach(option=>{
-   const opt=document.createElement("option");
-   opt.value=option;
-   opt.textContent=option;
-   select.appendChild(opt);
-  });
-
-  select.value=quizAnswers[index]||"";
-  select.disabled=quizCompleted;
-
-  select.addEventListener("change",()=>{
-   if(quizCompleted)return;
-   quizAnswers[index]=select.value;
-   saveDraft();
-  });
-
-  card.appendChild(select);
-  root.appendChild(card);
- });
-
  const submitButton=document.getElementById("submitQuizButton");
- submitButton.textContent=quizCompleted?
- "Тест уже перевірено · перейти до задач":
- "Перевірити тест і перейти до задач →";
- submitButton.disabled=false;
-}
+ const counter=document.getElementById("quizCounter");
+ const resultBox=document.getElementById("quizResult");
 
-function submitQuiz(){
- if(quizCompleted){
-  document.body.classList.remove("quiz-mode");
-  document.body.classList.add("practice-mode");
-  loadMission(currentMission);
+ root.innerHTML="";
+ resultBox.style.display="none";
+ resultBox.className="quiz-result";
+
+ if(quizCompleted||currentQuizIndex>=quizItems.length){
+  counter.textContent="Тест завершено";
+  root.innerHTML="<div class='quiz-question'><h3>Усі запитання опрацьовано!</h3><p>Тепер можна переходити до практичних задач.</p></div>";
+  submitButton.textContent="Тест завершено";
+  submitButton.disabled=true;
   return;
  }
 
- const unanswered=quizItems.filter((q,i)=>!quizAnswers[i]);
+ const index=currentQuizIndex;
+ const item=quizItems[index];
 
- if(unanswered.length){
-  if(!confirm("Є запитання без відповіді ("+unanswered.length+"). Перевірити тест із пропущеними відповідями?"))return;
+ counter.textContent="Запитання "+(index+1)+" із "+quizItems.length;
+
+ const card=document.createElement("div");
+ card.className="quiz-question";
+
+ const h=document.createElement("h3");
+ h.textContent=item.q;
+ card.appendChild(h);
+
+ if(item.code){
+  const pre=document.createElement("pre");
+  pre.textContent=item.code;
+  card.appendChild(pre);
  }
 
- quizPoints=0;
- quizItems.forEach((item,index)=>{
-  if(quizAnswers[index]===item.answer)quizPoints++;
+ const select=document.createElement("select");
+ select.id="quizAnswer";
+ select.setAttribute("aria-label","Варіант відповіді");
+
+ const placeholder=document.createElement("option");
+ placeholder.value="";
+ placeholder.textContent="Оберіть відповідь";
+ select.appendChild(placeholder);
+
+ /*
+  Варіанти перемішуються для кожного запитання.
+  Після відновлення роботи список також буде перемішаний,
+  але вибір зберігається за текстом відповіді.
+ */
+ const options=shuffleOptions(item.options);
+ options.forEach(option=>{
+  const opt=document.createElement("option");
+  opt.value=option;
+  opt.textContent=option;
+  select.appendChild(opt);
  });
 
+ select.value=quizAnswers[index]||"";
+ card.appendChild(select);
+ root.appendChild(card);
+
+ submitButton.textContent="Перевірити відповідь →";
+ submitButton.disabled=false;
+
+ select.addEventListener("change",()=>{
+  if(quizResults[index])return;
+  quizAnswers[index]=select.value;
+  saveDraft();
+ });
+}
+
+function submitQuiz(){
+ if(quizCompleted)return;
+
+ if(quizFeedbackTimer){
+  clearTimeout(quizFeedbackTimer);
+  quizFeedbackTimer=null;
+ }
+
+ const index=currentQuizIndex;
+ const item=quizItems[index];
+ const select=document.getElementById("quizAnswer");
+
+ if(!select||!select.value){
+  alert("Спочатку обери один варіант відповіді.");
+  return;
+ }
+
+ /*
+  Захист від повторного зарахування:
+  якщо відповідь на це запитання вже записана,
+  функція не дозволяє оцінити її вдруге.
+ */
+ if(quizResults[index])return;
+
+ const chosenAnswer=select.value;
+ const isCorrect=chosenAnswer===item.answer;
+
+ quizAnswers[index]=chosenAnswer;
+ quizResults[index]={
+  answer:chosenAnswer,
+  correct:isCorrect
+ };
+
+ if(isCorrect)quizPoints++;
+
+ select.disabled=true;
+ document.getElementById("submitQuizButton").disabled=true;
+
+ const resultBox=document.getElementById("quizResult");
+ resultBox.style.display="block";
+ resultBox.className="quiz-result "+(isCorrect?"correct":"incorrect");
+ resultBox.textContent=isCorrect?
+ "✓ Правильно! Ти отримуєш 1 бал.":
+ "✗ Неправильно. За це запитання бал не нараховується.";
+
+ /*
+  Відразу фіксуємо результат і наступний індекс.
+  Якщо учень оновить сторінку під час короткої паузи,
+  він усе одно продовжить із наступного запитання.
+ */
+ currentQuizIndex++;
+ points=quizPoints+completed.size*10;
+ saveDraft();
+ updateProgress();
+
+ quizFeedbackTimer=setTimeout(()=>{
+  quizFeedbackTimer=null;
+
+  if(currentQuizIndex>=quizItems.length){
+   finishQuiz();
+  }else{
+   renderQuiz();
+  }
+ },900);
+}
+
+function finishQuiz(){
  quizCompleted=true;
+ currentQuizIndex=quizItems.length;
  points=quizPoints+completed.size*10;
 
- /* ФІКСУЄМО ВІДПОВІДІ ПІСЛЯ ПЕРЕВІРКИ */
- document.querySelectorAll("#quizQuestions select").forEach(select=>{
-  select.disabled=true;
- });
-
- document.getElementById("submitQuizButton").disabled=false;
-
  saveDraft();
- showQuizResult();
  updateProgress();
+
+ showQuizResult();
 
  document.body.classList.remove("quiz-mode");
  document.body.classList.add("practice-mode");
@@ -857,28 +941,31 @@ function submitQuiz(){
 function showQuizResult(){
  const box=document.getElementById("quizResult");
  box.style.display="block";
+ box.className="quiz-result";
  box.textContent=
  "Тест завершено! Правильних відповідей: "+quizPoints+
  " із 12. Набрано "+quizPoints+
- " балів. Відповіді зафіксовано. Тепер переходь до практичних задач — доступ до них не залежить від результату тесту.";
+ " балів. Усі відповіді зафіксовано. Тепер переходь до практичних задач.";
 
- document.getElementById("submitQuizButton").textContent="Тест уже перевірено · перейти до задач";
+ document.getElementById("quizCounter").textContent="Тест завершено";
+ document.getElementById("submitQuizButton").textContent="Тест завершено";
+ document.getElementById("submitQuizButton").disabled=true;
 }
 
 /* ЖУРНАЛ */
 function createPayload(status){
  return {
- surname:student.surname,
- firstName:student.firstName,
- studentClass:student.studentClass,
- exercise:EXERCISE_NAME,
- completed:completed.size,
- total:missions.length,
- points:quizPoints+completed.size*10,
- maxPoints:MAX_POINTS,
- duration:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),
- attemptId,
- status
+  surname:student.surname,
+  firstName:student.firstName,
+  studentClass:student.studentClass,
+  exercise:EXERCISE_NAME,
+  completed:completed.size,
+  total:missions.length,
+  points:quizPoints+completed.size*10,
+  maxPoints:MAX_POINTS,
+  duration:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),
+  attemptId,
+  status
  };
 }
 
@@ -1093,6 +1180,7 @@ function renderMissionList(){
 
 function loadMission(index){
  if(!quizCompleted)return;
+ if(index<0||index>=missions.length)return;
 
  if(missions[currentMission])codeByMission[currentMission]=editor.value;
 
@@ -1120,11 +1208,12 @@ function updateProgress(){
  const earned=quizPoints+completed.size*10;
 
  document.getElementById("progressText").textContent=
- (quizCompleted?"Тест: "+quizPoints+"/12 · ":"Тест не завершено · ")+
+ (quizCompleted?"Тест: "+quizPoints+"/12 · ":"Тест: "+quizPoints+"/12 · ")+
  completed.size+" із 5 задач · "+earned+" балів";
 
- const progress=quizCompleted?(12+completed.size*10):0;
- document.getElementById("progressFill").style.width=(progress/MAX_POINTS*100)+"%";
+ const progress=quizPoints+completed.size*10;
+ document.getElementById("progressFill").style.width=
+ (progress/MAX_POINTS*100)+"%";
 }
 
 async function checkCode(){
