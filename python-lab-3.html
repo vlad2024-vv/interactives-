@@ -636,12 +636,12 @@ function readDraft(){
  }catch(e){return null;}
 }
 
+/* ВИПРАВЛЕНО: ВІДНОВЛЕННЯ ЗАВЕРШЕНОГО ТЕСТУ */
 function applyDraft(data){
  student=data.student;
  startedAt=data.startedAt||Date.now();
  attemptId=data.attemptId;
 
- quizCompleted=!!data.quizCompleted;
  quizResults=data.quizResults||{};
 
  /*
@@ -654,18 +654,31 @@ function applyDraft(data){
    Math.max(Number(data.currentQuizIndex)||0,0),quizItems.length
   );
   quizPoints=Object.values(quizResults).filter(r=>r&&r.correct).length;
- }else if(quizCompleted){
+
+  // Якщо індекс досяг 12, тест вважається завершеним.
+  quizCompleted=!!data.quizCompleted||currentQuizIndex>=quizItems.length;
+
+  if(quizCompleted){
+   currentQuizIndex=quizItems.length;
+  }
+ }else if(data.quizCompleted){
   quizAnswers=data.quizAnswers||{};
   quizPoints=Number(data.quizPoints)||0;
   currentQuizIndex=quizItems.length;
+  quizCompleted=true;
  }else{
   quizAnswers={};
   quizResults={};
   quizPoints=0;
   currentQuizIndex=0;
+  quizCompleted=false;
  }
 
- currentMission=Math.min(Math.max(Number(data.currentMission)||0,0),missions.length-1);
+ currentMission=Math.min(
+  Math.max(Number(data.currentMission)||0,0),
+  missions.length-1
+ );
+
  completed=new Set(data.completed||[]);
  points=quizPoints+completed.size*10;
  attemptFinished=!!data.attemptFinished;
@@ -684,6 +697,7 @@ function applyDraft(data){
   showQuizResult();
   loadMission(currentMission);
  }
+
  document.getElementById("saveMessage").textContent=
  "Відновлено збережену роботу. Продовжуй із того місця, де зупинився.";
 }
@@ -1329,7 +1343,6 @@ window.addEventListener("beforeunload",()=>{
    codeByMission[currentMission]=editor.value;
   }
   saveDraft();
- }
 });
 
 /* ПОЧАТКОВИЙ СТАН */
