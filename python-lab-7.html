@@ -155,6 +155,17 @@ body.started #registrationCard{display:none}
     .task-content{padding:15px}.mission-list{grid-template-columns:1fr}
     .bottom-info{grid-template-columns:1fr}textarea{font-size:13px;min-height:240px}
 }
+
+.restore-overlay{display:none;position:fixed;inset:0;z-index:1000;background:rgba(2,8,23,.82);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:18px}
+.restore-overlay.show{display:flex}
+.restore-card{width:min(100%,480px);background:#10233d;border:1px solid #355477;border-radius:18px;padding:26px;box-shadow:0 24px 70px #0009;color:#edf5ff}
+.restore-card h2{margin:0 0 10px;font-size:23px}
+.restore-card p{color:#c1d2e6;line-height:1.6;margin:8px 0}
+.restore-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.restore-actions button{border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;font-size:14px}
+.restore-continue{background:#2eaa78;color:white;flex:1}
+.restore-new{background:#263b56;color:#e4efff}
+@media(max-width:520px){.restore-actions{flex-direction:column}.restore-actions button{width:100%}}
 </style>
 </head>
 <body>
@@ -261,6 +272,18 @@ body.started #registrationCard{display:none}
         </main>
     </div>
 </div>
+<div class="restore-overlay" id="restoreOverlay" role="dialog" aria-modal="true" aria-labelledby="restoreTitle">
+    <div class="restore-card">
+        <h2 id="restoreTitle">💾 Знайдено збережену роботу</h2>
+        <p id="restoreStudent"></p>
+        <p id="restoreDetails">У браузері є попередній прогрес і код задач.</p>
+        <p>Можеш продовжити з того місця, де зупинився, або розпочати нову спробу.</p>
+        <div class="restore-actions">
+            <button type="button" class="restore-continue" onclick="continueSavedWork()">Продовжити роботу</button>
+            <button type="button" class="restore-new" onclick="startNewAttempt()">Почати нову спробу</button>
+        </div>
+    </div>
+</div>
 <footer>Кабінет інформатики · Python Lab 7 · Різдвяні задачі на розгалуження</footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
@@ -281,6 +304,8 @@ body.started #registrationCard{display:none}
 const RESULTS_WEB_APP_URL="https://script.google.com/macros/s/AKfycbwI6jESt5PyQp5Zei4ZNFGjiAYC7RwUcW9n4uYUGMHRh9xOCrKluwsAbO2ewjlqXw0P/exec";
 const EXERCISE_NAME="Python Lab 7 — Різдвяні задачі на розгалуження";
 const MAX_POINTS=60;
+const STORAGE_KEY="python_lab_7_saved_work_v1";
+let savedDraftOnLoad=null;
 let student=null,startedAt=null,attemptId=null,attemptFinished=false;
 let saveQueue=Promise.resolve(),currentMission=0;
 let completed=new Set(),points=0,completionShown=false;
@@ -347,6 +372,78 @@ function createAttemptId(){
     if(window.crypto&&typeof window.crypto.randomUUID==="function")return window.crypto.randomUUID();
     return "python-lab-7-"+Date.now()+"-"+Math.random().toString(36).substring(2,12);
 }
+function getSavedDraft(){
+    return {
+        version:1,
+        student:student,
+        startedAt:startedAt,
+        attemptId:attemptId,
+        attemptFinished:attemptFinished,
+        currentMission:currentMission,
+        completed:Array.from(completed),
+        points:points,
+        codes:missionCodes.slice(),
+        savedAt:Date.now()
+    };
+}
+function saveDraft(){
+    if(!student||!startedAt||!attemptId)return;
+    missionCodes[currentMission]=editor.value;
+    try{
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(getSavedDraft()));
+        const message=document.getElementById("saveMessage");
+        if(message)message.textContent="💾 Прогрес і код автоматично збережено в цьому браузері.";
+    }catch(error){console.warn("Не вдалося зберегти роботу в браузері:",error);}
+}
+function readSavedDraft(){
+    try{
+        const raw=localStorage.getItem(STORAGE_KEY);
+        if(!raw)return null;
+        const data=JSON.parse(raw);
+        if(!data||!data.student||!data.attemptId||!Array.isArray(data.codes))return null;
+        return data;
+    }catch(error){console.warn("Не вдалося прочитати збережену роботу:",error);return null;}
+}
+function checkForSavedDraft(){
+    savedDraftOnLoad=readSavedDraft();
+    if(!savedDraftOnLoad)return;
+    const data=savedDraftOnLoad;
+    const studentText=[data.student.surname,data.student.firstName,data.student.studentClass].filter(Boolean).join(" · ");
+    document.getElementById("restoreStudent").textContent=studentText;
+    const date=data.savedAt?new Date(data.savedAt).toLocaleString("uk-UA"):"раніше";
+    const done=Array.isArray(data.completed)?data.completed.length:0;
+    document.getElementById("restoreDetails").textContent="Останнє збереження: "+date+". Виконано задач: "+done+" із "+missions.length+".";
+    document.getElementById("restoreOverlay").classList.add("show");
+}
+function continueSavedWork(){
+    const data=savedDraftOnLoad||readSavedDraft();
+    if(!data)return;
+    student=data.student;
+    startedAt=Number(data.startedAt)||Date.now();
+    attemptId=data.attemptId;
+    attemptFinished=!!data.attemptFinished;
+    currentMission=Math.max(0,Math.min(missions.length-1,Number(data.currentMission)||0));
+    completed=new Set((Array.isArray(data.completed)?data.completed:[]).map(Number).filter(function(n){return n>=0&&n<missions.length;}));
+    points=Number(data.points)||completed.size*10;
+    for(let i=0;i<missions.length;i++)missionCodes[i]=typeof data.codes[i]==="string"?data.codes[i]:"";
+    document.getElementById("studentSurname").value=student.surname||"";
+    document.getElementById("studentFirstName").value=student.firstName||"";
+    document.getElementById("studentClass").value=student.studentClass||"";
+    document.getElementById("restoreOverlay").classList.remove("show");
+    document.body.classList.add("started");
+    document.getElementById("saveButton").disabled=false;
+    editor.value=missionCodes[currentMission];
+    loadMission(currentMission);
+    updateProgress();
+    document.getElementById("saveMessage").textContent="💾 Відновлено попередню роботу. Код і прогрес збережені.";
+    if(!attemptFinished)sendProgress("У процесі");
+    savedDraftOnLoad=null;
+}
+function startNewAttempt(){
+    try{localStorage.removeItem(STORAGE_KEY);}catch(error){console.warn(error);}
+    savedDraftOnLoad=null;
+    document.getElementById("restoreOverlay").classList.remove("show");
+}
 function startLab(event){
     event.preventDefault();
     const form=document.getElementById("studentForm");
@@ -361,7 +458,8 @@ function startLab(event){
     document.body.classList.add("started");
     document.getElementById("saveButton").disabled=false;
     loadMission(0);updateProgress();
-    document.getElementById("saveMessage").textContent="Роботу розпочато. Результат буде оновлюватися після виконання задач.";
+    document.getElementById("saveMessage").textContent="Роботу розпочато. Прогрес і код автоматично зберігатимуться в цьому браузері.";
+    saveDraft();
     sendProgress("У процесі");
 }
 function createPayload(status){
@@ -396,6 +494,7 @@ function sendRequest(payload){
 }
 function manualSave(){
     if(!student||!attemptId)return;
+    saveDraft();
     sendProgress(attemptFinished?"Завершено":"У процесі");
 }
 let pyodideInstance=null,pyodideLoading=null;
@@ -488,14 +587,14 @@ function loadMission(index){
     consoleOutput.textContent="Очікування запуску Python-коду...";
     feedback.className="feedback";feedback.textContent="";
     hintBox.style.display="none";
-    renderMissionList();updateProgress();
+    renderMissionList();updateProgress();saveDraft();
 }
 function clearCode(){
     if(!confirm("Очистити код у цій задачі?"))return;
     editor.value="";missionCodes[currentMission]="";
     consoleOutput.textContent="Редактор очищено.";
     feedback.className="feedback";feedback.textContent="";
-    hintBox.style.display="none";editor.focus();
+    hintBox.style.display="none";editor.focus();saveDraft();
 }
 function updateProgress(){
     const count=completed.size;
@@ -521,9 +620,10 @@ async function checkCode(){
             feedback.className="feedback success";feedback.textContent="✓ "+mission.success;
             if(!completed.has(currentMission)){
                 completed.add(currentMission);points+=10;
-                renderMissionList();updateProgress();
+                renderMissionList();updateProgress();saveDraft();
                 if(completed.size===missions.length){
                     attemptFinished=true;
+                    saveDraft();
                     if(!completionShown){
                         completionShown=true;
                         feedback.textContent+=" Загальний результат: "+points+" із "+MAX_POINTS+" балів.";
@@ -547,12 +647,12 @@ async function checkCode(){
     }finally{checkButton.disabled=false;checkButton.textContent="▶ Перевірити код";}
 }
 function showHint(){hintBox.textContent="💡 "+missions[currentMission].hint;hintBox.style.display="block";}
-editor.addEventListener("input",function(){missionCodes[currentMission]=editor.value;});
+editor.addEventListener("input",function(){missionCodes[currentMission]=editor.value;saveDraft();});
 editor.addEventListener("keydown",function(event){
     if(event.key==="Tab"){
         event.preventDefault();const start=this.selectionStart,end=this.selectionEnd;
         this.value=this.value.substring(0,start)+"    "+this.value.substring(end);
-        this.selectionStart=this.selectionEnd=start+4;missionCodes[currentMission]=this.value;return;
+        this.selectionStart=this.selectionEnd=start+4;missionCodes[currentMission]=this.value;saveDraft();return;
     }
     if(event.key==="Enter"){
         event.preventDefault();
@@ -565,9 +665,12 @@ editor.addEventListener("keydown",function(event){
         const insertion="\n"+newIndent;
         this.value=this.value.substring(0,start)+insertion+this.value.substring(end);
         const newPosition=start+insertion.length;
-        this.selectionStart=this.selectionEnd=newPosition;missionCodes[currentMission]=this.value;
+        this.selectionStart=this.selectionEnd=newPosition;missionCodes[currentMission]=this.value;saveDraft();
     }
 });
+window.addEventListener("beforeunload",saveDraft);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")saveDraft();});
+checkForSavedDraft();
 </script>
 </body>
 </html>
