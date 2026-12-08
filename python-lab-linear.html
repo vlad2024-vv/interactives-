@@ -747,7 +747,12 @@ function renderQuiz(){
 
  select.addEventListener("change",()=>{
   if(quizChecked[index])return;
+
   quizAnswers[index]=select.value;
+
+  // Активуємо кнопку перевірки після вибору відповіді.
+  document.getElementById("checkQuizButton").disabled=!select.value;
+
   saveLocalWork();
  });
 
