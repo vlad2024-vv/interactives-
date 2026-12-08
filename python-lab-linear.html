@@ -67,7 +67,7 @@ body:not(.started) .intro,body:not(.started) .progress-area,body:not(.started) .
 <div class="registration-field"><label for="studentClass">Клас</label><select id="studentClass" name="studentClass" required><option value="">Оберіть клас</option><option value="8-А">8-А</option><option value="8-Б">8-Б</option><option value="9-А">9-А</option><option value="10-А/П">10-А/П</option><option value="10-П/П">10-П/П</option></select></div>
 </div>
 <button class="registration-submit" type="submit">Почати виконання завдань →</button>
-<div class="registration-note">Дані потрібні лише для того, щоб учитель міг побачити результат виконання вправи.</div>
+<div class="registration-note">Після початку роботи в журналі вчителя створюється запис. Під час виконання він оновлюється, а після завершення фіксується підсумковий результат.</div>
 </form>
 </section>
 
@@ -105,6 +105,7 @@ const MAX_POINTS=62;
 const STORAGE_KEY="python_lab_linear_saved_work_v1";
 
 let student=null,startedAt=null,attemptId=null,attemptFinished=false,sendingResult=false;
+let saveQueue=Promise.resolve();
 let currentMission=0,completed=new Set(),taskPoints=0,quizPoints=0,quizSubmitted=false,missionLoaded=false;
 let quizIndex=0,quizAnswers=Array(12).fill(""),quizChecked=Array(12).fill(false),quizCorrect=Array(12).fill(false);
 let pyodide=null,pyodideLoading=null;
@@ -299,6 +300,9 @@ function activateLab(resumed){
  document.getElementById("saveMessage").textContent=resumed
   ?"Попередню роботу відновлено. Продовжуй із збереженого місця."
   :"Роботу розпочато. Прогрес автоматично зберігатиметься на цьому пристрої.";
+
+ // Створюємо або оновлюємо запис у журналі відразу після початку роботи.
+ sendProgress(attemptFinished?"Завершено":"У процесі");
 }
 
 function startLab(event){
@@ -366,6 +370,15 @@ function createPayload(status){
  };
 }
 
+// Надсилаємо поточний стан тієї самої спроби.
+function sendProgress(status){
+ if(!student||!startedAt||!attemptId)return Promise.resolve();
+
+ const payload=createPayload(status);
+ saveQueue=saveQueue.catch(()=>{}).then(()=>sendRequest(payload));
+ return saveQueue;
+}
+
 function sendRequest(payload){
  const message=document.getElementById("saveMessage");
  const button=document.getElementById("saveButton");
@@ -373,7 +386,7 @@ function sendRequest(payload){
  sendingResult=true;
  button.disabled=true;
  button.textContent="Надсилання...";
- message.textContent="Надсилаємо підсумковий результат до журналу...";
+ message.textContent="Надсилаємо поточний результат до журналу вчителя...";
 
  const formData=new URLSearchParams();
  formData.append("data",JSON.stringify(payload));
@@ -384,11 +397,11 @@ function sendRequest(payload){
   body:formData
  })
  .then(()=>{
-  message.textContent="Запит на надсилання результату відправлено. Дані роботи залишаються збереженими на цьому пристрої.";
+  message.textContent="Запит на збереження надіслано. Журнал обробляє поточний результат.";
  })
  .catch(error=>{
   console.error("Помилка надсилання результату:",error);
-  message.textContent="Не вдалося надіслати результат. Перевір підключення до Інтернету та натисни кнопку ще раз.";
+  message.textContent="Не вдалося надіслати результат. Перевір підключення до Інтернету та натисни «Надіслати результати» ще раз.";
  })
  .finally(()=>{
   sendingResult=false;
@@ -399,17 +412,8 @@ function sendRequest(payload){
 
 function manualSave(){
  if(!student||!attemptId||sendingResult)return;
-
- if(!allWorkCompleted()){
-  document.getElementById("saveMessage").textContent=
-   "Спочатку виконай усі п’ять практичних завдань і заверши тест. Проміжний прогрес уже збережено на цьому пристрої.";
-  return;
- }
-
  saveLocalWork();
- attemptFinished=true;
- const payload=createPayload("Завершено");
- sendRequest(payload);
+ sendProgress(attemptFinished?"Завершено":(allWorkCompleted()?"Завершено":"У процесі"));
 }
 
 function showSection(section){
@@ -600,11 +604,11 @@ function updateProgress(){
  document.getElementById("quizTab").classList.toggle("done",quizSubmitted);
 
  const button=document.getElementById("saveButton");
- button.disabled=!allDone||sendingResult;
+ button.disabled=!student||sendingResult;
 
  if(allDone&&!sendingResult){
   document.getElementById("saveMessage").textContent=
-   "Усі завдання виконано. Натисни «Надіслати результати», щоб передати підсумок учителю.";
+   "Усі завдання виконано. Підсумок надіслано до журналу. За потреби можна повторити надсилання.";
  }
 }
 
@@ -651,6 +655,8 @@ async function checkCode(){
     attemptFinished=true;
     saveLocalWork();
    }
+
+   sendProgress(allWorkCompleted()?"Завершено":"У процесі");
   }else{
    consoleOutput.textContent=result.message+(result.details?"\n"+result.details:"");
    feedback.className="feedback error";
@@ -859,6 +865,8 @@ function finishQuiz(){
   saveLocalWork();
   updateProgress();
  }
+ 
+ sendProgress(allWorkCompleted()?"Завершено":"У процесі");
 }
 
 function renderQuizFinished(){
