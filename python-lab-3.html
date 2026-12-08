@@ -636,7 +636,7 @@ function readDraft(){
  }catch(e){return null;}
 }
 
-/* ВИПРАВЛЕНО: ВІДНОВЛЕННЯ ЗАВЕРШЕНОГО ТЕСТУ */
+/* ВІДНОВЛЕННЯ ЗАВЕРШЕНОГО ТЕСТУ */
 function applyDraft(data){
  student=data.student;
  startedAt=data.startedAt||Date.now();
@@ -644,10 +644,6 @@ function applyDraft(data){
 
  quizResults=data.quizResults||{};
 
- /*
-  Старий формат зберігав усі вибрані відповіді без фіксації.
-  Тому старі незавершені відповіді не зараховуємо.
- */
  if(data.quizResults){
   quizAnswers=data.quizAnswers||{};
   currentQuizIndex=Math.min(
@@ -655,7 +651,6 @@ function applyDraft(data){
   );
   quizPoints=Object.values(quizResults).filter(r=>r&&r.correct).length;
 
-  // Якщо індекс досяг 12, тест вважається завершеним.
   quizCompleted=!!data.quizCompleted||currentQuizIndex>=quizItems.length;
 
   if(quizCompleted){
@@ -842,11 +837,6 @@ function renderQuiz(){
  placeholder.textContent="Оберіть відповідь";
  select.appendChild(placeholder);
 
- /*
-  Варіанти перемішуються для кожного запитання.
-  Після відновлення роботи список також буде перемішаний,
-  але вибір зберігається за текстом відповіді.
- */
  const options=shuffleOptions(item.options);
  options.forEach(option=>{
   const opt=document.createElement("option");
@@ -886,11 +876,6 @@ function submitQuiz(){
   return;
  }
 
- /*
-  Захист від повторного зарахування:
-  якщо відповідь на це запитання вже записана,
-  функція не дозволяє оцінити її вдруге.
- */
  if(quizResults[index])return;
 
  const chosenAnswer=select.value;
@@ -914,11 +899,6 @@ function submitQuiz(){
  "✓ Правильно! Ти отримуєш 1 бал.":
  "✗ Неправильно. За це запитання бал не нараховується.";
 
- /*
-  Відразу фіксуємо результат і наступний індекс.
-  Якщо учень оновить сторінку під час короткої паузи,
-  він усе одно продовжить із наступного запитання.
- */
  currentQuizIndex++;
  points=quizPoints+completed.size*10;
  saveDraft();
@@ -1337,12 +1317,14 @@ editor.addEventListener("keydown",function(event){
  }
 });
 
+/* ЗБЕРЕЖЕННЯ ПЕРЕД ЗАКРИТТЯМ СТОРІНКИ */
 window.addEventListener("beforeunload",()=>{
  if(student&&attemptId){
   if(quizCompleted&&missions[currentMission]){
    codeByMission[currentMission]=editor.value;
   }
   saveDraft();
+ }
 });
 
 /* ПОЧАТКОВИЙ СТАН */
