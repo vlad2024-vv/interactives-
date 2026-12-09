@@ -272,7 +272,6 @@ body.started #registrationCard{display:none}
             <div class="task-content">
                 <div class="instruction" id="taskInstruction"></div>
 
-                <!-- Область візуалізації -->
                 <section class="visual-section">
                     <h3 class="visual-heading">🖼️ Візуалізація малюнка</h3>
                     <div class="visual-grid">
@@ -377,8 +376,132 @@ const RESULTS_WEB_APP_URL="https://script.google.com/macros/s/AKfycbwI6jESt5PyQp
 const EXERCISE_NAME="Python GUI — Графічні примітиви Canvas";
 const MAX_POINTS=50;
 
+/* Локальне збереження роботи */
+const STORAGE_KEY="python_gui_canvas_saved_work_v1";
+
 let student=null,startedAt=null,attemptId=null,attemptFinished=false;
 let saveQueue=Promise.resolve();
+
+function saveLocalWork(){
+    if(!student||!startedAt||!attemptId)return;
+
+    try{
+        missionCodes[currentMission]=editor.value;
+
+        const savedData={
+            student:student,
+            startedAt:startedAt,
+            attemptId:attemptId,
+            currentMission:currentMission,
+            missionCodes:missionCodes,
+            completed:Array.from(completed),
+            points:points,
+            attemptFinished:attemptFinished,
+            savedAt:Date.now()
+        };
+
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(savedData));
+    }catch(error){
+        console.warn("Не вдалося зберегти роботу в браузері:",error);
+    }
+}
+
+function removeLocalWork(){
+    try{
+        localStorage.removeItem(STORAGE_KEY);
+    }catch(error){
+        console.warn("Не вдалося очистити локальне збереження:",error);
+    }
+}
+
+function getSavedWork(){
+    try{
+        const raw=localStorage.getItem(STORAGE_KEY);
+        if(!raw)return null;
+
+        const data=JSON.parse(raw);
+
+        if(!data.student||!data.startedAt||!data.attemptId)return null;
+        if(!Array.isArray(data.missionCodes))return null;
+
+        return data;
+    }catch(error){
+        console.warn("Помилка читання збереженої роботи:",error);
+        return null;
+    }
+}
+
+function fillStudentForm(savedStudent){
+    if(!savedStudent)return;
+
+    document.getElementById("studentSurname").value=savedStudent.surname||"";
+    document.getElementById("studentFirstName").value=savedStudent.firstName||"";
+    document.getElementById("studentClass").value=savedStudent.studentClass||"";
+}
+
+function restoreSavedWork(data){
+    student=data.student;
+    startedAt=data.startedAt;
+    attemptId=data.attemptId;
+
+    currentMission=Math.max(0,Math.min(
+        missions.length-1,
+        Number(data.currentMission)||0
+    ));
+
+    missionCodes.fill("");
+
+    for(let i=0;i<missions.length;i++){
+        missionCodes[i]=data.missionCodes[i]||"";
+    }
+
+    completed=new Set(
+        Array.isArray(data.completed)
+            ?data.completed.filter(index=>Number.isInteger(index)&&index>=0&&index<missions.length)
+            :[]
+    );
+
+    points=Math.min(MAX_POINTS,Math.max(0,Number(data.points)||0));
+    attemptFinished=Boolean(data.attemptFinished);
+    completionShown=attemptFinished;
+
+    document.body.classList.add("started");
+    document.getElementById("saveButton").disabled=false;
+
+    loadMission(currentMission);
+
+    document.getElementById("saveMessage").textContent=
+        "Попередню роботу відновлено. Можна продовжувати збережене завдання.";
+
+    updateProgress();
+}
+
+function checkForSavedWork(){
+    const saved=getSavedWork();
+    if(!saved)return;
+
+    const savedDate=new Date(saved.savedAt||Date.now()).toLocaleString("uk-UA");
+
+    const message=
+        "Знайдено збережену роботу учня:\n\n"+
+        (saved.student.surname||"")+" "+(saved.student.firstName||"")+
+        "\nКлас: "+(saved.student.studentClass||"")+
+        "\nВиконано завдань: "+(Array.isArray(saved.completed)?saved.completed.length:0)+
+        " із "+missions.length+
+        "\nОстаннє збереження: "+savedDate+
+        "\n\nПродовжити попередню роботу?\n\n"+
+        "Натисни OK — продовжити.\n"+
+        "Натисни Скасувати — почати нову спробу.";
+
+    if(confirm(message)){
+        restoreSavedWork(saved);
+    }else{
+        fillStudentForm(saved.student);
+        removeLocalWork();
+        document.getElementById("saveMessage").textContent=
+            "Попередню роботу завершено. Дані учня підставлено у форму для нової спроби.";
+    }
+}
 
 function startLab(event){
     event.preventDefault();
@@ -390,16 +513,34 @@ function startLab(event){
         firstName:document.getElementById("studentFirstName").value.trim(),
         studentClass:document.getElementById("studentClass").value
     };
+
     if(!student.surname||!student.firstName||!student.studentClass){
         alert("Заповни, будь ласка, усі поля.");return;
     }
+
+    /* Повністю очищаємо стан попередньої спроби */
+    currentMission=0;
+    completed=new Set();
+    points=0;
+    completionShown=false;
+    attemptFinished=false;
+    missionCodes.fill("");
+    lastDrawing=null;
+
+    editor.value="";
     startedAt=Date.now();
     attemptId=createAttemptId();
+
     document.body.classList.add("started");
     document.getElementById("saveButton").disabled=false;
+
     loadMission(0);
     updateProgress();
-    document.getElementById("saveMessage").textContent="Роботу розпочато. Виконуй завдання та зберігай результат.";
+
+    document.getElementById("saveMessage").textContent=
+        "Роботу розпочато. Прогрес автоматично зберігається в цьому браузері.";
+
+    saveLocalWork();
     sendProgress("У процесі");
 }
 
@@ -507,6 +648,9 @@ function createPayload(status){
 
 function sendProgress(status){
     if(!student||!startedAt||!attemptId)return Promise.resolve();
+
+    saveLocalWork();
+
     const payload=createPayload(status);
     saveQueue=saveQueue.catch(()=>{}).then(()=>sendRequest(payload));
     return saveQueue;
@@ -518,6 +662,7 @@ function sendRequest(payload){
     button.disabled=true;
     button.textContent="Надсилання...";
     message.textContent="Надсилаємо запит до журналу...";
+
     const formData=new URLSearchParams();
     formData.append("data",JSON.stringify(payload));
 
@@ -537,6 +682,7 @@ function sendRequest(payload){
 
 function manualSave(){
     if(!student||!attemptId)return;
+    saveLocalWork();
     sendProgress(attemptFinished?"Завершено":"У процесі");
 }
 
@@ -878,6 +1024,8 @@ function loadMission(index){
     clearResultCanvas();
     renderMissionList();
     updateProgress();
+
+    saveLocalWork();
 }
 
 function clearCode(){
@@ -889,6 +1037,7 @@ function clearCode(){
     feedback.textContent="";
     hintBox.style.display="none";
     clearResultCanvas();
+    saveLocalWork();
     editor.focus();
 }
 
@@ -901,6 +1050,8 @@ function updateProgress(){
 /* Запуск програми, відображення та перевірка */
 async function checkCode(){
     missionCodes[currentMission]=editor.value;
+    saveLocalWork();
+
     const mission=missions[currentMission];
     const sourceCode=editor.value;
 
@@ -920,7 +1071,6 @@ async function checkCode(){
     try{
         const result=await runPythonCode(sourceCode);
 
-        /* Якщо частина програми виконалася, покажемо створені об'єкти */
         const settings=result.settings||{};
         const width=Number(settings.width)||mission.width;
         const height=Number(settings.height)||mission.height;
@@ -958,12 +1108,14 @@ async function checkCode(){
                 points+=10;
                 renderMissionList();
                 updateProgress();
+                saveLocalWork();
 
                 if(completed.size===missions.length){
                     attemptFinished=true;
                     if(!completionShown){
                         completionShown=true;
                         feedback.textContent+=" Загальний результат: "+points+" із "+MAX_POINTS+" балів.";
+                        saveLocalWork();
                         alert("Вітаємо! Ти завершив усі п'ять завдань і набрав "+points+" балів із "+MAX_POINTS+"!");
                         sendProgress("Завершено");
                     }
@@ -980,6 +1132,8 @@ async function checkCode(){
             feedback.className="feedback error";
             feedback.textContent="✗ Не всі об'єкти відповідають умові. Перевір координати, кольори та властивості й спробуй ще раз.";
         }
+
+        saveLocalWork();
     }catch(error){
         console.error("Помилка запуску Python:",error);
         consoleOutput.textContent=error&&error.message?error.message:"Не вдалося запустити Python.";
@@ -999,7 +1153,6 @@ function showHint(){
 /* Перемикач координатної сітки */
 gridToggle.addEventListener("change",()=>{
     drawSample();
-    /* Перемальовуємо останній результат із поточним станом сітки */
     if(lastDrawing){
         drawItems(resultCanvas,lastDrawing.items,lastDrawing.width,lastDrawing.height,lastDrawing.bg,gridToggle.checked);
     }else{
@@ -1009,9 +1162,10 @@ gridToggle.addEventListener("change",()=>{
 
 let lastDrawing=null;
 
-/* Редактор: Tab та автоматичні відступи */
+/* Редактор: автоматичне локальне збереження, Tab та відступи */
 editor.addEventListener("input",()=>{
     missionCodes[currentMission]=editor.value;
+    saveLocalWork();
 });
 
 editor.addEventListener("keydown",function(event){
@@ -1022,6 +1176,7 @@ editor.addEventListener("keydown",function(event){
         this.value=this.value.substring(0,start)+"    "+this.value.substring(end);
         this.selectionStart=this.selectionEnd=start+4;
         missionCodes[currentMission]=this.value;
+        saveLocalWork();
         return;
     }
 
@@ -1043,6 +1198,7 @@ editor.addEventListener("keydown",function(event){
         const newPosition=start+insertion.length;
         this.selectionStart=this.selectionEnd=newPosition;
         missionCodes[currentMission]=this.value;
+        saveLocalWork();
     }
 });
 
@@ -1066,9 +1222,23 @@ drawItems=function(canvas,items,width,height,bg,showGrid){
     }
 };
 
-/* Початкове відображення першого зразка */
+/* Автоматичне збереження при виході зі сторінки */
+window.addEventListener("beforeunload",()=>{
+    saveLocalWork();
+});
+
+document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState==="hidden"){
+        saveLocalWork();
+    }
+});
+
+/* Початкове відображення */
 drawSample();
 clearResultCanvas();
+
+/* Перевіряємо, чи залишилася попередня робота */
+checkForSavedWork();
 </script>
 </body>
 </html>
