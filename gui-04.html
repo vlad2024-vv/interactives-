@@ -1,0 +1,1199 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Python GUI — самостійне створення графічних композицій на Canvas.">
+<title>Python GUI — Самостійне малювання Canvas</title>
+<style>
+:root{
+    --bg:#07111f;--panel:#101e30;--panel2:#15263b;
+    --border:#263b54;--text:#e8f0fa;--muted:#9aadc3;
+    --green:#55d68b;--blue:#55aaff;--orange:#ffbd69;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;background:
+    radial-gradient(circle at 15% 10%,#12365b 0,transparent 30%),
+    radial-gradient(circle at 90% 85%,#18284c 0,transparent 28%),var(--bg);
+    color:var(--text);font-family:"Segoe UI",Arial,sans-serif;min-height:100vh
+}
+.snow-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.snowflake{position:absolute;top:-25px;color:#dceeff;opacity:.65;user-select:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+header{
+    padding:20px 5%;border-bottom:1px solid var(--border);
+    background:rgba(7,17,31,.9);display:flex;align-items:center;
+    justify-content:space-between;gap:15px;flex-wrap:wrap
+}
+.logo{display:flex;align-items:center;gap:13px}
+.python-icon{
+    width:48px;height:48px;border-radius:13px;display:grid;
+    place-items:center;font-size:25px;background:linear-gradient(135deg,#3776ab,#ffd343);
+    color:#102033;font-weight:900
+}
+.logo h1{margin:0;font-size:23px}
+.logo p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.home-link{
+    text-decoration:none;color:var(--text);border:1px solid var(--border);
+    padding:10px 16px;border-radius:9px
+}
+.home-link:hover{background:var(--panel2);border-color:var(--blue)}
+.container{max-width:1450px;margin:auto;padding:27px 4%}
+.registration-card{
+    max-width:680px;margin:8px auto 30px;padding:28px;background:var(--panel);
+    border:1px solid var(--border);border-radius:16px;
+    box-shadow:0 18px 45px rgba(0,0,0,.22)
+}
+.registration-card h2{margin:0 0 9px;font-size:25px}
+.registration-card>p{color:var(--muted);line-height:1.6;margin:0 0 22px}
+.registration-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.registration-field{display:flex;flex-direction:column;gap:7px}
+.registration-field label{color:#c9d9eb;font-size:13px;font-weight:700}
+.registration-field input,.registration-field select{
+    width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--border);
+    border-radius:9px;outline:none;background:#08121e;color:var(--text);font:inherit
+}
+.registration-submit{
+    width:100%;margin-top:20px;min-height:48px;border:0;border-radius:9px;
+    background:linear-gradient(135deg,#3889d6,#2675b9);
+    color:white;font-size:15px;font-weight:700;cursor:pointer
+}
+.registration-note{margin-top:13px;color:var(--muted);font-size:12px;line-height:1.5}
+.progress-area{
+    background:var(--panel);border:1px solid var(--border);
+    border-radius:14px;padding:17px 20px;margin-bottom:22px
+}
+.progress-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.progress-top strong{color:var(--green)}
+.progress-track{height:9px;background:#26364a;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#3889d6,#55d68b);transition:width .3s}
+.save-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.save-button{
+    border:1px solid #397bb5;border-radius:9px;padding:10px 16px;
+    background:#183b5b;color:#e1f1ff;font-size:13px;font-weight:700;cursor:pointer
+}
+.save-button:disabled{opacity:.55;cursor:not-allowed}
+.save-message{font-size:12px;color:var(--muted);line-height:1.5}
+.workspace{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.sidebar,.main-panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.sidebar-title{padding:18px;border-bottom:1px solid var(--border);font-weight:700}
+.mission-list{padding:10px}
+.mission{
+    width:100%;display:flex;align-items:center;gap:12px;text-align:left;
+    border:1px solid transparent;border-radius:10px;background:transparent;
+    color:var(--text);padding:13px 11px;cursor:pointer;margin-bottom:5px
+}
+.mission:hover{background:var(--panel2)}
+.mission.active{background:#183452;border-color:#3679b7}
+.mission.done .mission-number{background:#1d6949;color:#a9ffd0}
+.mission-number{
+    width:32px;height:32px;flex-shrink:0;display:grid;place-items:center;
+    border-radius:9px;background:#263b54;color:#b9d9fa;font-weight:700
+}
+.mission-name{font-size:14px;font-weight:600}
+.mission-status{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.sidebar-note{margin:10px;padding:13px;border-radius:10px;background:#122a3c;color:#b8d5ed;font-size:12px;line-height:1.6}
+.main-panel{min-width:0}
+.task-header{padding:21px 23px;border-bottom:1px solid var(--border)}
+.task-label{color:var(--green);text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:1.2px}
+.task-header h2{margin:7px 0;font-size:25px}
+.task-header p{color:var(--muted);line-height:1.6;margin:0}
+.task-content{padding:22px}
+.instruction{padding:15px 17px;background:#14283e;border-left:4px solid var(--blue);border-radius:8px;line-height:1.7;margin-bottom:20px}
+.instruction strong{color:#8ecaff}
+.visual-section{margin:20px 0 24px}
+.visual-heading{font-size:17px;margin:0 0 12px}
+.visual-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.visual-card{background:#0b1725;border:1px solid var(--border);border-radius:11px;overflow:hidden;min-width:0}
+.visual-card-header{
+    padding:12px 14px;background:#132235;border-bottom:1px solid var(--border);
+    font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap
+}
+.visual-card-header span:last-child{color:var(--muted);font-weight:400;font-size:11px}
+.canvas-wrap{padding:12px;background:#08121e}
+.drawing-canvas{display:block;width:100%;height:auto;border-radius:5px;background:#fff;touch-action:pan-y}
+.canvas-caption{padding:9px 12px;color:var(--muted);font-size:11px;line-height:1.5}
+.visual-tools{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:12px 14px;background:#102035;border:1px solid var(--border);
+    border-radius:9px;margin-top:12px;font-size:12px;color:#c7d9ed
+}
+.visual-tools label{display:flex;align-items:center;gap:7px;cursor:pointer}
+.visual-tools input{accent-color:#55aaff}
+.cursor-position{color:#8ecaff;font-family:Consolas,monospace}
+.editor-title{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    flex-wrap:wrap;background:#0b1725;padding:12px 15px;
+    border:1px solid #263b54;border-bottom:0;border-radius:10px 10px 0 0;
+    color:#b9cce0;font-size:13px
+}
+.editor-dots{display:flex;gap:6px}
+.editor-dots span{width:9px;height:9px;border-radius:50%;background:#ff7777}
+.editor-dots span:nth-child(2){background:#ffbd69}
+.editor-dots span:nth-child(3){background:#55d68b}
+textarea{
+    display:block;width:100%;min-height:300px;resize:vertical;
+    border:1px solid #263b54;border-radius:0 0 10px 10px;
+    background:#08121e;color:#d8eaff;padding:19px;
+    font-family:Consolas,"Courier New",monospace;font-size:15px;
+    line-height:1.7;outline:none;tab-size:4;white-space:pre;overflow:auto
+}
+textarea:focus{border-color:var(--blue)}
+.editor-help{color:var(--muted);font-size:12px;margin:9px 0 17px;line-height:1.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
+button.action{border:0;padding:12px 19px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer}
+button.action:hover{filter:brightness(1.1)}
+button.action:disabled{opacity:.55;cursor:wait}
+.run-btn{background:var(--green);color:#082218}
+.hint-btn{background:#244667;color:#d8ecff}
+.reset-btn{background:#29384b;color:#d6e0ec}
+.console{border:1px solid #263b54;border-radius:10px;overflow:hidden;background:#07111b}
+.console-head{padding:11px 15px;background:#132235;color:#b8cce1;font-size:13px;font-weight:700}
+.console-body{padding:17px;min-height:95px;color:#a9f2c4;font-family:Consolas,monospace;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.feedback{display:none;margin-top:17px;padding:15px;border-radius:9px;line-height:1.6}
+.feedback.success{display:block;background:#123b2c;border:1px solid #27784f;color:#b5f5d0}
+.feedback.error{display:block;background:#3c2228;border:1px solid #82404b;color:#ffc2c8}
+.hint{display:none;margin-top:15px;background:#332d1e;border:1px solid #75603a;color:#ffe0a7;padding:15px;border-radius:9px;line-height:1.6}
+.bottom-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:20px}
+.info-card{background:var(--panel2);border:1px solid var(--border);border-radius:11px;padding:16px}
+.info-card h3{margin:0 0 9px;font-size:15px}
+.info-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+code{color:#ffd58b;font-family:Consolas,monospace}
+footer{text-align:center;padding:25px 15px;color:#71869d;font-size:12px}
+body:not(.started) .progress-area,body:not(.started) .workspace{display:none}
+body.started #registrationCard{display:none}
+.dialog-overlay{
+    position:fixed;inset:0;z-index:1000;display:flex;align-items:center;
+    justify-content:center;padding:20px;background:rgba(3,10,20,.78);backdrop-filter:blur(5px)
+}
+.dialog-overlay[hidden]{display:none}
+.dialog-box{
+    width:min(100%,520px);padding:22px;background:linear-gradient(145deg,#152941,#102035);
+    border:1px solid #397bb5;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.55);
+    animation:dialogAppear .2s ease-out
+}
+@keyframes dialogAppear{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.dialog-title{margin:0 0 12px;color:#d9edff;font-size:19px;font-weight:800}
+.dialog-message{color:#c5d7eb;font-size:15px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
+.dialog-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px}
+.dialog-button{
+    min-height:43px;padding:10px 17px;border:1px solid #397bb5;border-radius:9px;
+    background:#183b5b;color:#e1f1ff;font-size:14px;font-weight:700;cursor:pointer
+}
+.dialog-button:hover{filter:brightness(1.2)}
+.dialog-button.primary{background:linear-gradient(135deg,#287fc4,#1c639d);border-color:#55aaff}
+.dialog-button.secondary{background:#29384b;border-color:#43566e}
+.dialog-button[hidden]{display:none}
+@media(max-width:850px){
+    .workspace{grid-template-columns:1fr}
+    .mission-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){.visual-grid{grid-template-columns:1fr}}
+@media(max-width:520px){
+    header{padding:15px 4%}.logo h1{font-size:19px}
+    .container{padding:20px 3%}.registration-card{padding:20px 16px}
+    .registration-grid{grid-template-columns:1fr}.task-content{padding:15px}
+    .mission-list{grid-template-columns:1fr}.bottom-info{grid-template-columns:1fr}
+    textarea{font-size:13px;min-height:260px}
+    .dialog-box{padding:19px}.dialog-title{font-size:17px}
+    .dialog-actions{flex-direction:column-reverse}.dialog-button{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="snow-layer" id="snowLayer"></div>
+
+<div class="dialog-overlay" id="dialogOverlay" hidden>
+    <div class="dialog-box" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+        <h3 class="dialog-title" id="dialogTitle">Повідомлення</h3>
+        <div class="dialog-message" id="dialogMessage"></div>
+        <div class="dialog-actions">
+            <button type="button" class="dialog-button secondary" id="dialogCancel">Скасувати</button>
+            <button type="button" class="dialog-button primary" id="dialogConfirm">Гаразд</button>
+        </div>
+    </div>
+</div>
+
+<header>
+    <div class="logo">
+        <div class="python-icon">Py</div>
+        <div>
+            <h1>Python GUI</h1>
+            <p>Графічні примітиви · Самостійне створення композицій</p>
+        </div>
+    </div>
+    <a class="home-link" href="python-gui.html">← До змісту розділу</a>
+</header>
+
+<div class="container">
+    <section class="registration-card" id="registrationCard">
+        <h2>🎨 Практична лабораторія Canvas</h2>
+        <p>Виконай п'ять завдань із поступовим ускладненням. Цього разу координати не задані: самостійно обирай розташування та розміри графічних об'єктів.</p>
+        <form id="studentForm" onsubmit="startLab(event)">
+            <div class="registration-grid">
+                <div class="registration-field">
+                    <label for="studentSurname">Прізвище</label>
+                    <input id="studentSurname" name="surname" type="text" maxlength="60" required>
+                </div>
+                <div class="registration-field">
+                    <label for="studentFirstName">Ім’я</label>
+                    <input id="studentFirstName" name="firstName" type="text" maxlength="60" required>
+                </div>
+                <div class="registration-field">
+                    <label for="studentClass">Клас</label>
+                    <select id="studentClass" name="studentClass" required>
+                        <option value="">Оберіть клас</option>
+                        <option value="8-А">8-А</option>
+                        <option value="8-Б">8-Б</option>
+                        <option value="9-А">9-А</option>
+                        <option value="10-А/П">10-А/П</option>
+                        <option value="10-П/П">10-П/П</option>
+                        <option value="10-Т/П">10-Т/П</option>
+                        <option value="10-К">10-К</option>
+                        <option value="10-А">10-А</option>
+                        <option value="10-Х">10-Х</option>
+                        <option value="10-У">10-У</option>
+                        <option value="11-Т">11-Т</option>
+                    </select>
+                </div>
+            </div>
+            <button class="registration-submit" type="submit">Почати роботу →</button>
+            <div class="registration-note">Дані потрібні лише для ідентифікації результатів у журналі вчителя.</div>
+        </form>
+    </section>
+
+    <section class="progress-area">
+        <div class="progress-top">
+            <span>Твій результат</span>
+            <strong id="progressText">Виконано 0 із 5 завдань</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="save-controls">
+            <span class="save-message" id="saveMessage">Після початку роботи результат можна буде зберегти до журналу.</span>
+            <button type="button" class="save-button" id="saveButton" onclick="manualSave()" disabled>💾 Зберегти результат</button>
+        </div>
+    </section>
+
+    <div class="workspace">
+        <aside class="sidebar">
+            <div class="sidebar-title">🎨 Практичні завдання</div>
+            <div class="mission-list" id="missionList"></div>
+            <div class="sidebar-note">
+                <strong>Пам'ятай!</strong><br>
+                Початок координат Canvas розташований у верхньому лівому куті. Вісь X спрямована праворуч, вісь Y — вниз.<br><br>
+                Умови не містять готових координат. Самостійно визначай розміри та розташування фігур, але дотримуйся опису композиції.
+            </div>
+        </aside>
+
+        <main class="main-panel">
+            <div class="task-header">
+                <div class="task-label" id="taskLabel">Завдання 1</div>
+                <h2 id="taskTitle"></h2>
+                <p id="taskDescription"></p>
+            </div>
+
+            <div class="task-content">
+                <div class="instruction" id="taskInstruction"></div>
+
+                <section class="visual-section">
+                    <h3 class="visual-heading">🖼️ Орієнтир для малюнка</h3>
+                    <div class="visual-grid">
+                        <div class="visual-card">
+                            <div class="visual-card-header">
+                                <span>📌 Приклад композиції</span>
+                                <span id="sampleSize">300 × 200 px</span>
+                            </div>
+                            <div class="canvas-wrap">
+                                <canvas id="sampleCanvas" class="drawing-canvas" width="300" height="200"></canvas>
+                            </div>
+                            <div class="canvas-caption">Це приклад розташування об'єктів. Повторювати координати не потрібно.</div>
+                        </div>
+                        <div class="visual-card">
+                            <div class="visual-card-header">
+                                <span>🐍 Твій результат</span>
+                                <span id="resultSize">Очікування запуску</span>
+                            </div>
+                            <div class="canvas-wrap">
+                                <canvas id="resultCanvas" class="drawing-canvas" width="300" height="200"></canvas>
+                            </div>
+                            <div class="canvas-caption" id="resultCaption">Тут з'явиться малюнок, створений твоєю програмою.</div>
+                        </div>
+                    </div>
+                    <div class="visual-tools">
+                        <label><input type="checkbox" id="gridToggle" checked> Показувати координатну сітку</label>
+                        <span class="cursor-position" id="cursorPosition">Координати курсора: —</span>
+                    </div>
+                </section>
+
+                <div class="editor-title">
+                    <div class="editor-dots"><span></span><span></span><span></span></div>
+                    <span>main.py</span>
+                    <span>Python / Tkinter</span>
+                </div>
+                <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Редактор Python-коду"></textarea>
+                <div class="editor-help">
+                    Напиши програму самостійно. Enter автоматично зберігає відступ. Якщо рядок закінчується двокрапкою, буде додано ще один рівень. Tab додає чотири пробіли.
+                </div>
+                <div class="actions">
+                    <button class="action run-btn" id="checkButton" onclick="checkCode()">▶ Запустити та перевірити</button>
+                    <button class="action hint-btn" onclick="showHint()">💡 Підказка</button>
+                    <button class="action reset-btn" onclick="clearCode()">⌫ Очистити редактор</button>
+                </div>
+
+                <div class="console">
+                    <div class="console-head">▸ Результат перевірки</div>
+                    <div class="console-body" id="consoleOutput">Очікування запуску Python-коду...</div>
+                </div>
+                <div class="feedback" id="feedback"></div>
+                <div class="hint" id="hintBox"></div>
+
+                <div class="bottom-info">
+                    <div class="info-card">
+                        <h3>⌨ Основні методи Canvas</h3>
+                        <p>
+                            <code>create_line()</code> — лінія.<br>
+                            <code>create_rectangle()</code> — прямокутник.<br>
+                            <code>create_oval()</code> — овал або коло.<br>
+                            <code>create_polygon()</code> — багатокутник.<br>
+                            <code>create_text()</code> — текст.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🐍 Як працює перевірка?</h3>
+                        <p>Програма перевіряє наявність потрібних типів об'єктів, їхні кольори, властивості та приблизне розташування в композиції. Точні координати з прикладу не перевіряються. Додаткові об'єкти дозволені, якщо вони не суперечать умові.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<footer>Кабінет інформатики · Python GUI · Самостійне малювання Canvas</footer>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+<script>
+/* Сніжинки */
+(function(){
+    const layer=document.getElementById("snowLayer");
+    for(let i=0;i<28;i++){
+        const flake=document.createElement("span");
+        flake.className="snowflake";
+        flake.textContent="❄";
+        flake.style.left=(Math.random()*100)+"%";
+        flake.style.fontSize=(10+Math.random()*12)+"px";
+        flake.style.animationDuration=(9+Math.random()*13)+"s";
+        flake.style.animationDelay=(-Math.random()*20)+"s";
+        layer.appendChild(flake);
+    }
+})();
+
+/* Власні діалогові вікна */
+function showDialog(options={}){
+    return new Promise(resolve=>{
+        const overlay=document.getElementById("dialogOverlay");
+        const title=document.getElementById("dialogTitle");
+        const message=document.getElementById("dialogMessage");
+        const confirmButton=document.getElementById("dialogConfirm");
+        const cancelButton=document.getElementById("dialogCancel");
+        const hasCancel=Boolean(options.cancelText);
+
+        title.textContent=options.title||"Повідомлення";
+        message.textContent=options.message||"";
+        confirmButton.textContent=options.confirmText||"Гаразд";
+        cancelButton.textContent=options.cancelText||"Скасувати";
+        cancelButton.hidden=!hasCancel;
+        overlay.hidden=false;
+
+        function finish(result){
+            overlay.hidden=true;
+            confirmButton.removeEventListener("click",onConfirm);
+            cancelButton.removeEventListener("click",onCancel);
+            overlay.removeEventListener("click",onOverlayClick);
+            document.removeEventListener("keydown",onKeyDown);
+            resolve(result);
+        }
+        function onConfirm(){finish(true)}
+        function onCancel(){finish(false)}
+        function onOverlayClick(event){
+            if(event.target===overlay&&hasCancel)finish(false);
+        }
+        function onKeyDown(event){
+            if(event.key==="Escape"&&hasCancel)finish(false);
+        }
+        confirmButton.addEventListener("click",onConfirm);
+        cancelButton.addEventListener("click",onCancel);
+        overlay.addEventListener("click",onOverlayClick);
+        document.addEventListener("keydown",onKeyDown);
+        confirmButton.focus();
+    });
+}
+function showNotice(message,title="Повідомлення"){
+    return showDialog({title,message,confirmText:"Зрозуміло"});
+}
+function showConfirm(message,title="Підтвердження"){
+    return showDialog({
+        title,message,confirmText:"Так, продовжити",cancelText:"Скасувати"
+    });
+}
+
+/* Налаштування журналу */
+const RESULTS_WEB_APP_URL="https://script.google.com/macros/s/AKfycbwI6jESt5PyQp5Zei4ZNFGjiAYC7RwUcW9n4uYUGMHRh9xOCrKluwsAbO2ewjlqXw0P/exec";
+const EXERCISE_NAME="Python GUI — Самостійне малювання Canvas";
+const MAX_POINTS=50;
+const STORAGE_KEY="python_gui_canvas_04_saved_work_v1";
+
+let student=null,startedAt=null,attemptId=null,attemptFinished=false;
+let saveQueue=Promise.resolve();
+
+/* П'ять завдань. Координати прикладів використовуються лише для демонстрації. */
+const missions=[
+{
+    title:"Емблема",
+    description:"Створи власну емблему, використовуючи прості геометричні фігури.",
+    width:300,height:200,
+    instruction:"<strong>Завдання.</strong> Створи емблему для вигаданого клубу або команди.<br><br>У композиції мають бути:<br>1. Велике коло або овал як основа емблеми.<br>2. Усередині — багатокутник або трикутник іншого кольору.<br>3. Додай щонайменше дві лінії або невеликі декоративні елементи.<br>4. Використай не менше трьох різних кольорів.<br><br>Самостійно обери розмір і розташування всіх фігур. Полотно — 300 × 200.",
+    hint:"Почни з великого кола або овалу. Потім розмісти всередині багатокутник. Декоративні лінії допоможуть зробити емблему виразнішою. Для симетрії можна використати однакові відстані від центра.",
+    requirements:{oval:1,polygon:1,line:2},
+    colors:3,
+    success:"Емблему створено! Ти самостійно скомпонував кілька графічних примітивів."
+},
+{
+    title:"Пейзаж",
+    description:"Намалюй природний краєвид, використовуючи фігури різних типів.",
+    width:320,height:210,
+    instruction:"<strong>Завдання.</strong> Створи пейзаж із сонцем, горами та землею.<br><br>У композиції мають бути:<br>1. Сонце — жовте коло або овал у верхній частині полотна.<br>2. Щонайменше дві гори, створені за допомогою <code>create_polygon()</code>.<br>3. Земля або галявина — прямокутник чи багатокутник у нижній частині полотна.<br>4. Додай щонайменше дві деталі на власний вибір: хмару, дерево, квітку, птахів або інші елементи.<br><br>Використай щонайменше чотири кольори. Полотно — 320 × 210.",
+    hint:"Сонце розмісти вище гір. Гори можна створити трикутниками або багатокутниками. Нижню частину полотна відведи під землю. Для дерева підійдуть прямокутник і овал.",
+    requirements:{oval:1,polygon:2},
+    colors:4,
+    success:"Чудовий пейзаж! Ти навчився поєднувати різні об'єкти в одну композицію."
+},
+{
+    title:"Ракета",
+    description:"Створи зображення ракети, використовуючи прямокутники, овали, багатокутники та лінії.",
+    width:320,height:230,
+    instruction:"<strong>Завдання.</strong> Намалюй ракету, яка готується до польоту.<br><br>Обов'язкові елементи:<br>1. Корпус ракети — прямокутник або овал.<br>2. Носова частина — трикутник або інший багатокутник над корпусом.<br>3. Ілюмінатор — коло або овал усередині корпусу.<br>4. Два крила з боків корпусу — багатокутники або трикутники.<br>5. Полум'я під ракетою — багатокутник або кілька ліній.<br>6. Додай щонайменше дві зірки на тлі.<br><br>Ракета має бути цілісною композицією. Використай не менше чотирьох кольорів. Полотно — 320 × 230.",
+    hint:"Спочатку намалюй корпус. Над ним розмісти носову частину, під ним — полум'я. Крила повинні прилягати до корпусу з боків. Ілюмінатор розташуй усередині корпусу.",
+    requirements:{rectangle:1,oval:1,polygon:3,line:1},
+    colors:4,
+    success:"Ракета готова до старту! Ти використав різні графічні примітиви для створення складного об'єкта."
+},
+{
+    title:"Міський пейзаж",
+    description:"Побудуй невелику вулицю з будинками та елементами міського середовища.",
+    width:360,height:240,
+    instruction:"<strong>Завдання.</strong> Створи фрагмент міської вулиці.<br><br>Обов'язкові елементи:<br>1. Щонайменше два будинки — прямокутники різної висоти або ширини.<br>2. Дахи будинків — трикутники або інші багатокутники.<br>3. Вікна — щонайменше чотири невеликі прямокутники або овали.<br>4. Дорога — широка горизонтальна смуга в нижній частині полотна.<br>5. Розмітка дороги — щонайменше дві лінії або невеликі прямокутники.<br>6. Додай сонце, хмару, дерево або іншу деталь.<br><br>Використай не менше чотирьох кольорів. Полотно — 360 × 240.",
+    hint:"Будинки розташуй у середній частині полотна, дорогу — внизу. Вікна повинні знаходитися всередині будинків. Дахи розташуй над стінами. Не забувай про розмітку дороги.",
+    requirements:{rectangle:7,polygon:2,line:2},
+    colors:4,
+    success:"Міська вулиця готова! Ти створив складну композицію з багатьох графічних об'єктів."
+},
+{
+    title:"Власний постер",
+    description:"Створи завершений графічний постер на обрану тему.",
+    width:360,height:250,
+    instruction:"<strong>Завдання.</strong> Створи власний постер на одну з тем: «Моя школа», «Екологія», «Космос», «Спорт», «Безпека в інтернеті» або обери власну тему.<br><br>У постері обов'язково мають бути:<br>1. Заголовок — за допомогою <code>create_text()</code>.<br>2. Щонайменше три різні геометричні примітиви.<br>3. Не менше шести графічних об'єктів загалом (не враховуючи фон).<br>4. Не менше чотирьох кольорів.<br>5. Композиція має бути цілісною: заголовок, основне зображення та додаткові елементи.<br><br>Самостійно добери розміри, координати, кольори й оформлення. Полотно — 360 × 250.",
+    hint:"Спочатку визнач тему та заголовок. Потім створи центральне зображення з кількох фігур. Додай декоративні елементи. Слідкуй, щоб текст не перекривав основне зображення.",
+    requirements:{text:1,rectangle:1,oval:1,polygon:1},
+    colors:4,
+    success:"Вітаємо! Ти створив власний постер і завершив усі п'ять завдань."
+}
+];
+
+/* Приклади композицій для демонстрації */
+const samples=[
+[
+ {type:"oval",coords:[90,35,210,155],options:{fill:"#287fc4",outline:"#123b65",width:4}},
+ {type:"polygon",coords:[150,55,185,115,115,115],options:{fill:"#ffd343",outline:"#b57b00",width:2}},
+ {type:"line",coords:[105,95,75,75],options:{fill:"#ff6b6b",width:4}},
+ {type:"line",coords:[195,95,225,75],options:{fill:"#55d68b",width:4}}
+],
+[
+ {type:"oval",coords:[245,20,285,60],options:{fill:"yellow",outline:"orange",width:2}},
+ {type:"polygon",coords:[20,150,80,65,140,150],options:{fill:"#6686a8",outline:"#34506e",width:2}},
+ {type:"polygon",coords:[100,150,180,50,250,150],options:{fill:"#8da7c2",outline:"#34506e",width:2}},
+ {type:"rectangle",coords:[0,150,320,210],options:{fill:"#4b9b62",outline:"#4b9b62",width:1}},
+ {type:"oval",coords:[35,25,100,50],options:{fill:"#e8f3ff",outline:"#e8f3ff",width:1}}
+],
+[
+ {type:"rectangle",coords:[125,70,195,175],options:{fill:"#4a91c8",outline:"#173b60",width:3}},
+ {type:"polygon",coords:[125,70,160,20,195,70],options:{fill:"#e85b5b",outline:"#9e3030",width:2}},
+ {type:"oval",coords:[145,90,175,120],options:{fill:"#bdeaff",outline:"#24638e",width:3}},
+ {type:"polygon",coords:[125,130,95,175,125,165],options:{fill:"#ffbd69",outline:"#c46a28",width:2}},
+ {type:"polygon",coords:[195,130,225,175,195,165],options:{fill:"#ffbd69",outline:"#c46a28",width:2}},
+ {type:"polygon",coords:[145,175,160,215,175,175],options:{fill:"#ff6b35",outline:"#bd4827",width:2}}
+],
+[
+ {type:"rectangle",coords:[35,65,135,175],options:{fill:"#d8a15d",outline:"#8d6037",width:2}},
+ {type:"polygon",coords:[25,65,85,20,145,65],options:{fill:"#b95050",outline:"#793232",width:2}},
+ {type:"rectangle",coords:[165,90,285,175],options:{fill:"#7c9db8",outline:"#385a78",width:2}},
+ {type:"polygon",coords:[155,90,225,40,295,90],options:{fill:"#b95050",outline:"#793232",width:2}},
+ {type:"rectangle",coords:[50,90,75,115],options:{fill:"#bdeaff",outline:"#385a78",width:2}},
+ {type:"rectangle",coords:[95,90,120,115],options:{fill:"#bdeaff",outline:"#385a78",width:2}},
+ {type:"rectangle",coords:[185,110,210,135],options:{fill:"#bdeaff",outline:"#385a78",width:2}},
+ {type:"rectangle",coords:[235,110,260,135],options:{fill:"#bdeaff",outline:"#385a78",width:2}},
+ {type:"rectangle",coords:[0,175,360,240],options:{fill:"#4b4e58",outline:"#4b4e58",width:1}},
+ {type:"line",coords:[20,208,75,208],options:{fill:"white",width:3}},
+ {type:"line",coords:[110,208,165,208],options:{fill:"white",width:3}}
+],
+[
+ {type:"text",coords:[180,35],options:{text:"МІЙ ПОСТЕР",fill:"#173b60",font:["Arial",22,"bold"]}},
+ {type:"oval",coords:[145,75,215,145],options:{fill:"#ffd343",outline:"#d49a16",width:3}},
+ {type:"polygon",coords:[180,85,195,115,165,115],options:{fill:"#3889d6",outline:"#245c91",width:2}},
+ {type:"rectangle",coords:[35,175,325,215],options:{fill:"#dcecff",outline:"#7da8d1",width:2}},
+ {type:"line",coords:[55,195,305,195],options:{fill:"#3889d6",width:3}}
+]
+];
+
+/* Стан практичної роботи */
+let currentMission=0;
+let completed=new Set();
+let points=0;
+let completionShown=false;
+const missionCodes=missions.map(()=>"");
+
+const editor=document.getElementById("codeEditor");
+const consoleOutput=document.getElementById("consoleOutput");
+const feedback=document.getElementById("feedback");
+const hintBox=document.getElementById("hintBox");
+const checkButton=document.getElementById("checkButton");
+const sampleCanvas=document.getElementById("sampleCanvas");
+const resultCanvas=document.getElementById("resultCanvas");
+const gridToggle=document.getElementById("gridToggle");
+let lastDrawing=null;
+
+/* Локальне збереження */
+function saveLocalWork(){
+    if(!student||!startedAt||!attemptId)return;
+    try{
+        missionCodes[currentMission]=editor.value;
+        const savedData={
+            student,startedAt,attemptId,currentMission,
+            missionCodes,completed:Array.from(completed),
+            points,attemptFinished,savedAt:Date.now()
+        };
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(savedData));
+    }catch(error){console.warn("Не вдалося зберегти роботу:",error)}
+}
+function removeLocalWork(){
+    try{localStorage.removeItem(STORAGE_KEY)}catch(error){}
+}
+function getSavedWork(){
+    try{
+        const raw=localStorage.getItem(STORAGE_KEY);
+        if(!raw)return null;
+        const data=JSON.parse(raw);
+        if(!data.student||!data.startedAt||!data.attemptId||!Array.isArray(data.missionCodes))return null;
+        return data;
+    }catch(error){return null}
+}
+function fillStudentForm(savedStudent){
+    if(!savedStudent)return;
+    document.getElementById("studentSurname").value=savedStudent.surname||"";
+    document.getElementById("studentFirstName").value=savedStudent.firstName||"";
+    document.getElementById("studentClass").value=savedStudent.studentClass||"";
+}
+function restoreSavedWork(data){
+    student=data.student;
+    startedAt=data.startedAt;
+    attemptId=data.attemptId;
+    currentMission=Math.max(0,Math.min(missions.length-1,Number(data.currentMission)||0));
+    missionCodes.fill("");
+    for(let i=0;i<missions.length;i++)missionCodes[i]=data.missionCodes[i]||"";
+    completed=new Set(Array.isArray(data.completed)?data.completed.filter(i=>Number.isInteger(i)&&i>=0&&i<missions.length):[]);
+    points=Math.min(MAX_POINTS,Math.max(0,Number(data.points)||0));
+    attemptFinished=Boolean(data.attemptFinished);
+    completionShown=attemptFinished;
+    document.body.classList.add("started");
+    document.getElementById("saveButton").disabled=false;
+    loadMission(currentMission);
+    document.getElementById("saveMessage").textContent="Попередню роботу відновлено. Можна продовжувати.";
+    updateProgress();
+}
+async function checkForSavedWork(){
+    const saved=getSavedWork();
+    if(!saved)return;
+    const savedDate=new Date(saved.savedAt||Date.now()).toLocaleString("uk-UA");
+    const answer=await showDialog({
+        title:"Знайдено збережену роботу",
+        message:"Учень: "+saved.student.surname+" "+saved.student.firstName+
+        ", клас "+saved.student.studentClass+
+        "\nВиконано завдань: "+(saved.completed||[]).length+" із "+missions.length+
+        "\nОстаннє збереження: "+savedDate+"\n\nПродовжити попередню роботу?",
+        confirmText:"Продовжити роботу",cancelText:"Почати нову спробу"
+    });
+    if(answer)restoreSavedWork(saved);
+    else{
+        fillStudentForm(saved.student);
+        removeLocalWork();
+        document.getElementById("saveMessage").textContent="Попередню роботу завершено. Дані учня підставлено у форму.";
+    }
+}
+function createAttemptId(){
+    if(window.crypto&&typeof window.crypto.randomUUID==="function")return window.crypto.randomUUID();
+    return "python-gui-04-"+Date.now()+"-"+Math.random().toString(36).substring(2,12);
+}
+function startLab(event){
+    event.preventDefault();
+    const form=document.getElementById("studentForm");
+    if(!form.reportValidity())return;
+    student={
+        surname:document.getElementById("studentSurname").value.trim(),
+        firstName:document.getElementById("studentFirstName").value.trim(),
+        studentClass:document.getElementById("studentClass").value
+    };
+    if(!student.surname||!student.firstName||!student.studentClass){
+        showNotice("Заповни, будь ласка, усі поля.","Не всі дані введено");
+        return;
+    }
+    currentMission=0;
+    completed=new Set();
+    points=0;
+    completionShown=false;
+    attemptFinished=false;
+    missionCodes.fill("");
+    lastDrawing=null;
+    editor.value="";
+    startedAt=Date.now();
+    attemptId=createAttemptId();
+    document.body.classList.add("started");
+    document.getElementById("saveButton").disabled=false;
+    loadMission(0);
+    updateProgress();
+    document.getElementById("saveMessage").textContent="Роботу розпочато. Прогрес автоматично зберігається в цьому браузері.";
+    saveLocalWork();
+    sendProgress("У процесі");
+}
+
+/* Журнал результатів */
+function createPayload(status){
+    return {
+        surname:student.surname,firstName:student.firstName,
+        studentClass:student.studentClass,exercise:EXERCISE_NAME,
+        completed:completed.size,total:missions.length,points,
+        maxPoints:MAX_POINTS,
+        duration:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),
+        attemptId,status
+    };
+}
+function sendProgress(status){
+    if(!student||!startedAt||!attemptId)return Promise.resolve();
+    saveLocalWork();
+    const payload=createPayload(status);
+    saveQueue=saveQueue.catch(()=>{}).then(()=>sendRequest(payload));
+    return saveQueue;
+}
+function sendRequest(payload){
+    const message=document.getElementById("saveMessage");
+    const button=document.getElementById("saveButton");
+    button.disabled=true;
+    button.textContent="Надсилання...";
+    message.textContent="Надсилаємо запит до журналу...";
+    const formData=new URLSearchParams();
+    formData.append("data",JSON.stringify(payload));
+    return fetch(RESULTS_WEB_APP_URL,{method:"POST",mode:"no-cors",body:formData})
+    .then(()=>{message.textContent="Запит на збереження надіслано. Перевірити запис можна в журналі."})
+    .catch(error=>{
+        console.error("Помилка надсилання:",error);
+        message.textContent="Не вдалося надіслати запит. Перевір підключення та спробуй зберегти ще раз.";
+    })
+    .finally(()=>{
+        button.disabled=false;
+        button.textContent="💾 Зберегти результат";
+    });
+}
+function manualSave(){
+    if(!student||!attemptId)return;
+    saveLocalWork();
+    sendProgress(attemptFinished?"Завершено":"У процесі");
+}
+
+/* Завантаження Python */
+let pyodideInstance=null;
+let pyodideLoading=null;
+async function getPyodide(){
+    if(pyodideInstance)return pyodideInstance;
+    if(pyodideLoading)return pyodideLoading;
+    pyodideLoading=(async()=>{
+        if(typeof loadPyodide!=="function")throw new Error("Не вдалося завантажити Python. Перевір підключення до Інтернету.");
+        pyodideInstance=await loadPyodide();
+        return pyodideInstance;
+    })();
+    try{return await pyodideLoading}
+    catch(error){pyodideLoading=null;throw error}
+}
+
+/* Навчальна реалізація Tkinter */
+async function runPythonCode(sourceCode){
+    const pyodide=await getPyodide();
+    pyodide.globals.set("__student_source",sourceCode);
+    const pythonRunner=`
+import sys, types, json
+created_items=[]
+canvas_settings={}
+class FakeTk:
+    def title(self,value): pass
+    def geometry(self,value): pass
+    def mainloop(self): pass
+class FakeCanvas:
+    def __init__(self,master=None,**kwargs):
+        self.settings=kwargs
+        canvas_settings.update(kwargs)
+    def pack(self,**kwargs): pass
+    def create_line(self,*coords,**kwargs):
+        created_items.append({"type":"line","coords":list(coords),"options":kwargs})
+    def create_rectangle(self,*coords,**kwargs):
+        created_items.append({"type":"rectangle","coords":list(coords),"options":kwargs})
+    def create_oval(self,*coords,**kwargs):
+        created_items.append({"type":"oval","coords":list(coords),"options":kwargs})
+    def create_polygon(self,*coords,**kwargs):
+        created_items.append({"type":"polygon","coords":list(coords),"options":kwargs})
+    def create_text(self,*coords,**kwargs):
+        created_items.append({"type":"text","coords":list(coords),"options":kwargs})
+fake_tkinter=types.ModuleType("tkinter")
+fake_tkinter.Tk=FakeTk
+fake_tkinter.Canvas=FakeCanvas
+sys.modules["tkinter"]=fake_tkinter
+namespace={"__name__":"__main__"}
+try:
+    exec(compile(__student_source,"<student_code>","exec"),namespace)
+    result={"ok":True,"items":created_items,"settings":canvas_settings}
+except Exception as error:
+    result={"ok":False,"error":type(error).__name__+": "+str(error),"items":created_items,"settings":canvas_settings}
+json.dumps(result,ensure_ascii=False)
+`;
+    const rawResult=await pyodide.runPythonAsync(pythonRunner);
+    return JSON.parse(rawResult);
+}
+
+/* Малювання Canvas у браузері */
+function prepareCanvas(canvas,width,height,bg,showGrid){
+    canvas.width=width;
+    canvas.height=height;
+    const ctx=canvas.getContext("2d");
+    ctx.clearRect(0,0,width,height);
+    ctx.fillStyle=bg||"white";
+    ctx.fillRect(0,0,width,height);
+    if(showGrid)drawGrid(ctx,width,height);
+    return ctx;
+}
+function drawGrid(ctx,width,height){
+    ctx.save();
+    ctx.lineWidth=.6;
+    ctx.strokeStyle="#aab8c8";
+    ctx.globalAlpha=.55;
+    for(let x=0;x<=width;x+=20){
+        ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke();
+    }
+    for(let y=0;y<=height;y+=20){
+        ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    ctx.strokeStyle="#52677e";
+    ctx.lineWidth=1.2;
+    ctx.strokeRect(0,0,width,height);
+    ctx.fillStyle="#34495e";
+    ctx.font="9px Arial";
+    ctx.textAlign="center";
+    ctx.textBaseline="top";
+    for(let x=20;x<=width;x+=20)ctx.fillText(String(x),x,2);
+    ctx.textAlign="left";
+    for(let y=20;y<=height;y+=20)ctx.fillText(String(y),2,y+2);
+    ctx.restore();
+}
+function drawItems(canvas,items,width,height,bg,showGrid){
+    const ctx=prepareCanvas(canvas,width,height,bg,showGrid);
+    items.forEach(item=>{
+        const c=item.coords.map(Number);
+        const o=item.options||{};
+        const fill=o.fill||"black";
+        const outline=o.outline||"black";
+        const lineWidth=Number(o.width)||1;
+        ctx.save();
+        ctx.lineWidth=lineWidth;
+        ctx.strokeStyle=outline;
+        ctx.fillStyle=fill;
+        ctx.lineJoin="round";
+        if(item.type==="line"){
+            ctx.beginPath();ctx.moveTo(c[0],c[1]);ctx.lineTo(c[2],c[3]);
+            ctx.strokeStyle=o.fill||"black";ctx.lineWidth=lineWidth;ctx.stroke();
+        }else if(item.type==="rectangle"){
+            const x=Math.min(c[0],c[2]),y=Math.min(c[1],c[3]);
+            const w=Math.abs(c[2]-c[0]),h=Math.abs(c[3]-c[1]);
+            if(o.fill!=="")ctx.fillRect(x,y,w,h);
+            if(o.outline!=="")ctx.strokeRect(x,y,w,h);
+        }else if(item.type==="oval"){
+            ctx.beginPath();
+            ctx.ellipse((c[0]+c[2])/2,(c[1]+c[3])/2,Math.abs(c[2]-c[0])/2,Math.abs(c[3]-c[1])/2,0,0,Math.PI*2);
+            if(o.fill!=="")ctx.fill();
+            if(o.outline!=="")ctx.stroke();
+        }else if(item.type==="polygon"&&c.length>=6){
+            ctx.beginPath();ctx.moveTo(c[0],c[1]);
+            for(let i=2;i<c.length;i+=2)ctx.lineTo(c[i],c[i+1]);
+            ctx.closePath();
+            if(o.fill!=="")ctx.fill();
+            if(o.outline!=="")ctx.stroke();
+        }else if(item.type==="text"){
+            const font=o.font;
+            let fontSize=16,fontFamily="Arial";
+            if(Array.isArray(font)){fontFamily=font[0]||"Arial";fontSize=Number(font[1])||16}
+            else if(typeof font==="string"){const m=font.match(/(\\d+)/);if(m)fontSize=Number(m[1])}
+            else if(typeof font==="number")fontSize=font;
+            ctx.fillStyle=o.fill||"black";
+            ctx.font=fontSize+"px "+fontFamily;
+            ctx.textAlign="center";ctx.textBaseline="middle";
+            ctx.fillText(String(o.text||""),c[0],c[1]);
+        }
+        ctx.restore();
+    });
+}
+function drawSample(){
+    const mission=missions[currentMission];
+    document.getElementById("sampleSize").textContent=mission.width+" × "+mission.height+" px";
+    drawItems(sampleCanvas,samples[currentMission],mission.width,mission.height,"white",gridToggle.checked);
+}
+function clearResultCanvas(){
+    const mission=missions[currentMission];
+    document.getElementById("resultSize").textContent="Очікування запуску";
+    document.getElementById("resultCaption").textContent="Тут з'явиться малюнок, створений твоєю програмою.";
+    prepareCanvas(resultCanvas,mission.width,mission.height,"white",gridToggle.checked);
+    lastDrawing=null;
+}
+
+/* Перевірка композиції без точного збігу координат */
+function normalizeColor(value){
+    if(!value)return "";
+    const color=String(value).toLowerCase().trim();
+    const aliases={
+        "#ffff00":"yellow","#ff0000":"red","#008000":"green",
+        "#0000ff":"blue","#000000":"black","#ffffff":"white",
+        "grey":"gray"
+    };
+    return aliases[color]||color;
+}
+function getColorSet(items){
+    const set=new Set();
+    items.forEach(item=>{
+        const o=item.options||{};
+        if(o.fill)set.add(normalizeColor(o.fill));
+    });
+    return set;
+}
+function countTypes(items){
+    const counts={};
+    items.forEach(item=>counts[item.type]=(counts[item.type]||0)+1);
+    return counts;
+}
+function boundsOf(item){
+    const c=(item.coords||[]).map(Number);
+    if(!c.length||c.some(n=>!Number.isFinite(n)))return null;
+    const xs=[],ys=[];
+    for(let i=0;i<c.length;i+=2){
+        xs.push(c[i]);
+        if(c[i+1]!==undefined)ys.push(c[i+1]);
+    }
+    return {left:Math.min(...xs),right:Math.max(...xs),top:Math.min(...ys),bottom:Math.max(...ys)};
+}
+function isInRegion(item,region,width,height){
+    const b=boundsOf(item);
+    if(!b)return false;
+    const cx=(b.left+b.right)/2/width;
+    const cy=(b.top+b.bottom)/2/height;
+    return cx>=region.x1&&cx<=region.x2&&cy>=region.y1&&cy<=region.y2;
+}
+function findItem(items,type,region,width,height){
+    return items.find(item=>item.type===type&&isInRegion(item,region,width,height));
+}
+function verifyMission(index,items,width,height){
+    const mission=missions[index];
+    const counts=countTypes(items);
+    const colors=getColorSet(items);
+    const details=[];
+    let ok=true;
+
+    function requireCount(type,count,label){
+        const pass=(counts[type]||0)>=count;
+        details.push((pass?"✓ ":"✗ ")+label+": "+(counts[type]||0)+" із "+count);
+        if(!pass)ok=false;
+    }
+    function requireColors(count){
+        const pass=colors.size>=count;
+        details.push((pass?"✓ ":"✗ ")+"Кількість різних кольорів: "+colors.size+" із "+count);
+        if(!pass)ok=false;
+    }
+    function requireRegion(type,region,label){
+        const pass=Boolean(findItem(items,type,region,width,height));
+        details.push((pass?"✓ ":"✗ ")+label);
+        if(!pass)ok=false;
+    }
+
+    if(index===0){
+        requireCount("oval",1,"Основа емблеми — овал або коло");
+        requireCount("polygon",1,"Внутрішній багатокутник");
+        requireCount("line",2,"Декоративні лінії");
+        requireColors(3);
+        requireRegion("oval",{x1:.15,x2:.85,y1:.08,y2:.9},"Основна фігура розташована в центральній частині полотна");
+    }
+    if(index===1){
+        requireCount("oval",1,"Сонце або інший овальний об'єкт");
+        requireCount("polygon",2,"Щонайменше дві гори");
+        requireCount("rectangle",1,"Основа пейзажу");
+        requireColors(4);
+        requireRegion("oval",{x1:.45,x2:1,y1:0,y2:.45},"Сонце розташоване у верхній частині полотна");
+        requireRegion("rectangle",{x1:0,x2:1,y1:.55,y2:1},"Земля розташована в нижній частині полотна");
+    }
+    if(index===2){
+        requireCount("rectangle",1,"Корпус ракети");
+        requireCount("oval",1,"Ілюмінатор");
+        requireCount("polygon",3,"Носова частина, крила та полум'я");
+        requireCount("line",1,"Додаткові лінії");
+        requireColors(4);
+        requireRegion("rectangle",{x1:.25,x2:.75,y1:.2,y2:.85},"Корпус розташований у центральній частині полотна");
+        requireRegion("polygon",{x1:.25,x2:.75,y1:0,y2:.45},"Є елемент у верхній частині ракети");
+    }
+    if(index===3){
+        requireCount("rectangle",7,"Будинки, вікна та дорога");
+        requireCount("polygon",2,"Дахи будинків");
+        requireCount("line",2,"Розмітка дороги");
+        requireColors(4);
+        requireRegion("rectangle",{x1:0,x2:1,y1:.65,y2:1},"Дорога розташована в нижній частині полотна");
+        requireRegion("polygon",{x1:0,x2:1,y1:0,y2:.55},"Дахи розташовані у верхній частині композиції");
+    }
+    if(index===4){
+        requireCount("text",1,"Заголовок постера");
+        requireCount("rectangle",1,"Прямокутник");
+        requireCount("oval",1,"Коло або овал");
+        requireCount("polygon",1,"Багатокутник");
+        requireColors(4);
+        details.push((items.length>=6?"✓ ":"✗ ")+"Загальна кількість об'єктів: "+items.length+" (потрібно не менше 6)");
+        if(items.length<6)ok=false;
+        const textItem=items.find(item=>item.type==="text"&&String((item.options||{}).text||"").trim().length>=3);
+        if(!textItem){ok=false;details.push("✗ Заголовок має містити текст");}
+        else details.push("✓ Заголовок містить текст");
+    }
+    return {ok,details};
+}
+
+/* Список завдань */
+function renderMissionList(){
+    const list=document.getElementById("missionList");
+    list.innerHTML="";
+    missions.forEach((mission,index)=>{
+        const button=document.createElement("button");
+        button.className="mission";
+        if(index===currentMission)button.classList.add("active");
+        if(completed.has(index))button.classList.add("done");
+        const number=document.createElement("span");
+        number.className="mission-number";
+        number.textContent=completed.has(index)?"✓":index+1;
+        const textWrap=document.createElement("span");
+        const name=document.createElement("span");
+        name.className="mission-name";
+        name.textContent=mission.title;
+        const status=document.createElement("span");
+        status.className="mission-status";
+        status.textContent=completed.has(index)?"Виконано · 10 балів":"Ще не виконано";
+        textWrap.appendChild(name);
+        textWrap.appendChild(status);
+        button.appendChild(number);
+        button.appendChild(textWrap);
+        button.addEventListener("click",()=>loadMission(index));
+        list.appendChild(button);
+    });
+}
+function loadMission(index){
+    missionCodes[currentMission]=editor.value;
+    currentMission=index;
+    const mission=missions[index];
+    document.getElementById("taskLabel").textContent="Завдання "+(index+1)+" із "+missions.length;
+    document.getElementById("taskTitle").textContent=mission.title;
+    document.getElementById("taskDescription").textContent=mission.description;
+    document.getElementById("taskInstruction").innerHTML=mission.instruction;
+    editor.value=missionCodes[index];
+    consoleOutput.textContent="Очікування запуску Python-коду...";
+    feedback.className="feedback";
+    feedback.textContent="";
+    hintBox.style.display="none";
+    drawSample();
+    clearResultCanvas();
+    renderMissionList();
+    updateProgress();
+    saveLocalWork();
+}
+async function clearCode(){
+    const answer=await showConfirm("Ти справді хочеш очистити код у цьому завданні?","Очистити редактор");
+    if(!answer)return;
+    editor.value="";
+    missionCodes[currentMission]="";
+    consoleOutput.textContent="Редактор очищено.";
+    feedback.className="feedback";
+    feedback.textContent="";
+    hintBox.style.display="none";
+    clearResultCanvas();
+    saveLocalWork();
+    editor.focus();
+}
+function updateProgress(){
+    const count=completed.size;
+    document.getElementById("progressText").textContent=count+"/5 завдань · "+points+"/"+MAX_POINTS+" балів";
+    document.getElementById("progressFill").style.width=(count/missions.length*100)+"%";
+}
+
+/* Запуск і перевірка */
+async function checkCode(){
+    missionCodes[currentMission]=editor.value;
+    saveLocalWork();
+    const mission=missions[currentMission];
+    const sourceCode=editor.value;
+    if(!sourceCode.trim()){
+        consoleOutput.textContent="Редактор порожній. Спочатку напиши програму.";
+        feedback.className="feedback error";
+        feedback.textContent="✗ Додай код і спробуй ще раз.";
+        return;
+    }
+    checkButton.disabled=true;
+    checkButton.textContent="⏳ Виконання Python...";
+    consoleOutput.textContent="Завантаження Python та виконання програми...";
+    feedback.className="feedback";
+    feedback.textContent="";
+    try{
+        const result=await runPythonCode(sourceCode);
+        const settings=result.settings||{};
+        const width=Number(settings.width)||mission.width;
+        const height=Number(settings.height)||mission.height;
+        const bg=settings.bg||"white";
+        drawItems(resultCanvas,result.items||[],width,height,bg,gridToggle.checked);
+        lastDrawing={items:result.items||[],width,height,bg};
+        document.getElementById("resultSize").textContent=width+" × "+height+" px";
+        document.getElementById("resultCaption").textContent="Відображено об'єктів: "+(result.items||[]).length+". Це результат виконання твого Python-коду.";
+
+        if(!result.ok){
+            consoleOutput.textContent="Помилка виконання:\n"+result.error+"\n\nСтворено об'єктів до помилки: "+(result.items||[]).length;
+            feedback.className="feedback error";
+            feedback.textContent="✗ Перевір синтаксис програми, назви методів і відступи.";
+            return;
+        }
+        if(!result.items||result.items.length===0){
+            consoleOutput.textContent="Програма виконалася, але графічних об'єктів не створено.";
+            feedback.className="feedback error";
+            feedback.textContent="✗ Перевір, чи викликано методи create_line(), create_rectangle() або інші методи Canvas.";
+            return;
+        }
+        const comparison=verifyMission(currentMission,result.items,width,height);
+        consoleOutput.textContent="Створено графічних об'єктів: "+result.items.length+"\n\n"+comparison.details.join("\n");
+        if(comparison.ok){
+            feedback.className="feedback success";
+            feedback.textContent="✓ "+mission.success;
+            if(!completed.has(currentMission)){
+                completed.add(currentMission);
+                points+=10;
+                renderMissionList();
+                updateProgress();
+                saveLocalWork();
+                if(completed.size===missions.length){
+                    attemptFinished=true;
+                    if(!completionShown){
+                        completionShown=true;
+                        feedback.textContent+=" Загальний результат: "+points+" із "+MAX_POINTS+" балів.";
+                        saveLocalWork();
+                        await showNotice(
+                            "Ти завершив усі п'ять завдань!\n\nТвій результат: "+points+" із "+MAX_POINTS+" балів.\n\nВітаємо з успішним завершенням практичної роботи!",
+                            "Практичну роботу завершено!"
+                        );
+                        sendProgress("Завершено");
+                    }
+                }else{
+                    sendProgress("У процесі");
+                    if(currentMission<missions.length-1)feedback.textContent+=" Можеш переходити до наступного завдання.";
+                }
+            }else{
+                feedback.textContent+=" Це завдання вже зараховано.";
+            }
+        }else{
+            feedback.className="feedback error";
+            feedback.textContent="✗ Поки що не всі вимоги виконано. Переглянь список перевірки та доповни композицію.";
+        }
+        saveLocalWork();
+    }catch(error){
+        console.error("Помилка запуску Python:",error);
+        consoleOutput.textContent=error&&error.message?error.message:"Не вдалося запустити Python.";
+        feedback.className="feedback error";
+        feedback.textContent="✗ Не вдалося запустити Python. Перевір підключення до Інтернету та онови сторінку.";
+    }finally{
+        checkButton.disabled=false;
+        checkButton.textContent="▶ Запустити та перевірити";
+    }
+}
+function showHint(){
+    hintBox.textContent="💡 "+missions[currentMission].hint;
+    hintBox.style.display="block";
+}
+
+/* Перемикач координатної сітки */
+gridToggle.addEventListener("change",()=>{
+    drawSample();
+    if(lastDrawing){
+        drawItems(resultCanvas,lastDrawing.items,lastDrawing.width,lastDrawing.height,lastDrawing.bg,gridToggle.checked);
+    }else clearResultCanvas();
+});
+
+/* Редактор: автоматичне локальне збереження, Tab та відступи */
+editor.addEventListener("input",()=>{
+    missionCodes[currentMission]=editor.value;
+    saveLocalWork();
+});
+editor.addEventListener("keydown",function(event){
+    if(event.key==="Tab"){
+        event.preventDefault();
+        const start=this.selectionStart,end=this.selectionEnd;
+        this.value=this.value.substring(0,start)+"    "+this.value.substring(end);
+        this.selectionStart=this.selectionEnd=start+4;
+        missionCodes[currentMission]=this.value;
+        saveLocalWork();
+        return;
+    }
+    if(event.key==="Enter"){
+        event.preventDefault();
+        const start=this.selectionStart,end=this.selectionEnd;
+        const before=this.value.substring(0,start);
+        const currentLine=before.split("\n").pop();
+        const currentIndent=(currentLine.match(/^[ \t]*/)||[""])[0];
+        const trimmedLine=currentLine.trim();
+        let newIndent=currentIndent;
+        if(trimmedLine.endsWith(":"))newIndent+="    ";
+        else if(trimmedLine===""&&currentIndent.length>=4)newIndent=currentIndent.substring(0,currentIndent.length-4);
+        const insertion="\n"+newIndent;
+        this.value=this.value.substring(0,start)+insertion+this.value.substring(end);
+        const newPosition=start+insertion.length;
+        this.selectionStart=this.selectionEnd=newPosition;
+        missionCodes[currentMission]=this.value;
+        saveLocalWork();
+    }
+});
+
+/* Координати курсора на полотні результату */
+resultCanvas.addEventListener("mousemove",function(event){
+    const rect=this.getBoundingClientRect();
+    const x=Math.round((event.clientX-rect.left)*(this.width/rect.width));
+    const y=Math.round((event.clientY-rect.top)*(this.height/rect.height));
+    document.getElementById("cursorPosition").textContent="Координати курсора: X = "+x+"; Y = "+y;
+});
+resultCanvas.addEventListener("mouseleave",()=>{
+    document.getElementById("cursorPosition").textContent="Координати курсора: —";
+});
+
+/* Автоматичне збереження при виході зі сторінки */
+window.addEventListener("beforeunload",saveLocalWork);
+document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState==="hidden")saveLocalWork();
+});
+
+/* Початкове відображення */
+drawSample();
+clearResultCanvas();
+checkForSavedWork();
+</script>
+</body>
+</html>
