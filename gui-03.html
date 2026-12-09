@@ -171,6 +171,75 @@ code{color:#ffd58b;font-family:Consolas,monospace}
 footer{text-align:center;padding:25px 15px;color:#71869d;font-size:12px}
 body:not(.started) .progress-area,body:not(.started) .workspace{display:none}
 body.started #registrationCard{display:none}
+
+/* Темні діалогові вікна */
+.dialog-overlay{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(3,10,20,.78);
+    backdrop-filter:blur(5px);
+}
+.dialog-overlay[hidden]{display:none}
+.dialog-box{
+    width:min(100%,520px);
+    padding:22px;
+    background:linear-gradient(145deg,#152941,#102035);
+    border:1px solid #397bb5;
+    border-radius:14px;
+    box-shadow:0 20px 60px rgba(0,0,0,.55);
+    animation:dialogAppear .2s ease-out;
+}
+@keyframes dialogAppear{
+    from{opacity:0;transform:translateY(10px) scale(.98)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+}
+.dialog-title{
+    margin:0 0 12px;
+    color:#d9edff;
+    font-size:19px;
+    font-weight:800;
+}
+.dialog-message{
+    color:#c5d7eb;
+    font-size:15px;
+    line-height:1.7;
+    white-space:pre-line;
+    overflow-wrap:anywhere;
+}
+.dialog-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+.dialog-button{
+    min-height:43px;
+    padding:10px 17px;
+    border:1px solid #397bb5;
+    border-radius:9px;
+    background:#183b5b;
+    color:#e1f1ff;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+}
+.dialog-button:hover{filter:brightness(1.2)}
+.dialog-button.primary{
+    background:linear-gradient(135deg,#287fc4,#1c639d);
+    border-color:#55aaff;
+}
+.dialog-button.secondary{
+    background:#29384b;
+    border-color:#43566e;
+}
+.dialog-button[hidden]{display:none}
+
 @media(max-width:850px){
     .workspace{grid-template-columns:1fr}
     .mission-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -184,12 +253,28 @@ body.started #registrationCard{display:none}
     .registration-grid{grid-template-columns:1fr}.task-content{padding:15px}
     .mission-list{grid-template-columns:1fr}.bottom-info{grid-template-columns:1fr}
     textarea{font-size:13px;min-height:260px}
+    .dialog-box{padding:19px}
+    .dialog-title{font-size:17px}
+    .dialog-actions{flex-direction:column-reverse}
+    .dialog-button{width:100%}
 }
 </style>
 </head>
 
 <body>
 <div class="snow-layer" id="snowLayer"></div>
+
+<!-- Власне діалогове вікно -->
+<div class="dialog-overlay" id="dialogOverlay" hidden>
+    <div class="dialog-box" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+        <h3 class="dialog-title" id="dialogTitle">Повідомлення</h3>
+        <div class="dialog-message" id="dialogMessage"></div>
+        <div class="dialog-actions">
+            <button type="button" class="dialog-button secondary" id="dialogCancel">Скасувати</button>
+            <button type="button" class="dialog-button primary" id="dialogConfirm">Гаразд</button>
+        </div>
+    </div>
+</div>
 
 <header>
     <div class="logo">
@@ -371,6 +456,74 @@ body.started #registrationCard{display:none}
     }
 })();
 
+/* Власні діалогові вікна */
+function showDialog(options={}){
+    return new Promise(resolve=>{
+        const overlay=document.getElementById("dialogOverlay");
+        const title=document.getElementById("dialogTitle");
+        const message=document.getElementById("dialogMessage");
+        const confirmButton=document.getElementById("dialogConfirm");
+        const cancelButton=document.getElementById("dialogCancel");
+
+        const hasCancel=Boolean(options.cancelText);
+
+        title.textContent=options.title||"Повідомлення";
+        message.textContent=options.message||"";
+
+        confirmButton.textContent=options.confirmText||"Гаразд";
+        cancelButton.textContent=options.cancelText||"Скасувати";
+        cancelButton.hidden=!hasCancel;
+
+        overlay.hidden=false;
+
+        function finish(result){
+            overlay.hidden=true;
+
+            confirmButton.removeEventListener("click",onConfirm);
+            cancelButton.removeEventListener("click",onCancel);
+            overlay.removeEventListener("click",onOverlayClick);
+            document.removeEventListener("keydown",onKeyDown);
+
+            resolve(result);
+        }
+
+        function onConfirm(){finish(true)}
+        function onCancel(){finish(false)}
+
+        function onOverlayClick(event){
+            if(event.target===overlay && hasCancel)finish(false);
+        }
+
+        function onKeyDown(event){
+            if(event.key==="Escape" && hasCancel)finish(false);
+        }
+
+        confirmButton.addEventListener("click",onConfirm);
+        cancelButton.addEventListener("click",onCancel);
+        overlay.addEventListener("click",onOverlayClick);
+        document.addEventListener("keydown",onKeyDown);
+
+        confirmButton.focus();
+    });
+}
+
+function showNotice(message,title="Повідомлення"){
+    return showDialog({
+        title:title,
+        message:message,
+        confirmText:"Зрозуміло"
+    });
+}
+
+function showConfirm(message,title="Підтвердження"){
+    return showDialog({
+        title:title,
+        message:message,
+        confirmText:"Так, продовжити",
+        cancelText:"Скасувати"
+    });
+}
+
 /* Налаштування журналу */
 const RESULTS_WEB_APP_URL="https://script.google.com/macros/s/AKfycbwI6jESt5PyQp5Zei4ZNFGjiAYC7RwUcW9n4uYUGMHRh9xOCrKluwsAbO2ewjlqXw0P/exec";
 const EXERCISE_NAME="Python GUI — Графічні примітиви Canvas";
@@ -476,28 +629,34 @@ function restoreSavedWork(data){
     updateProgress();
 }
 
-function checkForSavedWork(){
+async function checkForSavedWork(){
     const saved=getSavedWork();
     if(!saved)return;
 
     const savedDate=new Date(saved.savedAt||Date.now()).toLocaleString("uk-UA");
 
     const message=
-        "Знайдено збережену роботу учня:\n\n"+
-        (saved.student.surname||"")+" "+(saved.student.firstName||"")+
-        "\nКлас: "+(saved.student.studentClass||"")+
+        "Знайдено збережену роботу на цьому пристрої.\n\n"+
+        "Учень: "+(saved.student.surname||"")+" "+(saved.student.firstName||"")+
+        ", клас "+(saved.student.studentClass||"")+
         "\nВиконано завдань: "+(Array.isArray(saved.completed)?saved.completed.length:0)+
         " із "+missions.length+
         "\nОстаннє збереження: "+savedDate+
-        "\n\nПродовжити попередню роботу?\n\n"+
-        "Натисни OK — продовжити.\n"+
-        "Натисни Скасувати — почати нову спробу.";
+        "\n\nПродовжити попередню роботу?";
 
-    if(confirm(message)){
+    const answer=await showDialog({
+        title:"Знайдено збережену роботу",
+        message:message,
+        confirmText:"Продовжити роботу",
+        cancelText:"Почати нову спробу"
+    });
+
+    if(answer){
         restoreSavedWork(saved);
     }else{
         fillStudentForm(saved.student);
         removeLocalWork();
+
         document.getElementById("saveMessage").textContent=
             "Попередню роботу завершено. Дані учня підставлено у форму для нової спроби.";
     }
@@ -515,10 +674,10 @@ function startLab(event){
     };
 
     if(!student.surname||!student.firstName||!student.studentClass){
-        alert("Заповни, будь ласка, усі поля.");return;
+        showNotice("Заповни, будь ласка, усі поля.","Не всі дані введено");
+        return;
     }
 
-    /* Повністю очищаємо стан попередньої спроби */
     currentMission=0;
     completed=new Set();
     points=0;
@@ -706,10 +865,7 @@ async function getPyodide(){
     catch(error){pyodideLoading=null;throw error;}
 }
 
-/*
- Навчальна реалізація Tkinter.
- Фіксує графічні об'єкти та параметри полотна.
-*/
+/* Навчальна реалізація Tkinter */
 async function runPythonCode(sourceCode){
     const pyodide=await getPyodide();
     pyodide.globals.set("__student_source",sourceCode);
@@ -1028,8 +1184,14 @@ function loadMission(index){
     saveLocalWork();
 }
 
-function clearCode(){
-    if(!confirm("Очистити код у цьому завданні?"))return;
+async function clearCode(){
+    const answer=await showConfirm(
+        "Ти справді хочеш очистити код у цьому завданні?",
+        "Очистити редактор"
+    );
+
+    if(!answer)return;
+
     editor.value="";
     missionCodes[currentMission]="";
     consoleOutput.textContent="Редактор очищено.";
@@ -1116,7 +1278,14 @@ async function checkCode(){
                         completionShown=true;
                         feedback.textContent+=" Загальний результат: "+points+" із "+MAX_POINTS+" балів.";
                         saveLocalWork();
-                        alert("Вітаємо! Ти завершив усі п'ять завдань і набрав "+points+" балів із "+MAX_POINTS+"!");
+
+                        await showNotice(
+                            "Ти завершив усі п'ять завдань!\n\n"+
+                            "Твій результат: "+points+" із "+MAX_POINTS+" балів.\n\n"+
+                            "Вітаємо з успішним завершенням практичної роботи!",
+                            "Практичну роботу завершено!"
+                        );
+
                         sendProgress("Завершено");
                     }
                 }else{
