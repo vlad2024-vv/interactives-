@@ -1,0 +1,1057 @@
+```html
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Перевірка знань з теми Текстовий процесор.">
+<title>Перевірка знань — Текстовий процесор</title>
+
+<style>
+:root {
+    --bg:#07111f;
+    --panel:#101e30;
+    --panel2:#15263b;
+    --border:#263b54;
+    --text:#e8f0fa;
+    --muted:#9aadc3;
+    --green:#55d68b;
+    --blue:#55aaff;
+    --red:#ff7777;
+}
+
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 15% 10%,#12365b 0,transparent 30%),
+        radial-gradient(circle at 90% 85%,#18284c 0,transparent 28%),
+        var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI",Arial,sans-serif;
+}
+
+header {
+    padding:22px 5%;
+    border-bottom:1px solid var(--border);
+    background:rgba(7,17,31,.88);
+    display:flex;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.logo {
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.logo-icon {
+    width:48px;
+    height:48px;
+    display:grid;
+    place-items:center;
+    border-radius:13px;
+    background:linear-gradient(135deg,#3776ab,#55aaff);
+    font-size:24px;
+}
+
+.logo h1 {
+    margin:0;
+    font-size:22px;
+}
+
+.logo p {
+    margin:4px 0 0;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.home-link {
+    margin-left:auto;
+    padding:10px 16px;
+    border:1px solid #397bb5;
+    border-radius:9px;
+    background:#183b5b;
+    color:#e1f1ff;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+}
+
+.home-link:hover {
+    background:#24547e;
+}
+
+.container {
+    max-width:1000px;
+    margin:auto;
+    padding:30px 4%;
+}
+
+.intro {
+    margin-bottom:25px;
+}
+
+.intro h2 {
+    font-size:clamp(25px,4vw,35px);
+    margin:0 0 10px;
+}
+
+.intro p {
+    color:var(--muted);
+    line-height:1.7;
+    margin:0;
+}
+
+.registration-card,
+.main-panel,
+.progress-area {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    box-shadow:0 15px 40px rgba(0,0,0,.18);
+}
+
+.registration-card {
+    max-width:680px;
+    margin:15px auto 30px;
+    padding:28px;
+}
+
+.registration-card h2 {
+    margin:0 0 10px;
+    font-size:24px;
+}
+
+.registration-card>p {
+    color:var(--muted);
+    line-height:1.6;
+    margin:0 0 22px;
+}
+
+.registration-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+}
+
+.field {
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.field label {
+    color:#c9d9eb;
+    font-size:13px;
+    font-weight:700;
+}
+
+.field input,
+.field select {
+    width:100%;
+    min-height:46px;
+    padding:11px 13px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    outline:none;
+    background:#08121e;
+    color:var(--text);
+    font:inherit;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px rgba(85,170,255,.12);
+}
+
+.primary-button {
+    width:100%;
+    min-height:48px;
+    margin-top:21px;
+    border:0;
+    border-radius:9px;
+    background:linear-gradient(135deg,#3889d6,#2675b9);
+    color:white;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.primary-button:hover {
+    filter:brightness(1.1);
+}
+
+.primary-button:disabled {
+    opacity:.55;
+    cursor:not-allowed;
+}
+
+.note {
+    margin-top:14px;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+}
+
+.progress-area {
+    padding:18px 20px;
+    margin-bottom:20px;
+}
+
+.progress-top {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+}
+
+.progress-top strong {
+    color:var(--green);
+}
+
+.progress-track {
+    height:9px;
+    border-radius:20px;
+    background:#26364a;
+    overflow:hidden;
+}
+
+.progress-fill {
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#3889d6,#55d68b);
+    transition:width .3s;
+}
+
+.main-panel {
+    overflow:hidden;
+}
+
+.task-header {
+    padding:22px 24px;
+    border-bottom:1px solid var(--border);
+}
+
+.task-label {
+    color:var(--green);
+    text-transform:uppercase;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1.2px;
+}
+
+.task-header h2 {
+    margin:8px 0;
+    font-size:24px;
+}
+
+.task-header p {
+    color:var(--muted);
+    line-height:1.6;
+    margin:0;
+}
+
+.task-content {
+    padding:24px;
+}
+
+.question-card {
+    padding:22px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:#122338;
+}
+
+.question-number {
+    color:var(--blue);
+    font-size:12px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:12px;
+}
+
+.question-card h3 {
+    margin:0 0 20px;
+    font-size:19px;
+    line-height:1.55;
+}
+
+.answers {
+    display:grid;
+    gap:11px;
+}
+
+.answer-option {
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:14px 15px;
+    border:1px solid #36516d;
+    border-radius:9px;
+    background:#0b1929;
+    cursor:pointer;
+    line-height:1.5;
+    transition:.2s;
+}
+
+.answer-option:hover {
+    border-color:var(--blue);
+    background:#142b43;
+}
+
+.answer-option input {
+    margin-top:4px;
+    accent-color:#55aaff;
+    flex-shrink:0;
+}
+
+.answer-option:has(input:checked) {
+    border-color:var(--blue);
+    background:#183452;
+}
+
+.answer-option.disabled {
+    opacity:.75;
+    pointer-events:none;
+}
+
+.quiz-actions {
+    display:flex;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:22px;
+}
+
+.submit-button {
+    border:0;
+    border-radius:9px;
+    padding:13px 20px;
+    background:var(--green);
+    color:#082218;
+    font-size:14px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.submit-button:disabled {
+    opacity:.55;
+    cursor:not-allowed;
+}
+
+.action-note {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.5;
+}
+
+.message {
+    display:none;
+    margin-top:17px;
+    padding:15px;
+    border-radius:9px;
+    line-height:1.6;
+}
+
+.message.info {
+    display:block;
+    background:#14283e;
+    border:1px solid #3679b7;
+    color:#c9e5ff;
+}
+
+.message.success {
+    display:block;
+    background:#123b2c;
+    border:1px solid #27784f;
+    color:#b5f5d0;
+}
+
+.message.error {
+    display:block;
+    background:#3c2228;
+    border:1px solid #82404b;
+    color:#ffc2c8;
+}
+
+.result-card {
+    display:none;
+    padding:25px;
+    text-align:center;
+}
+
+.result-card h2 {
+    margin:0 0 12px;
+    font-size:27px;
+}
+
+.result-score {
+    margin:20px 0;
+    font-size:42px;
+    font-weight:800;
+    color:var(--green);
+}
+
+.result-card p {
+    color:var(--muted);
+    line-height:1.7;
+}
+
+.back-link {
+    display:inline-block;
+    margin-top:15px;
+    padding:11px 17px;
+    border:1px solid #397bb5;
+    border-radius:9px;
+    color:#d8ecff;
+    background:#183b5b;
+    text-decoration:none;
+    font-weight:700;
+}
+
+body:not(.started) #testArea,
+body:not(.started) #progressArea {
+    display:none;
+}
+
+body.finished #questionArea,
+body.finished #questionActions {
+    display:none;
+}
+
+body.finished #resultCard {
+    display:block;
+}
+
+footer {
+    text-align:center;
+    padding:25px 15px;
+    color:#71869d;
+    font-size:12px;
+}
+
+@media(max-width:600px) {
+    header { padding:15px 4%; }
+    .logo h1 { font-size:18px; }
+    .container { padding:20px 3%; }
+    .registration-card { padding:21px 16px; }
+    .registration-grid { grid-template-columns:1fr; }
+    .task-content { padding:15px; }
+    .question-card { padding:17px; }
+    .task-header { padding:18px; }
+    .home-link { margin-left:0; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">📝</div>
+        <div>
+            <h1>Текстовий процесор</h1>
+            <p>Перевірка знань за навчальним матеріалом</p>
+        </div>
+    </div>
+    <a class="home-link" href="index.html">← До розділу</a>
+</header>
+
+<div class="container">
+
+    <section class="intro">
+        <h2>Перевірка знань</h2>
+        <p>
+            Перевір, наскільки добре ти засвоїв матеріал про багаторівневі
+            списки, спеціальні символи та формули в текстовому документі.
+            У тесті 12 запитань. Кожна відповідь фіксується окремо.
+        </p>
+    </section>
+
+    <section class="registration-card" id="registrationCard">
+        <h2>Початок роботи</h2>
+        <p>Введи свої дані перед початком тестування.</p>
+
+        <form id="studentForm">
+            <div class="registration-grid">
+
+                <div class="field">
+                    <label for="surname">Прізвище</label>
+                    <input id="surname" type="text" maxlength="60"
+                           autocomplete="family-name" required>
+                </div>
+
+                <div class="field">
+                    <label for="firstName">Ім’я</label>
+                    <input id="firstName" type="text" maxlength="60"
+                           autocomplete="given-name" required>
+                </div>
+
+                <div class="field" style="grid-column:1/-1">
+                    <label for="studentClass">Клас</label>
+                    <select id="studentClass" required>
+                        <option value="">Оберіть клас</option>
+                        <option value="8-А">8-А</option>
+                        <option value="8-Б">8-Б</option>
+                        <option value="9-А">9-А</option>
+                        <option value="10-А/П">10-А/П</option>
+                        <option value="10-П/П">10-П/П</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button class="primary-button" type="submit">
+                Розпочати тестування →
+            </button>
+
+            <div class="note">
+                Уважно читай запитання. Після фіксації відповіді
+                повернутися до нього або змінити вибір буде неможливо.
+            </div>
+        </form>
+
+        <div class="message" id="registrationMessage"></div>
+    </section>
+
+    <section class="progress-area" id="progressArea">
+        <div class="progress-top">
+            <span>Твій прогрес</span>
+            <strong id="progressText">Запитання 1 із 12</strong>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </section>
+
+    <section class="main-panel" id="testArea">
+
+        <div class="task-header">
+            <div class="task-label">Інтерактивне завдання · Тест</div>
+            <h2>Багаторівневі списки, символи та формули</h2>
+            <p>
+                Обери одну правильну відповідь і натисни
+                «Зафіксувати відповідь». Після цього відкриється наступне запитання.
+            </p>
+        </div>
+
+        <div class="task-content" id="questionArea">
+            <div class="question-card">
+                <div class="question-number" id="questionNumber"></div>
+                <h3 id="questionText"></h3>
+                <div class="answers" id="answers"></div>
+            </div>
+
+            <div class="quiz-actions" id="questionActions">
+                <button class="submit-button" id="submitButton" type="button">
+                    Зафіксувати відповідь →
+                </button>
+                <span class="action-note">
+                    Після фіксації змінити відповідь не можна.
+                </span>
+            </div>
+
+            <div class="message" id="questionMessage"></div>
+        </div>
+
+        <div class="result-card" id="resultCard">
+            <h2>Тест завершено!</h2>
+            <p id="studentResult"></p>
+            <div class="result-score" id="scoreResult"></div>
+            <p id="resultDetails"></p>
+            <div class="message" id="sendMessage"></div>
+            <a class="back-link" href="text-lecture-1.html">
+                ← Повернутися до теорії
+            </a>
+        </div>
+
+    </section>
+
+</div>
+
+<footer>Кабінет інформатики · Текстовий процесор</footer>
+
+<script>
+/* НАЛАШТУВАННЯ ЖУРНАЛУ */
+
+const RESULTS_WEB_APP_URL =
+"https://script.google.com/macros/s/AKfycbwI6jESt5PyQp5Zei4ZNFGjiAYC7RwUcW9n4uYUGMHRh9xOCrKluwsAbO2ewjlqXw0P/exec";
+
+const EXERCISE_NAME =
+"Текстовий процесор — Багаторівневі списки, символи та формули";
+
+const TOTAL_QUESTIONS = 12;
+const STORAGE_PREFIX = "text_processor_test_1_";
+
+/* ЗАПИТАННЯ */
+
+const questions = [
+    {
+        q:"Для чого використовують списки в текстовому документі?",
+        a:[
+            "Для впорядкування та структурування інформації",
+            "Лише для зміни кольору тексту",
+            "Для автоматичного перекладу документа",
+            "Для вставлення зображень"
+        ],
+        correct:0
+    },
+    {
+        q:"Який список найкраще підходить, якщо порядок пунктів не має значення?",
+        a:[
+            "Нумерований",
+            "Маркований",
+            "Багаторівневий",
+            "Алфавітний"
+        ],
+        correct:1
+    },
+    {
+        q:"У якому випадку доцільно використовувати нумерований список?",
+        a:[
+            "Коли потрібно перелічити етапи виконання роботи в певному порядку",
+            "Коли потрібно вставити математичну формулу",
+            "Коли потрібно змінити шрифт",
+            "Коли потрібно додати спеціальний символ"
+        ],
+        correct:0
+    },
+    {
+        q:"Що таке багаторівневий список?",
+        a:[
+            "Список, у якому всі пункти мають однаковий рівень",
+            "Список із різними кольорами пунктів",
+            "Список із вкладеними пунктами та кількома рівнями структури",
+            "Список, який містить лише числа"
+        ],
+        correct:2
+    },
+    {
+        q:"Яка структура правильно демонструє вкладеність пунктів?",
+        a:[
+            "1. Тема; 2. Підтема; 3. Інша тема",
+            "1. Тема;   1.1. Підтема;   1.2. Підтема",
+            "Тема — Підтема — Тема",
+            "1.1. Тема; 2.1. Підтема; 3.1. Підтема"
+        ],
+        correct:1
+    },
+    {
+        q:"Що зазвичай потрібно зробити, щоб перенести пункт списку на нижчий рівень вкладеності?",
+        a:[
+            "Збільшити відступ або скористатися Tab",
+            "Натиснути Delete",
+            "Змінити розмір шрифту",
+            "Вставити таблицю"
+        ],
+        correct:0
+    },
+    {
+        q:"Яка комбінація клавіш зазвичай повертає пункт на попередній рівень списку?",
+        a:[
+            "Ctrl + C",
+            "Shift + Tab",
+            "Alt + F4",
+            "Ctrl + P"
+        ],
+        correct:1
+    },
+    {
+        q:"Який символ найкраще використати для позначення номера в документі?",
+        a:[
+            "©",
+            "™",
+            "№",
+            "∞"
+        ],
+        correct:2
+    },
+    {
+        q:"Який символ означає авторське право?",
+        a:[
+            "©",
+            "±",
+            "§",
+            "≠"
+        ],
+        correct:0
+    },
+    {
+        q:"Для чого в текстовому процесорі використовують редактор формул?",
+        a:[
+            "Для створення та оформлення математичних виразів",
+            "Для автоматичного створення списків",
+            "Для перевірки орфографії",
+            "Для вставлення нумерації сторінок"
+        ],
+        correct:0
+    },
+    {
+        q:"Який запис відповідає математичному виразу «ікс у квадраті»?",
+        a:[
+            "x2",
+            "x²",
+            "2x",
+            "x/2"
+        ],
+        correct:1
+    },
+    {
+        q:"Який елемент формули використовують для запису числа або змінної під рискою дробу?",
+        a:[
+            "Чисельник",
+            "Індекс",
+            "Знаменник",
+            "Степінь"
+        ],
+        correct:2
+    }
+];
+
+/* СТАН */
+
+let student = null;
+let currentIndex = 0;
+let answers = [];
+let finished = false;
+let startedAt = 0;
+let sending = false;
+let storageKey = "";
+
+/* ЕЛЕМЕНТИ */
+
+const registrationCard = document.getElementById("registrationCard");
+const studentForm = document.getElementById("studentForm");
+const questionNumber = document.getElementById("questionNumber");
+const questionText = document.getElementById("questionText");
+const answersBox = document.getElementById("answers");
+const submitButton = document.getElementById("submitButton");
+const questionMessage = document.getElementById("questionMessage");
+
+/* ДОПОМІЖНІ ФУНКЦІЇ */
+
+function normalize(value) {
+    return value.trim().toLocaleLowerCase("uk-UA")
+        .replace(/\s+/g," ");
+}
+
+function makeStorageKey(person) {
+    return STORAGE_PREFIX +
+        normalize(person.surname) + "_" +
+        normalize(person.firstName) + "_" +
+        person.studentClass;
+}
+
+function saveState() {
+    if (!storageKey) return;
+
+    const data = {
+        student,
+        currentIndex,
+        answers,
+        finished,
+        startedAt,
+        updatedAt:Date.now()
+    };
+
+    localStorage.setItem(storageKey,JSON.stringify(data));
+}
+
+function readState(key) {
+    try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+    } catch(e) {
+        return null;
+    }
+}
+
+function showMessage(element,text,type) {
+    element.className = "message " + type;
+    element.textContent = text;
+    element.style.display = "block";
+}
+
+/* ПОЧАТОК РОБОТИ */
+
+studentForm.addEventListener("submit",function(event) {
+    event.preventDefault();
+
+    const surname = document.getElementById("surname").value.trim();
+    const firstName = document.getElementById("firstName").value.trim();
+    const studentClass = document.getElementById("studentClass").value;
+
+    if (!surname || !firstName || !studentClass) {
+        showMessage(
+            document.getElementById("registrationMessage"),
+            "Заповни всі поля перед початком тестування.",
+            "error"
+        );
+        return;
+    }
+
+    student = {surname,firstName,studentClass};
+    storageKey = makeStorageKey(student);
+
+    const oldState = readState(storageKey);
+
+    if (oldState) {
+        if (oldState.finished) {
+            showMessage(
+                document.getElementById("registrationMessage"),
+                "Для цього учня тест уже завершено. Повторне проходження не передбачене.",
+                "error"
+            );
+            return;
+        }
+
+        if (!confirm("Знайдено незавершену роботу. Продовжити з попереднього місця?")) {
+            return;
+        }
+
+        currentIndex = oldState.currentIndex || 0;
+        answers = oldState.answers || [];
+        startedAt = oldState.startedAt || Date.now();
+        finished = false;
+
+    } else {
+        currentIndex = 0;
+        answers = [];
+        startedAt = Date.now();
+        finished = false;
+        saveState();
+    }
+
+    registrationCard.style.display = "none";
+    document.body.classList.add("started");
+
+    renderQuestion();
+    updateProgress();
+});
+
+/* ВІДОБРАЖЕННЯ ЗАПИТАННЯ */
+
+function renderQuestion() {
+    if (currentIndex >= TOTAL_QUESTIONS) {
+        finishTest();
+        return;
+    }
+
+    const item = questions[currentIndex];
+
+    questionNumber.textContent =
+        "Запитання " + (currentIndex + 1) + " із " + TOTAL_QUESTIONS;
+
+    questionText.textContent = item.q;
+    answersBox.innerHTML = "";
+
+    item.a.forEach((answer,index) => {
+        const label = document.createElement("label");
+        label.className = "answer-option";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "answer";
+        radio.value = index;
+
+        const span = document.createElement("span");
+        span.textContent = answer;
+
+        label.appendChild(radio);
+        label.appendChild(span);
+        answersBox.appendChild(label);
+    });
+
+    questionMessage.style.display = "none";
+    submitButton.disabled = false;
+    submitButton.textContent = "Зафіксувати відповідь →";
+    updateProgress();
+}
+
+/* ФІКСАЦІЯ ВІДПОВІДІ */
+
+submitButton.addEventListener("click",function() {
+    if (finished || sending) return;
+
+    const selected = document.querySelector(
+        'input[name="answer"]:checked'
+    );
+
+    if (!selected) {
+        showMessage(
+            questionMessage,
+            "Спочатку обери один варіант відповіді.",
+            "error"
+        );
+        return;
+    }
+
+    /* Відповідь фіксується без можливості редагування */
+
+    const chosen = Number(selected.value);
+
+    answers[currentIndex] = chosen;
+
+    document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.disabled = true;
+    });
+
+    document.querySelectorAll(".answer-option").forEach(label => {
+        label.classList.add("disabled");
+    });
+
+    submitButton.disabled = true;
+
+    saveState();
+
+    currentIndex++;
+
+    if (currentIndex >= TOTAL_QUESTIONS) {
+        finishTest();
+    } else {
+        submitButton.textContent = "Відповідь зафіксовано";
+        showMessage(
+            questionMessage,
+            "Відповідь збережено. Переходимо до наступного запитання.",
+            "info"
+        );
+
+        setTimeout(() => {
+            renderQuestion();
+        },500);
+    }
+});
+
+/* ПРОГРЕС */
+
+function updateProgress() {
+    const percent = (currentIndex / TOTAL_QUESTIONS) * 100;
+
+    document.getElementById("progressFill").style.width =
+        percent + "%";
+
+    document.getElementById("progressText").textContent =
+        Math.min(currentIndex + 1,TOTAL_QUESTIONS) +
+        " із " + TOTAL_QUESTIONS;
+}
+
+/* ЗАВЕРШЕННЯ */
+
+function finishTest() {
+    if (finished) return;
+
+    finished = true;
+    currentIndex = TOTAL_QUESTIONS;
+
+    const correct = answers.reduce((sum,answer,index) => {
+        return sum + (answer === questions[index].correct ? 1 : 0);
+    },0);
+
+    saveState();
+
+    document.body.classList.add("finished");
+
+    document.getElementById("progressFill").style.width = "100%";
+    document.getElementById("progressText").textContent =
+        "Тест завершено";
+
+    document.getElementById("studentResult").textContent =
+        student.surname + " " + student.firstName +
+        " · " + student.studentClass;
+
+    document.getElementById("scoreResult").textContent =
+        correct + " / " + TOTAL_QUESTIONS;
+
+    document.getElementById("resultDetails").textContent =
+        "Набрано " + correct + " із " + TOTAL_QUESTIONS +
+        " можливих балів. Відповіді зафіксовано.";
+
+    sendResult(correct);
+}
+
+/* НАДСИЛАННЯ ДО ЖУРНАЛУ */
+
+function sendResult(correct) {
+    if (sending) return;
+    sending = true;
+
+    const sendMessage = document.getElementById("sendMessage");
+
+    showMessage(
+        sendMessage,
+        "Надсилаємо результат до журналу вчителя...",
+        "info"
+    );
+
+    const payload = {
+        surname:student.surname,
+        firstName:student.firstName,
+        studentClass:student.studentClass,
+        exercise:EXERCISE_NAME,
+        completed:correct,
+        total:TOTAL_QUESTIONS,
+        points:correct,
+        maxPoints:TOTAL_QUESTIONS,
+        duration:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),
+        attemptId:createAttemptId(),
+        status:"Завершено"
+    };
+
+    const formData = new URLSearchParams();
+    formData.append("data",JSON.stringify(payload));
+
+    fetch(RESULTS_WEB_APP_URL,{
+        method:"POST",
+        mode:"no-cors",
+        body:formData
+    })
+    .then(() => {
+        showMessage(
+            sendMessage,
+            "Запит на збереження результату надіслано. Запис можна перевірити в журналі вчителя.",
+            "success"
+        );
+    })
+    .catch(error => {
+        console.error("Помилка надсилання:",error);
+        showMessage(
+            sendMessage,
+            "Не вдалося надіслати результат. Звернися до вчителя.",
+            "error"
+        );
+    })
+    .finally(() => {
+        sending = false;
+    });
+}
+
+function createAttemptId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+    }
+
+    return "text-test-" + Date.now() + "-" +
+        Math.random().toString(36).substring(2,10);
+}
+
+/* ВІДНОВЛЕННЯ ПІСЛЯ ОНОВЛЕННЯ СТОРІНКИ */
+
+window.addEventListener("beforeunload",function() {
+    if (student && !finished) {
+        saveState();
+    }
+});
+
+</script>
+</body>
+</html>
+```
