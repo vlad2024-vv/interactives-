@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="Навчальні матеріали та інтерактивні тренажери з текстового процесора.">
+<meta name="description" content="Навчальні матеріали та інтерактивні завдання з текстового процесора.">
 <title>Текстовий процесор — Кабінет інформатики</title>
 
 <style>
@@ -91,21 +91,25 @@ h1 {
     line-height: 1.4;
 }
 
+/* Вертикальний список прямокутних карток */
+
 .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
 .card {
     position: relative;
     overflow: hidden;
     display: flex;
-    flex-direction: column;
-    min-height: 260px;
-    padding: 25px;
+    flex-direction: row;
+    align-items: center;
+    gap: 22px;
+    min-height: 145px;
+    padding: 22px 25px;
     border: 1px solid #29466c;
-    border-radius: 16px;
+    border-radius: 14px;
     background: rgba(17, 35, 61, 0.88);
     transition:
         transform 0.3s ease,
@@ -115,25 +119,24 @@ h1 {
 }
 
 .card:hover {
-    transform: translateY(-7px);
+    transform: translateY(-3px);
     border-color: #60a5fa;
     background: rgba(20, 42, 73, 0.96);
     box-shadow:
-        0 0 12px rgba(59, 130, 246, 0.35),
-        0 0 28px rgba(59, 130, 246, 0.22),
-        0 0 45px rgba(124, 58, 237, 0.13),
-        0 15px 35px rgba(0, 0, 0, 0.3);
+        0 0 12px rgba(59, 130, 246, 0.25),
+        0 0 25px rgba(59, 130, 246, 0.15),
+        0 12px 25px rgba(0, 0, 0, 0.25);
 }
 
 .card-icon {
-    width: 58px;
-    height: 58px;
+    width: 62px;
+    height: 62px;
+    min-width: 62px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 20px;
-    border-radius: 14px;
-    font-size: 29px;
+    border-radius: 15px;
+    font-size: 30px;
     background: linear-gradient(135deg, #174a82, #392d75);
     transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
@@ -145,14 +148,19 @@ h1 {
         0 0 22px rgba(124, 58, 237, 0.2);
 }
 
+.card-content {
+    flex: 1;
+    min-width: 0;
+}
+
 .card h3 {
-    margin: 0 0 12px;
-    font-size: 21px;
-    line-height: 1.35;
+    margin: 0 0 8px;
+    font-size: 19px;
+    line-height: 1.4;
 }
 
 .card p {
-    margin: 0 0 22px;
+    margin: 0;
     color: #aabbd3;
     font-size: 14px;
     line-height: 1.6;
@@ -163,12 +171,13 @@ h1 {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    margin-top: auto;
+    min-width: 175px;
     padding: 12px 17px;
     border-radius: 8px;
     color: white;
     background: linear-gradient(135deg, #2563eb, #5140a9);
     text-decoration: none;
+    text-align: center;
     font-size: 14px;
     font-weight: bold;
     transition: filter 0.2s ease, box-shadow 0.2s ease;
@@ -216,7 +225,7 @@ footer {
     font-size: 13px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
     .container {
         padding: 15px;
     }
@@ -230,7 +239,25 @@ footer {
     }
 
     .card {
-        min-height: 240px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .card-icon {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+        font-size: 25px;
+    }
+
+    .card-content {
+        flex-basis: calc(100% - 70px);
+    }
+
+    .card a {
+        width: 100%;
     }
 
     .info {
@@ -273,6 +300,8 @@ footer {
 
     <main>
 
+        <!-- НАВЧАЛЬНІ МАТЕРІАЛИ -->
+
         <section class="section">
             <h2 class="section-title">Навчальні матеріали</h2>
 
@@ -281,17 +310,19 @@ footer {
                 <article class="card">
                     <div class="card-icon">📚</div>
 
-                    <h3>
-                        Створення багаторівневих списків,
-                        вставлення спеціальних символів і формул
-                    </h3>
+                    <div class="card-content">
+                        <h3>
+                            Створення багаторівневих списків,
+                            вставлення спеціальних символів і формул
+                        </h3>
 
-                    <p>
-                        Навчальний матеріал про створення
-                        багаторівневих списків у текстовому документі,
-                        вставлення спеціальних символів,
-                        знаків та математичних формул.
-                    </p>
+                        <p>
+                            Теоретичний матеріал про створення
+                            багаторівневих списків, роботу зі
+                            спеціальними символами та математичними
+                            формулами в текстовому документі.
+                        </p>
+                    </div>
 
                     <a href="text-lecture-1.html">
                         Відкрити матеріал
@@ -299,8 +330,26 @@ footer {
                     </a>
                 </article>
 
+                <!-- Наступні навчальні матеріали додаємо тут -->
+
             </div>
         </section>
+
+
+        <!-- ІНТЕРАКТИВНІ ЗАВДАННЯ -->
+
+        <section class="section">
+            <h2 class="section-title">Інтерактивні завдання</h2>
+
+            <div class="cards">
+
+                <!-- Наступні тести та інтерактивні вправи додаємо тут -->
+
+            </div>
+        </section>
+
+
+        <!-- ІНТЕРАКТИВНИЙ ТРЕНАЖЕР -->
 
         <section class="section">
             <h2 class="section-title">Інтерактивні тренажери</h2>
@@ -310,15 +359,17 @@ footer {
                 <article class="card">
                     <div class="card-icon">📝</div>
 
-                    <h3>Тренажер: Текстовий процесор</h3>
+                    <div class="card-content">
+                        <h3>Тренажер: Текстовий процесор</h3>
 
-                    <p>
-                        Інтерактивні місії для повторення роботи
-                        з текстовими документами: редагування та
-                        форматування тексту, списки, таблиці,
-                        зображення, параметри сторінки
-                        та гіперпосилання.
-                    </p>
+                        <p>
+                            Інтерактивні місії для повторення роботи
+                            з текстовими документами: редагування та
+                            форматування тексту, списки, таблиці,
+                            зображення, параметри сторінки
+                            та гіперпосилання.
+                        </p>
+                    </div>
 
                     <a href="text-processor.html">
                         Відкрити тренажер
@@ -329,12 +380,13 @@ footer {
             </div>
         </section>
 
+
         <section class="info">
             <h2>Про розділ</h2>
             <p>
-                Тут збиратимуться навчальні матеріали,
-                практичні завдання та інтерактивні тренажери
-                з опрацювання текстових документів.
+                Тут збиратимуться теоретичні матеріали,
+                практичні завдання, тести та інтерактивні тренажери
+                для вивчення можливостей текстового процесора.
             </p>
         </section>
 
@@ -348,4 +400,3 @@ footer {
 
 </body>
 </html>
-```
