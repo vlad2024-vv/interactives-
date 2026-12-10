@@ -462,7 +462,7 @@ footer {
             <p>Перевірка знань за навчальним матеріалом</p>
         </div>
     </div>
-    <a class="home-link" href="index.html">← До розділу</a>
+    <a class="home-link" href="text-editor.html">← До розділу</a>
 </header>
 
 <div class="container">
