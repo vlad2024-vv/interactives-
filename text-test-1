@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -1054,4 +1053,3 @@ window.addEventListener("beforeunload",function() {
 </script>
 </body>
 </html>
-```
