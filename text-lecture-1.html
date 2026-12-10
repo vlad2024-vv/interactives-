@@ -1,15 +1,22 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="Теоретичний матеріал: багаторівневі списки, спеціальні символи та математичні формули в текстовому документі.">
-<title>Багаторівневі списки, символи та формули — Кабінет інформатики</title>
+<meta name="description" content="Навчальний матеріал про марковані, нумеровані та багаторівневі списки, спеціальні символи й математичні формули.">
+<title>Списки, символи та формули — Кабінет інформатики</title>
 
 <style>
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 18px; }
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -20,233 +27,763 @@ body {
         #071426;
     line-height: 1.7;
 }
-.container { max-width: 1050px; margin: 0 auto; padding: 25px 20px 50px; }
-header { text-align: center; padding: 35px 10px 30px; }
+
+.container {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 24px 20px 50px;
+}
+
+header {
+    text-align: center;
+    padding: 30px 10px;
+}
+
 .back {
-    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 25px;
-    padding: 10px 16px; border: 1px solid #29466c; border-radius: 9px;
-    color: #c8dcf8; background: rgba(17,35,61,.75); text-decoration: none;
-    font-size: 14px; transition: .2s;
+    display: inline-block;
+    margin-bottom: 25px;
+    padding: 10px 16px;
+    border: 1px solid #29466c;
+    border-radius: 9px;
+    color: #c8dcf8;
+    background: rgba(17, 35, 61, .75);
+    text-decoration: none;
+    font-size: 14px;
 }
-.back:hover { border-color: #60a5fa; background: rgba(37,99,235,.2); }
+
+.back:hover {
+    border-color: #60a5fa;
+    background: rgba(37, 99, 235, .2);
+}
+
 .logo {
-    width: 72px; height: 72px; display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 20px; border-radius: 20px; font-size: 35px;
-    background: linear-gradient(135deg,#2563eb,#7045c5);
-    box-shadow: 0 10px 35px rgba(37,99,235,.3);
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border-radius: 20px;
+    font-size: 34px;
+    background: linear-gradient(135deg, #2563eb, #7045c5);
+    box-shadow: 0 10px 35px rgba(37, 99, 235, .3);
 }
-h1 { max-width: 900px; margin: 0 auto 15px; font-size: clamp(27px,4vw,39px); line-height: 1.25; }
-.subtitle { max-width: 760px; margin: 0 auto; color: #aabbd3; font-size: 16px; }
-.content { margin-top: 20px; }
+
+h1 {
+    max-width: 900px;
+    margin: 0 auto 14px;
+    font-size: clamp(27px, 4vw, 39px);
+    line-height: 1.25;
+}
+
+.subtitle {
+    max-width: 780px;
+    margin: 0 auto;
+    color: #aabbd3;
+    font-size: 16px;
+}
+
+.intro-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.intro-item {
+    padding: 14px;
+    border: 1px solid #29466c;
+    border-radius: 12px;
+    background: rgba(17, 35, 61, .7);
+    text-align: center;
+}
+
+.intro-item strong {
+    display: block;
+    color: #93c5fd;
+    font-size: 17px;
+}
+
+.intro-item span {
+    color: #aabbd3;
+    font-size: 13px;
+}
+
 .toc {
-    margin: 25px 0 35px; padding: 24px 28px; border: 1px solid #29466c;
-    border-radius: 15px; background: rgba(17,35,61,.85);
+    margin: 25px 0 35px;
+    padding: 23px 27px;
+    border: 1px solid #29466c;
+    border-radius: 15px;
+    background: rgba(17, 35, 61, .85);
 }
-.toc h2 { margin: 0 0 15px; font-size: 20px; }
-.toc ol { margin: 0; padding-left: 24px; }
-.toc li { margin: 7px 0; }
-.toc a { color: #93c5fd; text-decoration: none; }
-.toc a:hover { color: #bfdbfe; text-decoration: underline; }
+
+.toc h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+}
+
+.toc ol {
+    margin: 0;
+    padding-left: 23px;
+    columns: 2;
+    column-gap: 35px;
+}
+
+.toc li {
+    margin: 6px 0;
+    break-inside: avoid;
+}
+
+.toc a {
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+.toc a:hover {
+    color: #bfdbfe;
+    text-decoration: underline;
+}
+
 .section {
-    margin: 35px 0; padding: 28px; border: 1px solid #29466c;
-    border-radius: 16px; background: rgba(17,35,61,.82);
+    margin: 35px 0;
+    padding: 28px;
+    border: 1px solid #29466c;
+    border-radius: 16px;
+    background: rgba(17, 35, 61, .82);
 }
+
 .section h2 {
-    margin: 0 0 20px; padding-left: 14px; border-left: 4px solid #5285c7;
-    font-size: 25px; line-height: 1.4;
+    margin: 0 0 20px;
+    padding-left: 14px;
+    border-left: 4px solid #5285c7;
+    font-size: 25px;
+    line-height: 1.4;
 }
-.section h3 { margin: 25px 0 12px; color: #bfdbfe; font-size: 19px; }
-.section p { margin: 12px 0; color: #d5e2f5; }
-.section ul, .section ol { padding-left: 28px; }
-.section li { margin: 8px 0; color: #d5e2f5; }
-.section strong { color: #f0f6ff; }
-.key {
-    color: #7dd3fc; font-weight: 700;
-    background: rgba(14,165,233,.10); padding: 1px 4px; border-radius: 4px;
+
+.section h3 {
+    margin: 27px 0 12px;
+    color: #bfdbfe;
+    font-size: 19px;
 }
-.note, .warning, .practice {
-    margin: 20px 0; padding: 17px 20px; border-left: 4px solid;
+
+.section p {
+    margin: 12px 0;
+    color: #d5e2f5;
+}
+
+.section ul,
+.section ol {
+    padding-left: 28px;
+}
+
+.section li {
+    margin: 7px 0;
+    color: #d5e2f5;
+}
+
+.note {
+    margin: 20px 0;
+    padding: 17px 20px;
+    border-left: 4px solid #60a5fa;
     border-radius: 8px;
+    background: rgba(37, 99, 235, .12);
 }
-.note { border-color: #60a5fa; background: rgba(37,99,235,.12); }
-.note strong { color: #bfdbfe; }
-.warning { border-color: #eab308; background: rgba(234,179,8,.09); }
-.warning strong { color: #fde68a; }
-.practice { border-color: #4ade80; background: rgba(34,197,94,.09); }
-.practice strong { color: #86efac; }
+
+.note strong {
+    color: #bfdbfe;
+}
+
+.warning {
+    margin: 20px 0;
+    padding: 17px 20px;
+    border-left: 4px solid #eab308;
+    border-radius: 8px;
+    background: rgba(234, 179, 8, .09);
+}
+
+.warning strong {
+    color: #fde68a;
+}
+
 .example {
-    margin: 18px 0; padding: 20px 22px; border: 1px solid #35547b;
-    border-radius: 11px; background: rgba(5,18,36,.75);
+    margin: 18px 0;
+    padding: 20px 22px;
+    border: 1px solid #35547b;
+    border-radius: 11px;
+    background: rgba(5, 18, 36, .75);
 }
-.example-title { margin-bottom: 12px; color: #93c5fd; font-weight: bold; }
-.example ol, .example ul { margin-top: 8px; margin-bottom: 8px; }
-.example li { margin: 5px 0; }
-.example p { margin: 7px 0; }
-.level-visual {
-    margin: 20px 0; padding: 20px; border: 1px solid #35547b;
-    border-radius: 12px; background: rgba(5,18,36,.72);
-}
-.level-row {
-    display: flex; align-items: center; gap: 12px; margin: 10px 0;
-    padding: 11px 14px; border-radius: 8px; color: #eaf2ff;
-}
-.level-row.one { margin-left: 0; border-left: 4px solid #60a5fa; background: rgba(37,99,235,.16); }
-.level-row.two { margin-left: 28px; border-left: 4px solid #4ade80; background: rgba(34,197,94,.12); }
-.level-row.three { margin-left: 56px; border-left: 4px solid #c084fc; background: rgba(168,85,247,.13); }
-.level-number { min-width: 66px; font-weight: bold; color: #fff; }
-.level-label { margin-left: auto; color: #aabbd3; font-size: 12px; }
-.symbols {
-    display: grid; grid-template-columns: repeat(auto-fit,minmax(135px,1fr));
-    gap: 12px; margin: 18px 0;
-}
-.symbol {
-    padding: 14px 10px; border: 1px solid #35547b; border-radius: 10px;
-    background: rgba(5,18,36,.65); text-align: center; transition: .2s;
-}
-.symbol:hover { transform: translateY(-2px); border-color: #60a5fa; }
-.symbol b { display: block; margin-bottom: 5px; color: #7dd3fc; font-size: 29px; }
-.symbol span { color: #aabbd3; font-size: 13px; }
-.formula {
-    margin: 15px 0; padding: 19px; border: 1px solid #35547b;
-    border-radius: 10px; background: rgba(5,18,36,.75);
-    text-align: center; color: #e0eaff; font-size: 22px; letter-spacing: .4px;
-}
-.formula .caption { display: block; margin-top: 7px; color: #9fb2cc; font-size: 13px; letter-spacing: 0; }
-.formula sup, .formula sub { font-size: .65em; }
-.steps { counter-reset: step; list-style: none; padding: 0 !important; }
-.steps li { position: relative; min-height: 38px; margin: 13px 0; padding-left: 48px; }
-.steps li::before {
-    counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0;
-    width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
-    border-radius: 50%; color: white; background: linear-gradient(135deg,#2563eb,#5140a9);
+
+.example-title {
+    margin-bottom: 12px;
+    color: #93c5fd;
     font-weight: bold;
 }
-table { width: 100%; margin: 18px 0; border-collapse: collapse; font-size: 14px; }
-th, td { padding: 12px; border: 1px solid #35547b; text-align: left; vertical-align: top; }
-th { color: #bfdbfe; background: rgba(37,99,235,.16); }
-td { color: #d5e2f5; background: rgba(5,18,36,.35); }
+
+.example li {
+    margin: 5px 0;
+}
+
+.steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0 !important;
+}
+
+.steps li {
+    position: relative;
+    min-height: 38px;
+    margin: 13px 0;
+    padding-left: 48px;
+}
+
+.steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    background: linear-gradient(135deg, #2563eb, #5140a9);
+    font-weight: bold;
+}
+
+/* Інтерактивні блоки */
+
+.interactive {
+    margin: 23px 0;
+    padding: 21px;
+    border: 1px solid #41658d;
+    border-radius: 13px;
+    background: rgba(5, 18, 36, .8);
+}
+
+.interactive-heading {
+    margin-bottom: 8px;
+    color: #93c5fd;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.interactive-description {
+    margin: 5px 0 16px;
+    color: #aabbd3;
+    font-size: 14px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 14px 0;
+}
+
+.action-btn {
+    padding: 10px 15px;
+    border: 1px solid #4775ad;
+    border-radius: 8px;
+    color: #eaf2ff;
+    background: #17385f;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.action-btn:hover {
+    background: #24528a;
+    border-color: #83b8f5;
+}
+
+.action-btn.active {
+    background: #2563a8;
+    border-color: #93c5fd;
+}
+
+.action-btn:focus-visible {
+    outline: 2px solid #facc15;
+    outline-offset: 3px;
+}
+
+.demo-paper {
+    margin: 15px 0;
+    padding: 22px;
+    border-radius: 8px;
+    color: #1e293b;
+    background: #f8fafc;
+    line-height: 1.7;
+}
+
+.demo-paper h4 {
+    margin: 0 0 12px;
+    color: #1e3a5f;
+    font-size: 18px;
+}
+
+.demo-paper p {
+    color: #334155;
+}
+
+.demo-paper ul,
+.demo-paper ol {
+    padding-left: 28px;
+}
+
+.demo-paper li {
+    color: #334155;
+}
+
+.demo-paper .sublist {
+    margin-top: 5px;
+    padding-left: 28px;
+}
+
+.demo-paper .level-one {
+    margin-left: 0;
+}
+
+.demo-paper .level-two {
+    margin-left: 27px;
+}
+
+.demo-paper .level-three {
+    margin-left: 54px;
+}
+
+.demo-paper .wrong {
+    color: #b91c1c;
+    text-decoration: line-through;
+}
+
+.demo-paper .right {
+    color: #166534;
+    font-weight: bold;
+}
+
+.demo-paper .muted {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.demo-paper .formula-display {
+    margin: 16px 0;
+    color: #172554;
+    text-align: center;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.demo-paper .fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 5px;
+    font-size: 19px;
+    line-height: 1.3;
+}
+
+.demo-paper .fraction span:first-child {
+    display: block;
+    width: 100%;
+    padding: 0 8px 3px;
+    border-bottom: 1px solid #172554;
+    text-align: center;
+}
+
+.demo-paper .fraction span:last-child {
+    padding-top: 3px;
+}
+
+.demo-paper .root {
+    display: inline-flex;
+    align-items: center;
+    font-size: 25px;
+}
+
+.demo-paper .root span {
+    padding: 1px 7px;
+    border-top: 1px solid #172554;
+}
+
+.explanation {
+    display: none;
+    margin-top: 15px;
+    padding: 14px 17px;
+    border-left: 3px solid #60a5fa;
+    border-radius: 7px;
+    color: #d5e2f5;
+    background: rgba(37, 99, 235, .12);
+}
+
+.explanation.show {
+    display: block;
+}
+
+.demo-caption {
+    color: #aabbd3;
+    font-size: 13px;
+}
+
+.symbol-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 11px;
+    margin: 18px 0;
+}
+
+.symbol-card {
+    padding: 13px 9px;
+    border: 1px solid #35547b;
+    border-radius: 10px;
+    background: rgba(5, 18, 36, .65);
+    text-align: center;
+}
+
+.symbol-card b {
+    display: block;
+    margin-bottom: 5px;
+    color: #93c5fd;
+    font-size: 26px;
+}
+
+.symbol-card span {
+    color: #aabbd3;
+    font-size: 13px;
+}
+
+.task-question {
+    margin: 15px 0 8px;
+    color: #bfdbfe;
+    font-weight: bold;
+}
+
+.task-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.task-option {
+    padding: 9px 13px;
+    border: 1px solid #45658a;
+    border-radius: 8px;
+    color: #dbeafe;
+    background: #102b4b;
+    cursor: pointer;
+}
+
+.task-option:hover {
+    border-color: #93c5fd;
+    background: #1b416b;
+}
+
+.task-feedback {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    background: rgba(37, 99, 235, .13);
+    color: #dbeafe;
+}
+
+.task-feedback.show {
+    display: block;
+}
+
+.symbol-edit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.symbol-edit button {
+    min-width: 45px;
+    padding: 8px 12px;
+    border: 1px solid #4775ad;
+    border-radius: 7px;
+    color: #eaf2ff;
+    background: #17385f;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.symbol-edit button:hover {
+    background: #24528a;
+}
+
+.formula-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.formula-content {
+    display: none;
+}
+
+.formula-content.active {
+    display: block;
+}
+
+table {
+    width: 100%;
+    margin: 18px 0;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #35547b;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    color: #bfdbfe;
+    background: rgba(37, 99, 235, .16);
+}
+
+td {
+    color: #d5e2f5;
+    background: rgba(5, 18, 36, .35);
+}
+
 .conclusion {
-    margin-top: 35px; padding: 25px; border: 1px solid #3d6593;
-    border-radius: 14px; background: linear-gradient(135deg,rgba(37,99,235,.16),rgba(81,64,169,.16));
+    margin-top: 35px;
+    padding: 25px;
+    border: 1px solid #3d6593;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, .16), rgba(81, 64, 169, .16));
 }
-.conclusion h2 { margin-top: 0; color: #bfdbfe; }
-.check-list { list-style: none; padding: 0 !important; }
-.check-list li { position: relative; padding-left: 30px; }
-.check-list li::before { content: "✓"; position: absolute; left: 0; color: #4ade80; font-weight: bold; }
+
+.conclusion h2 {
+    margin-top: 0;
+    color: #bfdbfe;
+}
+
 footer {
-    margin-top: 45px; padding: 20px 10px; border-top: 1px solid #203955;
-    color: #8297b2; text-align: center; font-size: 13px;
+    margin-top: 45px;
+    padding: 20px 10px;
+    border-top: 1px solid #203955;
+    color: #8297b2;
+    text-align: center;
+    font-size: 13px;
 }
-@media (max-width:600px) {
-    .container { padding: 15px 12px 35px; }
-    .section { padding: 20px 17px; }
-    .toc { padding: 20px; }
-    .section h2 { font-size: 21px; }
-    .example { padding: 16px; overflow-wrap: anywhere; }
-    table { font-size: 12px; }
-    th,td { padding: 8px; }
-    .level-row.two { margin-left: 15px; }
-    .level-row.three { margin-left: 30px; }
-    .level-label { display: none; }
-    .formula { font-size: 19px; overflow-wrap: anywhere; }
+
+@media (max-width: 650px) {
+    .container {
+        padding: 15px 12px 35px;
+    }
+
+    .section {
+        padding: 20px 16px;
+    }
+
+    .toc {
+        padding: 19px;
+    }
+
+    .toc ol {
+        columns: 1;
+    }
+
+    .section h2 {
+        font-size: 21px;
+    }
+
+    .intro-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .interactive {
+        padding: 15px;
+    }
+
+    .demo-paper {
+        padding: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
 }
-@media (prefers-reduced-motion:reduce) {
-    html { scroll-behavior: auto; }
-    .symbol { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
 <header>
     <a class="back" href="index.html">← До розділу «Текстовий процесор»</a>
+
     <div class="logo">📚</div>
-    <h1>Створення багаторівневих списків, вставлення спеціальних символів і формул</h1>
+
+    <h1>Списки, спеціальні символи та математичні формули</h1>
+
     <div class="subtitle">
-        Теоретичний матеріал про структуроване оформлення текстових документів
-        за допомогою списків, символів і математичних виразів.
+        Як упорядкувати інформацію, показати її структуру
+        та правильно оформити спеціальні знаки й математичні вирази.
     </div>
 </header>
 
-<main class="content">
+<div class="intro-strip">
+    <div class="intro-item">
+        <strong>Списки</strong>
+        <span>Переліки та послідовності</span>
+    </div>
+    <div class="intro-item">
+        <strong>Символи</strong>
+        <span>Спеціальні знаки</span>
+    </div>
+    <div class="intro-item">
+        <strong>Формули</strong>
+        <span>Математичні вирази</span>
+    </div>
+</div>
+
 <nav class="toc">
-    <h2>Зміст лекції</h2>
+    <h2>Зміст уроку</h2>
     <ol>
-        <li><a href="#intro">Структурування текстового документа</a></li>
+        <li><a href="#intro">Для чого потрібні спеціальні засоби оформлення</a></li>
         <li><a href="#lists">Марковані та нумеровані списки</a></li>
         <li><a href="#multi">Багаторівневі списки</a></li>
-        <li><a href="#symbols">Вставлення спеціальних символів</a></li>
-        <li><a href="#formulas">Вставлення математичних формул</a></li>
-        <li><a href="#design">Правила оформлення документа</a></li>
+        <li><a href="#symbols">Спеціальні символи</a></li>
+        <li><a href="#formulas">Математичні формули</a></li>
+        <li><a href="#practice">Практичні ситуації</a></li>
         <li><a href="#mistakes">Типові помилки</a></li>
         <li><a href="#summary">Підсумок</a></li>
     </ol>
 </nav>
 
+<!-- 1. ВСТУП -->
+
 <section class="section" id="intro">
-    <h2>1. Структурування текстового документа</h2>
+    <h2>1. Для чого потрібні спеціальні засоби оформлення?</h2>
+
     <p>
-        Текстовий документ може містити не лише звичайні абзаци.
-        Часто інформацію потрібно впорядкувати, розділити на частини,
-        виділити важливі елементи або подати математичні вирази.
+        Звичайного тексту не завжди достатньо, щоб зручно подати інформацію.
+        Наприклад, інструкцію краще оформити послідовністю кроків,
+        перелік обладнання — маркованим списком, а складну структуру
+        навчального матеріалу — багаторівневим списком.
     </p>
-    <p>Для цього в текстових процесорах використовують спеціальні засоби оформлення:</p>
+
+    <p>
+        У текстовому процесорі є інструменти, які допомагають зробити
+        документ зрозумілішим:
+    </p>
+
     <ul>
         <li>марковані та нумеровані списки;</li>
-        <li>багаторівневі списки для відображення ієрархії інформації;</li>
+        <li>багаторівневі списки;</li>
         <li>спеціальні символи та знаки;</li>
         <li>редактор математичних формул.</li>
     </ul>
-    <p>Ці інструменти допомагають зробити документ зрозумілим, логічним і зручним для читання.</p>
+
     <div class="note">
-        <strong>Головна ідея:</strong>
-        правильно оформлений документ не просто містить інформацію,
-        а допомагає читачеві швидко зрозуміти її структуру та зміст.
+        <strong>Головна думка:</strong>
+        інструмент потрібно обирати відповідно до змісту документа.
+        Не кожен перелік потребує нумерації, а складну формулу
+        не варто імітувати пробілами та символами клавіатури.
     </div>
 </section>
 
+<!-- 2. СПИСКИ -->
+
 <section class="section" id="lists">
     <h2>2. Марковані та нумеровані списки</h2>
-    <h3>Марковані списки</h3>
+
+    <h3>Маркований список</h3>
+
     <p>
-        Маркований список використовують тоді, коли потрібно перелічити кілька елементів,
-        порядок яких не має значення. Кожен пункт позначається спеціальним маркером:
-        крапкою, кружечком, квадратом або іншим символом.
+        Маркований список використовують тоді, коли потрібно
+        перелічити елементи, порядок яких не має значення.
+        Кожен пункт позначається маркером: крапкою, кружечком,
+        квадратом або іншим символом.
     </p>
+
     <div class="example">
-        <div class="example-title">Приклад маркованого списку</div>
+        <div class="example-title">Приклад: обладнання комп'ютерного кабінету</div>
         <ul>
-            <li>Текстовий процесор</li>
-            <li>Електронна таблиця</li>
-            <li>Редактор презентацій</li>
-            <li>Графічний редактор</li>
+            <li>Комп'ютери</li>
+            <li>Монітори</li>
+            <li>Клавіатури</li>
+            <li>Миші</li>
+            <li>Принтер</li>
         </ul>
     </div>
-    <p>Марковані списки зручні для переліку властивостей, предметів, інструментів, вимог або складових певного об'єкта.</p>
 
-    <h3>Нумеровані списки</h3>
+    <h3>Нумерований список</h3>
+
     <p>
-        Нумерований список використовують тоді, коли порядок пунктів важливий.
-        Елементи автоматично позначаються числами, літерами або римськими цифрами.
+        Нумерований список використовують, коли важливий порядок
+        пунктів. Це можуть бути етапи роботи, інструкції,
+        алгоритми або послідовність дій.
     </p>
+
     <div class="example">
-        <div class="example-title">Приклад нумерованого списку</div>
+        <div class="example-title">Приклад: послідовність створення документа</div>
         <ol>
             <li>Запустити текстовий процесор.</li>
             <li>Створити новий документ.</li>
             <li>Ввести необхідний текст.</li>
-            <li>Зберегти документ.</li>
+            <li>Відформатувати документ.</li>
+            <li>Зберегти файл.</li>
         </ol>
     </div>
-    <p>Нумеровані списки доцільно використовувати для інструкцій, послідовності дій, алгоритмів і планів роботи.</p>
+
+    <h3>Спробуйте самостійно обрати тип списку</h3>
+
+    <div class="interactive">
+        <div class="interactive-heading">Який список тут доречний?</div>
+        <p class="interactive-description">
+            Перемикайте ситуації та визначайте, який тип списку
+            краще використати.
+        </p>
+
+        <div class="controls">
+            <button class="action-btn active" type="button" data-list-case="0">Ситуація 1</button>
+            <button class="action-btn" type="button" data-list-case="1">Ситуація 2</button>
+            <button class="action-btn" type="button" data-list-case="2">Ситуація 3</button>
+        </div>
+
+        <div class="demo-paper">
+            <h4 id="listCaseTitle">Список покупок</h4>
+            <p id="listCaseText">Потрібно записати продукти, які треба придбати.</p>
+            <div id="listCaseExample"></div>
+        </div>
+
+        <div class="task-question">Який тип списку найкраще підходить?</div>
+        <div class="task-options" id="listCaseOptions">
+            <button class="task-option" type="button" data-list-answer="0">Маркований</button>
+            <button class="task-option" type="button" data-list-answer="1">Нумерований</button>
+        </div>
+
+        <div class="task-feedback" id="listCaseFeedback" aria-live="polite"></div>
+    </div>
 
     <h3>Як створити список у текстовому процесорі?</h3>
-    <p>
-        У більшості текстових процесорів для цього передбачені відповідні кнопки
-        на вкладці «Основне» або «Головна» (назви можуть відрізнятися залежно від програми).
-    </p>
+
     <ol class="steps">
         <li>Установити курсор у місце, де має починатися список.</li>
         <li>Вибрати кнопку маркованого або нумерованого списку.</li>
@@ -254,50 +791,80 @@ footer {
         <li>Натиснути Enter для переходу до наступного пункту.</li>
         <li>Для завершення списку двічі натиснути Enter.</li>
     </ol>
+
     <div class="note">
         <strong>Зверніть увагу:</strong>
-        під час створення списку текстовий процесор самостійно додає маркери або номери.
+        текстовий процесор автоматично додає маркери або номери.
         Не потрібно вводити їх вручну перед кожним пунктом.
+    </div>
+
+    <h3>Чому автоматична нумерація зручніша?</h3>
+
+    <div class="interactive">
+        <div class="interactive-heading">Змінимо порядок пунктів</div>
+        <p class="interactive-description">
+            Уявімо, що до інструкції потрібно додати ще один крок.
+            Порівняйте два способи оформлення.
+        </p>
+
+        <div class="controls">
+            <button class="action-btn active" type="button" data-number-mode="manual">Номери введені вручну</button>
+            <button class="action-btn" type="button" data-number-mode="automatic">Автоматична нумерація</button>
+        </div>
+
+        <div class="demo-paper" id="numberDemo">
+            <h4>Інструкція з роботи</h4>
+            <p>1. Увімкнути комп'ютер.</p>
+            <p>2. Запустити програму.</p>
+            <p>3. Зберегти результат.</p>
+            <p>3. Вимкнути комп'ютер.</p>
+            <p class="muted">Після додавання пункту нумерацію довелося виправляти вручну.</p>
+        </div>
+
+        <div class="explanation show" id="numberExplanation">
+            Коли номери набрані як звичайний текст, програма не змінює їх автоматично.
+        </div>
     </div>
 </section>
 
+<!-- 3. БАГАТОРІВНЕВІ СПИСКИ -->
+
 <section class="section" id="multi">
     <h2>3. Багаторівневі списки</h2>
+
     <p>
-        <span class="key">Багаторівневий список</span> — це список, у якому елементи
-        розташовані на кількох рівнях вкладеності. Він дає змогу відобразити
-        підпорядкування одних пунктів іншим.
-    </p>
-    <p>
-        Наприклад, у навчальному документі є розділи, кожен розділ може містити
-        підрозділи, а підрозділи — окремі пункти. Саме для такого подання інформації
-        використовують багаторівневі списки.
+        Багаторівневий список — це список, у якому елементи
+        розташовані на кількох рівнях вкладеності.
+        Він допомагає показати, які пункти є основними,
+        а які належать до певного розділу.
     </p>
 
-    <h3>Приклад багаторівневого списку</h3>
+    <p>
+        Наприклад, навчальний матеріал може містити розділи,
+        підрозділи та окремі питання.
+    </p>
+
     <div class="example">
-        <div class="example-title">Структура навчального документа</div>
+        <div class="example-title">Приклад структури навчального матеріалу</div>
         <ol>
-            <li>Текстові документи
+            <li>
+                Текстові документи
                 <ol>
                     <li>Створення документа</li>
                     <li>Редагування тексту</li>
                     <li>Форматування тексту</li>
                 </ol>
             </li>
-            <li>Робота зі списками
+            <li>
+                Робота зі списками
                 <ol>
                     <li>Марковані списки</li>
                     <li>Нумеровані списки</li>
-                    <li>Багаторівневі списки
-                        <ol>
-                            <li>Перший рівень вкладеності</li>
-                            <li>Другий рівень вкладеності</li>
-                        </ol>
-                    </li>
+                    <li>Багаторівневі списки</li>
                 </ol>
             </li>
-            <li>Додаткові можливості
+            <li>
+                Додаткові можливості
                 <ol>
                     <li>Спеціальні символи</li>
                     <li>Математичні формули</li>
@@ -305,28 +872,53 @@ footer {
             </li>
         </ol>
     </div>
+
+    <h3>Моделюємо структуру списку</h3>
+
     <p>
-        У цьому прикладі основні розділи мають перший рівень, їхні підрозділи — другий,
-        а вкладені пункти — третій. Така структура дає змогу одразу побачити,
-        які елементи належать до певного розділу.
+        Нижче можна змінювати рівень окремих пунктів.
+        Подивіться, як змінюється їхнє підпорядкування.
     </p>
 
-    <h3>Як виглядають три рівні вкладеності?</h3>
-    <div class="level-visual">
-        <div class="level-row one"><span class="level-number">1.</span><span>Основний розділ</span><span class="level-label">РІВЕНЬ 1</span></div>
-        <div class="level-row two"><span class="level-number">1.1.</span><span>Підрозділ</span><span class="level-label">РІВЕНЬ 2</span></div>
-        <div class="level-row three"><span class="level-number">1.1.1.</span><span>Пункт підрозділу</span><span class="level-label">РІВЕНЬ 3</span></div>
+    <div class="interactive">
+        <div class="interactive-heading">Редактор рівнів списку</div>
+        <p class="interactive-description">
+            Виберіть пункт і змініть його рівень кнопками.
+            Зверніть увагу на відступ і номер.
+        </p>
+
+        <div class="demo-paper">
+            <h4>План практичної роботи</h4>
+            <div id="levelEditor"></div>
+        </div>
+
+        <div class="controls">
+            <button class="action-btn" type="button" id="levelUp">← Підняти рівень</button>
+            <button class="action-btn" type="button" id="levelDown">Знизити рівень →</button>
+        </div>
+
+        <div class="demo-caption" id="levelStatus" aria-live="polite">
+            Виберіть пункт списку, щоб змінити його рівень.
+        </div>
+
+        <button class="action-btn" type="button" id="resetLevels">Відновити початкову структуру</button>
+
+        <div class="explanation show">
+            <strong>Пояснення.</strong>
+            Збільшення відступу переміщує пункт на нижчий рівень.
+            Зменшення відступу повертає його на вищий рівень.
+            Саме так формується ієрархія списку.
+        </div>
     </div>
-    <p>
-        Кожен наступний рівень є частиною попереднього: підрозділ належить до розділу,
-        а окремий пункт — до підрозділу.
-    </p>
 
     <h3>Як позначають рівні списку?</h3>
+
     <p>
-        Для нумерації багаторівневих списків можуть використовуватися арабські цифри,
-        літери або римські цифри. Один із поширених варіантів — десяткова нумерація.
+        Для нумерації багаторівневих списків використовують
+        арабські цифри, літери або римські цифри.
+        Один із поширених варіантів — десяткова нумерація.
     </p>
+
     <div class="example">
         <div class="example-title">Приклад десяткової нумерації</div>
         <p><strong>1. Основні поняття</strong></p>
@@ -340,51 +932,45 @@ footer {
         <p>        2.2.2. Вирівнювання абзаців</p>
         <p>    2.3. Збереження документа</p>
     </div>
-    <p>Перша цифра в номері вказує на основний розділ, друга — на підрозділ, третя — на пункт нижчого рівня.</p>
+
+    <p>
+        Перша цифра в номері вказує на основний розділ,
+        друга — на підрозділ, третя — на пункт нижчого рівня.
+    </p>
 
     <h3>Створення багаторівневого списку</h3>
+
     <p>
-        У Microsoft Word для створення такого списку використовують команду
-        «Багаторівневий список» на вкладці «Основне» у групі «Абзац».
+        У Microsoft Word для цього використовують команду
+        «Багаторівневий список» на вкладці «Основне»
+        у групі «Абзац».
     </p>
+
     <ol class="steps">
         <li>Установити курсор у місце майбутнього списку.</li>
         <li>Відкрити меню «Багаторівневий список».</li>
-        <li>Вибрати потрібний стиль нумерації або структури.</li>
+        <li>Вибрати потрібний стиль нумерації.</li>
         <li>Ввести текст першого пункту.</li>
-        <li>Натиснути Enter, щоб створити наступний пункт того самого рівня.</li>
-        <li>Щоб перейти на нижчий рівень, натиснути Tab на початку пункту або скористатися командою збільшення відступу.</li>
-        <li>Щоб повернутися на попередній рівень, натиснути Shift + Tab на початку пункту або скористатися командою зменшення відступу.</li>
+        <li>Натиснути Enter для створення наступного пункту.</li>
+        <li>Для переходу на нижчий рівень натиснути Tab на початку пункту або використати збільшення відступу.</li>
+        <li>Для повернення на попередній рівень натиснути Shift + Tab або використати зменшення відступу.</li>
     </ol>
-    <div class="note">
-        <strong>Важливо:</strong>
-        Tab і Shift + Tab змінюють рівень списку, якщо курсор перебуває на початку відповідного пункту.
-        У деяких текстових процесорах або режимах роботи ці клавіші можуть виконувати інші дії.
-        Тоді використовуйте кнопки збільшення та зменшення відступу.
-    </div>
 
-    <h3>Зміна рівнів вкладеності</h3>
-    <p>
-        Під час роботи зі списком можна змінювати рівень окремого пункту.
-        Наприклад, пункт «Форматування» можна зробити підрозділом пункту «Редагування документа».
-    </p>
-    <p>Для цього використовують:</p>
-    <ul>
-        <li><strong>Збільшення відступу</strong> — переміщення пункту на нижчий рівень.</li>
-        <li><strong>Зменшення відступу</strong> — повернення пункту на вищий рівень.</li>
-    </ul>
     <div class="warning">
         <strong>Не плутайте:</strong>
-        звичайний відступ абзацу та рівень багаторівневого списку — не одне й те саме.
-        Для правильної структури потрібно змінювати саме рівень списку, а не просто пересувати текст пробілами.
+        звичайний відступ абзацу та рівень багаторівневого списку —
+        не одне й те саме. Для правильної структури потрібно
+        змінювати саме рівень списку, а не пересувати текст пробілами.
     </div>
 
     <h3>Продовження та налаштування нумерації</h3>
+
     <p>
-        Текстовий процесор автоматично продовжує нумерацію пунктів. Якщо список складається
-        з кількох частин, за потреби можна продовжити попередню нумерацію або розпочати її заново.
+        Текстовий процесор автоматично продовжує нумерацію пунктів.
+        Якщо список складається з кількох частин, можна продовжити
+        попередню нумерацію або розпочати її заново.
     </p>
-    <p>Також можна змінювати вигляд номерів і маркерів:</p>
+
     <ul>
         <li>арабські цифри: 1, 2, 3;</li>
         <li>римські цифри: I, II, III;</li>
@@ -392,230 +978,409 @@ footer {
         <li>малі літери: а, б, в;</li>
         <li>символи-маркери: •, ○, ■.</li>
     </ul>
-    <div class="note">
-        <strong>Запам'ятайте:</strong>
-        багаторівневі списки найкраще підходять для оформлення змісту, планів,
-        навчальних матеріалів, інструкцій, звітів і документів зі складною структурою.
-    </div>
 </section>
+
+<!-- 4. СИМВОЛИ -->
 
 <section class="section" id="symbols">
     <h2>4. Вставлення спеціальних символів</h2>
+
     <p>
-        Під час створення документа іноді виникає потреба використати символи,
-        яких немає на клавіатурі або які складно ввести звичайним способом.
+        Під час створення документа іноді виникає потреба
+        використати символи, яких немає на клавіатурі
+        або які складно ввести звичайним способом.
     </p>
+
     <p>
-        <span class="key">Спеціальні символи</span> — це знаки, які доповнюють текст
+        Спеціальні символи — це знаки, які доповнюють текст
         і допомагають точніше передати інформацію.
     </p>
 
     <h3>Приклади спеціальних символів</h3>
-    <div class="symbols">
-        <div class="symbol"><b>©</b><span>Авторське право</span></div>
-        <div class="symbol"><b>®</b><span>Зареєстрована торгова марка</span></div>
-        <div class="symbol"><b>™</b><span>Торгова марка</span></div>
-        <div class="symbol"><b>§</b><span>Параграф</span></div>
-        <div class="symbol"><b>№</b><span>Номер</span></div>
-        <div class="symbol"><b>°</b><span>Градус</span></div>
-        <div class="symbol"><b>±</b><span>Плюс-мінус</span></div>
-        <div class="symbol"><b>≠</b><span>Не дорівнює</span></div>
-        <div class="symbol"><b>≤</b><span>Менше або дорівнює</span></div>
-        <div class="symbol"><b>≥</b><span>Більше або дорівнює</span></div>
-        <div class="symbol"><b>∞</b><span>Нескінченність</span></div>
-        <div class="symbol"><b>€</b><span>Євро</span></div>
+
+    <div class="symbol-grid">
+        <div class="symbol-card"><b>©</b><span>Авторське право</span></div>
+        <div class="symbol-card"><b>®</b><span>Зареєстрована марка</span></div>
+        <div class="symbol-card"><b>™</b><span>Торгова марка</span></div>
+        <div class="symbol-card"><b>§</b><span>Параграф</span></div>
+        <div class="symbol-card"><b>№</b><span>Номер</span></div>
+        <div class="symbol-card"><b>°</b><span>Градус</span></div>
+        <div class="symbol-card"><b>±</b><span>Плюс-мінус</span></div>
+        <div class="symbol-card"><b>≠</b><span>Не дорівнює</span></div>
+        <div class="symbol-card"><b>≤</b><span>Менше або дорівнює</span></div>
+        <div class="symbol-card"><b>≥</b><span>Більше або дорівнює</span></div>
+        <div class="symbol-card"><b>∞</b><span>Нескінченність</span></div>
+        <div class="symbol-card"><b>€</b><span>Євро</span></div>
     </div>
 
     <h3>Де використовують спеціальні символи?</h3>
+
     <ul>
         <li>у навчальних і наукових роботах;</li>
         <li>у математичних та фізичних записах;</li>
-        <li>у документах із позначенням температури, величин і одиниць вимірювання;</li>
-        <li>під час оформлення авторських прав і посилань;</li>
-        <li>у текстах із міжнародними валютами та спеціальними знаками.</li>
+        <li>у позначеннях температури, величин та одиниць вимірювання;</li>
+        <li>під час оформлення авторських прав;</li>
+        <li>у текстах із валютами та спеціальними знаками.</li>
     </ul>
 
     <h3>Як вставити спеціальний символ?</h3>
+
     <p>
-        У Microsoft Word для цього використовують вкладку «Вставлення» та команду «Символ».
-        У Google Документах можна скористатися командою «Вставка» → «Спеціальні символи».
+        У Microsoft Word для цього використовують вкладку
+        «Вставлення» та команду «Символ».
+        У Google Документах — «Вставка» → «Спеціальні символи».
     </p>
+
     <ol class="steps">
         <li>Установити курсор у місце вставлення символу.</li>
         <li>Відкрити вкладку «Вставлення» або відповідне меню програми.</li>
         <li>Вибрати команду «Символ» або «Спеціальні символи».</li>
-        <li>Знайти потрібний знак у списку або за допомогою пошуку.</li>
-        <li>Вибрати символ і натиснути «Вставити» (або клацнути по ньому).</li>
-        <li>Закрити вікно символів і продовжити роботу з документом.</li>
+        <li>Знайти потрібний знак і вставити його в документ.</li>
     </ol>
-    <div class="example">
-        <div class="example-title">Приклади використання символів у тексті</div>
-        <p>Номер кабінету: <strong>№ 24</strong></p>
-        <p>Температура повітря: <strong>+18 °C</strong></p>
-        <p>Знак авторського права: <strong>© 2026</strong></p>
-        <p>Математична умова: <strong>x ≠ 0</strong></p>
+
+    <h3>Ситуація: виправляємо оголошення</h3>
+
+    <p>
+        Учень підготував оголошення для шкільного стенда.
+        Зміст зрозумілий, але деякі позначення записані звичайними словами
+        або символами клавіатури.
+    </p>
+
+    <div class="interactive">
+        <div class="interactive-heading">Редактор оголошення</div>
+        <p class="interactive-description">
+            Натискайте кнопки із символами, щоб виправити текст.
+            Після цього порівняйте початковий і відредагований варіанти.
+        </p>
+
+        <div class="demo-paper">
+            <h4>Оголошення</h4>
+            <p id="noticeLine1">Зустріч відбудеться в кабінеті номер 24.</p>
+            <p id="noticeLine2">Температура в приміщенні: +18 градусів C.</p>
+            <p id="noticeLine3">Усі матеріали захищені (C) 2026.</p>
+            <p id="noticeLine4">Умова участі: вік не менше 14 років.</p>
+        </div>
+
+        <div class="task-question">Оберіть символ, який потрібно вставити:</div>
+
+        <div class="symbol-edit">
+            <button type="button" data-notice-symbol="№" title="Номер">№</button>
+            <button type="button" data-notice-symbol="°C" title="Градуси Цельсія">°C</button>
+            <button type="button" data-notice-symbol="©" title="Авторське право">©</button>
+            <button type="button" data-notice-symbol="≥" title="Більше або дорівнює">≥</button>
+        </div>
+
+        <div class="controls">
+            <button class="action-btn" type="button" id="showNoticeAnswer">Показати виправлений варіант</button>
+            <button class="action-btn" type="button" id="resetNotice">Почати спочатку</button>
+        </div>
+
+        <div class="demo-paper" id="noticeCorrect" style="display:none">
+            <h4>Виправлене оголошення</h4>
+            <p>Зустріч відбудеться в кабінеті № 24.</p>
+            <p>Температура в приміщенні: +18 °C.</p>
+            <p>Усі матеріали захищені © 2026.</p>
+            <p>Умова участі: вік ≥ 14 років.</p>
+        </div>
+
+        <div class="explanation" id="noticeExplanation">
+            <strong>Пояснення.</strong>
+            Спеціальні символи роблять записи коротшими, точнішими
+            та відповідають загальноприйнятим позначенням.
+        </div>
     </div>
-    <div class="warning">
-        <strong>Зверніть увагу:</strong>
-        не варто замінювати спеціальні символи схожими літерами або довільними знаками.
-        Наприклад, знак «№» має власне призначення і не є звичайною літерою N.
+
+    <div class="note">
+        <strong>Порада:</strong>
+        не потрібно вставляти спеціальний символ лише заради оформлення.
+        Він має передавати конкретне значення.
     </div>
 </section>
+
+<!-- 5. ФОРМУЛИ -->
 
 <section class="section" id="formulas">
     <h2>5. Вставлення математичних формул</h2>
+
     <p>
-        У текстових документах часто потрібно записувати математичні вирази:
-        дроби, степені, корені, індекси, рівняння та інші формули.
-        Для цього використовують <span class="key">редактор формул</span> —
-        спеціальний інструмент текстового процесора.
-    </p>
-    <p>
-        Редактор формул дає змогу розміщувати математичні символи один над одним,
-        створювати дроби, корені та інші конструкції, які незручно набирати звичайним текстом.
+        У текстових документах часто потрібно записувати математичні
+        вирази: дроби, степені, корені, рівняння та інші формули.
     </p>
 
-    <h3>Що можна створити за допомогою редактора формул?</h3>
-    <div class="formula">
-        x<sup>2</sup> + y<sup>2</sup> = z<sup>2</sup>
-        <span class="caption">Степені — показник розташований угорі праворуч від символу.</span>
-    </div>
-    <div class="formula">
-        H<sub>2</sub>O
-        <span class="caption">Нижній індекс — цифра розташована внизу праворуч від символу.</span>
-    </div>
-    <div class="formula">
-        <span style="display:inline-flex; flex-direction:column; vertical-align:middle; align-items:center; line-height:1.15;">
-            <span>a + b</span><span style="width:100%; border-top:2px solid #bfdbfe; margin:3px 0;"></span><span>c</span>
-        </span>
-        <span class="caption">Дріб — чисельник і знаменник розділені горизонтальною рискою.</span>
-    </div>
-    <div class="formula">
-        √(a<sup>2</sup> + b<sup>2</sup>)
-        <span class="caption">Корінь — математична операція, що має спеціальний знак.</span>
-    </div>
-    <div class="formula">
-        a² − b² = (a − b)(a + b)
-        <span class="caption">Приклад математичної тотожності.</span>
-    </div>
-
-    <h3>Як вставити формулу в документ?</h3>
     <p>
-        У Microsoft Word команда вставлення формули зазвичай розташована
-        на вкладці «Вставлення» в групі «Символи» або має окрему кнопку «Формула».
-        У Google Документах для цього використовують меню «Вставка» → «Формула».
+        Для простих виразів іноді достатньо звичайного тексту.
+        Але складні математичні записи краще створювати
+        за допомогою спеціального редактора формул.
     </p>
-    <ol class="steps">
-        <li>Установити курсор у місце, де потрібно розмістити формулу.</li>
-        <li>Відкрити вкладку або меню «Вставлення».</li>
-        <li>Вибрати команду «Формула».</li>
-        <li>Скористатися панеллю математичних символів і шаблонів.</li>
-        <li>Вибрати потрібну конструкцію: дріб, корінь, степінь, індекс або інший елемент.</li>
-        <li>Заповнити поля формули потрібними числами та змінними.</li>
-        <li>Завершити введення та повернутися до звичайного тексту документа.</li>
-    </ol>
-    <div class="note">
-        <strong>Важливо:</strong>
-        формулу краще створювати за допомогою вбудованого редактора, а не набирати
-        її пробілами та звичайними символами. Так вона збереже правильне розташування
-        елементів під час редагування й друку.
-    </div>
 
     <h3>Звичайний текст чи редактор формул?</h3>
-    <table>
-        <thead><tr><th>Запис</th><th>Коли доречно використовувати</th></tr></thead>
-        <tbody>
-            <tr><td>x², H₂O</td><td>Короткі прості позначення, якщо потрібні символи доступні.</td></tr>
-            <tr><td>Дроби, корені, складні рівняння</td><td>Редактор формул, який забезпечує правильне розташування елементів.</td></tr>
-            <tr><td>Звичайні числа та знаки дій</td><td>Звичайний текст, якщо спеціальне форматування не потрібне.</td></tr>
-        </tbody>
-    </table>
-</section>
 
-<section class="section" id="design">
-    <h2>6. Правила оформлення документа</h2>
-    <p>
-        Списки, символи та формули мають не лише бути правильними, а й гармонійно
-        поєднуватися з усім документом. Оформлення повинно допомагати читачеві,
-        а не відволікати його від змісту.
-    </p>
-    <h3>Основні рекомендації</h3>
+    <div class="interactive">
+        <div class="interactive-heading">Порівняйте два способи запису</div>
+        <p class="interactive-description">
+            Перемикайте приклади та зверніть увагу на вигляд виразу.
+        </p>
+
+        <div class="formula-tabs">
+            <button class="action-btn active" type="button" data-formula-tab="0">Дріб</button>
+            <button class="action-btn" type="button" data-formula-tab="1">Степінь</button>
+            <button class="action-btn" type="button" data-formula-tab="2">Корінь</button>
+            <button class="action-btn" type="button" data-formula-tab="3">Індекс</button>
+        </div>
+
+        <div class="formula-content active" data-formula-content="0">
+            <div class="demo-paper">
+                <h4>Дріб</h4>
+                <p><strong>Звичайний текст:</strong> (a+b)/c</p>
+                <p><strong>Редактор формул:</strong></p>
+                <div class="formula-display">
+                    <span class="fraction">
+                        <span>a + b</span>
+                        <span>c</span>
+                    </span>
+                </div>
+                <p class="muted">Чисельник і знаменник розташовані один над одним.</p>
+            </div>
+        </div>
+
+        <div class="formula-content" data-formula-content="1">
+            <div class="demo-paper">
+                <h4>Степінь</h4>
+                <p><strong>Звичайний текст:</strong> x^2</p>
+                <p><strong>Редактор формул:</strong></p>
+                <div class="formula-display">x² + y² = z²</div>
+                <p class="muted">Показник степеня розміщується у верхній позиції.</p>
+            </div>
+        </div>
+
+        <div class="formula-content" data-formula-content="2">
+            <div class="demo-paper">
+                <h4>Квадратний корінь</h4>
+                <p><strong>Звичайний текст:</strong> sqrt(a+b)</p>
+                <p><strong>Редактор формул:</strong></p>
+                <div class="formula-display">
+                    <span class="root">√<span>a + b</span></span>
+                </div>
+                <p class="muted">Підкореневий вираз оформлений як єдина конструкція.</p>
+            </div>
+        </div>
+
+        <div class="formula-content" data-formula-content="3">
+            <div class="demo-paper">
+                <h4>Індекс</h4>
+                <p><strong>Звичайний текст:</strong> a_1, a_2, a_3</p>
+                <p><strong>Редактор формул:</strong></p>
+                <div class="formula-display">a₁ + a₂ = a₃</div>
+                <p class="muted">Індекс розміщується в нижній позиції біля символу.</p>
+            </div>
+        </div>
+    </div>
+
+    <h3>Які елементи можна створювати?</h3>
+
     <ul>
-        <li>Використовуйте списки тоді, коли інформацію справді потрібно впорядкувати.</li>
-        <li>Дотримуйтеся однакового стилю нумерації та маркерів у межах документа.</li>
-        <li>Не створюйте вкладені рівні без потреби — структура має бути зрозумілою.</li>
-        <li>Використовуйте спеціальні символи відповідно до їхнього призначення.</li>
-        <li>Складні математичні вирази оформлюйте за допомогою редактора формул.</li>
-        <li>Зберігайте однакові шрифти, відступи та інтервали для однотипних елементів.</li>
+        <li>дроби;</li>
+        <li>степені та індекси;</li>
+        <li>квадратні та інші корені;</li>
+        <li>дужки різних типів;</li>
+        <li>суми, добутки та інші математичні конструкції;</li>
+        <li>рівняння та системи рівнянь.</li>
     </ul>
-    <div class="practice">
-        <strong>Практична порада:</strong>
-        перед завершенням роботи перегляньте документ цілком. Переконайтеся,
-        що списки не розриваються випадково, формули читаються, а спеціальні
-        символи відображаються правильно.
+
+    <h3>Як вставити формулу?</h3>
+
+    <p>
+        У Microsoft Word використовують вкладку «Вставлення»
+        та команду «Рівняння». У Google Документах —
+        «Вставка» → «Рівняння».
+    </p>
+
+    <ol class="steps">
+        <li>Установити курсор у місце, де має бути формула.</li>
+        <li>Відкрити вкладку «Вставлення».</li>
+        <li>Вибрати команду «Рівняння» або «Формула».</li>
+        <li>Використати доступні шаблони дробів, коренів, індексів та інших елементів.</li>
+        <li>Заповнити потрібні поля формули.</li>
+    </ol>
+
+    <div class="warning">
+        <strong>Важливо:</strong>
+        не варто створювати складні дроби за допомогою пробілів,
+        підкреслень або багатьох символів /.
+        Після зміни шрифту чи розміру тексту таке оформлення
+        може порушитися.
     </div>
 </section>
+
+<!-- 6. ПРАКТИЧНІ СИТУАЦІЇ -->
+
+<section class="section" id="practice">
+    <h2>6. Практичні ситуації</h2>
+
+    <p>
+        У кожній ситуації потрібно визначити, який інструмент
+        текстового процесора допоможе отримати правильний результат.
+    </p>
+
+    <div class="interactive">
+        <div class="interactive-heading">Ситуація 1. План екскурсії</div>
+        <p>
+            Потрібно оформити послідовність дій:
+            зібратися біля ліцею, сісти в автобус, прибути до музею,
+            пройти екскурсію, повернутися додому.
+        </p>
+
+        <div class="task-question">Який інструмент оберете?</div>
+        <div class="task-options">
+            <button class="task-option" type="button" data-practice="0" data-answer="0">Нумерований список</button>
+            <button class="task-option" type="button" data-practice="0" data-answer="1">Маркований список</button>
+            <button class="task-option" type="button" data-practice="0" data-answer="2">Редактор формул</button>
+        </div>
+        <div class="task-feedback" id="practiceFeedback0" aria-live="polite"></div>
+    </div>
+
+    <div class="interactive">
+        <div class="interactive-heading">Ситуація 2. Навчальний курс</div>
+        <p>
+            Є три основні розділи. Кожен розділ містить кілька тем,
+            а деякі теми мають підпункти.
+        </p>
+
+        <div class="task-question">Що допоможе показати таку структуру?</div>
+        <div class="task-options">
+            <button class="task-option" type="button" data-practice="1" data-answer="0">Звичайний абзац</button>
+            <button class="task-option" type="button" data-practice="1" data-answer="1">Багаторівневий список</button>
+            <button class="task-option" type="button" data-practice="1" data-answer="2">Спеціальні символи</button>
+        </div>
+        <div class="task-feedback" id="practiceFeedback1" aria-live="polite"></div>
+    </div>
+
+    <div class="interactive">
+        <div class="interactive-heading">Ситуація 3. Наукова робота</div>
+        <p>
+            У документі потрібно записати складний дріб,
+            у якому чисельник і знаменник містять математичні вирази.
+        </p>
+
+        <div class="task-question">Який інструмент найкраще використати?</div>
+        <div class="task-options">
+            <button class="task-option" type="button" data-practice="2" data-answer="0">Пробіли та символ /</button>
+            <button class="task-option" type="button" data-practice="2" data-answer="1">Маркований список</button>
+            <button class="task-option" type="button" data-practice="2" data-answer="2">Редактор формул</button>
+        </div>
+        <div class="task-feedback" id="practiceFeedback2" aria-live="polite"></div>
+    </div>
+
+    <div class="interactive">
+        <div class="interactive-heading">Ситуація 4. Оформлення документа</div>
+        <p>
+            У тексті потрібно вказати номер кабінету, температуру
+            повітря та знак авторського права.
+        </p>
+
+        <div class="task-question">Що потрібно використати?</div>
+        <div class="task-options">
+            <button class="task-option" type="button" data-practice="3" data-answer="0">Спеціальні символи</button>
+            <button class="task-option" type="button" data-practice="3" data-answer="1">Багаторівневий список</button>
+            <button class="task-option" type="button" data-practice="3" data-answer="2">Редактор формул</button>
+        </div>
+        <div class="task-feedback" id="practiceFeedback3" aria-live="polite"></div>
+    </div>
+</section>
+
+<!-- 7. ПОМИЛКИ -->
 
 <section class="section" id="mistakes">
-    <h2>7. Типові помилки під час оформлення</h2>
-    <p>Під час роботи з текстовими документами найчастіше трапляються такі помилки:</p>
+    <h2>7. Типові помилки під час роботи</h2>
+
+    <p>
+        Навіть правильно підібраний інструмент можна використати
+        неправильно. Розглянемо найпоширеніші помилки.
+    </p>
+
     <table>
-        <thead><tr><th>Помилка</th><th>Як зробити правильно</th></tr></thead>
+        <thead>
+            <tr>
+                <th>Помилка</th>
+                <th>Як правильно</th>
+            </tr>
+        </thead>
         <tbody>
             <tr>
-                <td>Номери списку вводять вручну.</td>
-                <td>Використовувати автоматичну нумерацію текстового процесора.</td>
+                <td>Номери списку набирають вручну.</td>
+                <td>Використовувати автоматичну нумерацію.</td>
             </tr>
             <tr>
-                <td>Рівні списку створюють пробілами.</td>
-                <td>Змінювати рівень за допомогою команд збільшення або зменшення відступу.</td>
+                <td>Для створення вкладеності додають пробіли.</td>
+                <td>Змінювати рівень багаторівневого списку.</td>
             </tr>
             <tr>
-                <td>Усі пункти багаторівневого списку розташовані на одному рівні.</td>
-                <td>Правильно визначати головні пункти та підпорядковані їм елементи.</td>
+                <td>Нумерований список використовують для переліку без порядку.</td>
+                <td>Для такого переліку обрати маркований список.</td>
             </tr>
             <tr>
-                <td>Спеціальний символ замінюють схожим знаком.</td>
-                <td>Вставляти потрібний символ із відповідного меню.</td>
+                <td>Складні формули набирають пробілами та символами клавіатури.</td>
+                <td>Використовувати редактор формул.</td>
             </tr>
             <tr>
-                <td>Складну формулу набирають пробілами.</td>
-                <td>Використовувати редактор математичних формул.</td>
+                <td>Спеціальні знаки замінюють словами або випадковими символами.</td>
+                <td>Вставляти відповідні символи через меню програми.</td>
             </tr>
             <tr>
-                <td>Документ перевантажують різними стилями.</td>
-                <td>Дотримуватися єдиного та стриманого оформлення.</td>
+                <td>Усі пункти багаторівневого списку мають однаковий рівень.</td>
+                <td>Правильно визначати підпорядкування пунктів.</td>
             </tr>
         </tbody>
     </table>
-    <div class="warning">
-        <strong>Пам'ятайте:</strong>
-        якісне оформлення — це не велика кількість кольорів, шрифтів і декоративних елементів.
-        Насамперед це логічна структура, послідовність і зручність читання.
+
+    <div class="interactive">
+        <div class="interactive-heading">Знайдіть помилку в оформленні</div>
+        <p class="interactive-description">
+            Подивіться на приклад і відкрийте пояснення.
+        </p>
+
+        <div class="controls">
+            <button class="action-btn active" type="button" data-error="0">Приклад 1</button>
+            <button class="action-btn" type="button" data-error="1">Приклад 2</button>
+            <button class="action-btn" type="button" data-error="2">Приклад 3</button>
+        </div>
+
+        <div class="demo-paper">
+            <h4 id="errorTitle">Неправильно оформлений список</h4>
+            <div id="errorExample"></div>
+        </div>
+
+        <button class="action-btn" type="button" id="showErrorExplanation">Показати пояснення</button>
+        <div class="explanation" id="errorExplanation"></div>
     </div>
 </section>
+
+<!-- 8. ПІДСУМОК -->
 
 <section class="section" id="summary">
     <h2>8. Підсумок</h2>
-    <p>Під час опрацювання теми важливо запам'ятати:</p>
-    <ul class="check-list">
-        <li>Марковані списки використовують для переліку елементів, порядок яких не є важливим.</li>
-        <li>Нумеровані списки допомагають подати послідовність дій або впорядковані пункти.</li>
-        <li>Багаторівневі списки відображають структуру та підпорядкування інформації.</li>
-        <li>Спеціальні символи дають змогу використовувати знаки, яких немає на клавіатурі.</li>
-        <li>Редактор формул призначений для створення дробів, степенів, коренів та інших математичних виразів.</li>
-        <li>Єдине оформлення робить документ зрозумілим і зручним для читання.</li>
+
+    <p>Після опрацювання теми потрібно вміти:</p>
+
+    <ul>
+        <li>розрізняти марковані та нумеровані списки;</li>
+        <li>створювати списки засобами текстового процесора;</li>
+        <li>будувати багаторівневі списки;</li>
+        <li>змінювати рівні вкладеності пунктів;</li>
+        <li>вставляти спеціальні символи;</li>
+        <li>створювати математичні формули;</li>
+        <li>обирати відповідний інструмент залежно від завдання.</li>
     </ul>
+
     <div class="conclusion">
-        <h2>Головний висновок</h2>
+        <h2>Головне, що потрібно запам'ятати</h2>
         <p>
-            Текстовий процесор — це не лише засіб введення тексту.
-            За допомогою списків, спеціальних символів і редактора формул
-            можна створювати структуровані, точні та професійно оформлені документи.
-        </p>
-        <p>
-            Теоретичний матеріал допоможе підготуватися до практичної роботи
-            та перевірки знань із теми.
+            Маркований список допомагає подати перелік,
+            нумерований — показати послідовність,
+            багаторівневий — відобразити структуру та підпорядкування.
+            Спеціальні символи роблять записи точнішими,
+            а редактор формул допомагає правильно оформлювати
+            математичні вирази.
         </p>
     </div>
 </section>
@@ -623,9 +1388,464 @@ footer {
 </main>
 
 <footer>
-    Кабінет інформатики · Навчальні матеріали
+    Кабінет інформатики · Текстовий процесор
 </footer>
 
 </div>
+
+<script>
+/* --------------------------------
+   1. ВИБІР ТИПУ СПИСКУ
+-------------------------------- */
+
+const listCases = [
+    {
+        title: "Список покупок",
+        text: "Потрібно записати продукти, які треба придбати.",
+        items: ["Хліб", "Молоко", "Яблука", "Сир"],
+        correct: 0,
+        explanation: "Маркований список. Порядок придбання продуктів не має значення."
+    },
+    {
+        title: "Інструкція",
+        text: "Потрібно подати послідовність дій для збереження документа.",
+        items: ["Натиснути «Файл»", "Вибрати «Зберегти як»", "Указати назву", "Натиснути «Зберегти»"],
+        correct: 1,
+        explanation: "Нумерований список. Дії потрібно виконувати в певній послідовності."
+    },
+    {
+        title: "Складові комп'ютера",
+        text: "Потрібно перелічити основні пристрої комп'ютера.",
+        items: ["Процесор", "Оперативна пам'ять", "Монітор", "Клавіатура"],
+        correct: 0,
+        explanation: "Маркований список. Це перелік складових, порядок яких не має значення."
+    }
+];
+
+let currentListCase = 0;
+
+function renderListCase(index) {
+    currentListCase = index;
+    const item = listCases[index];
+
+    document.getElementById("listCaseTitle").textContent = item.title;
+    document.getElementById("listCaseText").textContent = item.text;
+
+    const example = document.getElementById("listCaseExample");
+    example.innerHTML = "";
+
+    const list = document.createElement("ul");
+
+    item.items.forEach(text => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        list.appendChild(li);
+    });
+
+    example.appendChild(list);
+
+    document.querySelectorAll("[data-list-case]").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.listCase) === index);
+    });
+
+    document.getElementById("listCaseFeedback").classList.remove("show");
+}
+
+document.querySelectorAll("[data-list-case]").forEach(btn => {
+    btn.addEventListener("click", () => {
+        renderListCase(Number(btn.dataset.listCase));
+    });
+});
+
+document.querySelectorAll("[data-list-answer]").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const answer = Number(btn.dataset.listAnswer);
+        const item = listCases[currentListCase];
+        const feedback = document.getElementById("listCaseFeedback");
+
+        feedback.textContent = answer === item.correct
+            ? "Правильно! " + item.explanation
+            : "Спробуйте ще раз. Подумайте, чи важливий порядок елементів.";
+
+        feedback.classList.add("show");
+    });
+});
+
+
+/* --------------------------------
+   2. АВТОМАТИЧНА НУМЕРАЦІЯ
+-------------------------------- */
+
+const numberDemo = document.getElementById("numberDemo");
+const numberExplanation = document.getElementById("numberExplanation");
+
+document.querySelectorAll("[data-number-mode]").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const automatic = btn.dataset.numberMode === "automatic";
+
+        document.querySelectorAll("[data-number-mode]").forEach(b => {
+            b.classList.toggle("active", b === btn);
+        });
+
+        if (automatic) {
+            numberDemo.innerHTML = `
+                <h4>Інструкція з роботи</h4>
+                <ol>
+                    <li>Увімкнути комп'ютер.</li>
+                    <li>Запустити програму.</li>
+                    <li>Виконати завдання.</li>
+                    <li>Зберегти результат.</li>
+                    <li>Вимкнути комп'ютер.</li>
+                </ol>
+                <p class="muted">Нумерація автоматично змінилася після додавання нового пункту.</p>
+            `;
+
+            numberExplanation.textContent =
+                "Автоматична нумерація зручніша: текстовий процесор сам змінює номери, коли додаються або видаляються пункти.";
+        } else {
+            numberDemo.innerHTML = `
+                <h4>Інструкція з роботи</h4>
+                <p>1. Увімкнути комп'ютер.</p>
+                <p>2. Запустити програму.</p>
+                <p>3. Зберегти результат.</p>
+                <p>3. Вимкнути комп'ютер.</p>
+                <p class="muted">Після додавання пункту нумерацію довелося виправляти вручну.</p>
+            `;
+
+            numberExplanation.textContent =
+                "Коли номери набрані як звичайний текст, програма не змінює їх автоматично.";
+        }
+    });
+});
+
+
+/* --------------------------------
+   3. РЕДАКТОР РІВНІВ СПИСКУ
+-------------------------------- */
+
+const initialLevels = [
+    { text: "Підготовка документа", level: 0 },
+    { text: "Вибір теми", level: 1 },
+    { text: "Пошук матеріалів", level: 1 },
+    { text: "Створення документа", level: 0 },
+    { text: "Введення тексту", level: 1 },
+    { text: "Оформлення", level: 1 },
+    { text: "Збереження документа", level: 0 }
+];
+
+let levelItems = initialLevels.map(item => ({...item}));
+let selectedLevelIndex = 0;
+
+function getLevelNumber(index) {
+    const item = levelItems[index];
+
+    if (item.level === 0) {
+        let main = 0;
+
+        for (let i = 0; i <= index; i++) {
+            if (levelItems[i].level === 0) main++;
+        }
+
+        return main + ".";
+    }
+
+    let main = 0;
+    let sub = 0;
+
+    for (let i = 0; i <= index; i++) {
+        if (levelItems[i].level === 0) {
+            main++;
+            sub = 0;
+        } else if (levelItems[i].level === 1) {
+            sub++;
+        }
+    }
+
+    if (item.level === 1) {
+        return main + "." + sub + ".";
+    }
+
+    return main + "." + sub + ".1.";
+}
+
+function renderLevelEditor() {
+    const editor = document.getElementById("levelEditor");
+    editor.innerHTML = "";
+
+    levelItems.forEach((item, index) => {
+        const row = document.createElement("div");
+
+        row.style.padding = "8px 10px";
+        row.style.margin = "5px 0";
+        row.style.marginLeft = (item.level * 28) + "px";
+        row.style.borderRadius = "6px";
+        row.style.cursor = "pointer";
+        row.style.background = selectedLevelIndex === index
+            ? "#dbeafe"
+            : "#f1f5f9";
+        row.style.color = "#1e293b";
+        row.style.border = selectedLevelIndex === index
+            ? "2px solid #2563eb"
+            : "1px solid #cbd5e1";
+
+        const prefix = item.level === 0
+            ? "Основний пункт"
+            : "Підпункт";
+
+        row.textContent = getLevelNumber(index) + " " + item.text +
+            "  (" + prefix + ")";
+
+        row.addEventListener("click", () => {
+            selectedLevelIndex = index;
+            renderLevelEditor();
+            updateLevelStatus();
+        });
+
+        editor.appendChild(row);
+    });
+}
+
+function updateLevelStatus() {
+    const item = levelItems[selectedLevelIndex];
+
+    document.getElementById("levelStatus").textContent =
+        "Обрано: «" + item.text + "». Поточний рівень: " +
+        (item.level + 1) + ".";
+}
+
+document.getElementById("levelDown").addEventListener("click", () => {
+    const item = levelItems[selectedLevelIndex];
+
+    if (item.level < 2 && selectedLevelIndex > 0) {
+        item.level++;
+        renderLevelEditor();
+        updateLevelStatus();
+    } else {
+        document.getElementById("levelStatus").textContent =
+            "Цей пункт не можна перемістити нижче.";
+    }
+});
+
+document.getElementById("levelUp").addEventListener("click", () => {
+    const item = levelItems[selectedLevelIndex];
+
+    if (item.level > 0) {
+        item.level--;
+        renderLevelEditor();
+        updateLevelStatus();
+    } else {
+        document.getElementById("levelStatus").textContent =
+            "Цей пункт уже має найвищий рівень.";
+    }
+});
+
+document.getElementById("resetLevels").addEventListener("click", () => {
+    levelItems = initialLevels.map(item => ({...item}));
+    selectedLevelIndex = 0;
+    renderLevelEditor();
+    updateLevelStatus();
+});
+
+renderLevelEditor();
+
+
+/* --------------------------------
+   4. РЕДАГУВАННЯ ОГОЛОШЕННЯ
+-------------------------------- */
+
+let noticeValues = {
+    number: false,
+    degree: false,
+    copyright: false,
+    condition: false
+};
+
+function renderNotice() {
+    document.getElementById("noticeLine1").textContent =
+        noticeValues.number
+            ? "Зустріч відбудеться в кабінеті № 24."
+            : "Зустріч відбудеться в кабінеті номер 24.";
+
+    document.getElementById("noticeLine2").textContent =
+        noticeValues.degree
+            ? "Температура в приміщенні: +18 °C."
+            : "Температура в приміщенні: +18 градусів C.";
+
+    document.getElementById("noticeLine3").textContent =
+        noticeValues.copyright
+            ? "Усі матеріали захищені © 2026."
+            : "Усі матеріали захищені (C) 2026.";
+
+    document.getElementById("noticeLine4").textContent =
+        noticeValues.condition
+            ? "Умова участі: вік ≥ 14 років."
+            : "Умова участі: вік не менше 14 років.";
+}
+
+document.querySelectorAll("[data-notice-symbol]").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const symbol = btn.dataset.noticeSymbol;
+
+        if (symbol === "№") noticeValues.number = true;
+        if (symbol === "°C") noticeValues.degree = true;
+        if (symbol === "©") noticeValues.copyright = true;
+        if (symbol === "≥") noticeValues.condition = true;
+
+        renderNotice();
+    });
+});
+
+document.getElementById("showNoticeAnswer").addEventListener("click", () => {
+    document.getElementById("noticeCorrect").style.display = "block";
+    document.getElementById("noticeExplanation").classList.add("show");
+});
+
+document.getElementById("resetNotice").addEventListener("click", () => {
+    noticeValues = {
+        number: false,
+        degree: false,
+        copyright: false,
+        condition: false
+    };
+
+    renderNotice();
+
+    document.getElementById("noticeCorrect").style.display = "none";
+    document.getElementById("noticeExplanation").classList.remove("show");
+});
+
+
+/* --------------------------------
+   5. ПЕРЕМИКАННЯ ПРИКЛАДІВ ФОРМУЛ
+-------------------------------- */
+
+document.querySelectorAll("[data-formula-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const index = btn.dataset.formulaTab;
+
+        document.querySelectorAll("[data-formula-tab]").forEach(b => {
+            b.classList.toggle("active", b === btn);
+        });
+
+        document.querySelectorAll("[data-formula-content]").forEach(panel => {
+            panel.classList.toggle(
+                "active",
+                panel.dataset.formulaContent === index
+            );
+        });
+    });
+});
+
+
+/* --------------------------------
+   6. ПРАКТИЧНІ СИТУАЦІЇ
+-------------------------------- */
+
+const practiceAnswers = [
+    {
+        correct: 0,
+        explanation: "Правильно! Нумерований список показує послідовність дій під час екскурсії."
+    },
+    {
+        correct: 1,
+        explanation: "Правильно! Багаторівневий список відображає розділи, теми та підпункти."
+    },
+    {
+        correct: 2,
+        explanation: "Правильно! Редактор формул дає змогу створити складний дріб із правильним розташуванням елементів."
+    },
+    {
+        correct: 0,
+        explanation: "Правильно! Для позначення номера, температури та авторського права використовують спеціальні символи."
+    }
+];
+
+document.querySelectorAll("[data-practice]").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const index = Number(btn.dataset.practice);
+        const answer = Number(btn.dataset.answer);
+        const item = practiceAnswers[index];
+        const feedback = document.getElementById("practiceFeedback" + index);
+
+        if (answer === item.correct) {
+            feedback.textContent = item.explanation;
+        } else {
+            feedback.textContent = "Не зовсім. Подумайте, який інструмент відповідає змісту цієї ситуації.";
+        }
+
+        feedback.classList.add("show");
+    });
+});
+
+
+/* --------------------------------
+   7. ТИПОВІ ПОМИЛКИ
+-------------------------------- */
+
+const errors = [
+    {
+        title: "Неправильно оформлений список",
+        html: `
+            <p>1. Підготовка документа</p>
+            <p>2. Вибір теми</p>
+            <p>3. Пошук матеріалів</p>
+            <p>4. Створення документа</p>
+            <p>5. Введення тексту</p>
+            <p>6. Оформлення</p>
+        `,
+        explanation: "Усі пункти мають однаковий рівень, хоча частина з них повинна бути підпунктами. Потрібно використати багаторівневий список і визначити правильну вкладеність."
+    },
+    {
+        title: "Невдале оформлення нумерації",
+        html: `
+            <p>1. Увімкнути комп'ютер.</p>
+            <p>2. Запустити програму.</p>
+            <p>2. Відкрити документ.</p>
+            <p>4. Зберегти результат.</p>
+        `,
+        explanation: "У списку повторюється номер 2 і пропущено номер 3. Якщо використати автоматичну нумерацію, текстовий процесор самостійно підтримуватиме правильну послідовність."
+    },
+    {
+        title: "Неправильний запис формули",
+        html: `
+            <p>Обчислити значення виразу:</p>
+            <p style="text-align:center;font-size:22px;">(a+b+c+d+e) / (x+y+z)</p>
+            <p class="muted">Складний дріб набрано звичайним текстом.</p>
+        `,
+        explanation: "Для складного дробу краще скористатися редактором формул. Він дозволяє правильно розташувати чисельник і знаменник та зберегти охайний вигляд математичного виразу."
+    }
+];
+
+let currentError = 0;
+
+function renderError(index) {
+    currentError = index;
+
+    document.getElementById("errorTitle").textContent = errors[index].title;
+    document.getElementById("errorExample").innerHTML = errors[index].html;
+    document.getElementById("errorExplanation").classList.remove("show");
+
+    document.querySelectorAll("[data-error]").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.error) === index);
+    });
+}
+
+document.querySelectorAll("[data-error]").forEach(btn => {
+    btn.addEventListener("click", () => {
+        renderError(Number(btn.dataset.error));
+    });
+});
+
+document.getElementById("showErrorExplanation").addEventListener("click", () => {
+    const explanation = document.getElementById("errorExplanation");
+
+    explanation.textContent = errors[currentError].explanation;
+    explanation.classList.add("show");
+});
+
+renderError(0);
+
+</script>
+
 </body>
 </html>
