@@ -32,36 +32,9 @@ body {
         var(--bg);
     color:var(--text);
     font-family:"Segoe UI",Arial,sans-serif;
-    position:relative;
-    overflow-x:hidden;
-}
-
-/* АНІМАЦІЯ СНІЖИНОК */
-
-.snowflake {
-    position:fixed;
-    top:-20px;
-    z-index:1000;
-    color:#fff;
-    opacity:.75;
-    pointer-events:none;
-    user-select:none;
-    animation:snowfall linear infinite;
-    text-shadow:0 0 8px rgba(255,255,255,.8);
-}
-
-@keyframes snowfall {
-    0% {
-        transform:translate3d(0,-10px,0) rotate(0deg);
-    }
-    100% {
-        transform:translate3d(35px,105vh,0) rotate(360deg);
-    }
 }
 
 header {
-    position:relative;
-    z-index:2;
     padding:22px 5%;
     border-bottom:1px solid var(--border);
     background:rgba(7,17,31,.88);
@@ -115,8 +88,6 @@ header {
 }
 
 .container {
-    position:relative;
-    z-index:1;
     max-width:1000px;
     margin:auto;
     padding:30px 4%;
@@ -140,7 +111,7 @@ header {
 .registration-card,
 .main-panel,
 .progress-area {
-    background:rgba(16,30,48,.96);
+    background:var(--panel);
     border:1px solid var(--border);
     border-radius:15px;
     box-shadow:0 15px 40px rgba(0,0,0,.18);
@@ -349,40 +320,8 @@ header {
 }
 
 .answer-option.disabled {
+    opacity:.75;
     pointer-events:none;
-    cursor:default;
-}
-
-/* ПРАВИЛЬНА ТА НЕПРАВИЛЬНА ВІДПОВІДІ */
-
-.answer-option.correct-answer {
-    border-color:#35c879;
-    background:rgba(25,105,65,.35);
-    color:#c6ffdc;
-}
-
-.answer-option.wrong-answer {
-    border-color:#e45d6b;
-    background:rgba(130,35,48,.32);
-    color:#ffd0d4;
-}
-
-.answer-option.correct-answer::after {
-    content:"✓ Правильно";
-    margin-left:auto;
-    color:#72e6a5;
-    font-size:12px;
-    font-weight:800;
-    white-space:nowrap;
-}
-
-.answer-option.wrong-answer::after {
-    content:"✕ Ваша відповідь";
-    margin-left:auto;
-    color:#ff9ba5;
-    font-size:12px;
-    font-weight:800;
-    white-space:nowrap;
 }
 
 .quiz-actions {
@@ -402,10 +341,6 @@ header {
     font-size:14px;
     font-weight:800;
     cursor:pointer;
-}
-
-.submit-button:hover {
-    filter:brightness(1.08);
 }
 
 .submit-button:disabled {
@@ -483,18 +418,6 @@ header {
     font-weight:700;
 }
 
-.secondary-button {
-    display:inline-block;
-    margin-top:15px;
-    padding:11px 17px;
-    border:1px solid #536a83;
-    border-radius:9px;
-    color:#d8e6f5;
-    background:#1b2c40;
-    font-weight:700;
-    cursor:pointer;
-}
-
 body:not(.started) #testArea,
 body:not(.started) #progressArea {
     display:none;
@@ -510,21 +433,10 @@ body.finished #resultCard {
 }
 
 footer {
-    position:relative;
-    z-index:1;
     text-align:center;
     padding:25px 15px;
     color:#71869d;
     font-size:12px;
-}
-
-/* НЕНАВ'ЯЗЛИВЕ НАГАДУВАННЯ */
-
-.integrity-note {
-    margin-top:8px;
-    color:#53677d;
-    font-size:10px;
-    letter-spacing:.2px;
 }
 
 @media(max-width:600px) {
@@ -537,22 +449,6 @@ footer {
     .question-card { padding:17px; }
     .task-header { padding:18px; }
     .home-link { margin-left:0; }
-
-    .answer-option.correct-answer::after,
-    .answer-option.wrong-answer::after {
-        font-size:10px;
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    .snowflake {
-        display:none;
-    }
-
-    * {
-        scroll-behavior:auto !important;
-        transition:none !important;
-    }
 }
 </style>
 </head>
@@ -578,7 +474,7 @@ footer {
             <p>Перевірка знань за навчальним матеріалом</p>
         </div>
     </div>
-    <a class="home-link" href="text-editor.html">← До розділу</a>
+    <a class="home-link" href="index.html">← До розділу</a>
 </header>
 
 <div class="container">
@@ -588,10 +484,11 @@ footer {
         <p>
             Перевір, наскільки добре ти засвоїв матеріал про багаторівневі
             списки, спеціальні символи та формули в текстовому документі.
-            У тесті 12 запитань. Кожна відповідь перевіряється окремо.
+            У тесті 12 запитань. Кожна відповідь фіксується окремо.
         </p>
     </section>
 
+    <!-- ФОРМА ВВЕДЕННЯ ДАНИХ УЧНЯ -->
     <section class="registration-card" id="registrationCard">
         <h2>Початок роботи</h2>
         <p>Введи свої дані перед початком тестування.</p>
@@ -619,9 +516,6 @@ footer {
                         <option value="8-Б">8-Б</option>
                         <option value="9-А">9-А</option>
                         <option value="10-А/П">10-А/П</option>
-                        <option value="10-А">10-А</option>
-                        <option value="10-Х">10-Х</option>
-                        <option value="10-У">10-У</option>
                         <option value="10-П/П">10-П/П</option>
                     </select>
                 </div>
@@ -633,9 +527,8 @@ footer {
             </button>
 
             <div class="note">
-                Дані учня та перебіг тестування зберігаються в браузері.
-                Якщо ти повернешся до цієї сторінки, тест можна буде продовжити
-                з того самого місця.
+                Уважно читай запитання. Після фіксації відповіді
+                повернутися до нього або змінити вибір буде неможливо.
             </div>
         </form>
 
@@ -659,8 +552,7 @@ footer {
             <h2>Багаторівневі списки, символи та формули</h2>
             <p>
                 Обери одну правильну відповідь і натисни
-                «Перевірити відповідь». Після перевірки побачиш результат
-                і зможеш перейти до наступного запитання.
+                «Зафіксувати відповідь». Після цього відкриється наступне запитання.
             </p>
         </div>
 
@@ -673,14 +565,14 @@ footer {
 
             <div class="quiz-actions" id="questionActions">
                 <button class="submit-button" id="submitButton" type="button">
-                    Перевірити відповідь →
+                    Зафіксувати відповідь →
                 </button>
                 <span class="action-note">
-                    Після перевірки відповідь змінити не можна.
+                    Після фіксації змінити відповідь не можна.
                 </span>
             </div>
 
-            <div class="message" id="questionMessage" aria-live="polite"></div>
+            <div class="message" id="questionMessage"></div>
         </div>
 
         <div class="result-card" id="resultCard">
@@ -688,17 +580,10 @@ footer {
             <p id="studentResult"></p>
             <div class="result-score" id="scoreResult"></div>
             <p id="resultDetails"></p>
-            <div class="message" id="sendMessage" aria-live="polite"></div>
-
+            <div class="message" id="sendMessage"></div>
             <a class="back-link" href="text-lecture-1.html">
                 ← Повернутися до теорії
             </a>
-
-            <br>
-
-            <button class="secondary-button" id="newStudentButton" type="button">
-                Інший учень
-            </button>
         </div>
 
     </section>
@@ -707,7 +592,7 @@ footer {
 
 <footer>
     Кабінет інформатики · Текстовий процесор
-    <div class="integrity-note">
+    <div style="margin-top:8px;color:#53677d;font-size:10px;letter-spacing:.2px;">
         Самостійна робота — найкраща перевірка власних знань.
     </div>
 </footer>
@@ -723,7 +608,6 @@ const EXERCISE_NAME =
 
 const TOTAL_QUESTIONS = 12;
 const STORAGE_PREFIX = "text_processor_test_1_";
-const PROFILE_STORAGE_KEY = "text_processor_test_1_student";
 
 /* ЗАПИТАННЯ */
 
@@ -859,8 +743,6 @@ let finished = false;
 let startedAt = 0;
 let sending = false;
 let storageKey = "";
-let answerChecked = false;
-let resultSent = false;
 
 /* ЕЛЕМЕНТИ */
 
@@ -871,34 +753,6 @@ const questionText = document.getElementById("questionText");
 const answersBox = document.getElementById("answers");
 const submitButton = document.getElementById("submitButton");
 const questionMessage = document.getElementById("questionMessage");
-
-/* СНІЖИНКИ */
-
-function createSnowflakes() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return;
-    }
-
-    const symbols = ["❄","❅","❆","✧"];
-    const count = 35;
-
-    for (let i = 0; i < count; i++) {
-        const flake = document.createElement("div");
-
-        flake.className = "snowflake";
-        flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-
-        flake.style.left = Math.random() * 100 + "vw";
-        flake.style.fontSize = (9 + Math.random() * 13) + "px";
-        flake.style.opacity = (0.25 + Math.random() * 0.55).toString();
-        flake.style.animationDuration = (8 + Math.random() * 13) + "s";
-        flake.style.animationDelay = (-Math.random() * 20) + "s";
-
-        document.body.appendChild(flake);
-    }
-}
-
-createSnowflakes();
 
 /* ДОПОМІЖНІ ФУНКЦІЇ */
 
@@ -915,7 +769,7 @@ function makeStorageKey(person) {
 }
 
 function saveState() {
-    if (!storageKey || !student) return;
+    if (!storageKey) return;
 
     const data = {
         student,
@@ -923,17 +777,10 @@ function saveState() {
         answers,
         finished,
         startedAt,
-        resultSent,
-        answerChecked,
         updatedAt:Date.now()
     };
 
-    try {
-        localStorage.setItem(storageKey,JSON.stringify(data));
-        localStorage.setItem(PROFILE_STORAGE_KEY,JSON.stringify(student));
-    } catch(e) {
-        console.warn("Не вдалося зберегти стан тесту:",e);
-    }
+    localStorage.setItem(storageKey,JSON.stringify(data));
 }
 
 function readState(key) {
@@ -949,73 +796,6 @@ function showMessage(element,text,type) {
     element.className = "message " + type;
     element.textContent = text;
     element.style.display = "block";
-}
-
-function hideMessage(element) {
-    element.style.display = "none";
-    element.textContent = "";
-    element.className = "message";
-}
-
-/* ВІДНОВЛЕННЯ ДАНИХ УЧНЯ */
-
-function restoreStudentData() {
-    const savedStudent = readState(PROFILE_STORAGE_KEY);
-
-    if (!savedStudent || !savedStudent.surname ||
-        !savedStudent.firstName || !savedStudent.studentClass) {
-        return;
-    }
-
-    document.getElementById("surname").value = savedStudent.surname;
-    document.getElementById("firstName").value = savedStudent.firstName;
-    document.getElementById("studentClass").value = savedStudent.studentClass;
-
-    student = savedStudent;
-    storageKey = makeStorageKey(student);
-
-    const oldState = readState(storageKey);
-
-    if (!oldState) return;
-
-    if (oldState.finished) {
-        student = oldState.student || savedStudent;
-        currentIndex = TOTAL_QUESTIONS;
-        answers = oldState.answers || [];
-        startedAt = oldState.startedAt || Date.now();
-        finished = true;
-        resultSent = oldState.resultSent === true;
-
-        registrationCard.style.display = "none";
-        document.body.classList.add("started");
-
-        showFinishedResult();
-        return;
-    }
-
-    /* Якщо тест ще не завершений — продовжуємо автоматично */
-
-    student = oldState.student || savedStudent;
-    currentIndex = oldState.currentIndex || 0;
-    answers = oldState.answers || [];
-    startedAt = oldState.startedAt || Date.now();
-    finished = false;
-    resultSent = oldState.resultSent === true;
-    answerChecked = oldState.answerChecked === true;
-
-    registrationCard.style.display = "none";
-    document.body.classList.add("started");
-
-    renderQuestion();
-
-    /* Якщо учень уже відповів на поточне запитання,
-       відновлюємо показ перевірки */
-
-    if (answerChecked && answers[currentIndex] !== undefined) {
-        showAnswerFeedback(answers[currentIndex]);
-    }
-
-    updateProgress();
 }
 
 /* ПОЧАТОК РОБОТИ */
@@ -1059,29 +839,19 @@ studentForm.addEventListener("submit",function(event) {
         answers = oldState.answers || [];
         startedAt = oldState.startedAt || Date.now();
         finished = false;
-        resultSent = oldState.resultSent === true;
-        answerChecked = oldState.answerChecked === true;
 
     } else {
         currentIndex = 0;
         answers = [];
         startedAt = Date.now();
         finished = false;
-        resultSent = false;
-        answerChecked = false;
+        saveState();
     }
-
-    saveState();
 
     registrationCard.style.display = "none";
     document.body.classList.add("started");
 
     renderQuestion();
-
-    if (answerChecked && answers[currentIndex] !== undefined) {
-        showAnswerFeedback(answers[currentIndex]);
-    }
-
     updateProgress();
 });
 
@@ -1092,8 +862,6 @@ function renderQuestion() {
         finishTest();
         return;
     }
-
-    answerChecked = false;
 
     const item = questions[currentIndex];
 
@@ -1120,83 +888,16 @@ function renderQuestion() {
         answersBox.appendChild(label);
     });
 
-    hideMessage(questionMessage);
-
+    questionMessage.style.display = "none";
     submitButton.disabled = false;
-    submitButton.textContent = "Перевірити відповідь →";
-
+    submitButton.textContent = "Зафіксувати відповідь →";
     updateProgress();
 }
 
-/* ПЕРЕВІРКА ТА ПОКАЗ РЕЗУЛЬТАТУ */
-
-function showAnswerFeedback(chosen) {
-    const item = questions[currentIndex];
-    const correctIndex = item.correct;
-
-    const options = document.querySelectorAll(".answer-option");
-    const inputs = document.querySelectorAll('input[name="answer"]');
-
-    inputs.forEach(input => {
-        input.disabled = true;
-    });
-
-    options.forEach((label,index) => {
-        label.classList.add("disabled");
-
-        if (index === correctIndex) {
-            label.classList.add("correct-answer");
-        }
-
-        if (index === chosen && chosen !== correctIndex) {
-            label.classList.add("wrong-answer");
-        }
-    });
-
-    if (chosen === correctIndex) {
-        showMessage(
-            questionMessage,
-            "✓ Правильно! Молодець! Можеш переходити до наступного запитання.",
-            "success"
-        );
-    } else {
-        showMessage(
-            questionMessage,
-            "✕ Це неправильна відповідь. Правильний варіант: " +
-            item.a[correctIndex],
-            "error"
-        );
-    }
-
-    submitButton.disabled = false;
-
-    if (currentIndex === TOTAL_QUESTIONS - 1) {
-        submitButton.textContent = "Завершити тест →";
-    } else {
-        submitButton.textContent = "Наступне запитання →";
-    }
-}
-
-/* КНОПКА ПЕРЕВІРКИ / НАСТУПНОГО ЗАПИТАННЯ */
+/* ФІКСАЦІЯ ВІДПОВІДІ */
 
 submitButton.addEventListener("click",function() {
     if (finished || sending) return;
-
-    /* Якщо відповідь уже перевірена — переходимо далі */
-
-    if (answerChecked) {
-        currentIndex++;
-        answerChecked = false;
-        saveState();
-
-        if (currentIndex >= TOTAL_QUESTIONS) {
-            finishTest();
-        } else {
-            renderQuestion();
-        }
-
-        return;
-    }
 
     const selected = document.querySelector(
         'input[name="answer"]:checked'
@@ -1211,14 +912,40 @@ submitButton.addEventListener("click",function() {
         return;
     }
 
+    /* Відповідь фіксується без можливості редагування */
+
     const chosen = Number(selected.value);
 
     answers[currentIndex] = chosen;
-    answerChecked = true;
+
+    document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.disabled = true;
+    });
+
+    document.querySelectorAll(".answer-option").forEach(label => {
+        label.classList.add("disabled");
+    });
+
+    submitButton.disabled = true;
 
     saveState();
 
-    showAnswerFeedback(chosen);
+    currentIndex++;
+
+    if (currentIndex >= TOTAL_QUESTIONS) {
+        finishTest();
+    } else {
+        submitButton.textContent = "Відповідь зафіксовано";
+        showMessage(
+            questionMessage,
+            "Відповідь збережено. Переходимо до наступного запитання.",
+            "info"
+        );
+
+        setTimeout(() => {
+            renderQuestion();
+        },500);
+    }
 });
 
 /* ПРОГРЕС */
@@ -1236,29 +963,18 @@ function updateProgress() {
 
 /* ЗАВЕРШЕННЯ */
 
-function calculateCorrect() {
-    return answers.reduce((sum,answer,index) => {
-        return sum + (answer === questions[index].correct ? 1 : 0);
-    },0);
-}
-
 function finishTest() {
     if (finished) return;
 
     finished = true;
     currentIndex = TOTAL_QUESTIONS;
-    answerChecked = false;
+
+    const correct = answers.reduce((sum,answer,index) => {
+        return sum + (answer === questions[index].correct ? 1 : 0);
+    },0);
 
     saveState();
 
-    showFinishedResult();
-    sendResult(calculateCorrect());
-}
-
-function showFinishedResult() {
-    const correct = calculateCorrect();
-
-    document.body.classList.add("started");
     document.body.classList.add("finished");
 
     document.getElementById("progressFill").style.width = "100%";
@@ -1275,46 +991,14 @@ function showFinishedResult() {
     document.getElementById("resultDetails").textContent =
         "Набрано " + correct + " із " + TOTAL_QUESTIONS +
         " можливих балів. Відповіді зафіксовано.";
+
+    sendResult(correct);
 }
-
-/* ІНШИЙ УЧЕНЬ */
-
-document.getElementById("newStudentButton").addEventListener("click",function() {
-    if (!confirm("Перейти до введення даних іншого учня? Результат попереднього учня залишиться збереженим.")) {
-        return;
-    }
-
-    student = null;
-    storageKey = "";
-    currentIndex = 0;
-    answers = [];
-    finished = false;
-    answerChecked = false;
-    resultSent = false;
-
-    document.body.classList.remove("started");
-    document.body.classList.remove("finished");
-
-    registrationCard.style.display = "block";
-
-    studentForm.reset();
-
-    hideMessage(document.getElementById("registrationMessage"));
-    hideMessage(document.getElementById("questionMessage"));
-    hideMessage(document.getElementById("sendMessage"));
-
-    document.getElementById("progressFill").style.width = "0%";
-    document.getElementById("progressText").textContent =
-        "Запитання 1 із " + TOTAL_QUESTIONS;
-
-    document.getElementById("surname").focus();
-});
 
 /* НАДСИЛАННЯ ДО ЖУРНАЛУ */
 
 function sendResult(correct) {
-    if (sending || resultSent) return;
-
+    if (sending) return;
     sending = true;
 
     const sendMessage = document.getElementById("sendMessage");
@@ -1348,9 +1032,6 @@ function sendResult(correct) {
         body:formData
     })
     .then(() => {
-        resultSent = true;
-        saveState();
-
         showMessage(
             sendMessage,
             "Запит на збереження результату надіслано. Запис можна перевірити в журналі вчителя.",
@@ -1359,7 +1040,6 @@ function sendResult(correct) {
     })
     .catch(error => {
         console.error("Помилка надсилання:",error);
-
         showMessage(
             sendMessage,
             "Не вдалося надіслати результат. Звернися до вчителя.",
@@ -1380,17 +1060,13 @@ function createAttemptId() {
         Math.random().toString(36).substring(2,10);
 }
 
-/* ЗБЕРЕЖЕННЯ ПІД ЧАС ВИХОДУ */
+/* ВІДНОВЛЕННЯ ПІСЛЯ ОНОВЛЕННЯ СТОРІНКИ */
 
 window.addEventListener("beforeunload",function() {
-    if (student) {
+    if (student && !finished) {
         saveState();
     }
 });
-
-/* АВТОМАТИЧНЕ ВІДНОВЛЕННЯ ПРИ ПОВЕРНЕННІ */
-
-restoreStudentData();
 
 </script>
 </body>
