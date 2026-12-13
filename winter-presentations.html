@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Зимовий інтерактивний тренажер з редактора презентацій для учнів.">
+<title>Зимовий тренажер: Редактор презентацій</title>
+<style>
+:root{
+  --bg:#061426;--panel:#10243d;--line:#294766;--text:#edf6ff;
+  --muted:#adc2d9;--accent:#63c5ff;--good:#42d6a0;--bad:#ff8195;
+  --shadow:0 18px 45px #0006;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;overflow-x:hidden;
+  background:
+    radial-gradient(circle at 12% 0%,#123c66 0,transparent 32%),
+    radial-gradient(circle at 88% 18%,#25275c 0,transparent 30%),var(--bg);
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.sleigh{
+  position:fixed;top:76px;left:-310px;z-index:19;pointer-events:none;
+  font-size:34px;white-space:nowrap;opacity:0;
+  animation:sleighFly 24s linear infinite;
+  filter:drop-shadow(0 3px 5px #0008)
+}
+@keyframes sleighFly{
+  0%{transform:translateX(0) translateY(0);opacity:0}
+  4%{opacity:1}
+  45%{transform:translateX(calc(100vw + 360px)) translateY(-18px);opacity:1}
+  46%,100%{transform:translateX(calc(100vw + 360px)) translateY(-18px);opacity:0}
+}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px max(18px,calc((100% - 1250px)/2));
+  border-bottom:1px solid #ffffff20;background:#071426d9;
+  position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.logo{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  font-size:22px;background:linear-gradient(135deg,#49baff,#7776ee);
+  box-shadow:0 8px 24px #398cff55
+}
+.btn{
+  border:1px solid var(--line);background:#183653;color:var(--text);
+  padding:10px 15px;border-radius:11px;font-weight:700;transition:.2s
+}
+.btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+.btn.primary{background:linear-gradient(135deg,#168bd5,#625fe4);border:0}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+main{max-width:1250px;margin:30px auto;padding:0 20px 50px}
+.hero{margin-bottom:24px}
+.eyebrow{color:#83d1ff;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800}
+h1{font-size:clamp(27px,4vw,42px);margin:9px 0}
+.subtitle{color:var(--muted);line-height:1.6;max-width:900px}
+.layout{display:grid;grid-template-columns:285px minmax(0,1fr);gap:22px;align-items:start}
+.panel{
+  background:linear-gradient(160deg,#122944f2,#0d1e34f5);
+  border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)
+}
+.sidebar{padding:20px;position:sticky;top:90px}
+.side-title{font-size:14px;font-weight:800;margin-bottom:14px}
+.progress-track{height:9px;background:#071426;border-radius:20px;overflow:hidden;margin:10px 0 8px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#54b7ff,#8b7cff);transition:width .3s}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.mission-list{display:grid;gap:8px;margin-top:20px}
+.mission-link{
+  display:flex;align-items:center;gap:10px;padding:10px;border:1px solid transparent;
+  border-radius:12px;color:var(--muted);background:#ffffff08;text-align:left;width:100%
+}
+.mission-link:hover:not(:disabled){background:#ffffff12}
+.mission-link.active{background:#1d4770;border-color:#438cc5;color:white}
+.mission-link.correct{color:#a5f3d0}
+.mission-link.wrong{color:#ffb5c0}
+.mission-link:disabled{opacity:.35;cursor:not-allowed}
+.mission-num{
+  width:27px;height:27px;border-radius:9px;background:#203b5a;
+  display:grid;place-items:center;font-size:12px;font-weight:800;flex:none
+}
+.mission-link.correct .mission-num{background:#17634e;color:#b8ffe1}
+.mission-link.wrong .mission-num{background:#632b3c;color:#ffd4dd}
+.side-stats{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:18px;padding-top:16px;color:var(--muted);font-size:13px}
+.content{padding:clamp(20px,4vw,34px);min-height:530px}
+.mission-kicker{color:#83d1ff;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+h2{font-size:clamp(23px,3vw,31px);margin:8px 0 12px}
+.description{color:var(--muted);line-height:1.65;margin-bottom:22px}
+.task-box{background:#091a2e;border:1px solid #294666;border-radius:16px;padding:20px;margin:18px 0}
+.task-title{font-weight:800;margin-bottom:12px}
+.question{font-size:17px;line-height:1.6;margin:0 0 16px}
+.task-intro{color:#c8def4;line-height:1.65;padding:14px 16px;background:#142c49;border-left:3px solid var(--accent);border-radius:8px;margin:0 0 18px}
+.options{display:grid;gap:10px}
+.option{display:flex;gap:11px;align-items:flex-start;padding:13px;border:1px solid #294666;border-radius:12px;background:#102640;cursor:pointer;line-height:1.45}
+.option:hover{border-color:#5baee8;background:#153354}
+.option input{margin-top:3px;accent-color:#55baff;flex:none}
+.task-fields{display:grid;gap:13px}
+.task-field{padding:14px;border:1px solid #294666;border-radius:12px;background:#102640}
+.task-field label{display:block;color:#dcecff;font-weight:700;line-height:1.45;margin-bottom:9px}
+.task-field select{
+  width:100%;padding:12px;border-radius:9px;border:1px solid #3a5c7e;
+  background:#091a2e;color:var(--text)
+}
+.task-field select:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.feedback{display:none;margin-top:15px;padding:13px 15px;border-radius:12px;line-height:1.5}
+.feedback.show{display:block}
+.feedback.good{background:#103d35;border:1px solid #237b64;color:#baffdf}
+.feedback.bad{background:#451f31;border:1px solid #98445b;color:#ffd4dd}
+.controls{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
+.control-right{display:flex;gap:10px;flex-wrap:wrap}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:16px}
+.registration{max-width:620px;margin:30px auto;padding:30px}
+.registration h2{margin-top:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;color:var(--muted);font-weight:700}
+.field input,.field select{
+  width:100%;padding:13px 14px;border-radius:11px;border:1px solid var(--line);
+  background:#091a2e;color:var(--text);outline:none
+}
+.field input:focus,.field select:focus{border-color:var(--accent)}
+.registration .btn{width:100%;margin-top:18px;padding:13px}
+.error{color:#ff9cab;font-size:13px;min-height:18px;margin-top:8px}
+.hidden{display:none!important}
+.summary{text-align:center;padding:35px 20px}
+.score-circle{
+  width:150px;height:150px;border-radius:50%;border:8px solid #27547a;
+  margin:20px auto;display:grid;place-items:center;background:radial-gradient(circle,#1c456c,#0b1c31)
+}
+.score-circle strong{font-size:38px}
+.summary p{color:var(--muted);line-height:1.6}
+.student-chip{display:inline-flex;gap:8px;align-items:center;background:#173552;border:1px solid var(--line);border-radius:30px;padding:8px 13px;color:#cde7ff;font-size:13px;margin-top:10px}
+footer{text-align:center;color:#7790ab;font-size:12px;padding:25px}
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr}.sidebar{position:static}
+  .mission-list{grid-template-columns:repeat(2,minmax(0,1fr))}.content{min-height:0}
+}
+@media(max-width:520px){
+  .topbar{padding:12px 15px}.brand span:last-child{font-size:13px}
+  main{padding:0 12px 30px}.mission-list{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+  .content{padding:20px 15px}.sleigh{font-size:27px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="sleigh" aria-hidden="true">🦌 🦌 🎅🛷</div>
+
+<header class="topbar">
+  <div class="brand"><div class="logo">❄</div><span>Кабінет інформатики</span></div>
+  <button class="btn" onclick="location.href='index1.html'">← До розділу</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">10 клас · Зимова практика та повторення</div>
+    <h1>Зимовий тренажер: Редактор презентацій</h1>
+    <div class="subtitle">
+      12 нових завдань на розуміння дизайну, структури, макетів, роботи з об’єктами,
+      анімацією та інтерактивними елементами презентації. За кожну правильну відповідь — 1 бал.
+    </div>
+  </section>
+
+  <section id="registration" class="panel registration">
+    <div class="eyebrow">Перед початком</div>
+    <h2>Представтеся, будь ласка</h2>
+    <p class="description">Результат проходження буде передано до спільного навчального журналу.</p>
+    <form id="registrationForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="surname">Прізвище</label>
+          <input id="surname" autocomplete="family-name" required maxlength="50">
+        </div>
+        <div class="field">
+          <label for="firstName">Ім’я</label>
+          <input id="firstName" autocomplete="given-name" required maxlength="50">
+        </div>
+        <div class="field full">
+          <label for="studentClass">Клас</label>
+          <select id="studentClass" required>
+            <option value="">Оберіть клас</option>
+            <option>8-А</option><option>8-Б</option><option>9-А</option>
+            <option>10-А/П</option><option>10-П/П</option><option>10-Т/П</option>
+            <option>10-К</option><option>10-А</option><option>10-Х</option><option>10-У</option>
+          </select>
+        </div>
+      </div>
+      <div id="registrationError" class="error"></div>
+      <button class="btn primary" type="submit">Розпочати опитування</button>
+    </form>
+    <p class="note">У кожному завданні передбачена одна спроба. Після перевірки відповідь зафіксується.</p>
+  </section>
+
+  <section id="workspace" class="layout hidden">
+    <aside class="panel sidebar">
+      <div class="side-title">ПРОГРЕС ОПИТУВАННЯ</div>
+      <div class="progress-meta"><span id="progressText">Виконано 0 із 12</span><strong id="progressPercent">0%</strong></div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      <nav id="missionList" class="mission-list"></nav>
+      <div class="side-stats"><span>Набрано балів</span><strong id="pointsText">0 / 12</strong></div>
+      <div class="student-chip" id="studentChip"></div>
+    </aside>
+    <section class="panel content" id="missionContent"></section>
+  </section>
+
+  <section id="finalSummary" class="panel summary hidden">
+    <div class="eyebrow">Опитування завершено</div>
+    <h2>Ви пройшли зимовий тренажер!</h2>
+    <div class="score-circle"><div><strong id="finalPoints">0</strong><div style="color:#b7cde3">із 12 балів</div></div></div>
+    <h3 id="finalMessage"></h3>
+    <p id="finalDetails"></p>
+    <div class="student-chip" id="finalStudent"></div>
+    <div class="controls" style="justify-content:center">
+      <button class="btn" onclick="manualSave()">Надіслати результат повторно</button>
+    </div>
+    <p class="note">Запит на збереження результату надіслано. Перевірити запис можна у спільному журналі.</p>
+    <p>🎄 Гарних зимових свят і нових творчих ідей!</p>
+  </section>
+</main>
+
+<footer>Ліцей імені Олександра Цинкаловського · Зимовий навчальний інтерактив</footer>
+
+<script>
+"use strict";
+
+/* НАЛАШТУВАННЯ ЖУРНАЛУ */
+const RESULTS_WEB_APP_URL =
+"https://script.google.com/macros/s/AKfycbwI6jESt5PyQp5Zei4ZNFGjiAYC7RwUcW9n4uYUGMHRh9xOCrKluwsAbO2ewjlqXw0P/exec";
+const EXERCISE_NAME = "Зимовий тренажер: Редактор презентацій (10 клас)";
+const MAX_POINTS = 12;
+const POINTS_PER_QUESTION = 1;
+
+/* 12 НОВИХ ЗАВДАНЬ */
+const missions = [
+  {
+    title:"Мета й аудиторія",
+    type:"single",
+    desc:"Зміст презентації та спосіб його подання залежать від того, для кого її створюють.",
+    question:"Учениця готує коротку презентацію про правила безпеки в інтернеті для учнів 5 класу. Яке рішення найкраще врахує аудиторію?",
+    options:[
+      "Використати зрозумілі приклади, короткі пояснення та наочні зображення",
+      "Розмістити на кожному слайді великі фрагменти нормативних документів",
+      "Використати лише складні професійні терміни",
+      "Зробити всі слайди однаковими за змістом"
+    ],
+    answer:0
+  },
+  {
+    title:"Перевірка дизайну",
+    type:"multi",
+    desc:"Оцініть оформлення з погляду зручності сприйняття інформації.",
+    question:"На слайді текст світло-сірого кольору розміщений на білому тлі, а заголовок і основний текст мають майже однаковий розмір. Які зміни покращать слайд?",
+    options:[
+      "Збільшити контраст між текстом і фоном",
+      "Чіткіше відокремити заголовок розміром або накресленням",
+      "Додати ще кілька декоративних шрифтів",
+      "Зменшити основний текст, щоб умістити більше речень",
+      "Залишити достатньо вільного простору між елементами"
+    ],
+    answer:[0,1,4]
+  },
+  {
+    title:"Логіка викладу",
+    type:"order",
+    desc:"Побудуйте зрозумілу послідовність розкриття нової теми.",
+    question:"Для презентації «Як працює сонячна електростанція» підготовлено чотири частини. Установіть логічний порядок їх подання.",
+    items:[
+      "Пояснення, як сонячні панелі перетворюють енергію",
+      "Тема презентації та короткий вступ",
+      "Приклади використання сонячної енергії",
+      "Підсумок: переваги та обмеження технології"
+    ],
+    answer:[1,0,2,3]
+  },
+  {
+    title:"Добір макета",
+    type:"single",
+    desc:"Макет допомагає організувати матеріал на слайді ще до його детального оформлення.",
+    question:"Потрібно порівняти два способи збереження даних. Для кожного способу планується подати назву, зображення та короткий опис. Який макет буде найзручнішим?",
+    options:[
+      "Макет із двома паралельними областями вмісту",
+      "Макет лише з назвою слайда",
+      "Порожній слайд без областей вмісту",
+      "Макет титульного слайда"
+    ],
+    answer:0
+  },
+  {
+    title:"Читабельність фону",
+    type:"single",
+    desc:"Фон має підтримувати зміст, а не заважати читанню.",
+    question:"На фотографічному тлі є світлі й темні ділянки, через що текст у різних місцях слайда читається неоднаково. Яке рішення найдоцільніше?",
+    options:[
+      "Розмістити текст безпосередньо на найяскравіших ділянках",
+      "Додати під текст контрастну напівпрозору область або змінити тло",
+      "Зробити весь текст тоншим",
+      "Зменшити розмір шрифту"
+    ],
+    answer:1
+  },
+  {
+    title:"Порядок об’єктів",
+    type:"single",
+    desc:"Під час оформлення слайда важливо керувати взаємним розташуванням об’єктів.",
+    question:"На слайді є велика кольорова фігура, яка випадково закрила частину підпису. Потрібно, щоб підпис знову став видимим поверх фігури. Яку команду варто застосувати до підпису?",
+    options:[
+      "Перемістити на передній план",
+      "Змінити орієнтацію слайда",
+      "Застосувати перевірку правопису",
+      "Вставити новий макет"
+    ],
+    answer:0
+  },
+  {
+    title:"Анімація чи перехід",
+    type:"match",
+    desc:"Не плутайте ефекти, що діють на об’єкти, з ефектами зміни слайдів.",
+    question:"Доберіть відповідний засіб для кожної ситуації.",
+    pairs:[
+      {label:"Зображення має плавно з’явитися на поточному слайді.",options:["Анімація об’єкта","Перехід між слайдами","Форматування тла"],answer:0},
+      {label:"Під час переходу до наступного слайда має змінитися спосіб його появи.",options:["Гіперпосилання","Перехід між слайдами","Тригер"],answer:1},
+      {label:"Заголовок має рухатися під час демонстрації слайда.",options:["Макет слайда","Список джерел","Анімація об’єкта"],answer:2}
+    ]
+  },
+  {
+    title:"Час появи об’єктів",
+    type:"match",
+    desc:"Параметри анімації дають змогу узгодити появу елементів із поясненням доповідача.",
+    question:"Установіть відповідність між потребою та налаштуванням анімації.",
+    pairs:[
+      {label:"Ефект має початися самостійно після завершення попереднього.",options:["Після попереднього","За клацанням","Затримка"],answer:0},
+      {label:"Доповідач хоче сам визначати момент появи схеми.",options:["Тривалість","За клацанням","Після попереднього"],answer:1},
+      {label:"Після запуску ефекту потрібно почекати певний час до його початку.",options:["Порядок слайдів","Макет","Затримка"],answer:2}
+    ]
+  },
+  {
+    title:"Інтерактивна навігація",
+    type:"single",
+    desc:"Кнопки дій допомагають організувати керування презентацією під час показу.",
+    question:"У презентації-екскурсії є слайд із картою. На ньому розміщено кнопку «Повернутися до маршруту». Яке налаштування найкраще відповідає її призначенню?",
+    options:[
+      "Призначити кнопці перехід до слайда з картою маршруту",
+      "Призначити кнопці зміну кольору всіх заголовків",
+      "Зробити кнопку фоновим зображенням",
+      "Додати до кнопки анімацію без жодної дії"
+    ],
+    answer:0
+  },
+  {
+    title:"Посилання на матеріали",
+    type:"fill",
+    desc:"Гіперпосилання дають змогу швидко перейти до пов’язаних матеріалів.",
+    question:"На останньому слайді є напис «Переглянути відео». Після клацання напису має відкриватися конкретна вебсторінка. Що потрібно призначити цьому напису?",
+    options:["Гіперпосилання з адресою потрібної вебсторінки","Тригер для появи тексту","Макет із двома областями","Ефект переходу між слайдами"],
+    answer:0
+  },
+  {
+    title:"Керування появою",
+    type:"single",
+    desc:"Тригер запускає анімаційний ефект у відповідь на клацання визначеного об’єкта.",
+    question:"На слайді вікторини приховано пояснення. Воно повинно з’явитися лише тоді, коли учень натисне фігуру з обраним варіантом. Який засіб слід використати?",
+    options:["Тригер, пов’язаний з анімацією пояснення","Звичайний перехід до наступного слайда","Гіперпосилання на головну сторінку","Заливку фігури зображенням"],
+    answer:0
+  },
+  {
+    title:"Підготовка інтерактивного слайда",
+    type:"practical",
+    desc:"Застосуйте знання про різні інструменти презентації до одного навчального сценарію.",
+    question:"Ви створюєте слайд із навчальною схемою. На ньому потрібно реалізувати три незалежні дії.",
+    intro:"Для кожної ситуації виберіть інструмент, який найточніше виконує потрібне завдання.",
+    fields:[
+      {label:"1. Клацання на написі «Джерело» має відкрити зовнішню статтю.",options:["Гіперпосилання на вебсторінку","Тригер анімації","Макет слайда"],answer:0},
+      {label:"2. Натискання на піктограму має показати приховане пояснення на цьому самому слайді.",options:["Перехід між слайдами","Тригер для анімації пояснення","Форматування фону"],answer:1},
+      {label:"3. Кнопка «До змісту» має перенести глядача на слайд зі змістом.",options:["Анімація появи","Гіперпосилання на випадковий сайт","Дія кнопки з переходом до потрібного слайда"],answer:2}
+    ]
+  }
+];
+
+/* СТАН ТРЕНАЖЕРА */
+let student=null;
+let currentMission=0;
+let answered=new Set();
+let correctAnswers=new Set();
+let points=0;
+let startedAt=0;
+let attemptId="";
+let saveQueue=Promise.resolve();
+
+const $=id=>document.getElementById(id);
+
+function createAttemptId(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+  return "attempt-"+Date.now()+"-"+Math.random().toString(16).slice(2);
+}
+function formatDuration(seconds){
+  return Math.floor(seconds/60)+" хв "+(seconds%60)+" с";
+}
+
+/* РЕЄСТРАЦІЯ */
+$("registrationForm").addEventListener("submit",function(event){
+  event.preventDefault();
+  const surname=$("surname").value.trim();
+  const firstName=$("firstName").value.trim();
+  const studentClass=$("studentClass").value;
+  if(!surname||!firstName||!studentClass){
+    $("registrationError").textContent="Заповніть усі поля.";
+    return;
+  }
+  student={surname,firstName,studentClass};
+  startedAt=Date.now();
+  attemptId=createAttemptId();
+  $("registration").classList.add("hidden");
+  $("workspace").classList.remove("hidden");
+  $("studentChip").textContent=surname+" "+firstName+" · "+studentClass;
+  renderMissionList();
+  renderMission();
+  sendProgress("У процесі");
+});
+
+/* ЗБЕРЕЖЕННЯ В GOOGLE APPS SCRIPT */
+function createPayload(status){
+  return {
+    surname:student.surname,
+    firstName:student.firstName,
+    studentClass:student.studentClass,
+    exercise:EXERCISE_NAME,
+    completed:answered.size,
+    total:missions.length,
+    points:points,
+    maxPoints:MAX_POINTS,
+    duration:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),
+    attemptId:attemptId,
+    status:status
+  };
+}
+function sendRequest(payload){
+  const body=new URLSearchParams();
+  body.append("data",JSON.stringify(payload));
+  return fetch(RESULTS_WEB_APP_URL,{method:"POST",mode:"no-cors",body})
+    .then(()=>console.info("Запит на збереження результату надіслано."))
+    .catch(error=>console.error("Помилка надсилання результату:",error));
+}
+function sendProgress(status){
+  if(!student||!attemptId)return;
+  const payload=createPayload(status);
+  saveQueue=saveQueue.then(()=>sendRequest(payload)).catch(error=>{
+    console.error("Помилка черги збереження:",error);
+  });
+  return saveQueue;
+}
+
+/* ПРОГРЕС */
+function renderMissionList(){
+  $("missionList").innerHTML=missions.map((mission,index)=>{
+    const isAnswered=answered.has(index);
+    const isCorrect=correctAnswers.has(index);
+    const isActive=index===currentMission;
+    let stateClass="";
+    if(isCorrect)stateClass=" correct";
+    else if(isAnswered)stateClass=" wrong";
+    const locked=index>answered.size;
+    let marker=index+1;
+    if(isCorrect)marker="✓";
+    else if(isAnswered)marker="×";
+    return `<button class="mission-link${isActive?" active":""}${stateClass}"
+      onclick="openMission(${index})" ${locked?"disabled":""}>
+      <span class="mission-num">${marker}</span><span>${mission.title}</span></button>`;
+  }).join("");
+  updateProgress();
+}
+function updateProgress(){
+  const count=answered.size;
+  const percent=Math.round(count/missions.length*100);
+  $("progressText").textContent=`Перевірено ${count} із ${missions.length}`;
+  $("progressPercent").textContent=percent+"%";
+  $("progressFill").style.width=percent+"%";
+  $("pointsText").textContent=points+" / "+MAX_POINTS;
+}
+function openMission(index){
+  if(index<0||index>=missions.length||index>answered.size)return;
+  currentMission=index;
+  renderMissionList();
+  renderMission();
+}
+function nextMission(){
+  if(currentMission<missions.length-1){
+    currentMission++;
+    renderMissionList();
+    renderMission();
+  }else showSummary();
+}
+
+/* ВІДОБРАЖЕННЯ ЗАВДАНЬ */
+function renderMission(){
+  const m=missions[currentMission];
+  const isAnswered=answered.has(currentMission);
+  let taskHTML="";
+  if(m.type==="single")taskHTML=renderSingle(m,isAnswered);
+  if(m.type==="multi")taskHTML=renderMulti(m,isAnswered);
+  if(m.type==="order")taskHTML=renderOrder(m,isAnswered);
+  if(m.type==="match")taskHTML=renderMatch(m,isAnswered);
+  if(m.type==="fill")taskHTML=renderFill(m,isAnswered);
+  if(m.type==="practical")taskHTML=renderPractical(m,isAnswered);
+
+  $("missionContent").innerHTML=`
+    <div class="mission-kicker">Запитання ${currentMission+1} із ${missions.length}</div>
+    <h2>${m.title}</h2>
+    <div class="description">${m.desc}</div>
+    <div class="task-box">
+      <div class="task-title">Ваше завдання · 1 бал</div>
+      <p class="question">${m.question}</p>
+      ${m.intro?`<div class="task-intro">${m.intro}</div>`:""}
+      ${taskHTML}
+      <div id="feedback" class="feedback"></div>
+    </div>
+    <div class="controls">
+      <button class="btn" onclick="openMission(${currentMission-1})" ${currentMission===0?"disabled":""}>← Попереднє</button>
+      <div class="control-right">
+        ${isAnswered
+          ?`<button class="btn primary" onclick="nextMission()">${currentMission===missions.length-1?"До результатів":"Наступне запитання →"}</button>`
+          :`<button class="btn primary" onclick="checkCurrentMission()">Перевірити відповідь</button>`}
+      </div>
+    </div>
+    <div class="note">Одна спроба. Після перевірки відповідь буде зафіксована.</div>`;
+  if(isAnswered){
+    const wasCorrect=correctAnswers.has(currentMission);
+    showFeedback(wasCorrect,wasCorrect?"Правильно! Нараховано 1 бал.":"Відповідь неправильна. За це запитання нараховано 0 балів.");
+    disableTaskControls();
+  }
+}
+function renderSingle(m,isAnswered){
+  return `<div class="options">${m.options.map((option,index)=>`
+    <label class="option"><input type="radio" name="singleAnswer" value="${index}" ${isAnswered?"disabled":""}><span>${option}</span></label>
+  `).join("")}</div>`;
+}
+function renderMulti(m,isAnswered){
+  return `<div class="options">${m.options.map((option,index)=>`
+    <label class="option"><input type="checkbox" name="multiAnswer" value="${index}" ${isAnswered?"disabled":""}><span>${option}</span></label>
+  `).join("")}</div>`;
+}
+function renderOrder(m,isAnswered){
+  const nums=m.items.map((item,index)=>({value:index,label:item}));
+  return `<div class="task-fields">${m.items.map((item,index)=>`
+    <div class="task-field"><label>${item}</label>
+      <select class="order-select" data-item="${index}" ${isAnswered?"disabled":""}>
+        <option value="">Оберіть місце</option>
+        ${nums.map((n,pos)=>`<option value="${pos}">${pos+1}</option>`).join("")}
+      </select>
+    </div>`).join("")}</div>`;
+}
+function renderMatch(m,isAnswered){
+  return `<div class="task-fields">${m.pairs.map((pair,index)=>`
+    <div class="task-field"><label>${pair.label}</label>
+      <select class="match-select" data-pair="${index}" ${isAnswered?"disabled":""}>
+        <option value="">Оберіть відповідь</option>
+        ${pair.options.map((option,optionIndex)=>`<option value="${optionIndex}">${option}</option>`).join("")}
+      </select>
+    </div>`).join("")}</div>`;
+}
+function renderFill(m,isAnswered){
+  return `<div class="task-field"><label>Оберіть потрібний інструмент:</label>
+    <select class="fill-select" ${isAnswered?"disabled":""}>
+      <option value="">Оберіть відповідь</option>
+      ${m.options.map((option,index)=>`<option value="${index}">${option}</option>`).join("")}
+    </select>
+  </div>`;
+}
+function renderPractical(m,isAnswered){
+  return `<div class="task-fields">${m.fields.map((field,index)=>`
+    <div class="task-field"><label>${field.label}</label>
+      <select class="practical-select" data-field="${index}" ${isAnswered?"disabled":""}>
+        <option value="">Оберіть відповідь</option>
+        ${field.options.map((option,optionIndex)=>`<option value="${optionIndex}">${option}</option>`).join("")}
+      </select>
+    </div>`).join("")}</div>`;
+}
+
+/* ЗБИРАННЯ ВІДПОВІДІ */
+function getCurrentAnswer(){
+  const m=missions[currentMission];
+  if(m.type==="single"){
+    const selected=document.querySelector('input[name="singleAnswer"]:checked');
+    return selected?Number(selected.value):null;
+  }
+  if(m.type==="multi"){
+    return Array.from(document.querySelectorAll('input[name="multiAnswer"]:checked')).map(input=>Number(input.value));
+  }
+  if(m.type==="order"){
+    const selects=Array.from(document.querySelectorAll(".order-select"));
+    if(selects.some(select=>select.value===""))return null;
+    return selects.map(select=>Number(select.value));
+  }
+  if(m.type==="match"){
+    const selects=Array.from(document.querySelectorAll(".match-select"));
+    if(selects.some(select=>select.value===""))return null;
+    return selects.map(select=>Number(select.value));
+  }
+  if(m.type==="fill"){
+    const select=document.querySelector(".fill-select");
+    return select&&select.value!==""?Number(select.value):null;
+  }
+  if(m.type==="practical"){
+    const selects=Array.from(document.querySelectorAll(".practical-select"));
+    if(selects.some(select=>select.value===""))return null;
+    return selects.map(select=>Number(select.value));
+  }
+  return null;
+}
+
+/* ПЕРЕВІРКА */
+function checkCurrentMission(){
+  if(answered.has(currentMission))return;
+  const m=missions[currentMission];
+  const userAnswer=getCurrentAnswer();
+  if(userAnswer===null||(Array.isArray(userAnswer)&&userAnswer.length===0)){
+    showFeedback(false,"Спочатку дайте відповідь на запитання.");
+    return;
+  }
+  const isCorrect=checkAnswer(m,userAnswer);
+  answered.add(currentMission);
+  if(isCorrect){
+    correctAnswers.add(currentMission);
+    points+=POINTS_PER_QUESTION;
+    showFeedback(true,"Правильно! Нараховано 1 бал.");
+  }else{
+    showFeedback(false,"Відповідь неправильна. За це запитання нараховано 0 балів. Повторна спроба не передбачена.");
+  }
+  disableTaskControls();
+  renderMissionList();
+  sendProgress(answered.size===missions.length?"Завершено":"У процесі");
+  const controls=$("missionContent").querySelector(".control-right");
+  controls.innerHTML=`<button class="btn primary" onclick="nextMission()">${currentMission===missions.length-1?"До результатів":"Наступне запитання →"}</button>`;
+}
+function checkAnswer(m,userAnswer){
+  if(m.type==="single"||m.type==="fill")return userAnswer===m.answer;
+  if(m.type==="multi"){
+    const correct=[...m.answer].sort((a,b)=>a-b);
+    const selected=[...userAnswer].sort((a,b)=>a-b);
+    return JSON.stringify(correct)===JSON.stringify(selected);
+  }
+  if(m.type==="order")return JSON.stringify(userAnswer)===JSON.stringify(m.answer);
+  if(m.type==="match")return m.pairs.every((pair,index)=>userAnswer[index]===pair.answer);
+  if(m.type==="practical")return m.fields.every((field,index)=>userAnswer[index]===field.answer);
+  return false;
+}
+function disableTaskControls(){
+  document.querySelectorAll("#missionContent input,#missionContent select").forEach(control=>control.disabled=true);
+}
+function showFeedback(isGood,message){
+  const box=$("feedback");
+  box.className="feedback show "+(isGood?"good":"bad");
+  box.textContent=message;
+}
+
+/* ПІДСУМОК */
+function showSummary(){
+  if(answered.size!==missions.length)return;
+  $("workspace").classList.add("hidden");
+  $("finalSummary").classList.remove("hidden");
+  $("finalPoints").textContent=points;
+  $("finalStudent").textContent=student.surname+" "+student.firstName+" · "+student.studentClass;
+  const percent=Math.round(points/MAX_POINTS*100);
+  if(percent===100)$("finalMessage").textContent="Чудова робота! Усі відповіді правильні.";
+  else if(percent>=75)$("finalMessage").textContent="Відмінний результат!";
+  else if(percent>=50)$("finalMessage").textContent="Гарна робота! Є кілька моментів для повторення.";
+  else $("finalMessage").textContent="Варто ще раз повторити матеріал.";
+  $("finalDetails").textContent=`Правильних відповідей: ${correctAnswers.size} із ${missions.length}. Час роботи: ${formatDuration(Math.floor((Date.now()-startedAt)/1000))}.`;
+  sendProgress("Завершено");
+}
+function manualSave(){
+  if(!student)return;
+  sendProgress(answered.size===missions.length?"Завершено":"У процесі");
+  alert("Запит на збереження результату надіслано. Перевірити запис можна у спільному журналі.");
+}
+
+/* НЕНАВ’ЯЗЛИВА АНІМАЦІЯ СНІГУ */
+(function(){
+  const canvas=$("snow");
+  const ctx=canvas.getContext("2d");
+  let width=0,height=0,flakes=[];
+  function resize(){
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    width=window.innerWidth;height=window.innerHeight;
+    canvas.width=width*dpr;canvas.height=height*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count=Math.min(100,Math.max(35,Math.floor(width/13)));
+    flakes=Array.from({length:count},()=>({
+      x:Math.random()*width,y:Math.random()*height,
+      r:1+Math.random()*2.4,speed:.5+Math.random()*1.1,
+      drift:(Math.random()-.5)*.55,alpha:.35+Math.random()*.55
+    }));
+  }
+  function draw(){
+    ctx.clearRect(0,0,width,height);
+    for(const f of flakes){
+      ctx.beginPath();ctx.fillStyle=`rgba(230,245,255,${f.alpha})`;
+      ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+      f.y+=f.speed;f.x+=f.drift+Math.sin(f.y/45)*.25;
+      if(f.y>height+5){f.y=-5;f.x=Math.random()*width;}
+      if(f.x>width+5)f.x=-5;
+      if(f.x<-5)f.x=width+5;
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener("resize",resize);
+  resize();draw();
+})();
+</script>
+</body>
+</html>
