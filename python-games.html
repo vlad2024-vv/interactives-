@@ -47,7 +47,7 @@ header p{color:#a9bfd8}
 .task-button.done{border-color:#338b61;background:#103c2d}
 .task-button.done:hover,.task-button.done.active{background:#15523b;border-color:#55d68b}
 .task-title{color:#80d0ff}
-.task-state{display:block;margin-top:5px;font-size:12px;font-weight:bold;color:#91a9c2}
+.task-state{display:block;margin-top:7px;font-size:12px;font-weight:bold;color:#91a9c2;min-height:16px}
 .task-button.done .task-state{color:#8be4b1}
 .description{background:#0a1a30;border:1px solid #294b70;border-radius:12px;padding:18px;line-height:1.65;margin-bottom:20px}
 .description h3{color:#8bd4ff;margin-top:15px}
@@ -362,7 +362,6 @@ let completionShown=false;
 const output=document.getElementById("output");
 const status=document.getElementById("status");
 const runButton=document.getElementById("runButton");
-const saveButton=document.getElementById("saveButton");
 
 function createSnowflakes(){
  const snow=document.getElementById("snow");
@@ -387,10 +386,12 @@ function createAttemptId(){
 
 window.addEventListener("load",async function(){
  createSnowflakes();
+
  editor=CodeMirror.fromTextArea(document.getElementById("pythonEditor"),{
   mode:"python",lineNumbers:true,indentUnit:4,tabSize:4,lineWrapping:true,theme:"default"
  });
  editor.setSize("100%",350);
+
  try{
   pyodide=await loadPyodide();
   pythonReady=true;
@@ -410,6 +411,11 @@ function startLab(event){
  event.preventDefault();
  const form=document.getElementById("studentForm");
  if(!form.reportValidity())return;
+
+ if(!editor){
+  alert("Редактор ще завантажується. Зачекай кілька секунд.");
+  return;
+ }
 
  student={
   surname:document.getElementById("studentSurname").value.trim(),
@@ -437,6 +443,7 @@ function startLab(event){
  selectTask(1);
  saveDraft();
  sendProgress("У процесі");
+
  document.getElementById("saveMessage").textContent=
   "Роботу розпочато. Прогрес і код автоматично зберігаються в цьому браузері.";
 }
@@ -445,9 +452,16 @@ function startLab(event){
 function getSavedDraft(){
  saveCurrentCode();
  return {
-  version:1,student:student,startedAt:startedAt,attemptId:attemptId,
-  attemptFinished:attemptFinished,currentTask:currentTask,
-  completed:Array.from(completed),points:points,codes:savedCode,savedAt:Date.now()
+  version:1,
+  student:student,
+  startedAt:startedAt,
+  attemptId:attemptId,
+  attemptFinished:attemptFinished,
+  currentTask:currentTask,
+  completed:Array.from(completed),
+  points:points,
+  codes:savedCode,
+  savedAt:Date.now()
  };
 }
 
@@ -457,7 +471,9 @@ function saveDraft(){
   localStorage.setItem(STORAGE_KEY,JSON.stringify(getSavedDraft()));
   const message=document.getElementById("saveMessage");
   if(message)message.textContent="💾 Прогрес і код автоматично збережено в цьому браузері.";
- }catch(error){console.warn("Не вдалося зберегти роботу:",error);}
+ }catch(error){
+  console.warn("Не вдалося зберегти роботу:",error);
+ }
 }
 
 function readSavedDraft(){
@@ -476,40 +492,61 @@ function readSavedDraft(){
 function checkForSavedDraft(){
  savedDraftOnLoad=readSavedDraft();
  if(!savedDraftOnLoad)return;
+
  const data=savedDraftOnLoad;
  document.getElementById("restoreStudent").textContent=
   [data.student.surname,data.student.firstName,data.student.studentClass].filter(Boolean).join(" · ");
+
  const date=data.savedAt?new Date(data.savedAt).toLocaleString("uk-UA"):"раніше";
  const done=Array.isArray(data.completed)?data.completed.length:0;
+
  document.getElementById("restoreDetails").textContent=
   "Останнє збереження: "+date+". Виконано місій: "+done+" із "+TOTAL_MISSIONS+".";
+
  document.getElementById("restoreOverlay").classList.add("show");
 }
 
 function continueSavedWork(){
  const data=savedDraftOnLoad||readSavedDraft();
  if(!data)return;
+
  student=data.student;
  startedAt=Number(data.startedAt)||Date.now();
  attemptId=data.attemptId;
  attemptFinished=!!data.attemptFinished;
  currentTask=Math.max(1,Math.min(TOTAL_MISSIONS,Number(data.currentTask)||1));
- completed=new Set((Array.isArray(data.completed)?data.completed:[]).map(Number).filter(n=>n>=1&&n<=TOTAL_MISSIONS));
- points=Number(data.points)||completed.size*10;
- for(let i=1;i<=TOTAL_MISSIONS;i++)savedCode[i]=typeof data.codes[i]==="string"?data.codes[i]:"";
+
+ completed=new Set(
+  (Array.isArray(data.completed)?data.completed:[])
+  .map(Number)
+  .filter(n=>n>=1&&n<=TOTAL_MISSIONS)
+ );
+
+ points=completed.size*10;
+
+ for(let i=1;i<=TOTAL_MISSIONS;i++){
+  savedCode[i]=typeof data.codes[i]==="string"?data.codes[i]:"";
+ }
+
  document.getElementById("restoreOverlay").classList.remove("show");
  document.body.classList.add("started");
+
+ updateProgress();
  selectTask(currentTask);
  editor.setValue(savedCode[currentTask]);
+
  updateProgress();
  saveDraft();
+
  document.getElementById("saveMessage").textContent="💾 Попередню роботу відновлено.";
+
  if(!attemptFinished)sendProgress("У процесі");
  savedDraftOnLoad=null;
 }
 
 function startNewAttempt(){
  try{localStorage.removeItem(STORAGE_KEY);}catch(error){console.warn(error);}
+
  savedDraftOnLoad=null;
  student=null;
  startedAt=null;
@@ -520,25 +557,34 @@ function startNewAttempt(){
  currentTask=1;
  completionShown=false;
  savedCode={1:"",2:"",3:"",4:"",5:""};
+
  document.getElementById("restoreOverlay").classList.remove("show");
  document.body.classList.remove("started");
  document.getElementById("studentForm").reset();
+
  updateProgress();
 }
 
 /* GOOGLE ТАБЛИЦЯ */
 function createPayload(state){
  return {
-  surname:student.surname,firstName:student.firstName,studentClass:student.studentClass,
-  exercise:EXERCISE_NAME,completed:completed.size,total:TOTAL_MISSIONS,
-  points:points,maxPoints:MAX_POINTS,
+  surname:student.surname,
+  firstName:student.firstName,
+  studentClass:student.studentClass,
+  exercise:EXERCISE_NAME,
+  completed:completed.size,
+  total:TOTAL_MISSIONS,
+  points:points,
+  maxPoints:MAX_POINTS,
   duration:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),
-  attemptId:attemptId,status:state
+  attemptId:attemptId,
+  status:state
  };
 }
 
 function sendProgress(state){
  if(!student||!startedAt||!attemptId)return Promise.resolve();
+
  const payload=createPayload(state);
  saveQueue=saveQueue.catch(()=>{}).then(()=>sendRequest(payload));
  return saveQueue;
@@ -547,10 +593,18 @@ function sendProgress(state){
 function sendRequest(payload){
  const message=document.getElementById("saveMessage");
  const formData=new URLSearchParams();
+
  formData.append("data",JSON.stringify(payload));
  message.textContent="Надсилаємо результат до журналу...";
- return fetch(RESULTS_WEB_APP_URL,{method:"POST",mode:"no-cors",body:formData})
- .then(function(){message.textContent="Запит на збереження надіслано до журналу.";})
+
+ return fetch(RESULTS_WEB_APP_URL,{
+  method:"POST",
+  mode:"no-cors",
+  body:formData
+ })
+ .then(function(){
+  message.textContent="Запит на збереження надіслано до журналу.";
+ })
  .catch(function(error){
   console.error("Помилка надсилання:",error);
   message.textContent="Не вдалося надіслати результат. Перевір інтернет і натисни «Зберегти результат».";
@@ -566,19 +620,30 @@ function manualSave(){
 /* ПЕРЕМИКАННЯ МІСІЙ */
 function selectTask(number){
  if(running||!editor||!student)return;
+
  saveCurrentCode();
  currentTask=number;
+
  for(let i=1;i<=TOTAL_MISSIONS;i++){
   document.getElementById("task"+i).style.display=i===number?"block":"none";
+
   const button=document.getElementById("taskBtn"+i);
   button.classList.toggle("active",i===number);
   button.classList.toggle("done",completed.has(i));
  }
+
  document.getElementById("inputArea").style.display=number===1?"block":"none";
+
  editor.setValue(savedCode[number]||"");
  output.textContent="Тут з'явиться результат роботи твоєї програми.";
+
  hideGames();
- document.getElementById("completion").classList.toggle("show",completed.size===TOTAL_MISSIONS);
+
+ document.getElementById("completion").classList.toggle(
+  "show",completed.size===TOTAL_MISSIONS
+ );
+
+ updateProgress();
  setTimeout(()=>editor.refresh(),50);
  saveDraft();
 }
@@ -586,9 +651,11 @@ function selectTask(number){
 function clearCode(){
  if(running||!editor)return;
  if(!confirm("Очистити код у цій місії?"))return;
+
  editor.setValue("");
  savedCode[currentTask]="";
  output.textContent="Редактор очищено.";
+
  hideGames();
  saveDraft();
 }
@@ -601,40 +668,61 @@ function hideGames(){
 /* ПРОГРЕС */
 function updateProgress(){
  const count=completed.size;
+
  document.getElementById("progressText").textContent=
   "Виконано "+count+" із "+TOTAL_MISSIONS+" місій · "+points+"/"+MAX_POINTS+" балів";
- document.getElementById("progressFill").style.width=(count/TOTAL_MISSIONS*100)+"%";
+
+ document.getElementById("progressFill").style.width=
+  (count/TOTAL_MISSIONS*100)+"%";
 
  for(let i=1;i<=TOTAL_MISSIONS;i++){
   const button=document.getElementById("taskBtn"+i);
   const state=document.getElementById("taskState"+i);
   const isDone=completed.has(i);
+
   if(button){
    button.classList.toggle("done",isDone);
-   button.setAttribute("aria-label","Місія "+i+(isDone?". Виконано.":". Ще не виконано."));
+   button.classList.toggle("active",i===currentTask);
+   button.setAttribute(
+    "aria-label",
+    "Місія "+i+(isDone?". Виконано.":". Ще не виконано.")
+   );
   }
-  if(state)state.textContent=isDone?"✓ ЗАРАХОВАНО · 10 балів":"○ Ще не виконано";
+
+  if(state){
+   state.textContent=isDone
+    ?"✓ ЗАРАХОВАНО · 10 балів"
+    :"○ Ще не виконано";
+  }
  }
 }
 
 /* ЗАРАХУВАННЯ */
 function completeMission(number){
- if(completed.has(number))return;
+ if(completed.has(number)){
+  updateProgress();
+  return;
+ }
+
  completed.add(number);
  points=completed.size*10;
+
  updateProgress();
  saveDraft();
 
  if(completed.size===TOTAL_MISSIONS){
   attemptFinished=true;
   saveDraft();
+
   document.getElementById("completion").classList.add("show");
   document.getElementById("completionText").textContent=
    "Ти успішно виконав усі п'ять місій і набрав "+points+" із "+MAX_POINTS+" балів.";
+
   if(!completionShown){
    completionShown=true;
    alert("Вітаємо! Усі п'ять місій завершено. Твій результат: "+points+" із "+MAX_POINTS+" балів!");
   }
+
   sendProgress("Завершено");
  }else{
   sendProgress("У процесі");
@@ -644,7 +732,9 @@ function completeMission(number){
 /* НАЛАШТУВАННЯ МІСІЙ 2–5 */
 const missionSettings={
  2:{
-  title:"🚀 Космічна місія",firstLabel:"Перешкода",secondLabel:"Маневр",
+  title:"🚀 Космічна місія",
+  firstLabel:"Перешкода",
+  secondLabel:"Маневр",
   mapping:{"астероїд":"ліворуч","метеорит":"праворуч","космічне сміття":"угору"},
   icons:{"астероїд":"🪨","метеорит":"☄️","космічне сміття":"🛰️"},
   actionIcons:{"ліворуч":"⬅️","праворуч":"➡️","угору":"⬆️"},
@@ -652,7 +742,9 @@ const missionSettings={
   failure:"💥 Неправильний маневр! Сталося зіткнення."
  },
  3:{
-  title:"🏕️ Експедиція",firstLabel:"Погода",secondLabel:"Дія",
+  title:"🏕️ Експедиція",
+  firstLabel:"Погода",
+  secondLabel:"Дія",
   mapping:{"сильний дощ":"сховатися","спека":"шукати тінь","сніг":"одягнути куртку"},
   icons:{"сильний дощ":"🌧️","спека":"☀️","сніг":"❄️"},
   actionIcons:{"сховатися":"🏕️","шукати тінь":"🌳","одягнути куртку":"🧥"},
@@ -660,7 +752,9 @@ const missionSettings={
   failure:"🌧️ Невдале рішення! Мандрівнику загрожує небезпека."
  },
  4:{
-  title:"🤖 Робот-рятувальник",firstLabel:"Сигнал",secondLabel:"Команда",
+  title:"🤖 Робот-рятувальник",
+  firstLabel:"Сигнал",
+  secondLabel:"Команда",
   mapping:{"червоний":"зупинитися","зелений":"рухатися","синій":"зарядитися"},
   icons:{"червоний":"🔴","зелений":"🟢","синій":"🔵"},
   actionIcons:{"зупинитися":"🛑","рухатися":"🚶","зарядитися":"🔋"},
@@ -668,7 +762,9 @@ const missionSettings={
   failure:"⚠️ Неправильна команда! Робот не виконав завдання."
  },
  5:{
-  title:"🏝️ Таємничий острів",firstLabel:"Знахідка",secondLabel:"Дія",
+  title:"🏝️ Таємничий острів",
+  firstLabel:"Знахідка",
+  secondLabel:"Дія",
   mapping:{"скриня":"відкрити","пастка":"обійти","міст":"перейти"},
   icons:{"скриня":"📦","пастка":"⚠️","міст":"🌉"},
   actionIcons:{"відкрити":"🔑","обійти":"🚶","перейти":"🏃"},
@@ -683,15 +779,18 @@ function normalizeText(value){
 }
 
 function parseLine(text,label){
- const lines=text.replace(/\r/g,"").split("\n");
+ const lines=String(text).replace(/\r/g,"").split("\n");
  const marker=label.toLowerCase()+":";
  const found=[];
+
  for(const line of lines){
   const trimmed=line.trim();
+
   if(trimmed.toLowerCase().startsWith(marker)){
    found.push(trimmed.slice(marker.length).trim());
   }
  }
+
  if(found.length!==1)return null;
  return normalizeText(found[0]);
 }
@@ -700,18 +799,19 @@ function validatePrintedResult(text,firstLabel,secondLabel,expectedEvent,expecte
  const event=parseLine(text,firstLabel);
  const action=parseLine(text,secondLabel);
  const result=parseLine(text,"Результат");
+
  if(!event||!action||!result)return false;
  if(event!==normalizeText(expectedEvent))return false;
  if(action!==normalizeText(expectedAction))return false;
+
  return true;
 }
 
 /*
- ПЕРЕВІРКА АЛГОРИТМУ В PYTHON.
+ ПЕРЕВІРКА АЛГОРИТМУ.
 
- Програма учня запускається кілька разів із контрольованими
- результатами random.choice(). Це дозволяє перевірити всі
- можливі події, а не лише один випадковий випадок.
+ Програма запускається з примусово заданими значеннями
+ random.choice(). Таким чином перевіряються всі можливі події.
 */
 async function validatePythonAlgorithm(code,number,inputValue){
  const settings=number===1?null:missionSettings[number];
@@ -741,21 +841,21 @@ _mission = __mission_number
 try:
     _tree = ast.parse(_source)
 
-    # Перевіряємо, що використано саме random.choice().
     _random_choice_calls = []
     for _node in ast.walk(_tree):
         if isinstance(_node, ast.Call):
             _func = _node.func
-            if (isinstance(_func, ast.Attribute)
+            if (
+                isinstance(_func, ast.Attribute)
                 and _func.attr == "choice"
                 and isinstance(_func.value, ast.Name)
-                and _func.value.id == "random"):
+                and _func.value.id == "random"
+            ):
                 _random_choice_calls.append(_node)
 
     if not _random_choice_calls:
         raise ValueError("Не знайдено використання random.choice().")
 
-    # Перевіряємо імпорт модуля random.
     _has_random_import = any(
         isinstance(_node, ast.Import)
         and any(_alias.name == "random" for _alias in _node.names)
@@ -765,7 +865,6 @@ try:
     if not _has_random_import:
         raise ValueError("Додай import random на початку програми.")
 
-    # Знаходимо розгалуження if.
     _if_nodes = [
         _node for _node in ast.walk(_tree)
         if isinstance(_node, ast.If)
@@ -775,7 +874,6 @@ try:
         raise ValueError("Не знайдено конструкцію if.")
 
     if _mission == 1:
-        # У першій місії потрібні input() та звичайне if/else.
         _has_input = any(
             isinstance(_node, ast.Call)
             and isinstance(_node.func, ast.Name)
@@ -795,7 +893,6 @@ try:
             raise ValueError("Потрібно використати if та else.")
 
     else:
-        # У місіях 2–5 input() за умовою не потрібен.
         _has_input = any(
             isinstance(_node, ast.Call)
             and isinstance(_node.func, ast.Name)
@@ -806,7 +903,6 @@ try:
         if _has_input:
             raise ValueError("У цій місії не потрібно використовувати input().")
 
-        # Перевіряємо саме ланцюжок if / elif / else.
         def _has_if_elif_else(_node):
             if not isinstance(_node, ast.If):
                 return False
@@ -820,7 +916,6 @@ try:
         if not any(_has_if_elif_else(_node) for _node in _if_nodes):
             raise ValueError("Потрібна конструкція if / elif / else.")
 
-    # Зберігаємо оригінальні функції.
     _original_choice = random.choice
     _original_input = builtins.input
     _all_outputs = []
@@ -831,11 +926,13 @@ try:
 
             def _controlled_choice(sequence):
                 _choice_count[0] += 1
+
                 if _forced_value not in sequence:
                     raise ValueError(
                         "У списку для random.choice() немає потрібного значення: "
                         + str(_forced_value)
                     )
+
                 return _forced_value
 
             random.choice = _controlled_choice
@@ -870,87 +967,149 @@ except Exception as _error:
     }, ensure_ascii=False)
 `;
 
- await pyodide.runPythonAsync(harness);
- const raw=pyodide.globals.get("__validation_json");
- const result=JSON.parse(raw);
- pyodide.globals.delete("__validation_json");
- pyodide.globals.delete("__student_code");
- pyodide.globals.delete("__test_values_json");
- pyodide.globals.delete("__student_input");
- pyodide.globals.delete("__mission_number");
+ try{
+  await pyodide.runPythonAsync(harness);
 
- if(!result.ok){
-  return {ok:false,error:result.error};
- }
+  const raw=pyodide.globals.get("__validation_json");
+  const result=JSON.parse(raw);
 
- if(number===1){
-  for(let i=0;i<testValues.length;i++){
-   const printed=result.outputs[i];
-   const shot=parseLine(printed,"Ваш удар");
-   const keeper=parseLine(printed,"Воротар стрибнув");
-   const message=parseLine(printed,"Результат");
+  if(!result.ok){
+   return {ok:false,error:result.error};
+  }
 
-   if(!shot||!keeper||!message){
-    return {ok:false,error:"У кожному запуску потрібно вивести три рядки: Ваш удар, Воротар стрибнув і Результат."};
+  if(number===1){
+   for(let i=0;i<testValues.length;i++){
+    const printed=result.outputs[i];
+    const shot=parseLine(printed,"Ваш удар");
+    const keeper=parseLine(printed,"Воротар стрибнув");
+    const message=parseLine(printed,"Результат");
+
+    if(!shot||!keeper||!message){
+     return {
+      ok:false,
+      error:"У кожному запуску потрібно вивести три окремі рядки: Ваш удар, Воротар стрибнув і Результат."
+     };
+    }
+
+    if(shot!==normalizeText(inputValue)){
+     return {
+      ok:false,
+      error:"Програма повинна виводити саме той напрямок, який введено через input()."
+     };
+    }
+
+    if(keeper!==testValues[i]){
+     return {
+      ok:false,
+      error:"Напрямок воротаря має справді визначатися випадковим вибором random.choice()."
+     };
+    }
+
+    const isGoal=shot!==keeper;
+
+    if(isGoal&&!message.includes("гол")){
+     return {
+      ok:false,
+      error:"Якщо напрямки різні, у результаті має бути повідомлення про гол."
+     };
+    }
+
+    if(!isGoal&&!message.includes("відбив")){
+     return {
+      ok:false,
+      error:"Якщо напрямки однакові, у результаті має бути повідомлення про відбитий м'яч."
+     };
+    }
    }
+  }else{
+   for(let i=0;i<testValues.length;i++){
+    const event=testValues[i];
+    const expectedAction=settings.mapping[event];
+    const printed=result.outputs[i];
 
-   if(shot!==normalizeText(inputValue)){
-    return {ok:false,error:"Програма повинна виводити саме той напрямок, який введено через input()."};
-   }
-
-   if(keeper!==testValues[i]){
-    return {ok:false,error:"Напрямок воротаря має справді визначатися випадковим вибором random.choice()."};
-   }
-
-   const isGoal=shot!==keeper;
-   if(isGoal&&!message.includes("гол")){
-    return {ok:false,error:"Якщо напрямки різні, у результаті має бути повідомлення про гол."};
-   }
-   if(!isGoal&&!message.includes("відбив")){
-    return {ok:false,error:"Якщо напрямки однакові, у результаті має бути повідомлення про відбитий м'яч."};
+    if(!validatePrintedResult(
+     printed,
+     settings.firstLabel,
+     settings.secondLabel,
+     event,
+     expectedAction
+    )){
+     return {
+      ok:false,
+      error:"Неправильна відповідь для події «"+event+"». Для неї потрібно виконати дію «"+expectedAction+"» і вивести правильні рядки."
+     };
+    }
    }
   }
- }else{
-  for(let i=0;i<testValues.length;i++){
-   const event=testValues[i];
-   const expectedAction=settings.mapping[event];
-   const printed=result.outputs[i];
 
-   if(!validatePrintedResult(printed,settings.firstLabel,settings.secondLabel,event,expectedAction)){
-    return {
-     ok:false,
-     error:"Неправильна відповідь для події «"+event+"». Для неї потрібно виконати дію «"+expectedAction+"» і вивести правильні рядки."
-    };
-   }
-  }
+  return {ok:true};
+
+ }catch(error){
+  console.error("Помилка перевірки алгоритму:",error);
+  return {ok:false,error:"Не вдалося перевірити програму: "+error.message};
+
+ }finally{
+  [
+   "__validation_json",
+   "__student_code",
+   "__test_values_json",
+   "__student_input",
+   "__mission_number"
+  ].forEach(name=>{
+   try{pyodide.globals.delete(name);}catch(error){}
+  });
  }
-
- return {ok:true};
 }
 
-/* ЗВИЧАЙНИЙ ЗАПУСК ДЛЯ ПОКАЗУ РЕЗУЛЬТАТУ */
+/*
+ ЗАПУСК ДЛЯ ПОКАЗУ РЕЗУЛЬТАТУ.
+
+ Важливо: input() тимчасово підмінюється функцією,
+ яка повертає введене учнем значення, але не друкує prompt
+ у stdout. Завдяки цьому перший рядок виведення
+ починається саме з "Ваш удар:".
+*/
 async function executeForDisplay(code,inputValue){
- let outputBytes=[];
- let inputBytes=null;
- let inputPosition=0;
+ pyodide.globals.set("__display_code",code);
+ pyodide.globals.set("__display_input",inputValue||"");
 
- if(currentTask===1){
-  inputBytes=new TextEncoder().encode(inputValue+"\n");
+ const runner=String.raw`
+import builtins
+import contextlib
+import io
+
+_code = __display_code
+_input_value = __display_input
+_namespace = {}
+
+_old_input = builtins.input
+_buffer = io.StringIO()
+
+try:
+    builtins.input = lambda prompt="": _input_value
+
+    with contextlib.redirect_stdout(_buffer):
+        exec(compile(_code, "<student>", "exec"), _namespace)
+
+    __display_output = _buffer.getvalue()
+
+finally:
+    builtins.input = _old_input
+`;
+
+ try{
+  await pyodide.runPythonAsync(runner);
+  const result=pyodide.globals.get("__display_output");
+  return String(result);
+ }finally{
+  [
+   "__display_code",
+   "__display_input",
+   "__display_output"
+  ].forEach(name=>{
+   try{pyodide.globals.delete(name);}catch(error){}
+  });
  }
-
- pyodide.setStdout({raw:byte=>outputBytes.push(byte)});
- pyodide.setStderr({raw:byte=>outputBytes.push(byte)});
-
- pyodide.setStdin({
-  stdin:function(){
-   if(inputBytes===null)return null;
-   if(inputPosition>=inputBytes.length)return null;
-   return inputBytes[inputPosition++];
-  }
- });
-
- await pyodide.runPythonAsync(code);
- return new TextDecoder("utf-8").decode(new Uint8Array(outputBytes));
 }
 
 /* ЗАПУСК ПРОГРАМИ */
@@ -959,33 +1118,50 @@ async function runCode(){
   output.textContent="Зачекай, середовище Python ще завантажується.";
   return;
  }
+
  if(running)return;
 
  const code=editor.getValue();
+
  if(!code.trim()){
   output.textContent="Спочатку напиши програму в редакторі.";
   return;
  }
 
  let inputValue="";
+
  if(currentTask===1){
   inputValue=document.getElementById("userInput").value.trim();
-  if(!inputValue){
-   output.textContent="Введи напрямок удару в поле введення.";
+
+  const directions=[
+   "верхній лівий",
+   "верхній правий",
+   "нижній лівий",
+   "нижній правий"
+  ];
+
+  if(!directions.includes(normalizeText(inputValue))){
+   output.textContent="Введи один із чотирьох напрямків:\nверхній лівий, верхній правий, нижній лівий або нижній правий.";
    return;
   }
  }
 
  saveCurrentCode();
  saveDraft();
+
  running=true;
  runButton.disabled=true;
  hideGames();
  output.textContent="";
+
  status.textContent="Перевіряємо алгоритм на всіх можливих випадках...";
 
  try{
-  const validation=await validatePythonAlgorithm(code,currentTask,inputValue);
+  const validation=await validatePythonAlgorithm(
+   code,
+   currentTask,
+   inputValue
+  );
 
   if(!validation.ok){
    output.textContent="Місію поки не зараховано.\n\nПричина: "+validation.error;
@@ -994,10 +1170,14 @@ async function runCode(){
   }
 
   status.textContent="Перевірка пройдена. Запускаємо програму...";
+
   const resultText=await executeForDisplay(code,inputValue);
-  output.textContent=resultText.trim()||"Програма виконалася, але нічого не вивела.";
+
+  output.textContent=resultText.trim()||
+   "Програма виконалася, але нічого не вивела.";
 
   let success=false;
+
   if(currentTask===1){
    success=animatePenalty(resultText,inputValue);
   }else{
@@ -1006,6 +1186,7 @@ async function runCode(){
 
   if(success){
    completeMission(currentTask);
+
    status.textContent=completed.size===TOTAL_MISSIONS
     ?"Усі місії успішно завершено!"
     :"Місію успішно виконано! Отримано 10 балів.";
@@ -1017,6 +1198,7 @@ async function runCode(){
   output.textContent="Помилка Python:\n"+error;
   status.textContent="Під час перевірки або виконання програми виникла помилка.";
   console.error(error);
+
  }finally{
   running=false;
   runButton.disabled=false;
@@ -1025,7 +1207,13 @@ async function runCode(){
 
 /* МІСІЯ 1 — ПЕНАЛЬТІ */
 function animatePenalty(text,inputValue){
- const directions=["верхній лівий","верхній правий","нижній лівий","нижній правий"];
+ const directions=[
+  "верхній лівий",
+  "верхній правий",
+  "нижній лівий",
+  "нижній правий"
+ ];
+
  const shot=parseLine(text,"Ваш удар");
  const keeperDirection=parseLine(text,"Воротар стрибнув");
  const result=parseLine(text,"Результат");
@@ -1035,6 +1223,7 @@ function animatePenalty(text,inputValue){
  if(shot!==normalizeText(inputValue))return false;
 
  const isGoal=shot!==keeperDirection;
+
  if(isGoal&&!result.includes("гол"))return false;
  if(!isGoal&&!result.includes("відбив"))return false;
 
@@ -1054,10 +1243,13 @@ function animatePenalty(text,inputValue){
  const shotPosition=positions[shot];
  const keeperPosition=positions[keeperDirection];
 
- message.textContent=isGoal?"⚽ ГОЛ! М'яч у воротах!":"🧤 Воротар відбив м'яч!";
+ message.textContent=isGoal
+  ?"⚽ ГОЛ! М'яч у воротах!"
+  :"🧤 Воротар відбив м'яч!";
 
  keeper.style.transition="none";
  ball.style.transition="none";
+
  keeper.style.left="50%";
  keeper.style.top="45px";
  ball.style.left="50%";
@@ -1070,8 +1262,10 @@ function animatePenalty(text,inputValue){
  setTimeout(function(){
   keeper.style.transition="left 1s ease, top 1s ease";
   ball.style.transition="left 1s ease, top 1s ease, bottom 1s ease";
+
   keeper.style.left=keeperPosition.left;
   keeper.style.top=keeperPosition.top;
+
   ball.style.left=shotPosition.left;
   ball.style.top=shotPosition.top;
   ball.style.bottom="auto";
@@ -1099,8 +1293,10 @@ function animateMission(number,text){
  document.getElementById("otherGameTitle").textContent=settings.title;
  document.getElementById("eventIcon").textContent=settings.icons[event];
  document.getElementById("actionIcon").textContent=settings.actionIcons[action];
+
  document.getElementById("sceneResult").textContent=
   settings.firstLabel+": "+event+" → "+settings.secondLabel+": "+action;
+
  document.getElementById("otherMessage").textContent=settings.success;
 
  scene.classList.remove("success","failure");
@@ -1116,6 +1312,7 @@ function animateMission(number,text){
 
 /* АВТОМАТИЧНЕ ЗБЕРЕЖЕННЯ */
 window.addEventListener("beforeunload",saveDraft);
+
 document.addEventListener("visibilitychange",function(){
  if(document.visibilityState==="hidden")saveDraft();
 });
