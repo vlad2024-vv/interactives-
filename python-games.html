@@ -18,11 +18,14 @@ body {
     background: #071426;
     color: #eaf3ff;
     font-family: Arial, sans-serif;
+    overflow-x: hidden;
 }
 
 .container {
     max-width: 1400px;
     margin: auto;
+    position: relative;
+    z-index: 1;
 }
 
 header {
@@ -33,13 +36,50 @@ header {
 header h1 {
     color: #72c7ff;
     margin-bottom: 8px;
+    text-shadow: 0 0 18px #168de455;
 }
 
 header p { color: #a9bfd8; }
 
+/* СНІЖИНКИ */
+
+#snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.snowflake {
+    position: absolute;
+    top: -25px;
+    color: #d9f1ff;
+    opacity: .65;
+    user-select: none;
+    animation: snowfall linear infinite;
+    text-shadow: 0 0 8px #8bd4ff;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0, -20px, 0) rotate(0deg);
+    }
+    100% {
+        transform: translate3d(45px, 110vh, 0) rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snowflake { display: none; }
+    * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ОСНОВНЕ РОЗТАШУВАННЯ */
+
 .layout {
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: 230px minmax(0, 1fr);
     gap: 22px;
 }
 
@@ -60,14 +100,15 @@ header p { color: #a9bfd8; }
     width: 100%;
     display: block;
     text-align: left;
-    padding: 14px;
-    margin-bottom: 12px;
+    padding: 13px;
+    margin-bottom: 10px;
     border: 1px solid #31577d;
     border-radius: 10px;
     background: #0a1a30;
     color: #dcecff;
     cursor: pointer;
     font-size: 15px;
+    line-height: 1.5;
     transition: .2s;
 }
 
@@ -91,8 +132,10 @@ header p { color: #a9bfd8; }
 
 .description h3 {
     color: #8bd4ff;
-    margin-top: 0;
+    margin-top: 15px;
 }
+
+.description h3:first-child { margin-top: 0; }
 
 .description code {
     background: #1b3858;
@@ -101,16 +144,22 @@ header p { color: #a9bfd8; }
     border-radius: 5px;
 }
 
-.description ul {
-    padding-left: 22px;
+.description ul { padding-left: 22px; }
+
+.hint {
+    padding: 12px 15px;
+    border-left: 3px solid #56baff;
+    background: #102b48;
+    border-radius: 5px;
+    margin-top: 14px;
 }
+
+/* РЕДАКТОР */
 
 .editor-title {
     color: #8bd4ff;
     margin: 22px 0 10px;
 }
-
-/* ЄДИНИЙ РЕДАКТОР PYTHON */
 
 .CodeMirror {
     height: 350px;
@@ -128,17 +177,9 @@ header p { color: #a9bfd8; }
     border-right: 1px solid #294b70 !important;
 }
 
-.CodeMirror-linenumber {
-    color: #6685a5 !important;
-}
-
-.CodeMirror-cursor {
-    border-left: 2px solid #80d0ff !important;
-}
-
-.CodeMirror-selected {
-    background: #24517a !important;
-}
+.CodeMirror-linenumber { color: #6685a5 !important; }
+.CodeMirror-cursor { border-left: 2px solid #80d0ff !important; }
+.CodeMirror-selected { background: #24517a !important; }
 
 .cm-s-default .cm-keyword { color: #d58cff !important; }
 .cm-s-default .cm-string { color: #9cdb9c !important; }
@@ -156,20 +197,21 @@ header p { color: #a9bfd8; }
     margin: 15px 0;
 }
 
+.run-button, .clear-button {
+    border-radius: 9px;
+    padding: 12px 22px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
 .run-button {
     background: linear-gradient(135deg, #087bd2, #1454a5);
     border: 1px solid #56baff;
     color: white;
-    border-radius: 9px;
-    padding: 12px 25px;
-    cursor: pointer;
-    font-size: 15px;
     font-weight: bold;
 }
 
-.run-button:hover {
-    box-shadow: 0 0 18px #168de477;
-}
+.run-button:hover { box-shadow: 0 0 18px #168de477; }
 
 .run-button:disabled {
     opacity: .5;
@@ -180,9 +222,6 @@ header p { color: #a9bfd8; }
     background: #263d59;
     border: 1px solid #527293;
     color: white;
-    border-radius: 9px;
-    padding: 12px 20px;
-    cursor: pointer;
 }
 
 /* КОНСОЛЬ */
@@ -226,10 +265,6 @@ header p { color: #a9bfd8; }
     font-size: 15px;
 }
 
-.input-area input:focus {
-    outline: 1px solid #56baff;
-}
-
 #output {
     margin: 0;
     min-height: 65px;
@@ -247,7 +282,7 @@ header p { color: #a9bfd8; }
     font-size: 14px;
 }
 
-/* ІГРОВІ ПОЛЯ */
+/* ІГРОВА СЦЕНА */
 
 .game {
     display: none;
@@ -271,6 +306,58 @@ header p { color: #a9bfd8; }
     font-weight: bold;
     margin-top: 14px;
     color: #9be7ff;
+}
+
+.scene {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid #31577d;
+    background: linear-gradient(135deg, #10284a, #050d20);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+}
+
+.scene-icon {
+    font-size: 75px;
+    transition: transform .9s ease;
+    z-index: 2;
+}
+
+.scene-arrow {
+    font-size: 42px;
+    color: #8bd4ff;
+    transition: transform .8s ease;
+}
+
+.scene-result {
+    position: absolute;
+    bottom: 20px;
+    left: 10px;
+    right: 10px;
+    text-align: center;
+    color: #bdeaff;
+    font-size: 17px;
+}
+
+.scene.success .scene-icon {
+    transform: translateY(-25px) scale(1.2);
+}
+
+.scene.failure .scene-icon {
+    transform: rotate(25deg) scale(.85);
+    opacity: .65;
+}
+
+.scene.success .scene-arrow {
+    transform: translateX(35px);
+}
+
+.scene.failure .scene-arrow {
+    transform: rotate(90deg);
 }
 
 /* ПЕНАЛЬТІ */
@@ -324,52 +411,11 @@ header p { color: #a9bfd8; }
     transition: left 1s ease, top 1s ease, bottom 1s ease;
 }
 
-/* КОСМІЧНА МІСІЯ */
-
-.space-field {
-    position: relative;
-    height: 280px;
-    overflow: hidden;
-    border-radius: 12px;
-    border: 1px solid #31577d;
-    background:
-        radial-gradient(circle at 20% 25%, white 1px, transparent 2px),
-        radial-gradient(circle at 70% 65%, white 1px, transparent 2px),
-        radial-gradient(circle at 85% 20%, #8bd4ff 1px, transparent 2px),
-        radial-gradient(circle at 40% 80%, white 1px, transparent 2px),
-        linear-gradient(135deg, #101b45, #050b20);
-}
-
-.ship {
-    position: absolute;
-    left: 13%;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 48px;
-    transition: left 1s ease, top 1s ease, transform 1s ease;
-    z-index: 2;
-}
-
-.obstacle {
-    position: absolute;
-    right: 18%;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 48px;
-    transition: right 1s ease;
-}
-
-.space-field.fly .ship { left: 78%; }
-.space-field.fly .obstacle { right: -15%; }
-
-.space-field.crash .ship {
-    left: 65%;
-    transform: translateY(-50%) rotate(70deg);
-    opacity: .4;
-}
+/* АДАПТИВНІСТЬ */
 
 @media (max-width: 800px) {
     body { padding: 12px; }
+
     .layout { grid-template-columns: 1fr; }
 
     .sidebar {
@@ -382,186 +428,321 @@ header p { color: #a9bfd8; }
 
     .task-button {
         width: auto;
-        flex: 1;
+        flex: 1 1 130px;
         margin: 0;
     }
+
+    .scene { height: 230px; }
+}
+
+@media (max-width: 480px) {
+    .sidebar, .main-panel { padding: 13px; }
+    .description { padding: 13px; }
+    .game { padding: 12px; }
+    .game-message { font-size: 18px; }
+    .scene-icon { font-size: 55px; }
 }
 </style>
 </head>
 
 <body>
+
+<div id="snow"></div>
+
 <div class="container">
 
 <header>
     <h1>🐍 Python — ігрова практика</h1>
-    <p>Напиши програму, запусти її та побач результат своєї роботи!</p>
+    <p>П'ять місій. Випадкові події. Твої алгоритми вирішують, що буде далі!</p>
 </header>
 
 <div class="layout">
 
-    <aside class="sidebar">
-        <h3>Практичні завдання</h3>
+<aside class="sidebar">
+    <h3>🎮 Практичні місії</h3>
 
-        <button class="task-button active" id="taskBtn1" onclick="selectTask(1)">
-            ⚽ Завдання 1<br>Пенальті
-        </button>
+    <button class="task-button active" id="taskBtn1" onclick="selectTask(1)">
+        ⚽ Місія 1<br>Пенальті
+    </button>
 
-        <button class="task-button" id="taskBtn2" onclick="selectTask(2)">
-            🚀 Завдання 2<br>Космічна місія
-        </button>
-    </aside>
+    <button class="task-button" id="taskBtn2" onclick="selectTask(2)">
+        🚀 Місія 2<br>Космічна місія
+    </button>
 
-    <main class="main-panel">
+    <button class="task-button" id="taskBtn3" onclick="selectTask(3)">
+        🏕️ Місія 3<br>Експедиція
+    </button>
 
-        <section id="task1">
-            <h2 class="task-title">⚽ Завдання 1. Пенальті: битва з воротарем</h2>
+    <button class="task-button" id="taskBtn4" onclick="selectTask(4)">
+        🤖 Місія 4<br>Робот-рятувальник
+    </button>
 
-            <div class="description">
-                <h3>Умова завдання</h3>
+    <button class="task-button" id="taskBtn5" onclick="selectTask(5)">
+        🏝️ Місія 5<br>Таємничий острів
+    </button>
+</aside>
 
-                <p>
-                    Ти виконуєш пенальті. Потрібно написати програму,
-                    яка визначить, чи зможе воротар відбити твій удар.
-                </p>
+<main class="main-panel">
 
-                <p><b>1.</b> Створи список із чотирьох можливих напрямків удару:</p>
+<section id="task1">
+    <h2 class="task-title">⚽ Місія 1. Пенальті: битва з воротарем</h2>
 
-                <ul>
-                    <li>верхній лівий</li>
-                    <li>верхній правий</li>
-                    <li>нижній лівий</li>
-                    <li>нижній правий</li>
-                </ul>
+    <div class="description">
+        <h3>Умова завдання</h3>
 
-                <p><b>2.</b> За допомогою <code>input()</code> запитай у гравця, куди він хоче бити.</p>
+        <p>
+            Ти виконуєш пенальті. Потрібно написати програму,
+            яка визначить, чи зможе воротар відбити твій удар.
+        </p>
 
-                <p><b>3.</b> За допомогою <code>random.choice()</code> випадково обери напрямок стрибка воротаря.</p>
+        <p><b>1.</b> Створи список із чотирьох можливих напрямків удару:</p>
+        <ul>
+            <li>верхній лівий</li>
+            <li>верхній правий</li>
+            <li>нижній лівий</li>
+            <li>нижній правий</li>
+        </ul>
 
-                <p><b>4.</b> За допомогою <code>if/else</code> порівняй напрямки удару та стрибка воротаря.</p>
+        <p><b>2.</b> За допомогою <code>input()</code> запитай у гравця, куди він хоче бити.</p>
 
-                <p>
-                    Якщо напрямки однакові — воротар відбиває м'яч.
-                    Якщо різні — зараховується гол.
-                </p>
+        <p><b>3.</b> За допомогою <code>random.choice()</code> випадково обери напрямок стрибка воротаря.</p>
 
-                <h3>Вхідні дані</h3>
-                <p>Гравець вводить один із чотирьох напрямків у полі введення під редактором.</p>
+        <p><b>4.</b> За допомогою <code>if/else</code> порівняй напрямки удару та стрибка воротаря.</p>
 
-                <h3>Вихідні дані</h3>
-                <p>Програма повинна вивести три окремі рядки:</p>
+        <p>
+            Якщо напрямки однакові — воротар відбиває м'яч.
+            Якщо різні — зараховується гол.
+        </p>
 
-                <ul>
-                    <li><code>Ваш удар: напрямок</code></li>
-                    <li><code>Воротар стрибнув: напрямок</code></li>
-                    <li><code>Результат: повідомлення</code></li>
-                </ul>
+        <h3>Вхідні дані</h3>
+        <p>Введи один із чотирьох напрямків у полі під редактором.</p>
 
-                <p>Напрямки виводь у тому самому вигляді, як вони записані у списку.</p>
-            </div>
-        </section>
+        <h3>Вихідні дані</h3>
+        <p>Програма повинна вивести три окремі рядки:</p>
+        <ul>
+            <li><code>Ваш удар: напрямок</code></li>
+            <li><code>Воротар стрибнув: напрямок</code></li>
+            <li><code>Результат: повідомлення</code></li>
+        </ul>
+    </div>
+</section>
 
-        <section id="task2" style="display:none">
-            <h2 class="task-title">🚀 Завдання 2. Космічна місія: небезпечний політ</h2>
+<section id="task2" style="display:none">
+    <h2 class="task-title">🚀 Місія 2. Космічна місія: небезпечний політ</h2>
 
-            <div class="description">
-                <h3>Умова завдання</h3>
+    <div class="description">
+        <h3>Умова завдання</h3>
 
-                <p>
-                    Космічний корабель летить крізь небезпечну ділянку космосу.
-                    На шляху з'являється перешкода. Потрібно визначити,
-                    який маневр повинен виконати корабель.
-                </p>
+        <p>
+            Космічний корабель летить крізь небезпечну ділянку космосу.
+            На шляху з'являється перешкода. Потрібно визначити,
+            який маневр повинен виконати корабель.
+        </p>
 
-                <p><b>1.</b> Створи список із трьох перешкод:</p>
+        <p><b>1.</b> Створи список із трьох перешкод:</p>
+        <ul>
+            <li>астероїд</li>
+            <li>метеорит</li>
+            <li>космічне сміття</li>
+        </ul>
 
-                <ul>
-                    <li>астероїд</li>
-                    <li>метеорит</li>
-                    <li>космічне сміття</li>
-                </ul>
+        <p><b>2.</b> За допомогою <code>random.choice()</code> випадково обери одну перешкоду.</p>
 
-                <p><b>2.</b> За допомогою <code>random.choice()</code> випадково обери одну перешкоду.</p>
+        <p><b>3.</b> За допомогою <code>if/elif/else</code> визнач потрібний маневр:</p>
+        <ul>
+            <li>астероїд — ліворуч</li>
+            <li>метеорит — праворуч</li>
+            <li>космічне сміття — угору</li>
+        </ul>
 
-                <p><b>3.</b> За допомогою <code>if/elif/else</code> визнач потрібний маневр:</p>
+        <h3>Вхідні дані</h3>
+        <p>Учень нічого не вводить. Перешкоду випадково обирає комп'ютер.</p>
 
-                <ul>
-                    <li>астероїд — ліворуч</li>
-                    <li>метеорит — праворуч</li>
-                    <li>космічне сміття — угору</li>
-                </ul>
+        <h3>Вихідні дані</h3>
+        <ul>
+            <li><code>Перешкода: назва</code></li>
+            <li><code>Маневр: напрямок</code></li>
+            <li><code>Результат: повідомлення</code></li>
+        </ul>
+    </div>
+</section>
 
-                <h3>Вхідні дані</h3>
-                <p>Учень нічого не вводить. Перешкоду випадково обирає комп'ютер.</p>
+<section id="task3" style="display:none">
+    <h2 class="task-title">🏕️ Місія 3. Експедиція: випробування погодою</h2>
 
-                <h3>Вихідні дані</h3>
-                <p>Програма повинна вивести три окремі рядки:</p>
+    <div class="description">
+        <h3>Умова завдання</h3>
 
-                <ul>
-                    <li><code>Перешкода: назва</code></li>
-                    <li><code>Маневр: напрямок</code></li>
-                    <li><code>Результат: повідомлення</code></li>
-                </ul>
-            </div>
-        </section>
+        <p>
+            Ти вирушив у туристичну експедицію. Під час подорожі
+            погода може несподівано змінитися. Твоє завдання —
+            допомогти мандрівнику правильно відреагувати на погодні умови.
+        </p>
 
-        <!-- ЄДИНИЙ РЕДАКТОР -->
+        <p><b>1.</b> Створи список із трьох погодних умов:</p>
+        <ul>
+            <li>сильний дощ</li>
+            <li>спека</li>
+            <li>сніг</li>
+        </ul>
 
-        <h3 class="editor-title">💻 Редактор Python</h3>
-        <textarea id="pythonEditor"></textarea>
+        <p><b>2.</b> За допомогою <code>random.choice()</code> випадково обери погоду.</p>
 
-        <div class="controls">
-            <button class="run-button" id="runButton" onclick="runCode()">
-                ▶ Запустити програму
-            </button>
+        <p><b>3.</b> За допомогою <code>if/elif/else</code> визнач дію мандрівника:</p>
+        <ul>
+            <li>сильний дощ — сховатися</li>
+            <li>спека — шукати тінь</li>
+            <li>сніг — одягнути куртку</li>
+        </ul>
 
-            <button class="clear-button" onclick="clearCode()">
-                Очистити редактор
-            </button>
-        </div>
+        <h3>Вхідні дані</h3>
+        <p>Погоду випадково обирає комп'ютер.</p>
 
-        <!-- ЄДИНА КОНСОЛЬ -->
+        <h3>Вихідні дані</h3>
+        <ul>
+            <li><code>Погода: назва</code></li>
+            <li><code>Дія: назва</code></li>
+            <li><code>Результат: повідомлення</code></li>
+        </ul>
+    </div>
+</section>
 
-        <div class="console">
-            <h3>📟 Консоль — введення та виведення</h3>
+<section id="task4" style="display:none">
+    <h2 class="task-title">🤖 Місія 4. Робот-рятувальник</h2>
 
-            <div id="inputArea" class="input-area">
-                <label for="userInput">Введи напрямок удару для input():</label>
-                <input id="userInput" type="text" placeholder="Наприклад: нижній правий">
-            </div>
+    <div class="description">
+        <h3>Умова завдання</h3>
 
-            <pre id="output">Тут з'явиться результат роботи твоєї програми.</pre>
-        </div>
+        <p>
+            Робот-рятувальник отримує кольорові сигнали.
+            Від правильного виконання команди залежить успіх його місії.
+            Напиши програму, яка допоможе роботу реагувати на сигнали.
+        </p>
 
-        <div id="status" class="status">Завантаження середовища Python...</div>
+        <p><b>1.</b> Створи список із трьох сигналів:</p>
+        <ul>
+            <li>червоний</li>
+            <li>зелений</li>
+            <li>синій</li>
+        </ul>
 
-        <!-- АНІМАЦІЯ ПЕНАЛЬТІ -->
+        <p><b>2.</b> За допомогою <code>random.choice()</code> випадково обери сигнал.</p>
 
-        <div id="penaltyGame" class="game">
-            <h3>⚽ Результат пенальті</h3>
+        <p><b>3.</b> За допомогою <code>if/elif/else</code> визнач команду робота:</p>
+        <ul>
+            <li>червоний — зупинитися</li>
+            <li>зелений — рухатися</li>
+            <li>синій — зарядитися</li>
+        </ul>
 
-            <div id="footballField" class="football-field">
-                <div class="goal"></div>
-                <div class="keeper" id="keeper">🧤</div>
-                <div class="ball" id="ball">⚽</div>
-            </div>
+        <h3>Вхідні дані</h3>
+        <p>Сигнал випадково обирає комп'ютер.</p>
 
-            <div id="penaltyMessage" class="game-message"></div>
-        </div>
+        <h3>Вихідні дані</h3>
+        <ul>
+            <li><code>Сигнал: колір</code></li>
+            <li><code>Команда: дія</code></li>
+            <li><code>Результат: повідомлення</code></li>
+        </ul>
+    </div>
+</section>
 
-        <!-- АНІМАЦІЯ КОСМОСУ -->
+<section id="task5" style="display:none">
+    <h2 class="task-title">🏝️ Місія 5. Таємничий острів</h2>
 
-        <div id="spaceGame" class="game">
-            <h3>🚀 Космічна місія</h3>
+    <div class="description">
+        <h3>Умова завдання</h3>
 
-            <div id="spaceField" class="space-field">
-                <div class="ship" id="ship">🚀</div>
-                <div class="obstacle" id="obstacle">☄️</div>
-            </div>
+        <p>
+            Під час дослідження таємничого острова ти знаходиш
+            різні об'єкти. Кожна знахідка вимагає певної дії.
+            Напиши програму, яка допоможе досліднику прийняти рішення.
+        </p>
 
-            <div id="spaceMessage" class="game-message"></div>
-        </div>
+        <p><b>1.</b> Створи список із трьох можливих знахідок:</p>
+        <ul>
+            <li>скриня</li>
+            <li>пастка</li>
+            <li>міст</li>
+        </ul>
 
-    </main>
+        <p><b>2.</b> За допомогою <code>random.choice()</code> випадково обери знахідку.</p>
+
+        <p><b>3.</b> За допомогою <code>if/elif/else</code> визнач дію дослідника:</p>
+        <ul>
+            <li>скриня — відкрити</li>
+            <li>пастка — обійти</li>
+            <li>міст — перейти</li>
+        </ul>
+
+        <h3>Вхідні дані</h3>
+        <p>Знахідку випадково обирає комп'ютер.</p>
+
+        <h3>Вихідні дані</h3>
+        <ul>
+            <li><code>Знахідка: назва</code></li>
+            <li><code>Дія: назва</code></li>
+            <li><code>Результат: повідомлення</code></li>
+        </ul>
+    </div>
+</section>
+
+<h3 class="editor-title">💻 Редактор Python</h3>
+<textarea id="pythonEditor"></textarea>
+
+<div class="controls">
+    <button class="run-button" id="runButton" onclick="runCode()">
+        ▶ Запустити програму
+    </button>
+
+    <button class="clear-button" onclick="clearCode()">
+        Очистити редактор
+    </button>
+</div>
+
+<div class="console">
+    <h3>📟 Консоль — введення та виведення</h3>
+
+    <div id="inputArea" class="input-area">
+        <label for="userInput">Введи напрямок удару для input():</label>
+        <input id="userInput" type="text" placeholder="Наприклад: нижній правий">
+    </div>
+
+    <pre id="output">Тут з'явиться результат роботи твоєї програми.</pre>
+</div>
+
+<div id="status" class="status">Завантаження середовища Python...</div>
+
+<!-- АНІМАЦІЯ ПЕНАЛЬТІ -->
+
+<div id="penaltyGame" class="game">
+    <h3>⚽ Результат пенальті</h3>
+
+    <div id="footballField" class="football-field">
+        <div class="goal"></div>
+        <div class="keeper" id="keeper">🧤</div>
+        <div class="ball" id="ball">⚽</div>
+    </div>
+
+    <div id="penaltyMessage" class="game-message"></div>
+</div>
+
+<!-- УНІВЕРСАЛЬНА АНІМАЦІЯ ІНШИХ МІСІЙ -->
+
+<div id="otherGame" class="game">
+    <h3 id="otherGameTitle">🎮 Результат місії</h3>
+
+    <div id="otherScene" class="scene">
+        <div id="eventIcon" class="scene-icon">🌧️</div>
+        <div class="scene-arrow">➜</div>
+        <div id="actionIcon" class="scene-icon">🏕️</div>
+        <div id="sceneResult" class="scene-result"></div>
+    </div>
+
+    <div id="otherMessage" class="game-message"></div>
+</div>
+
+</main>
 </div>
 </div>
 
@@ -573,8 +754,13 @@ header p { color: #a9bfd8; }
 let editor;
 let currentTask = 1;
 
-let codeTask1 = "";
-let codeTask2 = "";
+let savedCode = {
+    1: "",
+    2: "",
+    3: "",
+    4: "",
+    5: ""
+};
 
 let pyodide = null;
 let pythonReady = false;
@@ -584,9 +770,36 @@ const output = document.getElementById("output");
 const status = document.getElementById("status");
 const runButton = document.getElementById("runButton");
 
+/* СНІЖИНКИ */
+
+function createSnowflakes() {
+    const snow = document.getElementById("snow");
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    for (let i = 0; i < 28; i++) {
+        const flake = document.createElement("div");
+        flake.className = "snowflake";
+        flake.textContent = Math.random() > 0.5 ? "❄" : "❅";
+
+        flake.style.left = Math.random() * 100 + "%";
+        flake.style.fontSize = (10 + Math.random() * 13) + "px";
+        flake.style.animationDuration = (9 + Math.random() * 13) + "s";
+        flake.style.animationDelay = (-Math.random() * 20) + "s";
+        flake.style.opacity = (0.25 + Math.random() * 0.55).toFixed(2);
+
+        snow.appendChild(flake);
+    }
+}
+
+/* ЗАВАНТАЖЕННЯ PYTHON */
+
 window.addEventListener("load", async function() {
 
-    // Створюємо лише один редактор.
+    createSnowflakes();
+
     editor = CodeMirror.fromTextArea(
         document.getElementById("pythonEditor"),
         {
@@ -614,41 +827,33 @@ window.addEventListener("load", async function() {
     }
 });
 
+/* ПЕРЕМИКАННЯ МІСІЙ */
+
 function saveCurrentCode() {
     if (!editor) return;
-
-    if (currentTask === 1) {
-        codeTask1 = editor.getValue();
-    } else {
-        codeTask2 = editor.getValue();
-    }
+    savedCode[currentTask] = editor.getValue();
 }
 
 function selectTask(number) {
 
-    if (running) return;
+    if (running || !editor) return;
 
     saveCurrentCode();
     currentTask = number;
 
-    document.getElementById("task1").style.display =
-        number === 1 ? "block" : "none";
+    for (let i = 1; i <= 5; i++) {
+        document.getElementById("task" + i).style.display =
+            i === number ? "block" : "none";
 
-    document.getElementById("task2").style.display =
-        number === 2 ? "block" : "none";
+        document.getElementById("taskBtn" + i).classList.toggle(
+            "active", i === number
+        );
+    }
 
     document.getElementById("inputArea").style.display =
         number === 1 ? "block" : "none";
 
-    document.getElementById("taskBtn1").classList.toggle(
-        "active", number === 1
-    );
-
-    document.getElementById("taskBtn2").classList.toggle(
-        "active", number === 2
-    );
-
-    editor.setValue(number === 1 ? codeTask1 : codeTask2);
+    editor.setValue(savedCode[number]);
 
     output.textContent = "Тут з'явиться результат роботи твоєї програми.";
 
@@ -661,15 +866,10 @@ function selectTask(number) {
 
 function clearCode() {
 
-    if (running) return;
+    if (running || !editor) return;
 
     editor.setValue("");
-
-    if (currentTask === 1) {
-        codeTask1 = "";
-    } else {
-        codeTask2 = "";
-    }
+    savedCode[currentTask] = "";
 
     output.textContent = "Редактор очищено.";
     hideGames();
@@ -677,26 +877,28 @@ function clearCode() {
 
 function hideGames() {
     document.getElementById("penaltyGame").classList.remove("visible");
-    document.getElementById("spaceGame").classList.remove("visible");
+    document.getElementById("otherGame").classList.remove("visible");
 }
 
-/*
-   Знаходимо значення після потрібного підпису.
-   Це працює навіть тоді, коли input() вивів запит
-   без переходу на новий рядок.
-*/
+/* ОТРИМАННЯ ЗНАЧЕННЯ З РЯДКА */
+
 function parseLine(text, label) {
 
+    const lines = text.replace(/\r/g, "").split("\n");
     const marker = label.toLowerCase() + ":";
-    const position = text.toLowerCase().indexOf(marker);
 
-    if (position === -1) return null;
+    for (const line of lines) {
+        const position = line.toLowerCase().indexOf(marker);
 
-    const start = position + marker.length;
-    const rest = text.slice(start);
+        if (position !== -1) {
+            return line.slice(position + marker.length).trim().toLowerCase();
+        }
+    }
 
-    return rest.split(/\r?\n/)[0].trim().toLowerCase();
+    return null;
 }
+
+/* ЗАПУСК ПРОГРАМИ */
 
 async function runCode() {
 
@@ -743,12 +945,6 @@ async function runCode() {
 
     try {
 
-        /*
-           Збираємо виведення побайтно.
-           Так зберігаються справжні переноси рядків
-           і українські символи.
-        */
-
         pyodide.setStdout({
             raw: function(byte) {
                 outputBytes.push(byte);
@@ -761,13 +957,10 @@ async function runCode() {
             }
         });
 
-        // Передаємо input() дані з поля введення.
         pyodide.setStdin({
             stdin: function() {
 
-                if (inputBytes === null) {
-                    return null;
-                }
+                if (inputBytes === null) return null;
 
                 if (inputPosition >= inputBytes.length) {
                     return null;
@@ -779,7 +972,6 @@ async function runCode() {
 
         await pyodide.runPythonAsync(code);
 
-        // Перетворюємо отримані байти на звичайний текст.
         const resultText = new TextDecoder("utf-8").decode(
             new Uint8Array(outputBytes)
         );
@@ -787,14 +979,15 @@ async function runCode() {
         output.textContent = resultText.trim() ||
             "Програма виконалася, але нічого не вивела.";
 
-        // Запускаємо відповідну анімацію.
         if (currentTask === 1) {
             animatePenalty(resultText);
         } else {
-            animateSpace(resultText);
+            animateMission(currentTask, resultText);
         }
 
-        status.textContent = "Виконання завершено.";
+        if (status.textContent === "Виконується програма...") {
+            status.textContent = "Виконання завершено.";
+        }
 
     } catch (error) {
 
@@ -813,7 +1006,7 @@ async function runCode() {
     runButton.disabled = false;
 }
 
-/* АНІМАЦІЯ ПЕНАЛЬТІ */
+/* МІСІЯ 1 — ПЕНАЛЬТІ */
 
 function animatePenalty(text) {
 
@@ -829,21 +1022,21 @@ function animatePenalty(text) {
 
     if (!shot || !keeperDirection) {
         status.textContent =
-            "Не знайдено напрямки удару та стрибка. Перевір рядки print().";
+            "Не знайдено напрямки удару та стрибка. Перевір підписи у print().";
         return;
     }
 
     if (!directions.includes(shot) || !directions.includes(keeperDirection)) {
         status.textContent =
-            "Перевір написання напрямків. Вони мають збігатися зі списком.";
+            "Перевір написання напрямків відповідно до умови.";
         return;
     }
 
     const game = document.getElementById("penaltyGame");
     const keeper = document.getElementById("keeper");
     const ball = document.getElementById("ball");
-
     const message = document.getElementById("penaltyMessage");
+    const field = document.getElementById("footballField");
 
     const positions = {
         "верхній лівий": { left: "34%", top: "48px" },
@@ -861,7 +1054,6 @@ function animatePenalty(text) {
         ? "⚽ ГОЛ! М'яч у воротах!"
         : "🧤 Воротар відбив м'яч!";
 
-    // Повертаємо всі елементи до початкового положення.
     keeper.style.transition = "none";
     ball.style.transition = "none";
 
@@ -874,9 +1066,6 @@ function animatePenalty(text) {
 
     game.classList.add("visible");
 
-    const field = document.getElementById("footballField");
-
-    // Перезапускаємо CSS-анімацію.
     void field.offsetWidth;
 
     setTimeout(function() {
@@ -884,11 +1073,9 @@ function animatePenalty(text) {
         keeper.style.transition = "left 1s ease, top 1s ease";
         ball.style.transition = "left 1s ease, top 1s ease, bottom 1s ease";
 
-        // Воротар стрибає.
         keeper.style.left = keeperPosition.left;
         keeper.style.top = keeperPosition.top;
 
-        // М'яч летить у напрямку удару.
         ball.style.left = shotPosition.left;
         ball.style.top = shotPosition.top;
         ball.style.bottom = "auto";
@@ -896,100 +1083,153 @@ function animatePenalty(text) {
     }, 100);
 }
 
-/* АНІМАЦІЯ КОСМІЧНОЇ МІСІЇ */
+/* МІСІЇ 2–5 */
 
-function animateSpace(text) {
+const missionSettings = {
 
-    const obstacle = parseLine(text, "Перешкода");
-    const maneuver = parseLine(text, "Маневр");
+    2: {
+        title: "🚀 Космічна місія",
+        firstLabel: "Перешкода",
+        secondLabel: "Маневр",
+        mapping: {
+            "астероїд": "ліворуч",
+            "метеорит": "праворуч",
+            "космічне сміття": "угору"
+        },
+        icons: {
+            "астероїд": "🪨",
+            "метеорит": "☄️",
+            "космічне сміття": "🛰️"
+        },
+        actionIcons: {
+            "ліворуч": "⬅️",
+            "праворуч": "➡️",
+            "угору": "⬆️"
+        },
+        success: "🚀 Маневр виконано! Перешкоду подолано!",
+        failure: "💥 Неправильний маневр! Сталося зіткнення."
+    },
 
-    const maneuvers = {
-        "ліворуч": "left",
-        "праворуч": "right",
-        "угору": "up"
-    };
+    3: {
+        title: "🏕️ Експедиція",
+        firstLabel: "Погода",
+        secondLabel: "Дія",
+        mapping: {
+            "сильний дощ": "сховатися",
+            "спека": "шукати тінь",
+            "сніг": "одягнути куртку"
+        },
+        icons: {
+            "сильний дощ": "🌧️",
+            "спека": "☀️",
+            "сніг": "❄️"
+        },
+        actionIcons: {
+            "сховатися": "🏕️",
+            "шукати тінь": "🌳",
+            "одягнути куртку": "🧥"
+        },
+        success: "🏕️ Правильне рішення! Експедиція триває!",
+        failure: "🌧️ Невдале рішення! Мандрівнику загрожує небезпека."
+    },
 
-    const correctManeuvers = {
-        "астероїд": "ліворуч",
-        "метеорит": "праворуч",
-        "космічне сміття": "угору"
-    };
+    4: {
+        title: "🤖 Робот-рятувальник",
+        firstLabel: "Сигнал",
+        secondLabel: "Команда",
+        mapping: {
+            "червоний": "зупинитися",
+            "зелений": "рухатися",
+            "синій": "зарядитися"
+        },
+        icons: {
+            "червоний": "🔴",
+            "зелений": "🟢",
+            "синій": "🔵"
+        },
+        actionIcons: {
+            "зупинитися": "🛑",
+            "рухатися": "🚶",
+            "зарядитися": "🔋"
+        },
+        success: "🤖 Команду виконано! Робот успішно працює!",
+        failure: "⚠️ Неправильна команда! Робот не виконав завдання."
+    },
 
-    if (!obstacle || !maneuver) {
+    5: {
+        title: "🏝️ Таємничий острів",
+        firstLabel: "Знахідка",
+        secondLabel: "Дія",
+        mapping: {
+            "скриня": "відкрити",
+            "пастка": "обійти",
+            "міст": "перейти"
+        },
+        icons: {
+            "скриня": "📦",
+            "пастка": "⚠️",
+            "міст": "🌉"
+        },
+        actionIcons: {
+            "відкрити": "🔑",
+            "обійти": "🚶",
+            "перейти": "🏃"
+        },
+        success: "🏝️ Правильне рішення! Дослідження триває!",
+        failure: "⚠️ Небезпечне рішення! Дослідник потрапив у халепу."
+    }
+};
+
+function animateMission(number, text) {
+
+    const settings = missionSettings[number];
+
+    if (!settings) return;
+
+    const event = parseLine(text, settings.firstLabel);
+    const action = parseLine(text, settings.secondLabel);
+
+    if (!event || !action) {
         status.textContent =
-            "Не знайдено назву перешкоди та маневр. Перевір рядки print().";
+            "Не знайдено потрібні рядки. Перевір підписи у print().";
         return;
     }
 
-    if (!correctManeuvers[obstacle] || !maneuvers[maneuver]) {
+    if (!settings.mapping[event] || !settings.actionIcons[action]) {
         status.textContent =
-            "Перевір назви перешкоди та маневру відповідно до умови.";
+            "Перевір назви події та дії відповідно до умови завдання.";
         return;
     }
 
-    const field = document.getElementById("spaceField");
-    const ship = document.getElementById("ship");
-    const obstacleElement = document.getElementById("obstacle");
+    const success = settings.mapping[event] === action;
 
-    const game = document.getElementById("spaceGame");
-    const message = document.getElementById("spaceMessage");
+    const game = document.getElementById("otherGame");
+    const scene = document.getElementById("otherScene");
 
-    // Початкове положення.
-    field.classList.remove("fly", "crash");
+    document.getElementById("otherGameTitle").textContent = settings.title;
 
-    ship.style.transition = "none";
-    ship.style.left = "13%";
-    ship.style.top = "50%";
-    ship.style.opacity = "1";
-    ship.style.transform = "translateY(-50%)";
+    document.getElementById("eventIcon").textContent =
+        settings.icons[event];
 
-    obstacleElement.style.transition = "none";
-    obstacleElement.style.right = "18%";
+    document.getElementById("actionIcon").textContent =
+        settings.actionIcons[action];
 
-    if (obstacle === "астероїд") {
-        obstacleElement.textContent = "🪨";
-    } else if (obstacle === "метеорит") {
-        obstacleElement.textContent = "☄️";
-    } else {
-        obstacleElement.textContent = "🛰️";
-    }
+    document.getElementById("sceneResult").textContent =
+        settings.firstLabel + ": " + event + "  →  " +
+        settings.secondLabel + ": " + action;
+
+    document.getElementById("otherMessage").textContent =
+        success ? settings.success : settings.failure;
+
+    scene.classList.remove("success", "failure");
 
     game.classList.add("visible");
 
-    const success = correctManeuvers[obstacle] === maneuver;
-
-    message.textContent = success
-        ? "🚀 Маневр виконано! Перешкоду подолано!"
-        : "💥 Неправильний маневр! Сталося зіткнення.";
-
-    void field.offsetWidth;
+    void scene.offsetWidth;
 
     setTimeout(function() {
-
-        ship.style.transition =
-            "left 1s ease, top 1s ease, transform 1s ease";
-
-        obstacleElement.style.transition = "right 1s ease";
-
-        if (!success) {
-            field.classList.add("crash");
-            return;
-        }
-
-        // Корабель змінює траєкторію.
-        if (maneuver === "ліворуч") {
-            ship.style.top = "25%";
-        } else if (maneuver === "праворуч") {
-            ship.style.top = "75%";
-        } else {
-            ship.style.top = "12%";
-        }
-
-        setTimeout(function() {
-            field.classList.add("fly");
-        }, 550);
-
-    }, 150);
+        scene.classList.add(success ? "success" : "failure");
+    }, 100);
 }
 </script>
 
