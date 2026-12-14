@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -19,6 +20,18 @@ body{
 header{text-align:center;margin-bottom:25px}
 header h1{color:#72c7ff;margin-bottom:8px;text-shadow:0 0 18px #168de455}
 header p{color:#a9bfd8}
+
+/* ПОВЕРНЕННЯ ДО РОЗДІЛІВ */
+.back-link{
+ display:inline-block;margin:0 0 20px;padding:10px 17px;
+ border:1px solid #397bb5;border-radius:9px;
+ background:#102b48;color:#9bd8ff;text-decoration:none;
+ font-weight:bold;font-size:14px;transition:.2s
+}
+.back-link:hover{
+ background:#164775;border-color:#72c7ff;
+ box-shadow:0 0 14px #168de455
+}
 
 /* СНІЖИНКИ */
 #snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
@@ -101,8 +114,18 @@ header p{color:#a9bfd8}
 .task-button:hover,.task-button.active{
  background:#164775;border-color:#54baff;box-shadow:0 0 14px #168de455
 }
-.task-button.done{border-color:#338b61}
+.task-button.done{
+ border-color:#338b61;background:#103c2d
+}
+.task-button.done:hover,.task-button.done.active{
+ background:#15523b;border-color:#55d68b
+}
 .task-title{color:#80d0ff}
+.task-state{
+ display:block;margin-top:5px;font-size:12px;font-weight:bold;
+ color:#91a9c2
+}
+.task-button.done .task-state{color:#8be4b1}
 .description{
  background:#0a1a30;border:1px solid #294b70;border-radius:12px;
  padding:18px;line-height:1.65;margin-bottom:20px
@@ -289,6 +312,8 @@ body.started #registrationCard{display:none}
  <p>П'ять місій. Випадкові події. Твої алгоритми вирішують, що буде далі!</p>
 </header>
 
+<a class="back-link" href="https://vlad2024-vv.github.io/interactives-/programming.html">← До матеріалів Python</a>
+
 <!-- РЕЄСТРАЦІЯ -->
 <section class="registration-card" id="registrationCard">
  <h2>🎮 Реєстрація учасника</h2>
@@ -344,11 +369,26 @@ body.started #registrationCard{display:none}
 <aside class="sidebar">
  <h3>🎮 Практичні місії</h3>
 
- <button class="task-button active" id="taskBtn1" onclick="selectTask(1)">⚽ Місія 1<br>Пенальті</button>
- <button class="task-button" id="taskBtn2" onclick="selectTask(2)">🚀 Місія 2<br>Космічна місія</button>
- <button class="task-button" id="taskBtn3" onclick="selectTask(3)">🏕️ Місія 3<br>Експедиція</button>
- <button class="task-button" id="taskBtn4" onclick="selectTask(4)">🤖 Місія 4<br>Робот-рятувальник</button>
- <button class="task-button" id="taskBtn5" onclick="selectTask(5)">🏝️ Місія 5<br>Таємничий острів</button>
+ <button class="task-button active" id="taskBtn1" onclick="selectTask(1)">
+  ⚽ Місія 1<br>Пенальті
+  <span class="task-state" id="taskState1">○ Ще не виконано</span>
+ </button>
+ <button class="task-button" id="taskBtn2" onclick="selectTask(2)">
+  🚀 Місія 2<br>Космічна місія
+  <span class="task-state" id="taskState2">○ Ще не виконано</span>
+ </button>
+ <button class="task-button" id="taskBtn3" onclick="selectTask(3)">
+  🏕️ Місія 3<br>Експедиція
+  <span class="task-state" id="taskState3">○ Ще не виконано</span>
+ </button>
+ <button class="task-button" id="taskBtn4" onclick="selectTask(4)">
+  🤖 Місія 4<br>Робот-рятувальник
+  <span class="task-state" id="taskState4">○ Ще не виконано</span>
+ </button>
+ <button class="task-button" id="taskBtn5" onclick="selectTask(5)">
+  🏝️ Місія 5<br>Таємничий острів
+  <span class="task-state" id="taskState5">○ Ще не виконано</span>
+ </button>
 </aside>
 
 <main class="main-panel">
@@ -853,7 +893,19 @@ function updateProgress(){
 
  for(let i=1;i<=TOTAL_MISSIONS;i++){
   const button=document.getElementById("taskBtn"+i);
-  if(button)button.classList.toggle("done",completed.has(i));
+  const state=document.getElementById("taskState"+i);
+  const isDone=completed.has(i);
+
+  if(button){
+   button.classList.toggle("done",isDone);
+   button.setAttribute("aria-label",
+    "Місія "+i+(isDone?". Виконано.":". Ще не виконано.")
+   );
+  }
+
+  if(state){
+   state.textContent=isDone?"✓ Виконано · 10 балів":"○ Ще не виконано";
+  }
  }
 }
 
@@ -1121,9 +1173,6 @@ function animateMission(number,text){
 }
 
 /* АВТОМАТИЧНЕ ЗБЕРЕЖЕННЯ */
-if(editor){
- editor.addEventListener("change",saveDraft);
-}
 window.addEventListener("beforeunload",saveDraft);
 document.addEventListener("visibilitychange",function(){
  if(document.visibilityState==="hidden")saveDraft();
