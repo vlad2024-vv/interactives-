@@ -555,21 +555,43 @@ json.dumps(results, ensure_ascii=False)
  const rawResult=await pyodide.runPythonAsync(pythonRunner);
  return JSON.parse(rawResult);
 }
-function normalizeOutput(value){return String(value).replace(/\r\n/g,"\n").trim();}
+function normalizeOutput(value){
+ return String(value).replace(/\r\n/g,"\n").trim();
+}
+function extractNumbers(value){
+ const matches=String(value).match(/[-+]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][-+]?\d+)?/g)||[];
+ return matches.map(function(item){return Number(item.replace(",", "."));});
+}
+function compareNumericOutput(actualOutput,expectedOutput){
+ const actual=extractNumbers(actualOutput);
+ const expected=extractNumbers(expectedOutput);
+ if(actual.length!==expected.length)return false;
+ for(let i=0;i<expected.length;i++){
+  if(!Number.isFinite(actual[i])||!Number.isFinite(expected[i]))return false;
+  const tolerance=0.00001*Math.max(1,Math.abs(expected[i]));
+  if(Math.abs(actual[i]-expected[i])>tolerance)return false;
+ }
+ return true;
+}
 function compareTestResults(mission,results){
  const details=[];let allCorrect=true;
  mission.tests.forEach(function(test,index){
-  const result=results[index];const expected=normalizeOutput(test.expected);
+  const result=results[index];
+  const expected=normalizeOutput(test.expected);
   if(!result||!result.ok){
-   allCorrect=false;details.push("Перевірка "+(index+1)+" — помилка виконання:\n"+
-    (result&&result.error?result.error:"Невідома помилка"));return;
+   allCorrect=false;
+   details.push("Перевірка "+(index+1)+" — помилка виконання:\n"+
+    (result&&result.error?result.error:"Невідома помилка"));
+   return;
   }
   const actual=normalizeOutput(result.output);
-  if(actual===expected)details.push("Перевірка "+(index+1)+" — правильно ✓");
-  else{
+  if(actual!==""&&compareNumericOutput(actual,expected)){
+   details.push("Перевірка "+(index+1)+" — правильно ✓");
+  }else{
    allCorrect=false;
    details.push("Перевірка "+(index+1)+" — неправильно ✗\n"+
-    "Отримано: "+(actual===""?"(нічого не виведено)":actual)+"\nОчікувалося: "+expected);
+    "Отримано: "+(actual===""?"(нічого не виведено)":actual)+
+    "\nОчікувалося: "+expected);
   }
  });
  return {ok:allCorrect,details:details};
