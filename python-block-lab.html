@@ -5,888 +5,1071 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Python Block Lab — Конструктор програм</title>
-
-<script src="https://unpkg.com/blockly@12.3.1/blockly_compressed.js"></script>
-<script src="https://unpkg.com/blockly@12.3.1/blocks_compressed.js"></script>
-<script src="https://unpkg.com/blockly@12.3.1/python_compressed.js"></script>
-<script src="https://unpkg.com/blockly@12.3.1/msg/uk.js"></script>
+<meta name="description" content="Власний покроковий конструктор алгоритмів Python.">
+<title>Python Конструктор — практична робота</title>
 
 <style>
-:root {
-    --bg:#081426;
-    --panel:#10213a;
-    --panel2:#172d49;
-    --border:#2a4565;
-    --text:#eaf3ff;
-    --muted:#9bb0ca;
-    --blue:#3885e8;
-    --cyan:#42d5ed;
+:root{
+    --bg:#07111f;
+    --panel:#101e30;
+    --panel2:#15263b;
+    --border:#263b54;
+    --text:#e8f0fa;
+    --muted:#9aadc3;
     --green:#55d68b;
-    --orange:#ffd166;
+    --blue:#55aaff;
+    --orange:#ffbd69;
+    --red:#ff7777;
 }
 *{box-sizing:border-box}
 body{
     margin:0;
-    background:radial-gradient(circle at 15% 0%,#15365a 0,transparent 35%),#081426;
+    background:
+        radial-gradient(circle at 15% 10%,#12365b 0,transparent 30%),
+        radial-gradient(circle at 90% 85%,#18284c 0,transparent 28%),
+        var(--bg);
     color:var(--text);
     font-family:"Segoe UI",Arial,sans-serif;
     min-height:100vh;
 }
 header{
-    padding:18px 4%;
+    padding:20px 5%;
     border-bottom:1px solid var(--border);
-    background:rgba(8,20,38,.9);
-}
-.header-inner{
-    max-width:1500px;
-    margin:auto;
+    background:rgba(7,17,31,.88);
     display:flex;
-    justify-content:space-between;
     align-items:center;
+    justify-content:space-between;
     gap:15px;
+    flex-wrap:wrap;
 }
-.brand{display:flex;align-items:center;gap:13px}
-.logo{
+.logo{display:flex;align-items:center;gap:13px}
+.python-icon{
     width:48px;height:48px;border-radius:13px;
-    display:grid;place-items:center;
-    background:linear-gradient(135deg,#20b8d6,#3676e8);
-    font-size:23px;font-weight:800;
+    display:grid;place-items:center;font-size:25px;
+    background:linear-gradient(135deg,#3776ab,#ffd343);
+    color:#102033;font-weight:900;
 }
-h1{font-size:23px;margin:0}
-.subtitle{font-size:13px;color:var(--muted);margin-top:4px}
-a.back{
-    color:var(--cyan);text-decoration:none;
+.logo h1{margin:0;font-size:22px}
+.logo p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.home-link{
+    text-decoration:none;color:var(--text);
     border:1px solid var(--border);
-    padding:10px 14px;border-radius:9px;
+    padding:10px 16px;border-radius:9px;
 }
-.container{max-width:1500px;margin:auto;padding:24px 4%}
-.registration{
-    max-width:680px;margin:25px auto;
-    padding:28px;background:var(--panel);
-    border:1px solid var(--border);border-radius:16px;
+.container{max-width:1450px;margin:auto;padding:26px 4%}
+.intro{margin-bottom:22px}
+.intro h2{font-size:clamp(25px,4vw,35px);margin:0 0 9px}
+.intro p{color:var(--muted);line-height:1.6;margin:0;max-width:900px}
+.registration-card{
+    max-width:680px;margin:15px auto 30px;padding:28px;
+    background:var(--panel);border:1px solid var(--border);
+    border-radius:16px;
 }
-.registration h2{margin:0 0 8px}
-.registration p{color:var(--muted);line-height:1.5}
-.reg-grid{
-    display:grid;grid-template-columns:1fr 1fr;gap:15px;
-    margin-top:20px;
+.registration-card h2{margin:0 0 9px}
+.registration-card>p{color:var(--muted);line-height:1.6}
+.registration-grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;
 }
 .field{display:flex;flex-direction:column;gap:7px}
-.field label{font-size:13px;font-weight:700}
-.field input,.field select{
-    width:100%;height:45px;padding:10px 12px;
-    background:#08121e;color:var(--text);
+.field label{font-size:13px;font-weight:700;color:#c9d9eb}
+.field input,.field select,.builder-select,.builder-input{
+    width:100%;min-height:43px;padding:10px 12px;
     border:1px solid var(--border);border-radius:8px;
-    font:inherit;
+    background:#08121e;color:var(--text);font:inherit;
 }
-button{
-    cursor:pointer;font:inherit;
-    border:1px solid var(--border);
-    background:var(--panel2);color:var(--text);
-    border-radius:9px;padding:10px 14px;
+.registration-submit,.primary-btn{
+    width:100%;margin-top:19px;min-height:47px;
+    border:0;border-radius:9px;
+    background:linear-gradient(135deg,#3889d6,#2675b9);
+    color:white;font-size:15px;font-weight:700;cursor:pointer;
 }
-button:hover{border-color:var(--cyan);filter:brightness(1.1)}
-button:disabled{opacity:.5;cursor:not-allowed}
-.primary{
-    background:linear-gradient(135deg,#167fae,#326bd1);
-    border:0;color:white;font-weight:700;
-}
-.start-button{width:100%;margin-top:20px;padding:13px}
-.registration-note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
+.registration-note{color:var(--muted);font-size:12px;line-height:1.5;margin-top:12px}
 body:not(.started) .intro,
-body:not(.started) .progress,
-body:not(.started) .layout{display:none}
-body.started #registration{display:none}
-.intro{margin-bottom:20px}
-.intro h2{margin:0 0 7px;font-size:26px}
-.intro p{color:var(--muted);line-height:1.5;margin:0}
-.student-chip{
-    display:inline-block;margin-top:12px;
-    padding:7px 12px;border-radius:20px;
-    background:#173653;color:#c8eaff;font-size:13px;
-}
-.progress{
+body:not(.started) .progress-area,
+body:not(.started) .workspace{display:none}
+body.started #registrationCard{display:none}
+
+.progress-area{
     background:var(--panel);border:1px solid var(--border);
-    border-radius:13px;padding:16px 19px;margin-bottom:18px;
+    border-radius:13px;padding:17px 20px;margin-bottom:20px;
 }
 .progress-top{
     display:flex;justify-content:space-between;
-    flex-wrap:wrap;gap:10px;margin-bottom:10px;
+    gap:10px;flex-wrap:wrap;margin-bottom:11px;
 }
 .progress-top strong{color:var(--green)}
-.track{height:9px;background:#26364a;border-radius:20px;overflow:hidden}
-.fill{
-    height:100%;width:0%;
+.progress-track{height:9px;background:#26364a;border-radius:20px;overflow:hidden}
+.progress-fill{
+    height:100%;width:0;
     background:linear-gradient(90deg,#3889d6,#55d68b);
     transition:width .3s;
 }
-.save-row{
-    display:flex;align-items:center;gap:12px;
-    flex-wrap:wrap;margin-top:13px;
+.save-controls{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;flex-wrap:wrap;margin-top:13px;
 }
 .save-message{font-size:12px;color:var(--muted);flex:1;min-width:180px}
-.layout{
+.save-button{
+    border:1px solid #397bb5;border-radius:8px;
+    padding:10px 15px;background:#183b5b;color:#e1f1ff;
+    font-weight:700;cursor:pointer;
+}
+.save-button:disabled{opacity:.5;cursor:not-allowed}
+
+.workspace{
     display:grid;grid-template-columns:260px minmax(0,1fr);
-    gap:18px;align-items:start;
+    gap:20px;align-items:start;
 }
-.sidebar,.main-panel,.code-panel{
+.sidebar,.main-panel{
     background:var(--panel);border:1px solid var(--border);
-    border-radius:14px;overflow:hidden;
+    border-radius:14px;overflow:hidden;min-width:0;
 }
-.sidebar-title{padding:17px;font-weight:700;border-bottom:1px solid var(--border)}
-.task-list{padding:10px}
-.task-item{
-    width:100%;display:flex;align-items:center;gap:10px;
-    text-align:left;margin-bottom:5px;
-    border:1px solid transparent;background:transparent;
+.sidebar-title{padding:17px;border-bottom:1px solid var(--border);font-weight:700}
+.mission-list{padding:10px}
+.mission{
+    width:100%;display:flex;align-items:center;gap:11px;
+    text-align:left;border:1px solid transparent;border-radius:9px;
+    background:transparent;color:var(--text);padding:12px;
+    cursor:pointer;margin-bottom:5px;
 }
-.task-item.active{background:#183452;border-color:#3679b7}
-.task-item.done .number{background:#1d6949;color:#baffd5}
-.number{
+.mission:hover{background:var(--panel2)}
+.mission.active{background:#183452;border-color:#3679b7}
+.mission.done .mission-number{background:#1d6949;color:#a9ffd0}
+.mission-number{
     width:32px;height:32px;flex-shrink:0;
-    display:grid;place-items:center;
-    background:#263b54;border-radius:8px;font-weight:700;
+    display:grid;place-items:center;border-radius:9px;
+    background:#263b54;color:#b9d9fa;font-weight:700;
 }
-.task-name{font-size:13px;font-weight:700}
-.task-status{display:block;font-size:11px;color:var(--muted);margin-top:3px}
-.side-note{
-    margin:10px;padding:12px;background:#122a3c;
-    border-radius:9px;color:#b8d5ed;font-size:12px;line-height:1.5;
+.mission-name{font-size:13px;font-weight:700}
+.mission-status{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.sidebar-note{
+    margin:10px;padding:13px;border-radius:9px;
+    background:#122a3c;color:#b8d5ed;font-size:12px;line-height:1.6;
 }
-.task-header{padding:20px;border-bottom:1px solid var(--border)}
+.task-header{padding:21px;border-bottom:1px solid var(--border)}
 .task-label{
-    color:var(--green);font-size:11px;
-    font-weight:800;letter-spacing:1px;text-transform:uppercase;
+    color:var(--green);text-transform:uppercase;
+    font-size:11px;font-weight:800;letter-spacing:1px;
 }
-.task-header h2{margin:7px 0;font-size:23px}
-.task-header p{color:var(--muted);line-height:1.5;margin:0}
-.task-content{padding:18px}
+.task-header h2{margin:7px 0;font-size:25px}
+.task-header p{color:var(--muted);line-height:1.6;margin:0}
+.task-content{padding:21px}
 .instruction{
-    padding:15px;background:#14283e;
-    border-left:4px solid var(--blue);
-    border-radius:8px;line-height:1.6;margin-bottom:15px;
+    padding:15px 17px;background:#14283e;
+    border-left:4px solid var(--blue);border-radius:8px;
+    line-height:1.7;margin-bottom:19px;
 }
 .instruction strong{color:#8ecaff}
-.toolbar{
-    display:flex;justify-content:space-between;
-    align-items:center;flex-wrap:wrap;gap:10px;
-    padding:12px;background:#0b1725;
-    border:1px solid var(--border);border-bottom:0;
-    border-radius:10px 10px 0 0;
+code{
+    color:#ffd58b;font-family:Consolas,monospace;
+    background:rgba(255,213,139,.08);padding:2px 4px;border-radius:4px;
 }
-.toolbar-title{font-size:13px;color:#c5d7eb;font-weight:700}
-#blocklyDiv{
-    width:100%;height:440px;background:#f7f9fc;
+.section-title{font-size:17px;margin:23px 0 11px}
+.builder{
+    border:1px solid var(--border);border-radius:11px;
+    overflow:hidden;background:#0b1725;
 }
-.toolbar-bottom{
-    display:flex;gap:8px;flex-wrap:wrap;
-    padding:11px;background:#0b1725;
-    border:1px solid var(--border);border-top:0;
-    border-radius:0 0 10px 10px;
-}
-.code-panel{margin-top:18px}
-.code-heading{
-    padding:14px 17px;border-bottom:1px solid var(--border);
+.builder-head{
+    padding:13px 15px;background:#14283e;
     display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    align-items:center;font-weight:700;
 }
-.code-heading h3{font-size:15px;margin:0}
-.code-heading span{font-size:12px;color:var(--cyan)}
-.code-content{
-    padding:17px 20px;min-height:130px;
-    overflow:auto;background:#0b1725;
-    user-select:none;-webkit-user-select:none;
+.builder-head small{font-weight:400;color:var(--muted)}
+.builder-tools{padding:15px}
+.builder-form{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:11px;margin-bottom:12px;
 }
-#pythonCode{
-    margin:0;color:#b9e7ff;
-    font:14px/1.8 Consolas,"Courier New",monospace;
-    white-space:pre;
-    pointer-events:none;
+.builder-form .wide{grid-column:1/-1}
+.builder-label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}
+.add-btn{
+    width:100%;padding:12px;border:0;border-radius:8px;
+    background:#245b87;color:white;font-weight:700;
+    cursor:pointer;font-size:14px;
 }
-.code-placeholder{color:#8298b3;line-height:1.6}
-.code-tip{
-    padding:12px 16px;border-top:1px solid var(--border);
-    color:var(--muted);font-size:12px;line-height:1.5;
+.add-btn:hover{filter:brightness(1.15)}
+.steps{padding:0 15px 15px}
+.step{
+    display:flex;align-items:center;gap:10px;
+    background:#14263b;border:1px solid #29415c;
+    border-radius:8px;padding:11px;margin-top:8px;
 }
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
-.finish-button{
-    background:var(--green);color:#082218;
-    border:0;font-weight:800;
+.step-number{
+    width:27px;height:27px;flex-shrink:0;
+    display:grid;place-items:center;border-radius:7px;
+    background:#245b87;font-weight:700;font-size:12px;
 }
-.finish-button:disabled{opacity:.5}
-.status-box{
-    margin-top:14px;padding:13px;border-radius:9px;
-    background:#14283e;color:var(--muted);
-    font-size:13px;line-height:1.5;
+.step-description{flex:1;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.step-code{display:block;color:#a9d5ff;font-family:Consolas,monospace;font-size:12px;margin-top:3px}
+.remove-step{
+    border:0;background:#542d37;color:#ffd0d5;
+    border-radius:6px;padding:7px 9px;cursor:pointer;
 }
-.status-box.success{background:#123b2c;color:#b5f5d0}
-.status-box.warning{background:#3a3020;color:#ffe0a7}
-.help-text{
-    margin-top:12px;padding:13px;
-    border:1px solid #75603a;background:#332d1e;
-    color:#ffe0a7;border-radius:9px;
-    font-size:13px;line-height:1.5;display:none;
+.empty-steps{
+    color:var(--muted);font-size:13px;text-align:center;
+    padding:20px 10px;border:1px dashed #39516b;border-radius:8px;
 }
-footer{text-align:center;padding:24px;color:#7188a5;font-size:12px}
+.builder-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.secondary-btn,.hint-btn,.clear-btn,.finish-btn{
+    border:0;border-radius:8px;padding:11px 15px;
+    font-weight:700;cursor:pointer;font-size:13px;
+}
+.secondary-btn{background:#245b87;color:white}
+.hint-btn{background:#594522;color:#ffe0a7}
+.clear-btn{background:#29384b;color:#d6e0ec}
+.finish-btn{background:#1d6949;color:#c5ffdc}
+.code-panel{
+    margin-top:20px;border:1px solid #263b54;
+    border-radius:10px;overflow:hidden;
+}
+.code-head{padding:12px 15px;background:#132235;color:#b8cce1;font-size:13px}
+.generated-code{
+    padding:16px;background:#08121e;color:#d8eaff;
+    font:14px/1.7 Consolas,monospace;white-space:pre-wrap;
+    overflow-wrap:anywhere;min-height:110px;
+}
+.code-note{padding:11px 14px;background:#14283e;color:#b9cce0;font-size:12px;line-height:1.5}
+.hint{
+    display:none;margin-top:15px;background:#332d1e;
+    border:1px solid #75603a;color:#ffe0a7;
+    padding:15px;border-radius:9px;line-height:1.6;
+}
+.feedback{
+    display:none;margin-top:15px;padding:15px;
+    border-radius:9px;line-height:1.6;
+}
+.feedback.success{display:block;background:#123b2c;border:1px solid #27784f;color:#b5f5d0}
+.feedback.info{display:block;background:#14283e;border:1px solid #3679b7;color:#c9e5ff}
+.feedback.error{display:block;background:#3c2228;border:1px solid #82404b;color:#ffc2c8}
+.bottom-info{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:13px;margin-top:20px;
+}
+.info-card{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:15px}
+.info-card h3{margin:0 0 8px;font-size:14px}
+.info-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+footer{text-align:center;padding:24px;color:#71869d;font-size:12px}
 @media(max-width:850px){
-    .layout{grid-template-columns:1fr}
-    .task-list{display:grid;grid-template-columns:1fr 1fr}
+    .workspace{grid-template-columns:1fr}
+    .mission-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:550px){
-    .header-inner{align-items:flex-start}
-    h1{font-size:19px}
-    .reg-grid{grid-template-columns:1fr}
-    .registration{padding:20px 16px}
-    .task-list{grid-template-columns:1fr}
-    #blocklyDiv{height:390px}
+@media(max-width:540px){
+    header{padding:15px 4%}
+    .logo h1{font-size:18px}
     .container{padding:18px 3%}
+    .registration-card{padding:20px 15px}
+    .registration-grid,.builder-form,.bottom-info{grid-template-columns:1fr}
+    .builder-form .wide{grid-column:auto}
+    .mission-list{grid-template-columns:1fr}
+    .task-content{padding:14px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-    <div class="header-inner">
-        <div class="brand">
-            <div class="logo">Py</div>
-            <div>
-                <h1>Python Block Lab</h1>
-                <div class="subtitle">Конструктор програм · Кабінет інформатики</div>
-            </div>
+    <div class="logo">
+        <div class="python-icon">Py</div>
+        <div>
+            <h1>Python Конструктор</h1>
+            <p>Практична робота · Лінійні алгоритми</p>
         </div>
-        <a class="back" href="index.html">← До інтерактивів</a>
     </div>
+    <a class="home-link" href="index.html">← На головну</a>
 </header>
 
 <div class="container">
 
-    <section class="registration" id="registration">
-        <h2>Початок роботи</h2>
-        <p>Вкажи свої дані перед початком роботи. Результати будуть передані до журналу вчителя.</p>
+<section class="registration-card" id="registrationCard">
+    <h2>Початок роботи</h2>
+    <p>Вкажи свої дані перед початком практичної роботи.</p>
 
-        <form id="registrationForm">
-            <div class="reg-grid">
-                <div class="field">
-                    <label for="surname">Прізвище</label>
-                    <input id="surname" type="text" maxlength="60" required>
-                </div>
-                <div class="field">
-                    <label for="firstName">Ім’я</label>
-                    <input id="firstName" type="text" maxlength="60" required>
-                </div>
-                <div class="field">
-                    <label for="studentClass">Клас</label>
-                    <select id="studentClass" required>
-                        <option value="">Оберіть клас</option>
-                        <option>8-А</option>
-                        <option>8-Б</option>
-                        <option>9-А</option>
-                        <option>10-А/П</option>
-                        <option>10-П/П</option>
-                        <option>10-Т/П</option>
-                        <option>10-К</option>
-                        <option>10-А</option>
-                        <option>10-Х</option>
-                        <option>10-У</option>
-                    </select>
-                </div>
+    <form id="studentForm" onsubmit="startLab(event)">
+        <div class="registration-grid">
+            <div class="field">
+                <label for="studentSurname">Прізвище</label>
+                <input id="studentSurname" type="text" maxlength="60" required>
             </div>
-            <button class="primary start-button" type="submit">Розпочати роботу →</button>
-            <div class="registration-note">
-                Реєстраційні дані використовуються для запису результатів у спільний журнал інтерактивних вправ.
+            <div class="field">
+                <label for="studentFirstName">Ім’я</label>
+                <input id="studentFirstName" type="text" maxlength="60" required>
             </div>
-        </form>
-    </section>
-
-    <section class="intro">
-        <h2>Створи програму за допомогою блоків</h2>
-        <p>Прочитай умову, перетягни потрібні блоки в робочу область і з'єднай їх. Нижче автоматично з'явиться відповідний код Python.</p>
-        <div class="student-chip" id="studentChip"></div>
-    </section>
-
-    <section class="progress">
-        <div class="progress-top">
-            <span>Прогрес виконання</span>
-            <strong id="progressText">0 із 5 задач · 0 балів</strong>
+            <div class="field" style="grid-column:1/-1">
+                <label for="studentClass">Клас</label>
+                <select id="studentClass" required>
+                    <option value="">Оберіть клас</option>
+                    <option>8-А</option>
+                    <option>8-Б</option>
+                    <option>9-А</option>
+                    <option>10-А/П</option>
+                    <option>10-П/П</option>
+                    <option>10-Т/П</option>
+                    <option>10-К</option>
+                    <option>10-А</option>
+                    <option>10-Х</option>
+                    <option>10-У</option>
+                </select>
+            </div>
         </div>
-        <div class="track"><div class="fill" id="progressFill"></div></div>
-        <div class="save-row">
-            <span class="save-message" id="saveMessage">Після початку роботи прогрес надсилатиметься автоматично.</span>
-            <button id="saveButton" onclick="manualSave()" disabled>💾 Зберегти результат</button>
+        <button class="registration-submit" type="submit">Розпочати роботу →</button>
+        <div class="registration-note">
+            Результати роботи надсилатимуться до журналу вчителя.
         </div>
-    </section>
+    </form>
+</section>
 
-    <section class="layout">
+<section class="intro">
+    <h2>Збираємо алгоритм крок за кроком</h2>
+    <p>
+        Спочатку спробуй самостійно зрозуміти задачу. Якщо потрібна допомога,
+        скористайся конструктором. Додавай команди, налаштовуй їх і спостерігай,
+        як формується програма Python.
+    </p>
+</section>
 
-        <aside class="sidebar">
-            <div class="sidebar-title">Навчальні задачі</div>
-            <div class="task-list" id="taskList"></div>
-            <div class="side-note">
-                <strong>Як нараховуються бали?</strong><br>
-                10 балів — задача виконана без використання блоків конструктора.<br><br>
-                8 балів — під час роботи використано хоча б один блок.
-            </div>
-        </aside>
+<section class="progress-area">
+    <div class="progress-top">
+        <span>Твій прогрес</span>
+        <strong id="progressText">0 із 5 завдань · 0 балів</strong>
+    </div>
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="save-controls">
+        <span class="save-message" id="saveMessage">Очікування початку роботи.</span>
+        <button class="save-button" id="saveButton" onclick="manualSave()" disabled>
+            💾 Зберегти результат
+        </button>
+    </div>
+</section>
 
-        <main class="main-panel">
-            <div class="task-header">
-                <div class="task-label" id="taskLabel">Задача 1 із 5</div>
-                <h2 id="taskTitle"></h2>
-                <p id="taskDescription"></p>
-            </div>
+<div class="workspace">
+    <aside class="sidebar">
+        <div class="sidebar-title">Практичні завдання</div>
+        <div class="mission-list" id="missionList"></div>
+        <div class="sidebar-note">
+            <strong>Як працювати?</strong><br>
+            1. Прочитай умову.<br>
+            2. Спробуй скласти програму самостійно.<br>
+            3. За потреби скористайся конструктором.<br>
+            4. Перепиши отриманий код у Python Online та перевір його.
+        </div>
+    </aside>
 
-            <div class="task-content">
-                <div class="instruction" id="taskInstruction"></div>
+    <main class="main-panel">
+        <div class="task-header">
+            <div class="task-label" id="taskLabel">Завдання 1 із 5</div>
+            <h2 id="taskTitle"></h2>
+            <p id="taskDescription"></p>
+        </div>
 
-                <div class="toolbar">
-                    <span class="toolbar-title">🧩 Робоча область Blockly</span>
-                    <span style="font-size:12px;color:#9bb0ca">Перетягуй та з'єднуй блоки</span>
+        <div class="task-content">
+            <div class="instruction" id="taskInstruction"></div>
+
+            <h3 class="section-title">Конструктор алгоритму</h3>
+
+            <div class="builder">
+                <div class="builder-head">
+                    <span>🧩 Додай команду до програми</span>
+                    <small>Власний навчальний конструктор</small>
                 </div>
 
-                <div id="blocklyDiv"></div>
-
-                <div class="toolbar-bottom">
-                    <button onclick="undoAction()">↶ Скасувати</button>
-                    <button onclick="redoAction()">↷ Повторити</button>
-                    <button onclick="zoomOut()">− Масштаб</button>
-                    <button onclick="zoomIn()">+ Масштаб</button>
-                    <button onclick="clearWorkspace()">Очистити поле</button>
-                </div>
-
-                <section class="code-panel">
-                    <div class="code-heading">
-                        <h3>🐍 Сформований код Python</h3>
-                        <span>Оновлюється автоматично</span>
+                <div class="builder-tools">
+                    <div class="builder-form">
+                        <div class="wide">
+                            <label class="builder-label" for="commandType">Тип команди</label>
+                            <select class="builder-select" id="commandType" onchange="renderCommandFields()">
+                                <option value="input">⌨ Отримати дані</option>
+                                <option value="calculate">🧮 Виконати обчислення</option>
+                                <option value="print">▤ Вивести результат</option>
+                            </select>
+                        </div>
+                        <div id="commandFields" class="wide"></div>
                     </div>
-                    <div class="code-content" id="codeArea">
-                        <pre id="pythonCode"><span class="code-placeholder">Перетягни блоки в робочу область — тут з'явиться код Python.</span></pre>
-                    </div>
-                    <div class="code-tip">
-                        Код можна переписати у звичайний редактор Python. Кнопки копіювання немає.
-                    </div>
-                </section>
-
-                <div class="help-text" id="helpText"></div>
-
-                <div class="actions">
-                    <button onclick="showHelp()">💡 Підказка до задачі</button>
-                    <button class="finish-button" id="finishButton" onclick="finishTask()">Завершити задачу</button>
+                    <button class="add-btn" onclick="addCommand()">＋ Додати команду до програми</button>
                 </div>
 
-                <div class="status-box" id="taskStatus">
-                    Побудуй алгоритм і натисни «Завершити задачу», коли будеш готовий.
+                <div class="steps" id="stepsList">
+                    <div class="empty-steps">Тут з’являтимуться додані команди.</div>
                 </div>
             </div>
-        </main>
 
-    </section>
+            <div class="builder-actions">
+                <button class="secondary-btn" onclick="showGeneratedCode()">Оновити Python-код</button>
+                <button class="hint-btn" onclick="showHint()">💡 Підказка</button>
+                <button class="clear-btn" onclick="clearBuilder()">Очистити конструктор</button>
+            </div>
+
+            <div class="code-panel">
+                <div class="code-head">🐍 Згенерований код Python · main.py</div>
+                <div class="generated-code" id="generatedCode">Додай команди, щоб побачити програму Python.</div>
+                <div class="code-note">
+                    Це навчальний помічник. Перенеси сформований код у Python Online,
+                    запусти програму та перевір результат. Конструктор не замінює
+                    самостійне написання й перевірку програми.
+                </div>
+            </div>
+
+            <div class="hint" id="hintBox"></div>
+            <div class="feedback" id="feedback"></div>
+
+            <div class="builder-actions">
+                <button class="finish-btn" onclick="finishMission()">
+                    ✓ Завершити завдання
+                </button>
+            </div>
+
+            <div class="bottom-info">
+                <div class="info-card">
+                    <h3>⌨ Корисні команди Python</h3>
+                    <p>
+                        <code>input()</code> — введення даних.<br>
+                        <code>int()</code> — ціле число.<br>
+                        <code>float()</code> — дійсне число.<br>
+                        <code>print()</code> — виведення результату.
+                    </p>
+                </div>
+                <div class="info-card">
+                    <h3>🎯 Оцінювання</h3>
+                    <p>
+                        Самостійне виконання — 10 балів за задачу.
+                        Якщо використано хоча б одну команду конструктора —
+                        8 балів. Саме відкриття конструктора балів не знижує.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
 </div>
 
-<footer>
-    Ліцей імені Олександра Цинкаловського · Кабінет інформатики
-</footer>
-
-<!-- Блоки Blockly -->
-<xml id="toolbox" style="display:none">
-
-    <category name="Введення даних" colour="#2878C8">
-        <block type="text_prompt_ext">
-            <mutation type="NUMBER"></mutation>
-            <field name="TYPE">NUMBER</field>
-            <value name="TEXT">
-                <shadow type="text">
-                    <field name="TEXT">Введіть число:</field>
-                </shadow>
-            </value>
-        </block>
-    </category>
-
-    <category name="Змінні" colour="#A65CBA" custom="VARIABLE"></category>
-
-    <category name="Математика" colour="#5C9A55">
-        <block type="math_number">
-            <field name="NUM">10</field>
-        </block>
-        <block type="math_arithmetic">
-            <field name="OP">ADD</field>
-            <value name="A">
-                <shadow type="math_number">
-                    <field name="NUM">5</field>
-                </shadow>
-            </value>
-            <value name="B">
-                <shadow type="math_number">
-                    <field name="NUM">3</field>
-                </shadow>
-            </value>
-        </block>
-    </category>
-
-    <category name="Текст" colour="#B87835">
-        <block type="text">
-            <field name="TEXT">Привіт!</field>
-        </block>
-    </category>
-
-    <category name="Виведення" colour="#D19B35">
-        <block type="text_print">
-            <value name="TEXT">
-                <shadow type="text">
-                    <field name="TEXT">Результат:</field>
-                </shadow>
-            </value>
-        </block>
-    </category>
-
-</xml>
+<footer>Кабінет інформатики · Python Конструктор</footer>
 
 <script>
 /* =====================================================
-   НАЛАШТУВАННЯ СПІЛЬНОГО ЖУРНАЛУ
+   НАЛАШТУВАННЯ ЖУРНАЛУ
 ===================================================== */
 
 const RESULTS_WEB_APP_URL =
 "https://script.google.com/macros/s/AKfycbwI6jESt5PyQp5Zei4ZNFGjiAYC7RwUcW9n4uYUGMHRh9xOCrKluwsAbO2ewjlqXw0P/exec";
 
-const EXERCISE_NAME = "Python Block Lab — Лінійні алгоритми";
+const EXERCISE_NAME = "Python Конструктор — Лінійні алгоритми";
 const MAX_POINTS = 50;
 
 let student = null;
-let startedAt = 0;
-let attemptId = "";
+let startedAt = null;
+let attemptId = null;
+let attemptFinished = false;
 let saveQueue = Promise.resolve();
 let sendingResult = false;
 
-let currentTask = 0;
-let points = 0;
-let completed = new Set();
-let helpUsed = new Set();
-let taskWorkspaces = {};
-let workspace = null;
-
 /* =====================================================
-   ЗАДАЧІ
+   ОПИС П'ЯТИ ЗАВДАНЬ
 ===================================================== */
 
-const tasks = [
-    {
-        title: "Привітання",
-        description: "Починаємо з найпростішої програми.",
-        instruction:
-            "<strong>Завдання.</strong> Створи програму, яка запитує ім'я користувача та виводить привітання з цим ім'ям.",
-        help:
-            "Потрібно отримати текстове значення від користувача, зберегти його у змінній, а потім вивести привітання."
-    },
-    {
-        title: "Вік через п'ять років",
-        description: "Навчимося використовувати змінні та додавання.",
-        instruction:
-            "<strong>Завдання.</strong> Створи програму, яка запитує вік людини, додає до нього 5 та виводить, скільки років їй буде через п'ять років.",
-        help:
-            "Отримай ціле число, збережи його у змінній. Створи обчислення: поточний вік + 5. Виведи результат."
-    },
-    {
-        title: "Вартість покупки",
-        description: "Виконаємо множення двох введених значень.",
-        instruction:
-            "<strong>Завдання.</strong> Програма повинна запитати ціну одного товару та його кількість. Обчисли загальну вартість покупки й виведи результат.",
-        help:
-            "Потрібно два введення даних. Загальна вартість дорівнює ціні, помноженій на кількість."
-    },
-    {
-        title: "Подорож автомобілем",
-        description: "Використаємо формулу для обчислення відстані.",
-        instruction:
-            "<strong>Завдання.</strong> Автомобіль рухається з постійною швидкістю. Програма запитує швидкість у км/год та час у годинах. Обчисли відстань і виведи результат.",
-        help:
-            "Введи швидкість і час. Відстань обчислюється множенням швидкості на час."
-    },
-    {
-        title: "Бюджет екскурсії",
-        description: "Фінальна задача: кілька введень і декілька обчислень.",
-        instruction:
-            "<strong>Завдання.</strong> Програма запитує кількість учнів, ціну одного квитка та вартість автобуса. Обчисли загальну вартість квитків, а потім загальні витрати на екскурсію.",
-        help:
-            "Спочатку обчисли вартість усіх квитків: кількість учнів × ціна квитка. Потім додай вартість автобуса."
-    }
+const missions = [
+{
+    title:"Привітання",
+    description:"Створи програму, яка запитує ім’я користувача та вітається з ним.",
+    instruction:`
+        Напиши програму, яка отримує від користувача ім’я
+        та виводить привітання.<br><br>
+        Використай змінну <code>name</code> для збереження імені.
+        Результат має містити слово «Привіт» та введене ім’я.
+    `,
+    hint:"Спочатку потрібно отримати текст від користувача та зберегти його у змінній name. Після цього вивести привітання.",
+    variables:[
+        {name:"name",label:"Ім’я",type:"text",prompt:"Введіть своє ім’я"}
+    ],
+    calculations:[],
+    outputs:["name"]
+},
+{
+    title:"Вік через п’ять років",
+    description:"Визнач, скільки років буде людині через п’ять років.",
+    instruction:`
+        Створи програму, яка запитує вік людини та визначає,
+        скільки їй буде років через п’ять років.<br><br>
+        Використай змінні:<br>
+        <code>age</code> — теперішній вік;<br>
+        <code>future_age</code> — вік через п’ять років.
+    `,
+    hint:"Отримай вік користувача як ціле число. Створи нову змінну, значення якої буде на п’ять більше.",
+    variables:[
+        {name:"age",label:"Вік",type:"int",prompt:"Скільки вам років?"}
+    ],
+    calculations:[
+        {name:"future_age",label:"Вік через п’ять років"}
+    ],
+    outputs:["age","future_age"]
+},
+{
+    title:"Вартість покупки",
+    description:"Обчисли загальну вартість покупки однакових товарів.",
+    instruction:`
+        Покупець придбав декілька однакових товарів.
+        Створи програму, яка визначить загальну вартість покупки.<br><br>
+        Використай змінні:<br>
+        <code>price</code> — ціна одного товару;<br>
+        <code>quantity</code> — кількість товарів;<br>
+        <code>total</code> — загальна вартість покупки.
+    `,
+    hint:"Потрібно отримати ціну та кількість товарів. Потім обчислити загальну вартість.",
+    variables:[
+        {name:"price",label:"Ціна товару",type:"float",prompt:"Введіть ціну товару"},
+        {name:"quantity",label:"Кількість",type:"int",prompt:"Введіть кількість товарів"}
+    ],
+    calculations:[
+        {name:"total",label:"Загальна вартість"}
+    ],
+    outputs:["price","quantity","total"]
+},
+{
+    title:"Подорож автомобілем",
+    description:"Визнач відстань, яку подолає автомобіль за вказаний час.",
+    instruction:`
+        Автомобіль рухається з постійною швидкістю.
+        Створи програму, яка визначить відстань, яку він подолає
+        за вказаний час.<br><br>
+        Використай змінні:<br>
+        <code>speed</code> — швидкість руху;<br>
+        <code>time</code> — час руху;<br>
+        <code>distance</code> — подолана відстань.
+    `,
+    hint:"Отримай швидкість і час як числа. Щоб знайти відстань, потрібно виконати множення.",
+    variables:[
+        {name:"speed",label:"Швидкість",type:"float",prompt:"Введіть швидкість"},
+        {name:"time",label:"Час",type:"float",prompt:"Введіть час руху"}
+    ],
+    calculations:[
+        {name:"distance",label:"Відстань"}
+    ],
+    outputs:["speed","time","distance"]
+},
+{
+    title:"Бюджет екскурсії",
+    description:"Обчисли загальну вартість екскурсії для групи учнів.",
+    instruction:`
+        Клас планує екскурсію. Відома вартість участі одного учасника
+        та кількість учнів. Створи програму для визначення загального бюджету.<br><br>
+        Використай змінні:<br>
+        <code>ticket_price</code> — вартість для одного учасника;<br>
+        <code>students</code> — кількість учнів;<br>
+        <code>total_cost</code> — загальна вартість екскурсії.
+    `,
+    hint:"Отримай вартість для одного учасника та кількість учнів. Загальний бюджет залежить від обох значень.",
+    variables:[
+        {name:"ticket_price",label:"Вартість для одного учня",type:"float",prompt:"Введіть вартість екскурсії"},
+        {name:"students",label:"Кількість учнів",type:"int",prompt:"Введіть кількість учнів"}
+    ],
+    calculations:[
+        {name:"total_cost",label:"Загальна вартість"}
+    ],
+    outputs:["ticket_price","students","total_cost"]
+}
 ];
 
 /* =====================================================
-   РЕЄСТРАЦІЯ УЧНЯ
+   СТАН РОБОТИ
 ===================================================== */
 
-document.getElementById("registrationForm").addEventListener("submit", function(event) {
+let currentMission = 0;
+let completed = new Set();
+let builderUsed = new Set();
+let taskSteps = missions.map(() => []);
+let points = 0;
+
+const commandType = document.getElementById("commandType");
+const commandFields = document.getElementById("commandFields");
+const stepsList = document.getElementById("stepsList");
+const generatedCode = document.getElementById("generatedCode");
+const feedback = document.getElementById("feedback");
+const hintBox = document.getElementById("hintBox");
+
+/* =====================================================
+   РЕЄСТРАЦІЯ
+===================================================== */
+
+function startLab(event){
     event.preventDefault();
 
-    const surname = document.getElementById("surname").value.trim();
-    const firstName = document.getElementById("firstName").value.trim();
-    const studentClass = document.getElementById("studentClass").value;
+    const form = document.getElementById("studentForm");
+    if(!form.reportValidity()) return;
 
-    if (!surname || !firstName || !studentClass) {
-        alert("Заповни всі поля реєстрації.");
+    student = {
+        surname:document.getElementById("studentSurname").value.trim(),
+        firstName:document.getElementById("studentFirstName").value.trim(),
+        studentClass:document.getElementById("studentClass").value
+    };
+
+    if(!student.surname || !student.firstName || !student.studentClass){
+        alert("Заповни всі поля.");
         return;
     }
 
-    student = {
-        surname: surname,
-        firstName: firstName,
-        studentClass: studentClass
-    };
-
     startedAt = Date.now();
     attemptId = createAttemptId();
-
-    document.getElementById("studentChip").textContent =
-        surname + " " + firstName + " · " + studentClass;
+    attemptFinished = false;
 
     document.body.classList.add("started");
     document.getElementById("saveButton").disabled = false;
 
-    initBlockly();
-    renderTaskList();
-    loadTask(0);
+    loadMission(0);
     updateProgress();
-
-    document.getElementById("saveMessage").textContent =
-        "Роботу розпочато. Надсилаємо початковий запис до журналу.";
-
     sendProgress("У процесі");
-});
-
-/* =====================================================
-   ID СПРОБИ
-===================================================== */
-
-function createAttemptId() {
-    if (window.crypto && typeof window.crypto.randomUUID === "function") {
-        return window.crypto.randomUUID();
-    }
-
-    return "blocklab-" + Date.now() + "-" +
-        Math.random().toString(36).substring(2, 12);
 }
 
 /* =====================================================
-   ФОРМУВАННЯ ДАНИХ ДЛЯ GOOGLE SHEETS
+   ID СПРОБИ ТА ЖУРНАЛ
 ===================================================== */
 
-function createPayload(status) {
+function createAttemptId(){
+    if(window.crypto && crypto.randomUUID){
+        return crypto.randomUUID();
+    }
+    return "builder-" + Date.now() + "-" +
+        Math.random().toString(36).substring(2,10);
+}
+
+function createPayload(status){
     return {
-        surname: student.surname,
-        firstName: student.firstName,
-        studentClass: student.studentClass,
-        exercise: EXERCISE_NAME,
-        completed: completed.size,
-        total: tasks.length,
-        points: points,
-        maxPoints: MAX_POINTS,
-        duration: Math.max(0, Math.floor((Date.now() - startedAt) / 1000)),
-        attemptId: attemptId,
-        status: status
+        surname:student.surname,
+        firstName:student.firstName,
+        studentClass:student.studentClass,
+        exercise:EXERCISE_NAME,
+        completed:completed.size,
+        total:missions.length,
+        points:points,
+        maxPoints:MAX_POINTS,
+        duration:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),
+        attemptId:attemptId,
+        status:status
     };
 }
 
-/* =====================================================
-   ПОСЛІДОВНЕ ЗБЕРЕЖЕННЯ
-===================================================== */
-
-function sendProgress(status) {
-    if (!student || !attemptId) return Promise.resolve();
+function sendProgress(status){
+    if(!student || !attemptId) return Promise.resolve();
 
     const payload = createPayload(status);
 
-    saveQueue = saveQueue
-        .catch(function() {})
-        .then(function() {
-            return sendRequest(payload);
-        });
+    saveQueue = saveQueue.catch(function(){}).then(function(){
+        return sendRequest(payload);
+    });
 
     return saveQueue;
 }
 
-function sendRequest(payload) {
+function sendRequest(payload){
     const message = document.getElementById("saveMessage");
     const button = document.getElementById("saveButton");
 
     sendingResult = true;
     button.disabled = true;
     button.textContent = "Надсилання...";
-    message.textContent = "Надсилаємо дані до журналу...";
+    message.textContent = "Надсилаємо запит до журналу...";
 
     const formData = new URLSearchParams();
-    formData.append("data", JSON.stringify(payload));
+    formData.append("data",JSON.stringify(payload));
 
-    return fetch(RESULTS_WEB_APP_URL, {
-        method: "POST",
-        mode: "no-cors",
-        body: formData
+    return fetch(RESULTS_WEB_APP_URL,{
+        method:"POST",
+        mode:"no-cors",
+        body:formData
     })
-    .then(function() {
+    .then(function(){
         message.textContent =
-            "Запит на збереження надіслано. Перевірити запис можна в журналі.";
+            "Запит на збереження надіслано. Перевірити запис можна в журналі вчителя.";
     })
-    .catch(function(error) {
-        console.error("Помилка надсилання:", error);
+    .catch(function(error){
+        console.error(error);
         message.textContent =
-            "Не вдалося надіслати запит. Перевір підключення та повтори збереження.";
+            "Не вдалося надіслати запит. Перевір підключення та спробуй зберегти ще раз.";
     })
-    .finally(function() {
+    .finally(function(){
         sendingResult = false;
         button.disabled = false;
         button.textContent = "💾 Зберегти результат";
     });
 }
 
-function manualSave() {
-    if (!student || !attemptId) return;
-
-    const status = completed.size === tasks.length ? "Завершено" : "У процесі";
-    sendProgress(status);
+function manualSave(){
+    if(!student || !attemptId || sendingResult) return;
+    sendProgress(attemptFinished ? "Завершено" : "У процесі");
 }
 
 /* =====================================================
-   ІНІЦІАЛІЗАЦІЯ BLOCKLY
+   ПОТОЧНЕ ЗАВДАННЯ
 ===================================================== */
 
-function initBlockly() {
-    if (typeof Blockly === "undefined" ||
-        typeof python === "undefined" ||
-        !python.pythonGenerator) {
+function loadMission(index){
+    currentMission = index;
+    const mission = missions[index];
 
-        document.getElementById("pythonCode").textContent =
-            "Не вдалося завантажити Blockly. Перевір підключення до Інтернету та онови сторінку.";
-        return;
-    }
+    document.getElementById("taskLabel").textContent =
+        "Завдання " + (index+1) + " із " + missions.length;
+    document.getElementById("taskTitle").textContent = mission.title;
+    document.getElementById("taskDescription").textContent = mission.description;
+    document.getElementById("taskInstruction").innerHTML = mission.instruction;
 
-    workspace = Blockly.inject("blocklyDiv", {
-        toolbox: document.getElementById("toolbox"),
-        trashcan: true,
-        sounds: false,
-        move: {
-            scrollbars: true,
-            drag: true,
-            wheel: true
-        },
-        zoom: {
-            controls: false,
-            wheel: true,
-            startScale: 0.9,
-            maxScale: 1.5,
-            minScale: 0.55,
-            scaleSpeed: 1.15
-        },
-        grid: {
-            spacing: 25,
-            length: 3,
-            colour: "#dce4ee",
-            snap: true
-        },
-        toolboxPosition: "start"
-    });
+    commandType.value = "input";
+    renderCommandFields();
+    renderSteps();
+    showGeneratedCode();
 
-    workspace.addChangeListener(function(event) {
-        updatePythonCode();
+    feedback.className = "feedback";
+    feedback.textContent = "";
+    hintBox.style.display = "none";
 
-        if (event.isUiEvent) return;
-
-        // Фіксуємо факт використання блоків, навіть якщо учень потім їх видалить.
-        if (workspace.getAllBlocks(false).length > 0) {
-            helpUsed.add(currentTask);
-        }
-
-        renderTaskList();
-        updateProgress();
-    });
-
-    updatePythonCode();
+    renderMissionList();
 }
 
-/* =====================================================
-   ФОРМУВАННЯ PYTHON-КОДУ
-===================================================== */
-
-function updatePythonCode() {
-    if (!workspace) return;
-
-    const codeElement = document.getElementById("pythonCode");
-
-    try {
-        const code = python.pythonGenerator.workspaceToCode(workspace);
-
-        if (!code.trim()) {
-            codeElement.innerHTML =
-                '<span class="code-placeholder">Перетягни блоки в робочу область — тут з\'явиться код Python.</span>';
-        } else {
-            codeElement.textContent = code;
-        }
-    } catch (error) {
-        console.error(error);
-        codeElement.textContent = "Не вдалося сформувати код Python.";
-    }
-}
-
-/* =====================================================
-   ЗБЕРЕЖЕННЯ РОБОЧОГО ПОЛЯ ОКРЕМО ДЛЯ КОЖНОЇ ЗАДАЧІ
-===================================================== */
-
-function saveCurrentWorkspace() {
-    if (!workspace) return;
-
-    try {
-        taskWorkspaces[currentTask] =
-            Blockly.serialization.workspaces.save(workspace);
-    } catch (error) {
-        console.error("Не вдалося зберегти робочу область:", error);
-    }
-}
-
-function restoreWorkspace(index) {
-    if (!workspace) return;
-
-    workspace.clear();
-
-    if (taskWorkspaces[index]) {
-        try {
-            Blockly.serialization.workspaces.load(
-                taskWorkspaces[index],
-                workspace
-            );
-        } catch (error) {
-            console.error("Не вдалося відновити робочу область:", error);
-        }
-    }
-
-    updatePythonCode();
-}
-
-/* =====================================================
-   СПИСОК ЗАДАЧ
-===================================================== */
-
-function renderTaskList() {
-    const list = document.getElementById("taskList");
+function renderMissionList(){
+    const list = document.getElementById("missionList");
     list.innerHTML = "";
 
-    tasks.forEach(function(task, index) {
+    missions.forEach(function(mission,index){
         const button = document.createElement("button");
-        button.className = "task-item";
+        button.className = "mission";
 
-        if (index === currentTask) button.classList.add("active");
-        if (completed.has(index)) button.classList.add("done");
+        if(index === currentMission) button.classList.add("active");
+        if(completed.has(index)) button.classList.add("done");
 
-        const number = document.createElement("span");
-        number.className = "number";
-        number.textContent = completed.has(index) ? "✓" : index + 1;
+        const earned = completed.has(index)
+            ? (builderUsed.has(index) ? 8 : 10)
+            : 0;
 
-        const text = document.createElement("span");
-        text.innerHTML =
-            '<span class="task-name"></span>' +
-            '<span class="task-status"></span>';
+        button.innerHTML = `
+            <span class="mission-number">${completed.has(index) ? "✓" : index+1}</span>
+            <span>
+                <span class="mission-name">${mission.title}</span>
+                <span class="mission-status">
+                    ${completed.has(index) ? "Виконано · "+earned+" балів" : "Ще не виконано"}
+                </span>
+            </span>
+        `;
 
-        text.querySelector(".task-name").textContent = task.title;
-        text.querySelector(".task-status").textContent =
-            completed.has(index) ? "Виконано" :
-            helpUsed.has(index) ? "Використано блоки" : "Ще не виконано";
-
-        button.appendChild(number);
-        button.appendChild(text);
-
-        button.addEventListener("click", function() {
-            loadTask(index);
+        button.addEventListener("click",function(){
+            loadMission(index);
         });
 
         list.appendChild(button);
     });
+
+    updateProgress();
 }
 
 /* =====================================================
-   ВІДКРИТТЯ ЗАДАЧІ
+   ПОЛЯ КОМАНД КОНСТРУКТОРА
 ===================================================== */
 
-function loadTask(index) {
-    if (!workspace) return;
+function renderCommandFields(){
+    const mission = missions[currentMission];
+    const type = commandType.value;
 
-    saveCurrentWorkspace();
-
-    currentTask = index;
-    const task = tasks[index];
-
-    document.getElementById("taskLabel").textContent =
-        "Задача " + (index + 1) + " із " + tasks.length;
-
-    document.getElementById("taskTitle").textContent = task.title;
-    document.getElementById("taskDescription").textContent = task.description;
-    document.getElementById("taskInstruction").innerHTML = task.instruction;
-
-    document.getElementById("helpText").style.display = "none";
-
-    const status = document.getElementById("taskStatus");
-
-    if (completed.has(index)) {
-        status.className = "status-box success";
-        status.textContent = "Цю задачу вже позначено як виконану. Її результат враховано в загальному балі.";
-    } else {
-        status.className = "status-box";
-        status.textContent = "Побудуй алгоритм і натисни «Завершити задачу», коли будеш готовий.";
+    if(type === "input"){
+        commandFields.innerHTML = `
+            <label class="builder-label" for="inputVariable">Яку змінну заповнити?</label>
+            <select class="builder-select" id="inputVariable">
+                ${mission.variables.map(v =>
+                    `<option value="${v.name}">${v.label} (${v.name})</option>`
+                ).join("")}
+            </select>
+        `;
+        return;
     }
 
-    document.getElementById("finishButton").disabled = completed.has(index);
+    if(type === "calculate"){
+        const targets = mission.calculations;
 
-    restoreWorkspace(index);
-    renderTaskList();
-    updateProgress();
+        if(!targets.length){
+            commandFields.innerHTML =
+                '<div class="empty-steps">У цій задачі поки немає обчислюваних змінних.</div>';
+            return;
+        }
+
+        const allVariables = mission.variables.concat(
+            targets.map(v=>({name:v.name,label:v.label}))
+        );
+
+        commandFields.innerHTML = `
+            <div>
+                <label class="builder-label" for="targetVariable">Куди записати результат?</label>
+                <select class="builder-select" id="targetVariable">
+                    ${targets.map(v =>
+                        `<option value="${v.name}">${v.label} (${v.name})</option>`
+                    ).join("")}
+                </select>
+            </div>
+            <div>
+                <label class="builder-label" for="leftVariable">Перше значення</label>
+                <select class="builder-select" id="leftVariable">
+                    ${allVariables.map(v =>
+                        `<option value="${v.name}">${v.name}</option>`
+                    ).join("")}
+                </select>
+            </div>
+            <div>
+                <label class="builder-label" for="mathOperator">Операція</label>
+                <select class="builder-select" id="mathOperator">
+                    <option value="+">Додавання (+)</option>
+                    <option value="-">Віднімання (-)</option>
+                    <option value="*">Множення (*)</option>
+                    <option value="/">Ділення (/)</option>
+                </select>
+            </div>
+            <div>
+                <label class="builder-label" for="rightVariable">Друге значення</label>
+                <select class="builder-select" id="rightVariable">
+                    ${allVariables.map(v =>
+                        `<option value="${v.name}">${v.name}</option>`
+                    ).join("")}
+                </select>
+            </div>
+        `;
+        return;
+    }
+
+    if(type === "print"){
+        const allVariables = mission.variables.concat(
+            mission.calculations.map(v=>({name:v.name,label:v.label}))
+        );
+
+        commandFields.innerHTML = `
+            <label class="builder-label" for="printVariable">Що потрібно вивести?</label>
+            <select class="builder-select" id="printVariable">
+                ${allVariables.map(v =>
+                    `<option value="${v.name}">${v.label} (${v.name})</option>`
+                ).join("")}
+            </select>
+        `;
+    }
+}
+
+/* =====================================================
+   ДОДАВАННЯ КОМАНД
+===================================================== */
+
+function addCommand(){
+    const type = commandType.value;
+    let step = null;
+
+    if(type === "input"){
+        const variable = document.getElementById("inputVariable");
+        if(!variable) return;
+
+        const name = variable.value;
+        const definition = missions[currentMission].variables.find(v=>v.name===name);
+
+        step = {
+            type:"input",
+            variable:name,
+            valueType:definition.type,
+            prompt:definition.prompt
+        };
+    }
+
+    if(type === "calculate"){
+        const target = document.getElementById("targetVariable");
+        const left = document.getElementById("leftVariable");
+        const right = document.getElementById("rightVariable");
+        const operator = document.getElementById("mathOperator");
+
+        if(!target || !left || !right || !operator) return;
+
+        step = {
+            type:"calculate",
+            target:target.value,
+            left:left.value,
+            right:right.value,
+            operator:operator.value
+        };
+    }
+
+    if(type === "print"){
+        const variable = document.getElementById("printVariable");
+        if(!variable) return;
+
+        step = {
+            type:"print",
+            variable:variable.value
+        };
+    }
+
+    if(!step) return;
+
+    taskSteps[currentMission].push(step);
+
+    // Факт використання конструктора зберігається навіть після видалення команди.
+    builderUsed.add(currentMission);
+
+    renderSteps();
+    showGeneratedCode();
+
+    feedback.className = "feedback info";
+    feedback.textContent =
+        "Команду додано. Ти скористався конструктором для цього завдання.";
+}
+
+/* =====================================================
+   ВІДОБРАЖЕННЯ ПОСЛІДОВНОСТІ
+===================================================== */
+
+function describeStep(step){
+    if(step.type === "input"){
+        return {
+            title:"Отримати дані: "+step.variable,
+            code:step.variable+" = "+step.valueType+'(input("'+step.prompt+'"))'
+        };
+    }
+
+    if(step.type === "calculate"){
+        return {
+            title:"Обчислити: "+step.target,
+            code:step.target+" = "+step.left+" "+step.operator+" "+step.right
+        };
+    }
+
+    return {
+        title:"Вивести змінну: "+step.variable,
+        code:"print("+step.variable+")"
+    };
+}
+
+function renderSteps(){
+    const steps = taskSteps[currentMission];
+
+    if(!steps.length){
+        stepsList.innerHTML =
+            '<div class="empty-steps">Тут з’являтимуться додані команди. Почни з введення даних.</div>';
+        return;
+    }
+
+    stepsList.innerHTML = "";
+
+    steps.forEach(function(step,index){
+        const info = describeStep(step);
+        const item = document.createElement("div");
+        item.className = "step";
+
+        const number = document.createElement("span");
+        number.className = "step-number";
+        number.textContent = index+1;
+
+        const description = document.createElement("div");
+        description.className = "step-description";
+
+        const title = document.createElement("strong");
+        title.textContent = info.title;
+
+        const code = document.createElement("span");
+        code.className = "step-code";
+        code.textContent = info.code;
+
+        description.appendChild(title);
+        description.appendChild(code);
+
+        const remove = document.createElement("button");
+        remove.className = "remove-step";
+        remove.type = "button";
+        remove.textContent = "✕";
+        remove.title = "Видалити команду";
+        remove.addEventListener("click",function(){
+            taskSteps[currentMission].splice(index,1);
+            renderSteps();
+            showGeneratedCode();
+        });
+
+        item.appendChild(number);
+        item.appendChild(description);
+        item.appendChild(remove);
+        stepsList.appendChild(item);
+    });
+}
+
+/* =====================================================
+   ГЕНЕРАЦІЯ PYTHON-КОДУ
+===================================================== */
+
+function buildPythonCode(index){
+    const steps = taskSteps[index];
+
+    if(!steps.length) return "";
+
+    return steps.map(function(step){
+        return describeStep(step).code;
+    }).join("\n");
+}
+
+function showGeneratedCode(){
+    const code = buildPythonCode(currentMission);
+
+    generatedCode.textContent = code ||
+        "Додай команди, щоб побачити програму Python.";
+}
+
+/* =====================================================
+   ОЧИЩЕННЯ КОНСТРУКТОРА
+===================================================== */
+
+function clearBuilder(){
+    if(!confirm("Очистити всі додані команди цього завдання?")) return;
+
+    taskSteps[currentMission] = [];
+    renderSteps();
+    showGeneratedCode();
+
+    feedback.className = "feedback info";
+    feedback.textContent =
+        "Конструктор очищено. Факт його використання для оцінювання зберігається.";
 }
 
 /* =====================================================
    ПІДКАЗКА
 ===================================================== */
 
-function showHelp() {
-    const box = document.getElementById("helpText");
-    box.textContent = "💡 " + tasks[currentTask].help;
-    box.style.display = "block";
+function showHint(){
+    hintBox.textContent = "💡 "+missions[currentMission].hint;
+    hintBox.style.display = "block";
 }
 
 /* =====================================================
-   ЗАВЕРШЕННЯ ЗАДАЧІ ТА НАРАХУВАННЯ БАЛІВ
+   ЗАВЕРШЕННЯ ЗАВДАННЯ ТА ОЦІНЮВАННЯ
 ===================================================== */
 
-function finishTask() {
-    if (!student || !workspace) return;
+function finishMission(){
+    const index = currentMission;
 
-    if (completed.has(currentTask)) return;
-
-    saveCurrentWorkspace();
-
-    const hasUsedBlocks = helpUsed.has(currentTask);
-    const earned = hasUsedBlocks ? 8 : 10;
-
-    completed.add(currentTask);
-    points += earned;
-
-    document.getElementById("finishButton").disabled = true;
-
-    const status = document.getElementById("taskStatus");
-    status.className = "status-box success";
-
-    if (hasUsedBlocks) {
-        status.textContent =
-            "Задачу позначено як виконану. Використано блоки конструктора — зараховано 8 балів.";
-    } else {
-        status.textContent =
-            "Задачу позначено як виконану без використання блоків — зараховано 10 балів.";
+    if(completed.has(index)){
+        feedback.className = "feedback info";
+        feedback.textContent = "Це завдання вже зараховано.";
+        return;
     }
 
-    renderTaskList();
+    const used = builderUsed.has(index);
+    const earned = used ? 8 : 10;
+
+    completed.add(index);
+    points += earned;
+
+    renderMissionList();
     updateProgress();
 
-    if (completed.size === tasks.length) {
-        status.textContent +=
-            " Усі задачі опрацьовано. Підсумок: " + points + " із " + MAX_POINTS + " балів.";
+    feedback.className = "feedback success";
+    feedback.textContent =
+        "Завдання позначено як завершене. Нараховано "+earned+
+        " балів. "+(used
+            ? "Оскільки ти використав конструктор, застосовано оцінку 8 балів."
+            : "Ти працював без конструктора — повна оцінка.");
 
+    if(completed.size === missions.length){
+        attemptFinished = true;
         sendProgress("Завершено");
-    } else {
+
+        alert(
+            "Практичну роботу завершено!\n"+
+            "Твій результат: "+points+" із "+MAX_POINTS+" балів."
+        );
+    }else{
         sendProgress("У процесі");
     }
 }
@@ -895,93 +1078,23 @@ function finishTask() {
    ПРОГРЕС
 ===================================================== */
 
-function updateProgress() {
+function updateProgress(){
     document.getElementById("progressText").textContent =
-        completed.size + " із " + tasks.length + " задач · " +
-        points + " із " + MAX_POINTS + " балів";
+        completed.size+" із "+missions.length+
+        " завдань · "+points+" балів";
 
     document.getElementById("progressFill").style.width =
-        (completed.size / tasks.length * 100) + "%";
+        (completed.size/missions.length*100)+"%";
 }
 
 /* =====================================================
-   КЕРУВАННЯ BLOCKLY
+   ПОЧАТКОВИЙ СТАН
 ===================================================== */
 
-function clearWorkspace() {
-    if (!workspace) return;
+renderCommandFields();
+loadMission(0);
+updateProgress();
 
-    if (!confirm("Очистити робочу область цієї задачі?")) return;
-
-    workspace.clear();
-    updatePythonCode();
-}
-
-function undoAction() {
-    if (workspace) workspace.undo(false);
-}
-
-function redoAction() {
-    if (workspace) workspace.undo(true);
-}
-
-function zoomIn() {
-    if (workspace) workspace.zoomCenter(1);
-}
-
-function zoomOut() {
-    if (workspace) workspace.zoomCenter(-1);
-}
-
-/* =====================================================
-   ОБМЕЖЕННЯ КОПІЮВАННЯ КОДУ
-===================================================== */
-
-const codeArea = document.getElementById("codeArea");
-
-codeArea.addEventListener("copy", function(event) {
-    event.preventDefault();
-});
-
-codeArea.addEventListener("cut", function(event) {
-    event.preventDefault();
-});
-
-codeArea.addEventListener("contextmenu", function(event) {
-    event.preventDefault();
-});
-
-codeArea.addEventListener("mousedown", function(event) {
-    event.preventDefault();
-});
-
-document.addEventListener("keydown", function(event) {
-    const selection = window.getSelection();
-    const inCode = selection &&
-        selection.anchorNode &&
-        codeArea.contains(selection.anchorNode);
-
-    if (inCode && (event.ctrlKey || event.metaKey) &&
-        ["c", "x"].includes(event.key.toLowerCase())) {
-        event.preventDefault();
-    }
-});
-
-window.addEventListener("resize", function() {
-    if (workspace) Blockly.svgResize(workspace);
-});
-
-/* =====================================================
-   ЗАКРИТТЯ СТОРІНКИ
-===================================================== */
-
-window.addEventListener("beforeunload", function() {
-    if (student && attemptId && completed.size < tasks.length) {
-        // Основне збереження відбувається автоматично після кожної задачі.
-        // Перед закриттям браузера додатковий запит не запускаємо.
-    }
-});
 </script>
-
 </body>
 </html>
