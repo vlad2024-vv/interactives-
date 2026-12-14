@@ -1,0 +1,1459 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Різдвяна лотерея — Таємний Санта</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+
+<style>
+:root {
+    --bg: #071426;
+    --panel: #10243c;
+    --panel2: #142d49;
+    --gold: #f4c95d;
+    --green: #39c98a;
+    --cyan: #61d9f5;
+    --red: #f16b75;
+    --text: #edf5ff;
+    --muted: #a8bbd0;
+    --border: rgba(255,255,255,.12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(36,104,145,.22), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(35,125,88,.16), transparent 30%),
+        linear-gradient(145deg, #06101f, #0a1d34 55%, #071426);
+}
+
+button, input, select { font: inherit; }
+
+button {
+    cursor: pointer;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+button:hover { transform: translateY(-2px); }
+button:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+.header {
+    text-align: center;
+    padding: 28px 16px 20px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(4,15,29,.65);
+}
+
+.header h1 {
+    color: var(--gold);
+    font-size: clamp(25px, 4vw, 38px);
+    margin: 0 0 9px;
+}
+
+.header p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.header .ornament {
+    font-size: 27px;
+    margin-bottom: 10px;
+    letter-spacing: 8px;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 22px 16px 50px;
+}
+
+.panel {
+    background: rgba(16,36,60,.94);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 22px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.2);
+}
+
+.registration {
+    max-width: 650px;
+    margin: 25px auto;
+}
+
+h2 { color: var(--gold); margin-top: 0; }
+h3 { color: var(--cyan); }
+
+label {
+    display: block;
+    margin: 13px 0 7px;
+    color: var(--muted);
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    color: white;
+    background: #091a2d;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--cyan);
+}
+
+.primary {
+    background: linear-gradient(135deg, #d9a934, #f4d779);
+    color: #172235;
+}
+
+.secondary {
+    background: #254563;
+    color: white;
+}
+
+.success {
+    background: #167d59;
+    color: white;
+}
+
+.danger {
+    background: #713b48;
+    color: white;
+}
+
+.workspace { display: none; }
+
+.top-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.student-info {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.score {
+    color: var(--gold);
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.progress-wrap {
+    background: #091a2d;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0 22px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #26b77c, #f4c95d);
+    transition: width .4s;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 285px 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.sidebar {
+    position: sticky;
+    top: 12px;
+}
+
+.task-button {
+    width: 100%;
+    display: block;
+    text-align: left;
+    margin-bottom: 10px;
+    padding: 14px;
+    color: white;
+    background: #18334f;
+    border: 1px solid var(--border);
+}
+
+.task-button.active {
+    border-color: var(--gold);
+    background: #254563;
+}
+
+.task-button.done {
+    border-color: rgba(57,201,138,.55);
+}
+
+.task-button:disabled { opacity: .35; }
+
+.task-number {
+    color: var(--gold);
+    font-weight: bold;
+    margin-right: 6px;
+}
+
+.task-state {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.task-button.done .task-state { color: #8be4b1; }
+
+.task-description {
+    line-height: 1.65;
+    color: #e2ebf7;
+}
+
+.task-description ul { padding-left: 22px; }
+.task-description li { margin: 7px 0; }
+
+.task-description .note {
+    background: rgba(97,217,245,.08);
+    border-left: 3px solid var(--cyan);
+    padding: 12px;
+    border-radius: 7px;
+    margin: 15px 0;
+}
+
+.task-description .warning {
+    background: rgba(244,201,93,.08);
+    border-left: 3px solid var(--gold);
+    padding: 12px;
+    border-radius: 7px;
+    margin: 15px 0;
+}
+
+.editor-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0 10px;
+}
+
+.editor-title h3 { margin: 0; }
+
+.CodeMirror {
+    height: 390px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.55;
+    border: 1px solid var(--border);
+}
+
+.editor-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 13px;
+}
+
+.console {
+    margin-top: 18px;
+    background: #050e19;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    overflow: hidden;
+}
+
+.console-head {
+    padding: 10px 14px;
+    background: #10243c;
+    color: var(--cyan);
+    font-weight: bold;
+}
+
+.console-body {
+    padding: 15px;
+    min-height: 90px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #d7e7f7;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+.status {
+    margin-top: 14px;
+    padding: 13px;
+    border-radius: 9px;
+    display: none;
+    line-height: 1.5;
+}
+
+.status.good {
+    display: block;
+    color: #a9f2ca;
+    background: rgba(35,170,111,.13);
+    border: 1px solid rgba(57,201,138,.35);
+}
+
+.status.bad {
+    display: block;
+    color: #ffb4b8;
+    background: rgba(220,70,80,.12);
+    border: 1px solid rgba(241,107,117,.35);
+}
+
+.status.info {
+    display: block;
+    color: #bceeff;
+    background: rgba(70,170,210,.1);
+    border: 1px solid rgba(97,217,245,.3);
+}
+
+.completion {
+    display: none;
+    text-align: center;
+    margin-top: 20px;
+    padding: 25px;
+    border: 1px solid rgba(244,201,93,.4);
+    background: rgba(244,201,93,.08);
+    border-radius: 14px;
+}
+
+.completion h2 { font-size: 28px; }
+
+.footer {
+    text-align: center;
+    padding: 25px 12px;
+    color: #8096ad;
+    font-size: 12px;
+}
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 5;
+    animation: snowfall linear infinite;
+    opacity: .55;
+}
+
+@keyframes snowfall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+@keyframes sparkle {
+    0%,100% { transform: scale(1); opacity: .8; }
+    50% { transform: scale(1.25); opacity: 1; }
+}
+
+.sparkle { animation: sparkle 1.5s infinite; display: inline-block; }
+
+@media(max-width:850px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .task-button { display: inline-block; width: calc(50% - 7px); vertical-align: top; }
+}
+
+@media(max-width:520px) {
+    .panel { padding: 15px; }
+    .task-button { width: 100%; }
+    .CodeMirror { height: 330px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="ornament">🎄 ❄️ 🎁 ❄️ 🎄</div>
+    <h1>Різдвяна лотерея — Таємний Санта</h1>
+    <p>П'ять місій. Чотири учасники. Безліч святкових сюрпризів!</p>
+</header>
+
+<div class="container">
+
+<section class="panel registration" id="registration">
+    <h2>🎅 Вхід до різдвяної майстерні</h2>
+    <p>Спочатку представся, щоб результати твоєї роботи потрапили до журналу.</p>
+
+    <label for="surname">Прізвище</label>
+    <input id="surname" placeholder="Введіть прізвище">
+
+    <label for="firstName">Ім'я</label>
+    <input id="firstName" placeholder="Введіть ім'я">
+
+    <label for="studentClass">Клас</label>
+    <select id="studentClass">
+        <option value="">Оберіть клас</option>
+        <option>8-А</option>
+        <option>8-Б</option>
+        <option>9-А</option>
+        <option>10-А/П</option>
+        <option>10-П/П</option>
+        <option>10-Т/П</option>
+        <option>10-К</option>
+        <option>10-А</option>
+        <option>10-Х</option>
+        <option>10-У</option>
+    </select>
+
+    <button class="primary" style="width:100%;margin-top:20px" onclick="startWork()">
+        Розпочати лотерею 🎄
+    </button>
+</section>
+
+<section class="workspace" id="workspace">
+
+    <div class="top-info">
+        <div class="student-info" id="studentInfo"></div>
+        <div class="score" id="scoreText">0 / 50 балів</div>
+    </div>
+
+    <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="layout">
+
+        <aside class="panel sidebar">
+            <h3>🎄 Місії</h3>
+            <div id="taskButtons"></div>
+            <div class="note" style="font-size:13px;color:var(--muted)">
+                Виконуй місії послідовно. Наступна місія відкриється після успішної перевірки попередньої.
+            </div>
+            <button class="secondary" style="width:100%;margin-top:8px" onclick="saveDraft(true)">
+                💾 Зберегти роботу
+            </button>
+        </aside>
+
+        <main class="panel">
+            <div id="taskContent"></div>
+
+            <div class="editor-title">
+                <h3>💻 Редактор Python</h3>
+                <span style="color:var(--muted);font-size:12px">Pyodide 0.27.2</span>
+            </div>
+
+            <textarea id="codeEditor"></textarea>
+
+            <div class="editor-actions">
+                <button class="primary" id="runButton" onclick="runMission()">
+                    ▶ Перевірити завдання
+                </button>
+                <button class="secondary" onclick="saveDraft(true)">
+                    💾 Зберегти
+                </button>
+            </div>
+
+            <div class="console">
+                <div class="console-head">🖥 Результат перевірки</div>
+                <div class="console-body" id="consoleOutput">Тут з'явиться результат виконання програми.</div>
+            </div>
+
+            <div class="status" id="statusMessage"></div>
+
+            <div class="completion" id="completion">
+                <div class="sparkle" style="font-size:42px">🎉 🎄 🎉</div>
+                <h2>Усі місії виконано!</h2>
+                <p>Ти успішно організував різдвяну лотерею!</p>
+                <div class="score" id="finalScore">50 / 50 балів</div>
+                <p>Нехай різдвяні дива завжди трапляються у твоєму житті!</p>
+            </div>
+        </main>
+
+    </div>
+</section>
+</div>
+
+<div class="footer">
+    Кабінет інформатики · Різдвяна практична робота
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+
+<script>
+"use strict";
+
+/* ==========================================
+   НАЛАШТУВАННЯ
+========================================== */
+
+const JOURNAL_URL =
+"https://script.google.com/macros/s/AKfycbwI6jESt5PyQp5Zei4ZNFGjiAYC7RwUcW9n4uYUGMHRh9xOCrKluwsAbO2ewjlqXw0P/exec";
+
+const EXERCISE_NAME = "Різдвяна лотерея — Таємний Санта";
+const TOTAL_MISSIONS = 5;
+const MAX_POINTS = 50;
+const POINTS_PER_MISSION = 10;
+const STORAGE_KEY = "christmas_lottery_saved_v1";
+
+const TEST_PARTICIPANTS = [
+    "Коваль Марія",
+    "Шевчук Андрій",
+    "Мельник Олена",
+    "Бондар Максим"
+];
+
+const TEST_GIFTS = [
+    "Новорічна чашка",
+    "Книга",
+    "Настільна гра",
+    "Блокнот"
+];
+
+const TEST_BONUSES = [
+    "Щаслива зірка",
+    "Різдвяний дзвіночок",
+    "Чарівна сніжинка",
+    "Золотий пряник"
+];
+
+const TEST_NUMBERS = [10, 8, 5, 2];
+
+const WISHES = {
+    "Шоколадний набір": "Нехай життя буде солодким!",
+    "Солодкий подарунок": "Нехай життя буде солодким!",
+    "Книга": "Бажаємо цікавих відкриттів!",
+    "Блокнот": "Бажаємо цікавих відкриттів!",
+    "Настільна гра": "Нехай канікули будуть веселими!",
+    "Новорічна чашка": "Нехай у домі завжди панує затишок!",
+    "Новорічна іграшка": "Нехай у домі завжди панує затишок!",
+    "Набір кольорових ручок": "Нехай здійсняться всі мрії!"
+};
+
+function getLuck(number) {
+    if (number === 10) return "Головний щасливчик Різдва!";
+    if (number >= 7) return "Святкова удача на вашому боці!";
+    if (number >= 4) return "Різдво готує приємні сюрпризи!";
+    return "Нехай наступний рік принесе більше удачі!";
+}
+
+/* ==========================================
+   ОПИС МІСІЙ
+========================================== */
+
+const missions = [
+{
+    title: "Місія 1. Реєстрація учасників 🎅",
+    description: `
+        <p>Санта-Клаус готується до різдвяної лотереї. Спочатку потрібно зареєструвати чотирьох учасників.</p>
+
+        <h3>Твоє завдання</h3>
+        <ul>
+            <li>Виведи назву програми «Різдвяна лотерея — Таємний Санта».</li>
+            <li>Створи чотири змінні: <b>participant1</b>, <b>participant2</b>, <b>participant3</b>, <b>participant4</b>.</li>
+            <li>За допомогою <b>input()</b> отримай прізвище та ім'я кожного учасника.</li>
+            <li>Виведи повідомлення про успішну реєстрацію.</li>
+            <li>Виведи імена всіх чотирьох учасників.</li>
+        </ul>
+
+        <div class="note">
+            Кожен учасник повинен зберігатися в окремій змінній. Не використовуй цикли.
+        </div>
+
+        <p><b>Перевірка:</b> програма повинна отримати чотири імені та вивести їх на екран.</p>
+    `
+},
+{
+    title: "Місія 2. Таємні подарунки 🎁",
+    description: `
+        <p>Подарунки підготовлено! Тепер потрібно випадково визначити, що отримає кожен учасник.</p>
+
+        <h3>Список подарунків</h3>
+        <ul>
+            <li>Новорічна чашка</li>
+            <li>Шоколадний набір</li>
+            <li>Книга</li>
+            <li>Настільна гра</li>
+            <li>Новорічна іграшка</li>
+            <li>Солодкий подарунок</li>
+            <li>Блокнот</li>
+            <li>Набір кольорових ручок</li>
+        </ul>
+
+        <h3>Твоє завдання</h3>
+        <ul>
+            <li>Підключи модуль <b>random</b>.</li>
+            <li>Створи змінні <b>gift1</b>, <b>gift2</b>, <b>gift3</b>, <b>gift4</b>.</li>
+            <li>Для кожної змінної використай <b>random.choice()</b>.</li>
+            <li>Передай у функцію список із восьми подарунків.</li>
+            <li>Виведи подарунок кожного учасника.</li>
+        </ul>
+
+        <div class="warning">
+            Подарунки можуть повторюватися. Кожен вибір здійснюється незалежно.
+        </div>
+
+        <p><b>Перевірка:</b> програма повинна зробити чотири випадкові вибори.</p>
+    `
+},
+{
+    title: "Місія 3. Різдвяні бонуси ⭐",
+    description: `
+        <p>Окрім подарунків, кожен учасник отримає особливий бонус від Санти.</p>
+
+        <h3>Список бонусів</h3>
+        <ul>
+            <li>Щаслива зірка</li>
+            <li>Різдвяний дзвіночок</li>
+            <li>Чарівна сніжинка</li>
+            <li>Золотий пряник</li>
+            <li>Сюрприз від Санти</li>
+        </ul>
+
+        <h3>Твоє завдання</h3>
+        <ul>
+            <li>Створи змінні <b>bonus1</b>, <b>bonus2</b>, <b>bonus3</b>, <b>bonus4</b>.</li>
+            <li>Для кожної змінної використай <b>random.choice()</b>.</li>
+            <li>Вибирай бонус із наведеного списку.</li>
+            <li>Виведи бонус кожного учасника.</li>
+        </ul>
+
+        <div class="note">
+            Бонуси можуть повторюватися. Не використовуй цикли та методи списків.
+        </div>
+
+        <p><b>Перевірка:</b> кожен учасник повинен отримати один випадковий бонус.</p>
+    `
+},
+{
+    title: "Місія 4. Чарівні побажання ✨",
+    description: `
+        <p>Санта хоче, щоб кожен подарунок супроводжувався святковим побажанням.</p>
+
+        <h3>Правила визначення побажань</h3>
+        <ul>
+            <li>Шоколадний набір або солодкий подарунок — «Нехай життя буде солодким!»</li>
+            <li>Книга або блокнот — «Бажаємо цікавих відкриттів!»</li>
+            <li>Настільна гра — «Нехай канікули будуть веселими!»</li>
+            <li>Новорічна чашка або іграшка — «Нехай у домі завжди панує затишок!»</li>
+            <li>Інший подарунок — «Нехай здійсняться всі мрії!»</li>
+        </ul>
+
+        <h3>Твоє завдання</h3>
+        <ul>
+            <li>Створи змінні <b>wish1</b>, <b>wish2</b>, <b>wish3</b>, <b>wish4</b>.</li>
+            <li>Використай <b>if / elif / else</b>.</li>
+            <li>Перевір подарунок першого учасника у змінній <b>gift1</b>.</li>
+            <li>Аналогічно визнач побажання для інших учасників.</li>
+            <li>Виведи всі чотири побажання.</li>
+        </ul>
+
+        <div class="note">
+            Для перевірки двох подарунків в одній умові можна використати оператор <b>or</b>.
+        </div>
+
+        <p><b>Перевірка:</b> кожне побажання повинно відповідати подарунку.</p>
+    `
+},
+{
+    title: "Місія 5. Великий різдвяний розіграш 🎄",
+    description: `
+        <p>Настав найочікуваніший момент! Кожен учасник отримає випадкове число, яке визначить його святкову удачу.</p>
+
+        <h3>Твоє завдання</h3>
+        <ul>
+            <li>Створи змінні <b>number1</b>, <b>number2</b>, <b>number3</b>, <b>number4</b>.</li>
+            <li>Для кожної змінної використай <b>random.randint(1, 10)</b>.</li>
+            <li>Використай <b>if / elif / else</b>, щоб визначити результат.</li>
+            <li>Збережи результати у змінних <b>luck1</b>, <b>luck2</b>, <b>luck3</b>, <b>luck4</b>.</li>
+            <li>Виведи повний звіт лотереї для всіх учасників.</li>
+        </ul>
+
+        <h3>Правила різдвяної удачі</h3>
+        <ul>
+            <li>10 — «Головний щасливчик Різдва!»</li>
+            <li>Від 7 до 9 — «Святкова удача на вашому боці!»</li>
+            <li>Від 4 до 6 — «Різдво готує приємні сюрпризи!»</li>
+            <li>Від 1 до 3 — «Нехай наступний рік принесе більше удачі!»</li>
+        </ul>
+
+        <div class="warning">
+            У звіті для кожного учасника повинні бути: ім'я, подарунок, бонус, побажання, випадкове число та результат перевірки удачі.
+        </div>
+
+        <p><b>Перевірка:</b> програма повинна сформувати повний звіт для чотирьох учасників.</p>
+    `
+}
+];
+
+/* ==========================================
+   СТАН ПРОГРАМИ
+========================================== */
+
+let editor = null;
+let pyodide = null;
+let pyodideReady = false;
+let running = false;
+
+let student = {
+    surname: "",
+    firstName: "",
+    studentClass: ""
+};
+
+let completedMissions = 0;
+let currentMission = 0;
+let points = 0;
+let startedAt = 0;
+let attemptId = "";
+
+function initializeEditor() {
+    editor = CodeMirror.fromTextArea(
+        document.getElementById("codeEditor"),
+        {
+            mode: "python",
+            theme: "dracula",
+            lineNumbers: true,
+            indentUnit: 4,
+            tabSize: 4,
+            lineWrapping: true,
+            viewportMargin: Infinity
+        }
+    );
+
+    editor.setSize("100%", 390);
+
+    editor.on("change", function() {
+        saveDraft(false);
+    });
+}
+
+function setStatus(message, type) {
+    const element = document.getElementById("statusMessage");
+    element.className = "status " + type;
+    element.textContent = message;
+}
+
+function clearStatus() {
+    const element = document.getElementById("statusMessage");
+    element.className = "status";
+    element.textContent = "";
+}
+
+/* ==========================================
+   РЕЄСТРАЦІЯ ТА ЗАПУСК
+========================================== */
+
+function startWork() {
+    const surname = document.getElementById("surname").value.trim();
+    const firstName = document.getElementById("firstName").value.trim();
+    const studentClass = document.getElementById("studentClass").value;
+
+    if (!surname || !firstName || !studentClass) {
+        alert("Заповніть прізвище, ім'я та оберіть клас.");
+        return;
+    }
+
+    student = { surname, firstName, studentClass };
+
+    completedMissions = 0;
+    currentMission = 0;
+    points = 0;
+    startedAt = Date.now();
+    attemptId = "christmas_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+
+    editor.setValue("");
+
+    document.getElementById("registration").style.display = "none";
+    document.getElementById("workspace").style.display = "block";
+
+    document.getElementById("studentInfo").textContent =
+        student.surname + " " + student.firstName + " · " + student.studentClass;
+
+    renderMissions();
+    selectMission(0);
+    updateProgress();
+    saveDraft(false);
+}
+
+function selectMission(index) {
+    if (index < 0 || index >= TOTAL_MISSIONS) return;
+    if (index > completedMissions) return;
+
+    currentMission = index;
+    renderMissions();
+
+    document.getElementById("taskContent").innerHTML =
+        "<h2>" + missions[index].title + "</h2>" +
+        "<div class='task-description'>" + missions[index].description + "</div>";
+
+    document.getElementById("consoleOutput").textContent =
+        "Натисни «Перевірити завдання», щоб запустити автоматичну перевірку.";
+
+    clearStatus();
+
+    document.getElementById("completion").style.display =
+        completedMissions === TOTAL_MISSIONS ? "block" : "none";
+
+    saveDraft(false);
+}
+
+function renderMissions() {
+    const container = document.getElementById("taskButtons");
+    container.innerHTML = "";
+
+    missions.forEach((mission, index) => {
+        const button = document.createElement("button");
+        button.className = "task-button";
+
+        if (index === currentMission) button.classList.add("active");
+        if (index < completedMissions) button.classList.add("done");
+
+        button.disabled = index > completedMissions;
+
+        const state = index < completedMissions
+            ? "✓ ЗАРАХОВАНО · 10 балів"
+            : index === completedMissions
+                ? "▶ Доступно для виконання"
+                : "🔒 Ще не відкрито";
+
+        button.innerHTML =
+            "<span class='task-number'>" + (index + 1) + ".</span>" +
+            mission.title.replace(/^Місія \d+\. /, "") +
+            "<span class='task-state'>" + state + "</span>";
+
+        button.onclick = () => selectMission(index);
+        container.appendChild(button);
+    });
+}
+
+function updateProgress() {
+    points = completedMissions * POINTS_PER_MISSION;
+
+    document.getElementById("scoreText").textContent =
+        points + " / " + MAX_POINTS + " балів";
+
+    document.getElementById("progressBar").style.width =
+        (completedMissions / TOTAL_MISSIONS * 100) + "%";
+
+    renderMissions();
+
+    if (completedMissions === TOTAL_MISSIONS) {
+        document.getElementById("completion").style.display = "block";
+        document.getElementById("finalScore").textContent =
+            points + " / " + MAX_POINTS + " балів";
+    }
+}
+
+/* ==========================================
+   PYODIDE
+========================================== */
+
+async function initializePyodide() {
+    if (pyodideReady) return;
+
+    setStatus("Завантаження Python. Зачекай, будь ласка...", "info");
+
+    try {
+        pyodide = await loadPyodide();
+        pyodideReady = true;
+        setStatus("Python готовий до роботи!", "good");
+    } catch (error) {
+        setStatus("Не вдалося завантажити Python. Перевір підключення до Інтернету.", "bad");
+        throw error;
+    }
+}
+
+/* ==========================================
+   ВИКОНАННЯ ТА ПЕРЕВІРКА КОДУ
+========================================== */
+
+async function executeStudentCode(code) {
+    pyodide.globals.set("__student_code", code);
+
+    const runner = String.raw`
+import builtins
+import random
+import io
+import contextlib
+import json
+
+_code = __student_code
+
+_test_inputs = [
+    "Коваль Марія",
+    "Шевчук Андрій",
+    "Мельник Олена",
+    "Бондар Максим"
+]
+
+_test_choices = [
+    "Новорічна чашка",
+    "Книга",
+    "Настільна гра",
+    "Блокнот",
+    "Щаслива зірка",
+    "Різдвяний дзвіночок",
+    "Чарівна сніжинка",
+    "Золотий пряник"
+]
+
+_test_numbers = [10, 8, 5, 2]
+
+_input_index = [0]
+_choice_index = [0]
+_number_index = [0]
+
+_old_input = builtins.input
+_old_choice = random.choice
+_old_randint = random.randint
+
+_output = io.StringIO()
+_error = ""
+_namespace = {}
+
+def _fake_input(prompt=""):
+    index = _input_index[0]
+    _input_index[0] += 1
+    if index < len(_test_inputs):
+        return _test_inputs[index]
+    return "Тестовий учасник"
+
+def _fake_choice(sequence):
+    index = _choice_index[0]
+    _choice_index[0] += 1
+
+    if index < len(_test_choices):
+        preferred = _test_choices[index]
+        if preferred in sequence:
+            return preferred
+
+    if len(sequence) > 0:
+        return sequence[0]
+
+    raise ValueError("Список для random.choice() порожній")
+
+def _fake_randint(a, b):
+    index = _number_index[0]
+    _number_index[0] += 1
+
+    if index < len(_test_numbers):
+        return _test_numbers[index]
+
+    return a
+
+try:
+    builtins.input = _fake_input
+    random.choice = _fake_choice
+    random.randint = _fake_randint
+
+    with contextlib.redirect_stdout(_output):
+        exec(compile(_code, "<student>", "exec"), _namespace)
+
+except Exception as error:
+    _error = type(error).__name__ + ": " + str(error)
+
+finally:
+    builtins.input = _old_input
+    random.choice = _old_choice
+    random.randint = _old_randint
+
+_variable_names = [
+    "participant1", "participant2", "participant3", "participant4",
+    "gift1", "gift2", "gift3", "gift4",
+    "bonus1", "bonus2", "bonus3", "bonus4",
+    "wish1", "wish2", "wish3", "wish4",
+    "number1", "number2", "number3", "number4",
+    "luck1", "luck2", "luck3", "luck4"
+]
+
+_values = {}
+
+for name in _variable_names:
+    value = _namespace.get(name, None)
+    if value is not None:
+        _values[name] = str(value)
+
+__result_json = json.dumps({
+    "output": _output.getvalue(),
+    "error": _error,
+    "values": _values
+}, ensure_ascii=False)
+`;
+
+    try {
+        await pyodide.runPythonAsync(runner);
+        const result = pyodide.globals.get("__result_json");
+        return JSON.parse(String(result));
+    } finally {
+        ["__student_code", "__result_json"].forEach(name => {
+            try { pyodide.globals.delete(name); } catch (e) {}
+        });
+    }
+}
+
+function validateMission(missionIndex, result) {
+    if (result.error) {
+        return {
+            ok: false,
+            message: "У програмі виникла помилка:\n" + result.error
+        };
+    }
+
+    const values = result.values;
+    const output = result.output || "";
+
+    function checkVariables(names) {
+        return names.every(name =>
+            Object.prototype.hasOwnProperty.call(values, name)
+        );
+    }
+
+    function checkOutput(items) {
+        return items.every(item => output.includes(String(item)));
+    }
+
+    if (missionIndex >= 0) {
+        const names = ["participant1", "participant2", "participant3", "participant4"];
+
+        if (!checkVariables(names)) {
+            return {
+                ok: false,
+                message: "Перевір реєстрацію. Потрібно створити чотири змінні participant1, participant2, participant3, participant4."
+            };
+        }
+
+        if (!TEST_PARTICIPANTS.every((name, index) =>
+            values[names[index]] === name
+        )) {
+            return {
+                ok: false,
+                message: "Перевір, чи кожному учаснику присвоєно результат input()."
+            };
+        }
+
+        if (!checkOutput(TEST_PARTICIPANTS)) {
+            return {
+                ok: false,
+                message: "Імена всіх чотирьох учасників потрібно вивести на екран за допомогою print()."
+            };
+        }
+    }
+
+    if (missionIndex >= 1) {
+        const names = ["gift1", "gift2", "gift3", "gift4"];
+
+        if (!checkVariables(names)) {
+            return {
+                ok: false,
+                message: "Потрібно створити чотири змінні gift1, gift2, gift3, gift4."
+            };
+        }
+
+        if (!TEST_GIFTS.every((gift, index) =>
+            values[names[index]] === gift
+        )) {
+            return {
+                ok: false,
+                message: "Перевір випадковий вибір подарунків. Використай random.choice() для кожного з чотирьох учасників."
+            };
+        }
+
+        if (!checkOutput(TEST_GIFTS)) {
+            return {
+                ok: false,
+                message: "Потрібно вивести подарунок кожного учасника."
+            };
+        }
+    }
+
+    if (missionIndex >= 2) {
+        const names = ["bonus1", "bonus2", "bonus3", "bonus4"];
+
+        if (!checkVariables(names)) {
+            return {
+                ok: false,
+                message: "Потрібно створити чотири змінні bonus1, bonus2, bonus3, bonus4."
+            };
+        }
+
+        if (!TEST_BONUSES.every((bonus, index) =>
+            values[names[index]] === bonus
+        )) {
+            return {
+                ok: false,
+                message: "Перевір випадковий вибір бонусів за допомогою random.choice()."
+            };
+        }
+
+        if (!checkOutput(TEST_BONUSES)) {
+            return {
+                ok: false,
+                message: "Виведи бонус кожного учасника."
+            };
+        }
+    }
+
+    if (missionIndex >= 3) {
+        const names = ["wish1", "wish2", "wish3", "wish4"];
+
+        if (!checkVariables(names)) {
+            return {
+                ok: false,
+                message: "Створи змінні wish1, wish2, wish3, wish4 та визнач побажання для кожного учасника."
+            };
+        }
+
+        const expected = TEST_GIFTS.map(gift => WISHES[gift]);
+
+        if (!expected.every((wish, index) =>
+            values[names[index]] === wish
+        )) {
+            return {
+                ok: false,
+                message: "Не всі побажання відповідають подарункам. Перевір умови if / elif / else та оператор or."
+            };
+        }
+
+        if (!checkOutput(expected)) {
+            return {
+                ok: false,
+                message: "Виведи всі чотири святкові побажання."
+            };
+        }
+    }
+
+    if (missionIndex >= 4) {
+        const numberNames = ["number1", "number2", "number3", "number4"];
+        const luckNames = ["luck1", "luck2", "luck3", "luck4"];
+
+        if (!checkVariables(numberNames) || !checkVariables(luckNames)) {
+            return {
+                ok: false,
+                message: "Створи чотири змінні number1–number4 та чотири змінні luck1–luck4."
+            };
+        }
+
+        if (!TEST_NUMBERS.every((number, index) =>
+            Number(values[numberNames[index]]) === number
+        )) {
+            return {
+                ok: false,
+                message: "Перевір використання random.randint(1, 10) для кожного учасника."
+            };
+        }
+
+        const expectedLuck = TEST_NUMBERS.map(getLuck);
+
+        if (!expectedLuck.every((luck, index) =>
+            values[luckNames[index]] === luck
+        )) {
+            return {
+                ok: false,
+                message: "Перевір розгалуження if / elif / else для всіх чотирьох учасників."
+            };
+        }
+
+        const reportItems = [];
+
+        for (let i = 0; i < 4; i++) {
+            reportItems.push(
+                TEST_PARTICIPANTS[i],
+                TEST_GIFTS[i],
+                TEST_BONUSES[i],
+                WISHES[TEST_GIFTS[i]],
+                TEST_NUMBERS[i],
+                expectedLuck[i]
+            );
+        }
+
+        if (!checkOutput(reportItems)) {
+            return {
+                ok: false,
+                message: "Повний звіт ще не сформовано. Для кожного учасника виведи ім'я, подарунок, бонус, побажання, число та результат удачі."
+            };
+        }
+    }
+
+    return {
+        ok: true,
+        output: output
+    };
+}
+
+/* ==========================================
+   ЗАПУСК МІСІЇ
+========================================== */
+
+async function runMission() {
+    if (running) return;
+    if (completedMissions === TOTAL_MISSIONS) return;
+
+    running = true;
+
+    const button = document.getElementById("runButton");
+    button.disabled = true;
+    button.textContent = "⏳ Перевірка...";
+
+    clearStatus();
+
+    try {
+        await initializePyodide();
+
+        const code = editor.getValue();
+
+        if (!code.trim()) {
+            setStatus("Спочатку напиши програму в редакторі.", "bad");
+            return;
+        }
+
+        const result = await executeStudentCode(code);
+
+        document.getElementById("consoleOutput").textContent =
+            result.output || "Програма не вивела жодного результату.";
+
+        const validation = validateMission(currentMission, result);
+
+        if (!validation.ok) {
+            setStatus("❌ " + validation.message, "bad");
+            return;
+        }
+
+        completeMission(currentMission);
+
+    } catch (error) {
+        setStatus("Помилка перевірки: " + error.message, "bad");
+    } finally {
+        running = false;
+        button.disabled = false;
+        button.textContent = "▶ Перевірити завдання";
+    }
+}
+
+/* ==========================================
+   ЗАРАХУВАННЯ
+========================================== */
+
+function completeMission(index) {
+    if (index < completedMissions) {
+        setStatus("Цю місію вже зараховано. Можеш переходити до наступної.", "good");
+        return;
+    }
+
+    if (index !== completedMissions) return;
+
+    completedMissions++;
+    points = completedMissions * POINTS_PER_MISSION;
+
+    updateProgress();
+
+    setStatus(
+        "🎉 Чудово! Місію зараховано. +10 балів. Твій результат: " +
+        points + " / 50 балів.",
+        "good"
+    );
+
+    if (completedMissions === TOTAL_MISSIONS) {
+        document.getElementById("completion").style.display = "block";
+        document.getElementById("finalScore").textContent =
+            points + " / " + MAX_POINTS + " балів";
+
+        sendProgress("Завершено");
+        saveDraft(false);
+        createConfetti();
+    } else {
+        currentMission = completedMissions;
+        renderMissions();
+        saveDraft(false);
+        sendProgress("У процесі");
+
+        setTimeout(() => {
+            selectMission(currentMission);
+            setStatus(
+                "🎄 Попередню місію зараховано! Тепер доступна наступна місія.",
+                "good"
+            );
+        }, 1200);
+    }
+}
+
+/* ==========================================
+   ЗБЕРЕЖЕННЯ
+========================================== */
+
+function saveDraft(showMessage) {
+    if (!editor || !student.surname) return;
+
+    const data = {
+        student,
+        code: editor.getValue(),
+        completedMissions,
+        currentMission,
+        points,
+        startedAt,
+        attemptId,
+        savedAt: Date.now()
+    };
+
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+        if (showMessage) {
+            setStatus("💾 Роботу збережено на цьому пристрої.", "good");
+        }
+    } catch (error) {
+        if (showMessage) {
+            setStatus("Не вдалося зберегти роботу в браузері.", "bad");
+        }
+    }
+}
+
+function restoreDraft(data) {
+    student = data.student;
+    completedMissions = Math.min(data.completedMissions || 0, TOTAL_MISSIONS);
+    currentMission = Math.min(data.currentMission || 0, completedMissions);
+    points = completedMissions * POINTS_PER_MISSION;
+    startedAt = data.startedAt || Date.now();
+    attemptId = data.attemptId || ("christmas_" + Date.now());
+
+    document.getElementById("registration").style.display = "none";
+    document.getElementById("workspace").style.display = "block";
+
+    document.getElementById("studentInfo").textContent =
+        student.surname + " " + student.firstName + " · " + student.studentClass;
+
+    editor.setValue(data.code || "");
+
+    renderMissions();
+    updateProgress();
+    selectMission(currentMission);
+
+    if (completedMissions === TOTAL_MISSIONS) {
+        document.getElementById("completion").style.display = "block";
+    }
+}
+
+function checkSavedDraft() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return;
+
+        const data = JSON.parse(saved);
+
+        if (!data.student || !data.student.surname) return;
+
+        const answer = confirm(
+            "Знайдено збережену роботу учня " +
+            data.student.surname + " " + data.student.firstName +
+            ".\nВідновити попередню роботу?"
+        );
+
+        if (answer) {
+            restoreDraft(data);
+        } else {
+            localStorage.removeItem(STORAGE_KEY);
+        }
+    } catch (error) {
+        console.warn("Помилка відновлення:", error);
+    }
+}
+
+/* ==========================================
+   ЖУРНАЛ GOOGLE ТАБЛИЦЬ
+========================================== */
+
+function sendProgress(status) {
+    if (!student.surname || !attemptId) return;
+
+    const duration = Math.max(
+        0,
+        Math.floor((Date.now() - startedAt) / 1000)
+    );
+
+    const payload = {
+        surname: student.surname,
+        firstName: student.firstName,
+        studentClass: student.studentClass,
+        exercise: EXERCISE_NAME,
+        attemptId: attemptId,
+        completed: completedMissions,
+        total: TOTAL_MISSIONS,
+        points: points,
+        maxPoints: MAX_POINTS,
+        duration: duration,
+        status: status
+    };
+
+    fetch(JOURNAL_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+    }).catch(error => {
+        console.warn("Не вдалося надіслати результат:", error);
+    });
+}
+
+/* ==========================================
+   СВЯТКОВА АНІМАЦІЯ
+========================================== */
+
+function createConfetti() {
+    const symbols = ["❄", "✦", "🎄", "⭐", "🎁"];
+
+    for (let i = 0; i < 35; i++) {
+        const item = document.createElement("div");
+        item.className = "snow";
+        item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        item.style.left = Math.random() * 100 + "vw";
+        item.style.fontSize = (14 + Math.random() * 18) + "px";
+        item.style.animationDuration = (4 + Math.random() * 5) + "s";
+        item.style.animationDelay = Math.random() * 2 + "s";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => item.remove(), 11000);
+    }
+}
+
+function createSnow() {
+    for (let i = 0; i < 20; i++) {
+        const item = document.createElement("div");
+        item.className = "snow";
+        item.textContent = "❄";
+        item.style.left = Math.random() * 100 + "vw";
+        item.style.fontSize = (10 + Math.random() * 14) + "px";
+        item.style.animationDuration = (7 + Math.random() * 9) + "s";
+        item.style.animationDelay = Math.random() * 8 + "s";
+        document.body.appendChild(item);
+    }
+}
+
+/* ==========================================
+   ІНІЦІАЛІЗАЦІЯ СТОРІНКИ
+========================================== */
+
+window.addEventListener("load", function() {
+    initializeEditor();
+    createSnow();
+    checkSavedDraft();
+});
+</script>
+
+</body>
+</html>
