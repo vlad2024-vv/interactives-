@@ -1,1237 +1,1138 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="П'ять інтерактивних місій з Python.">
 <title>Python — ігрова практика</title>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    padding: 25px;
-    background: #071426;
-    color: #eaf3ff;
-    font-family: Arial, sans-serif;
-    overflow-x: hidden;
+*{box-sizing:border-box}
+body{
+ margin:0;padding:25px;background:#071426;color:#eaf3ff;
+ font-family:Arial,sans-serif;overflow-x:hidden
 }
-
-.container {
-    max-width: 1400px;
-    margin: auto;
-    position: relative;
-    z-index: 1;
-}
-
-header {
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-header h1 {
-    color: #72c7ff;
-    margin-bottom: 8px;
-    text-shadow: 0 0 18px #168de455;
-}
-
-header p { color: #a9bfd8; }
+.container{max-width:1400px;margin:auto;position:relative;z-index:1}
+header{text-align:center;margin-bottom:25px}
+header h1{color:#72c7ff;margin-bottom:8px;text-shadow:0 0 18px #168de455}
+header p{color:#a9bfd8}
 
 /* СНІЖИНКИ */
-
-#snow {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 10;
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.snowflake{
+ position:absolute;top:-25px;color:#d9f1ff;opacity:.65;
+ user-select:none;animation:snowfall linear infinite;
+ text-shadow:0 0 8px #8bd4ff
+}
+@keyframes snowfall{
+ 0%{transform:translate3d(0,-20px,0) rotate(0deg)}
+ 100%{transform:translate3d(45px,110vh,0) rotate(360deg)}
 }
 
-.snowflake {
-    position: absolute;
-    top: -25px;
-    color: #d9f1ff;
-    opacity: .65;
-    user-select: none;
-    animation: snowfall linear infinite;
-    text-shadow: 0 0 8px #8bd4ff;
+/* РЕЄСТРАЦІЯ */
+.registration-card{
+ max-width:680px;margin:15px auto 30px;padding:27px;
+ background:#10233d;border:1px solid #24476d;border-radius:18px;
+ box-shadow:0 18px 45px #0005
 }
+.registration-card h2{margin:0 0 10px;color:#8bd4ff}
+.registration-card>p{color:#a9bfd8;line-height:1.6;margin-bottom:22px}
+.registration-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px
+}
+.registration-field{display:flex;flex-direction:column;gap:7px}
+.registration-field label{font-size:13px;font-weight:bold;color:#c9dfff}
+.registration-field input,.registration-field select{
+ width:100%;min-height:45px;padding:11px 12px;
+ border:1px solid #31577d;border-radius:8px;
+ background:#061321;color:white;font-size:15px
+}
+.registration-field input:focus,.registration-field select:focus{
+ outline:none;border-color:#56baff;box-shadow:0 0 0 3px #56baff22
+}
+.registration-submit{
+ width:100%;margin-top:20px;padding:14px;border:0;border-radius:9px;
+ background:linear-gradient(135deg,#087bd2,#1454a5);
+ color:white;font-size:16px;font-weight:bold;cursor:pointer
+}
+.registration-note{margin-top:13px;color:#9cb8d3;font-size:12px;line-height:1.5}
 
-@keyframes snowfall {
-    0% {
-        transform: translate3d(0, -20px, 0) rotate(0deg);
-    }
-    100% {
-        transform: translate3d(45px, 110vh, 0) rotate(360deg);
-    }
+/* ПРОГРЕС */
+.progress-area{
+ display:none;background:#10233d;border:1px solid #24476d;
+ border-radius:14px;padding:17px 20px;margin-bottom:22px
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .snowflake { display: none; }
-    * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+.progress-top{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;flex-wrap:wrap;margin-bottom:12px
 }
+.progress-top strong{color:#8be4b1}
+.progress-track{height:9px;background:#263d59;border-radius:20px;overflow:hidden}
+.progress-fill{
+ height:100%;width:0%;background:linear-gradient(90deg,#168de4,#55d68b);
+ transition:width .3s
+}
+.save-controls{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;flex-wrap:wrap;margin-top:14px
+}
+.save-button{
+ border:1px solid #397bb5;border-radius:9px;padding:10px 16px;
+ background:#183b5b;color:#e1f1ff;font-weight:bold;cursor:pointer
+}
+.save-button:disabled{opacity:.55;cursor:not-allowed}
+.save-message{font-size:12px;color:#a9bfd8;line-height:1.5}
 
 /* ОСНОВНЕ РОЗТАШУВАННЯ */
-
-.layout {
-    display: grid;
-    grid-template-columns: 230px minmax(0, 1fr);
-    gap: 22px;
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px}
+.sidebar,.main-panel{
+ background:#10233d;border:1px solid #24476d;border-radius:18px;
+ padding:20px;box-shadow:0 0 25px #087bce18
 }
-
-.sidebar, .main-panel {
-    background: #10233d;
-    border: 1px solid #24476d;
-    border-radius: 18px;
-    padding: 20px;
-    box-shadow: 0 0 25px #087bce18;
+.sidebar h3{margin-top:0;color:#8bd4ff}
+.task-button{
+ width:100%;display:block;text-align:left;padding:13px;margin-bottom:10px;
+ border:1px solid #31577d;border-radius:10px;background:#0a1a30;
+ color:#dcecff;cursor:pointer;font-size:15px;line-height:1.5;transition:.2s
 }
-
-.sidebar h3 {
-    margin-top: 0;
-    color: #8bd4ff;
+.task-button:hover,.task-button.active{
+ background:#164775;border-color:#54baff;box-shadow:0 0 14px #168de455
 }
-
-.task-button {
-    width: 100%;
-    display: block;
-    text-align: left;
-    padding: 13px;
-    margin-bottom: 10px;
-    border: 1px solid #31577d;
-    border-radius: 10px;
-    background: #0a1a30;
-    color: #dcecff;
-    cursor: pointer;
-    font-size: 15px;
-    line-height: 1.5;
-    transition: .2s;
+.task-button.done{border-color:#338b61}
+.task-title{color:#80d0ff}
+.description{
+ background:#0a1a30;border:1px solid #294b70;border-radius:12px;
+ padding:18px;line-height:1.65;margin-bottom:20px
 }
-
-.task-button:hover,
-.task-button.active {
-    background: #164775;
-    border-color: #54baff;
-    box-shadow: 0 0 14px #168de455;
+.description h3{color:#8bd4ff;margin-top:15px}
+.description h3:first-child{margin-top:0}
+.description code{
+ background:#1b3858;color:#b8e5ff;padding:3px 6px;border-radius:5px
 }
-
-.task-title { color: #80d0ff; }
-
-.description {
-    background: #0a1a30;
-    border: 1px solid #294b70;
-    border-radius: 12px;
-    padding: 18px;
-    line-height: 1.65;
-    margin-bottom: 20px;
-}
-
-.description h3 {
-    color: #8bd4ff;
-    margin-top: 15px;
-}
-
-.description h3:first-child { margin-top: 0; }
-
-.description code {
-    background: #1b3858;
-    color: #b8e5ff;
-    padding: 3px 6px;
-    border-radius: 5px;
-}
-
-.description ul { padding-left: 22px; }
-
-.hint {
-    padding: 12px 15px;
-    border-left: 3px solid #56baff;
-    background: #102b48;
-    border-radius: 5px;
-    margin-top: 14px;
+.description ul{padding-left:22px}
+.hint{
+ padding:12px 15px;border-left:3px solid #56baff;
+ background:#102b48;border-radius:5px;margin-top:14px
 }
 
 /* РЕДАКТОР */
-
-.editor-title {
-    color: #8bd4ff;
-    margin: 22px 0 10px;
+.editor-title{color:#8bd4ff;margin:22px 0 10px}
+.CodeMirror{
+ height:350px;width:100%;border-radius:10px;
+ border:1px solid #31577d;background:#061321!important;
+ color:#e2efff!important;font-size:15px;line-height:1.5
 }
-
-.CodeMirror {
-    height: 350px;
-    width: 100%;
-    border-radius: 10px;
-    border: 1px solid #31577d;
-    background: #061321 !important;
-    color: #e2efff !important;
-    font-size: 15px;
-    line-height: 1.5;
+.CodeMirror-gutters{background:#0b1d32!important;border-right:1px solid #294b70!important}
+.CodeMirror-linenumber{color:#6685a5!important}
+.CodeMirror-cursor{border-left:2px solid #80d0ff!important}
+.CodeMirror-selected{background:#24517a!important}
+.cm-s-default .cm-keyword{color:#d58cff!important}
+.cm-s-default .cm-string{color:#9cdb9c!important}
+.cm-s-default .cm-number{color:#ffc477!important}
+.cm-s-default .cm-comment{color:#7794ad!important}
+.cm-s-default .cm-builtin{color:#76cfff!important}
+.cm-s-default .cm-def{color:#80d0ff!important}
+.cm-s-default .cm-variable{color:#e2efff!important}
+.cm-s-default .cm-operator{color:#ffca80!important}
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}
+.run-button,.clear-button{
+ border-radius:9px;padding:12px 22px;cursor:pointer;font-size:15px
 }
-
-.CodeMirror-gutters {
-    background: #0b1d32 !important;
-    border-right: 1px solid #294b70 !important;
+.run-button{
+ background:linear-gradient(135deg,#087bd2,#1454a5);
+ border:1px solid #56baff;color:white;font-weight:bold
 }
-
-.CodeMirror-linenumber { color: #6685a5 !important; }
-.CodeMirror-cursor { border-left: 2px solid #80d0ff !important; }
-.CodeMirror-selected { background: #24517a !important; }
-
-.cm-s-default .cm-keyword { color: #d58cff !important; }
-.cm-s-default .cm-string { color: #9cdb9c !important; }
-.cm-s-default .cm-number { color: #ffc477 !important; }
-.cm-s-default .cm-comment { color: #7794ad !important; }
-.cm-s-default .cm-builtin { color: #76cfff !important; }
-.cm-s-default .cm-def { color: #80d0ff !important; }
-.cm-s-default .cm-variable { color: #e2efff !important; }
-.cm-s-default .cm-operator { color: #ffca80 !important; }
-
-.controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 15px 0;
-}
-
-.run-button, .clear-button {
-    border-radius: 9px;
-    padding: 12px 22px;
-    cursor: pointer;
-    font-size: 15px;
-}
-
-.run-button {
-    background: linear-gradient(135deg, #087bd2, #1454a5);
-    border: 1px solid #56baff;
-    color: white;
-    font-weight: bold;
-}
-
-.run-button:hover { box-shadow: 0 0 18px #168de477; }
-
-.run-button:disabled {
-    opacity: .5;
-    cursor: wait;
-}
-
-.clear-button {
-    background: #263d59;
-    border: 1px solid #527293;
-    color: white;
-}
+.run-button:hover{box-shadow:0 0 18px #168de477}
+.run-button:disabled{opacity:.5;cursor:wait}
+.clear-button{background:#263d59;border:1px solid #527293;color:white}
 
 /* КОНСОЛЬ */
-
-.console {
-    background: #061321;
-    border: 1px solid #31577d;
-    border-radius: 12px;
-    padding: 17px;
-    margin-top: 12px;
+.console{
+ background:#061321;border:1px solid #31577d;border-radius:12px;
+ padding:17px;margin-top:12px
 }
-
-.console h3 {
-    margin: 0 0 12px;
-    color: #8bd4ff;
-    font-size: 16px;
+.console h3{margin:0 0 12px;color:#8bd4ff;font-size:16px}
+.input-area{
+ margin-bottom:15px;padding:12px;background:#0b1d32;
+ border:1px solid #294b70;border-radius:9px
 }
-
-.input-area {
-    margin-bottom: 15px;
-    padding: 12px;
-    background: #0b1d32;
-    border: 1px solid #294b70;
-    border-radius: 9px;
+.input-area label{
+ display:block;color:#a9dfff;margin-bottom:8px;font-weight:bold
 }
-
-.input-area label {
-    display: block;
-    color: #a9dfff;
-    margin-bottom: 8px;
-    font-weight: bold;
+.input-area input{
+ width:100%;padding:11px;border-radius:7px;border:1px solid #47749d;
+ background:#061321;color:white;font-size:15px
 }
-
-.input-area input {
-    width: 100%;
-    padding: 11px;
-    border-radius: 7px;
-    border: 1px solid #47749d;
-    background: #061321;
-    color: white;
-    font-size: 15px;
+#output{
+ margin:0;min-height:65px;white-space:pre-wrap;overflow-wrap:anywhere;
+ font-family:Consolas,monospace;font-size:15px;line-height:1.7;color:#d9edff
 }
-
-#output {
-    margin: 0;
-    min-height: 65px;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    font-family: Consolas, monospace;
-    font-size: 15px;
-    line-height: 1.7;
-    color: #d9edff;
-}
-
-.status {
-    color: #9cb8d3;
-    margin-top: 12px;
-    font-size: 14px;
-}
+.status{color:#9cb8d3;margin-top:12px;font-size:14px}
 
 /* ІГРОВА СЦЕНА */
-
-.game {
-    display: none;
-    margin-top: 22px;
-    padding: 18px;
-    border: 1px solid #31577d;
-    border-radius: 14px;
-    background: #091a2d;
+.game{
+ display:none;margin-top:22px;padding:18px;border:1px solid #31577d;
+ border-radius:14px;background:#091a2d
 }
-
-.game.visible { display: block; }
-
-.game h3 {
-    color: #8bd4ff;
-    margin-top: 0;
+.game.visible{display:block}
+.game h3{color:#8bd4ff;margin-top:0}
+.game-message{
+ text-align:center;font-size:21px;font-weight:bold;
+ margin-top:14px;color:#9be7ff
 }
-
-.game-message {
-    text-align: center;
-    font-size: 21px;
-    font-weight: bold;
-    margin-top: 14px;
-    color: #9be7ff;
+.scene{
+ position:relative;height:280px;overflow:hidden;border-radius:12px;
+ border:1px solid #31577d;background:linear-gradient(135deg,#10284a,#050d20);
+ display:flex;align-items:center;justify-content:center;gap:35px
 }
-
-.scene {
-    position: relative;
-    height: 280px;
-    overflow: hidden;
-    border-radius: 12px;
-    border: 1px solid #31577d;
-    background: linear-gradient(135deg, #10284a, #050d20);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 35px;
+.scene-icon{font-size:75px;transition:transform .9s ease;z-index:2}
+.scene-arrow{font-size:42px;color:#8bd4ff;transition:transform .8s ease}
+.scene-result{
+ position:absolute;bottom:20px;left:10px;right:10px;
+ text-align:center;color:#bdeaff;font-size:17px
 }
-
-.scene-icon {
-    font-size: 75px;
-    transition: transform .9s ease;
-    z-index: 2;
-}
-
-.scene-arrow {
-    font-size: 42px;
-    color: #8bd4ff;
-    transition: transform .8s ease;
-}
-
-.scene-result {
-    position: absolute;
-    bottom: 20px;
-    left: 10px;
-    right: 10px;
-    text-align: center;
-    color: #bdeaff;
-    font-size: 17px;
-}
-
-.scene.success .scene-icon {
-    transform: translateY(-25px) scale(1.2);
-}
-
-.scene.failure .scene-icon {
-    transform: rotate(25deg) scale(.85);
-    opacity: .65;
-}
-
-.scene.success .scene-arrow {
-    transform: translateX(35px);
-}
-
-.scene.failure .scene-arrow {
-    transform: rotate(90deg);
-}
+.scene.success .scene-icon{transform:translateY(-25px) scale(1.2)}
+.scene.failure .scene-icon{transform:rotate(25deg) scale(.85);opacity:.65}
+.scene.success .scene-arrow{transform:translateX(35px)}
+.scene.failure .scene-arrow{transform:rotate(90deg)}
 
 /* ПЕНАЛЬТІ */
-
-.football-field {
-    position: relative;
-    height: 280px;
-    overflow: hidden;
-    border-radius: 12px;
-    border: 3px solid #6bca86;
-    background: repeating-linear-gradient(
-        90deg,
-        #176b46,
-        #176b46 80px,
-        #1b7950 80px,
-        #1b7950 160px
-    );
+.football-field{
+ position:relative;height:280px;overflow:hidden;border-radius:12px;
+ border:3px solid #6bca86;
+ background:repeating-linear-gradient(90deg,#176b46,#176b46 80px,#1b7950 80px,#1b7950 160px)
+}
+.goal{
+ position:absolute;width:230px;height:155px;left:50%;top:12px;
+ transform:translateX(-50%);border:5px solid white;border-bottom:0;
+ background:repeating-linear-gradient(90deg,transparent 0 24px,#ffffff55 25px 27px),
+ repeating-linear-gradient(0deg,transparent 0 24px,#ffffff55 25px 27px)
+}
+.keeper{
+ position:absolute;left:50%;top:45px;transform:translate(-50%,-50%);
+ font-size:43px;z-index:3;transition:left 1s ease,top 1s ease
+}
+.ball{
+ position:absolute;left:50%;bottom:20px;transform:translateX(-50%);
+ font-size:31px;z-index:4;transition:left 1s ease,top 1s ease,bottom 1s ease
 }
 
-.goal {
-    position: absolute;
-    width: 230px;
-    height: 155px;
-    left: 50%;
-    top: 12px;
-    transform: translateX(-50%);
-    border: 5px solid white;
-    border-bottom: 0;
-    background:
-        repeating-linear-gradient(90deg, transparent 0 24px, #ffffff55 25px 27px),
-        repeating-linear-gradient(0deg, transparent 0 24px, #ffffff55 25px 27px);
+/* ВІДНОВЛЕННЯ */
+.restore-overlay{
+ display:none;position:fixed;inset:0;z-index:1000;background:#020817d1;
+ backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:18px
 }
+.restore-overlay.show{display:flex}
+.restore-card{
+ width:min(100%,480px);background:#10233d;border:1px solid #355477;
+ border-radius:18px;padding:26px;box-shadow:0 24px 70px #0009;color:#edf5ff
+}
+.restore-card h2{margin:0 0 10px;font-size:23px}
+.restore-card p{color:#c1d2e6;line-height:1.6;margin:8px 0}
+.restore-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.restore-actions button{
+ border:0;border-radius:10px;padding:12px 16px;font-weight:bold;
+ cursor:pointer;font-size:14px
+}
+.restore-continue{background:#2eaa78;color:white;flex:1}
+.restore-new{background:#263b56;color:#e4efff}
 
-.keeper {
-    position: absolute;
-    left: 50%;
-    top: 45px;
-    transform: translate(-50%, -50%);
-    font-size: 43px;
-    z-index: 3;
-    transition: left 1s ease, top 1s ease;
+/* ЗАВЕРШЕННЯ */
+.completion{
+ display:none;margin-top:20px;padding:20px;border:1px solid #338b61;
+ background:#103c2d;border-radius:12px;text-align:center
 }
-
-.ball {
-    position: absolute;
-    left: 50%;
-    bottom: 20px;
-    transform: translateX(-50%);
-    font-size: 31px;
-    z-index: 4;
-    transition: left 1s ease, top 1s ease, bottom 1s ease;
-}
+.completion.show{display:block}
+.completion h3{color:#9df2bf;margin-top:0}
+.completion p{line-height:1.6}
 
 /* АДАПТИВНІСТЬ */
-
-@media (max-width: 800px) {
-    body { padding: 12px; }
-
-    .layout { grid-template-columns: 1fr; }
-
-    .sidebar {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
-    .sidebar h3 { width: 100%; }
-
-    .task-button {
-        width: auto;
-        flex: 1 1 130px;
-        margin: 0;
-    }
-
-    .scene { height: 230px; }
+body:not(.started) .progress-area,
+body:not(.started) .layout{display:none}
+body.started #registrationCard{display:none}
+@media(max-width:800px){
+ body{padding:12px}
+ .layout{grid-template-columns:1fr}
+ .sidebar{display:flex;flex-wrap:wrap;gap:8px}
+ .sidebar h3{width:100%}
+ .task-button{width:auto;flex:1 1 130px;margin:0}
+ .scene{height:230px}
 }
-
-@media (max-width: 480px) {
-    .sidebar, .main-panel { padding: 13px; }
-    .description { padding: 13px; }
-    .game { padding: 12px; }
-    .game-message { font-size: 18px; }
-    .scene-icon { font-size: 55px; }
+@media(max-width:520px){
+ .sidebar,.main-panel{padding:13px}
+ .description{padding:13px}
+ .game{padding:12px}
+ .game-message{font-size:18px}
+ .scene-icon{font-size:55px}
+ .registration-card{padding:20px 16px}
+ .registration-grid{grid-template-columns:1fr}
+ .restore-actions{flex-direction:column}
+ .restore-actions button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .snowflake{display:none}
+ *{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 
 <body>
-
 <div id="snow"></div>
 
 <div class="container">
 
 <header>
-    <h1>🐍 Python — ігрова практика</h1>
-    <p>П'ять місій. Випадкові події. Твої алгоритми вирішують, що буде далі!</p>
+ <h1>🐍 Python — ігрова практика</h1>
+ <p>П'ять місій. Випадкові події. Твої алгоритми вирішують, що буде далі!</p>
 </header>
+
+<!-- РЕЄСТРАЦІЯ -->
+<section class="registration-card" id="registrationCard">
+ <h2>🎮 Реєстрація учасника</h2>
+ <p>Введи свої дані, щоб розпочати ігрову практику. Результати виконання місій будуть передані до журналу вчителя.</p>
+
+ <form id="studentForm" onsubmit="startLab(event)">
+  <div class="registration-grid">
+   <div class="registration-field">
+    <label for="studentSurname">Прізвище</label>
+    <input id="studentSurname" type="text" maxlength="60" required>
+   </div>
+   <div class="registration-field">
+    <label for="studentFirstName">Ім’я</label>
+    <input id="studentFirstName" type="text" maxlength="60" required>
+   </div>
+   <div class="registration-field" style="grid-column:1/-1">
+    <label for="studentClass">Клас</label>
+    <select id="studentClass" required>
+     <option value="">Оберіть клас</option>
+     <option value="8-А">8-А</option>
+     <option value="8-Б">8-Б</option>
+     <option value="9-А">9-А</option>
+     <option value="10-А/П">10-А/П</option>
+     <option value="10-П/П">10-П/П</option>
+     <option value="10-Т/П">10-Т/П</option>
+     <option value="10-К">10-К</option>
+     <option value="10-А">10-А</option>
+     <option value="10-Х">10-Х</option>
+     <option value="10-У">10-У</option>
+    </select>
+   </div>
+  </div>
+  <button class="registration-submit" type="submit">Почати пригоди →</button>
+  <div class="registration-note">Дані потрібні для ідентифікації результатів у журналі вчителя.</div>
+ </form>
+</section>
+
+<!-- ПРОГРЕС -->
+<section class="progress-area">
+ <div class="progress-top">
+  <span>Твій результат</span>
+  <strong id="progressText">Виконано 0 із 5 місій · 0/50 балів</strong>
+ </div>
+ <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+ <div class="save-controls">
+  <span class="save-message" id="saveMessage">Прогрес зберігається автоматично.</span>
+  <button type="button" class="save-button" id="saveButton" onclick="manualSave()">💾 Зберегти результат</button>
+ </div>
+</section>
 
 <div class="layout">
 
 <aside class="sidebar">
-    <h3>🎮 Практичні місії</h3>
+ <h3>🎮 Практичні місії</h3>
 
-    <button class="task-button active" id="taskBtn1" onclick="selectTask(1)">
-        ⚽ Місія 1<br>Пенальті
-    </button>
-
-    <button class="task-button" id="taskBtn2" onclick="selectTask(2)">
-        🚀 Місія 2<br>Космічна місія
-    </button>
-
-    <button class="task-button" id="taskBtn3" onclick="selectTask(3)">
-        🏕️ Місія 3<br>Експедиція
-    </button>
-
-    <button class="task-button" id="taskBtn4" onclick="selectTask(4)">
-        🤖 Місія 4<br>Робот-рятувальник
-    </button>
-
-    <button class="task-button" id="taskBtn5" onclick="selectTask(5)">
-        🏝️ Місія 5<br>Таємничий острів
-    </button>
+ <button class="task-button active" id="taskBtn1" onclick="selectTask(1)">⚽ Місія 1<br>Пенальті</button>
+ <button class="task-button" id="taskBtn2" onclick="selectTask(2)">🚀 Місія 2<br>Космічна місія</button>
+ <button class="task-button" id="taskBtn3" onclick="selectTask(3)">🏕️ Місія 3<br>Експедиція</button>
+ <button class="task-button" id="taskBtn4" onclick="selectTask(4)">🤖 Місія 4<br>Робот-рятувальник</button>
+ <button class="task-button" id="taskBtn5" onclick="selectTask(5)">🏝️ Місія 5<br>Таємничий острів</button>
 </aside>
 
 <main class="main-panel">
 
 <section id="task1">
-    <h2 class="task-title">⚽ Місія 1. Пенальті: битва з воротарем</h2>
-
-    <div class="description">
-        <h3>Умова завдання</h3>
-
-        <p>
-            Ти виконуєш пенальті. Потрібно написати програму,
-            яка визначить, чи зможе воротар відбити твій удар.
-        </p>
-
-        <p><b>1.</b> Створи список із чотирьох можливих напрямків удару:</p>
-        <ul>
-            <li>верхній лівий</li>
-            <li>верхній правий</li>
-            <li>нижній лівий</li>
-            <li>нижній правий</li>
-        </ul>
-
-        <p><b>2.</b> За допомогою <code>input()</code> запитай у гравця, куди він хоче бити.</p>
-
-        <p><b>3.</b> За допомогою <code>random.choice()</code> випадково обери напрямок стрибка воротаря.</p>
-
-        <p><b>4.</b> За допомогою <code>if/else</code> порівняй напрямки удару та стрибка воротаря.</p>
-
-        <p>
-            Якщо напрямки однакові — воротар відбиває м'яч.
-            Якщо різні — зараховується гол.
-        </p>
-
-        <h3>Вхідні дані</h3>
-        <p>Введи один із чотирьох напрямків у полі під редактором.</p>
-
-        <h3>Вихідні дані</h3>
-        <p>Програма повинна вивести три окремі рядки:</p>
-        <ul>
-            <li><code>Ваш удар: напрямок</code></li>
-            <li><code>Воротар стрибнув: напрямок</code></li>
-            <li><code>Результат: повідомлення</code></li>
-        </ul>
-    </div>
+ <h2 class="task-title">⚽ Місія 1. Пенальті: битва з воротарем</h2>
+ <div class="description">
+  <h3>Умова завдання</h3>
+  <p>Ти виконуєш пенальті. Потрібно написати програму, яка визначить, чи зможе воротар відбити твій удар.</p>
+  <p><b>1.</b> Створи список із чотирьох можливих напрямків удару:</p>
+  <ul>
+   <li>верхній лівий</li><li>верхній правий</li>
+   <li>нижній лівий</li><li>нижній правий</li>
+  </ul>
+  <p><b>2.</b> За допомогою <code>input()</code> запитай у гравця, куди він хоче бити.</p>
+  <p><b>3.</b> За допомогою <code>random.choice()</code> випадково обери напрямок стрибка воротаря.</p>
+  <p><b>4.</b> За допомогою <code>if/else</code> порівняй напрямки удару та стрибка воротаря.</p>
+  <p>Якщо напрямки однакові — воротар відбиває м'яч. Якщо різні — зараховується гол.</p>
+  <h3>Вхідні дані</h3>
+  <p>Введи один із чотирьох напрямків у полі під редактором.</p>
+  <h3>Вихідні дані</h3>
+  <p>Програма повинна вивести три окремі рядки:</p>
+  <ul>
+   <li><code>Ваш удар: напрямок</code></li>
+   <li><code>Воротар стрибнув: напрямок</code></li>
+   <li><code>Результат: повідомлення</code></li>
+  </ul>
+ </div>
 </section>
 
 <section id="task2" style="display:none">
-    <h2 class="task-title">🚀 Місія 2. Космічна місія: небезпечний політ</h2>
-
-    <div class="description">
-        <h3>Умова завдання</h3>
-
-        <p>
-            Космічний корабель летить крізь небезпечну ділянку космосу.
-            На шляху з'являється перешкода. Потрібно визначити,
-            який маневр повинен виконати корабель.
-        </p>
-
-        <p><b>1.</b> Створи список із трьох перешкод:</p>
-        <ul>
-            <li>астероїд</li>
-            <li>метеорит</li>
-            <li>космічне сміття</li>
-        </ul>
-
-        <p><b>2.</b> За допомогою <code>random.choice()</code> випадково обери одну перешкоду.</p>
-
-        <p><b>3.</b> За допомогою <code>if/elif/else</code> визнач потрібний маневр:</p>
-        <ul>
-            <li>астероїд — ліворуч</li>
-            <li>метеорит — праворуч</li>
-            <li>космічне сміття — угору</li>
-        </ul>
-
-        <h3>Вхідні дані</h3>
-        <p>Учень нічого не вводить. Перешкоду випадково обирає комп'ютер.</p>
-
-        <h3>Вихідні дані</h3>
-        <ul>
-            <li><code>Перешкода: назва</code></li>
-            <li><code>Маневр: напрямок</code></li>
-            <li><code>Результат: повідомлення</code></li>
-        </ul>
-    </div>
+ <h2 class="task-title">🚀 Місія 2. Космічна місія: небезпечний політ</h2>
+ <div class="description">
+  <h3>Умова завдання</h3>
+  <p>Космічний корабель летить крізь небезпечну ділянку космосу. На шляху з'являється перешкода. Потрібно визначити, який маневр повинен виконати корабель.</p>
+  <p><b>1.</b> Створи список із трьох перешкод:</p>
+  <ul><li>астероїд</li><li>метеорит</li><li>космічне сміття</li></ul>
+  <p><b>2.</b> За допомогою <code>random.choice()</code> випадково обери одну перешкоду.</p>
+  <p><b>3.</b> За допомогою <code>if/elif/else</code> визнач потрібний маневр:</p>
+  <ul><li>астероїд — ліворуч</li><li>метеорит — праворуч</li><li>космічне сміття — угору</li></ul>
+  <h3>Вхідні дані</h3>
+  <p>Учень нічого не вводить. Перешкоду випадково обирає комп'ютер.</p>
+  <h3>Вихідні дані</h3>
+  <ul><li><code>Перешкода: назва</code></li><li><code>Маневр: напрямок</code></li><li><code>Результат: повідомлення</code></li></ul>
+ </div>
 </section>
 
 <section id="task3" style="display:none">
-    <h2 class="task-title">🏕️ Місія 3. Експедиція: випробування погодою</h2>
-
-    <div class="description">
-        <h3>Умова завдання</h3>
-
-        <p>
-            Ти вирушив у туристичну експедицію. Під час подорожі
-            погода може несподівано змінитися. Твоє завдання —
-            допомогти мандрівнику правильно відреагувати на погодні умови.
-        </p>
-
-        <p><b>1.</b> Створи список із трьох погодних умов:</p>
-        <ul>
-            <li>сильний дощ</li>
-            <li>спека</li>
-            <li>сніг</li>
-        </ul>
-
-        <p><b>2.</b> За допомогою <code>random.choice()</code> випадково обери погоду.</p>
-
-        <p><b>3.</b> За допомогою <code>if/elif/else</code> визнач дію мандрівника:</p>
-        <ul>
-            <li>сильний дощ — сховатися</li>
-            <li>спека — шукати тінь</li>
-            <li>сніг — одягнути куртку</li>
-        </ul>
-
-        <h3>Вхідні дані</h3>
-        <p>Погоду випадково обирає комп'ютер.</p>
-
-        <h3>Вихідні дані</h3>
-        <ul>
-            <li><code>Погода: назва</code></li>
-            <li><code>Дія: назва</code></li>
-            <li><code>Результат: повідомлення</code></li>
-        </ul>
-    </div>
+ <h2 class="task-title">🏕️ Місія 3. Експедиція: випробування погодою</h2>
+ <div class="description">
+  <h3>Умова завдання</h3>
+  <p>Ти вирушив у туристичну експедицію. Під час подорожі погода може несподівано змінитися. Твоє завдання — допомогти мандрівнику правильно відреагувати на погодні умови.</p>
+  <p><b>1.</b> Створи список із трьох погодних умов:</p>
+  <ul><li>сильний дощ</li><li>спека</li><li>сніг</li></ul>
+  <p><b>2.</b> За допомогою <code>random.choice()</code> випадково обери погоду.</p>
+  <p><b>3.</b> За допомогою <code>if/elif/else</code> визнач дію мандрівника:</p>
+  <ul><li>сильний дощ — сховатися</li><li>спека — шукати тінь</li><li>сніг — одягнути куртку</li></ul>
+  <h3>Вхідні дані</h3><p>Погоду випадково обирає комп'ютер.</p>
+  <h3>Вихідні дані</h3>
+  <ul><li><code>Погода: назва</code></li><li><code>Дія: назва</code></li><li><code>Результат: повідомлення</code></li></ul>
+ </div>
 </section>
 
 <section id="task4" style="display:none">
-    <h2 class="task-title">🤖 Місія 4. Робот-рятувальник</h2>
-
-    <div class="description">
-        <h3>Умова завдання</h3>
-
-        <p>
-            Робот-рятувальник отримує кольорові сигнали.
-            Від правильного виконання команди залежить успіх його місії.
-            Напиши програму, яка допоможе роботу реагувати на сигнали.
-        </p>
-
-        <p><b>1.</b> Створи список із трьох сигналів:</p>
-        <ul>
-            <li>червоний</li>
-            <li>зелений</li>
-            <li>синій</li>
-        </ul>
-
-        <p><b>2.</b> За допомогою <code>random.choice()</code> випадково обери сигнал.</p>
-
-        <p><b>3.</b> За допомогою <code>if/elif/else</code> визнач команду робота:</p>
-        <ul>
-            <li>червоний — зупинитися</li>
-            <li>зелений — рухатися</li>
-            <li>синій — зарядитися</li>
-        </ul>
-
-        <h3>Вхідні дані</h3>
-        <p>Сигнал випадково обирає комп'ютер.</p>
-
-        <h3>Вихідні дані</h3>
-        <ul>
-            <li><code>Сигнал: колір</code></li>
-            <li><code>Команда: дія</code></li>
-            <li><code>Результат: повідомлення</code></li>
-        </ul>
-    </div>
+ <h2 class="task-title">🤖 Місія 4. Робот-рятувальник</h2>
+ <div class="description">
+  <h3>Умова завдання</h3>
+  <p>Робот-рятувальник отримує кольорові сигнали. Від правильного виконання команди залежить успіх його місії. Напиши програму, яка допоможе роботу реагувати на сигнали.</p>
+  <p><b>1.</b> Створи список із трьох сигналів:</p>
+  <ul><li>червоний</li><li>зелений</li><li>синій</li></ul>
+  <p><b>2.</b> За допомогою <code>random.choice()</code> випадково обери сигнал.</p>
+  <p><b>3.</b> За допомогою <code>if/elif/else</code> визнач команду робота:</p>
+  <ul><li>червоний — зупинитися</li><li>зелений — рухатися</li><li>синій — зарядитися</li></ul>
+  <h3>Вхідні дані</h3><p>Сигнал випадково обирає комп'ютер.</p>
+  <h3>Вихідні дані</h3>
+  <ul><li><code>Сигнал: колір</code></li><li><code>Команда: дія</code></li><li><code>Результат: повідомлення</code></li></ul>
+ </div>
 </section>
 
 <section id="task5" style="display:none">
-    <h2 class="task-title">🏝️ Місія 5. Таємничий острів</h2>
-
-    <div class="description">
-        <h3>Умова завдання</h3>
-
-        <p>
-            Під час дослідження таємничого острова ти знаходиш
-            різні об'єкти. Кожна знахідка вимагає певної дії.
-            Напиши програму, яка допоможе досліднику прийняти рішення.
-        </p>
-
-        <p><b>1.</b> Створи список із трьох можливих знахідок:</p>
-        <ul>
-            <li>скриня</li>
-            <li>пастка</li>
-            <li>міст</li>
-        </ul>
-
-        <p><b>2.</b> За допомогою <code>random.choice()</code> випадково обери знахідку.</p>
-
-        <p><b>3.</b> За допомогою <code>if/elif/else</code> визнач дію дослідника:</p>
-        <ul>
-            <li>скриня — відкрити</li>
-            <li>пастка — обійти</li>
-            <li>міст — перейти</li>
-        </ul>
-
-        <h3>Вхідні дані</h3>
-        <p>Знахідку випадково обирає комп'ютер.</p>
-
-        <h3>Вихідні дані</h3>
-        <ul>
-            <li><code>Знахідка: назва</code></li>
-            <li><code>Дія: назва</code></li>
-            <li><code>Результат: повідомлення</code></li>
-        </ul>
-    </div>
+ <h2 class="task-title">🏝️ Місія 5. Таємничий острів</h2>
+ <div class="description">
+  <h3>Умова завдання</h3>
+  <p>Під час дослідження таємничого острова ти знаходиш різні об'єкти. Кожна знахідка вимагає певної дії. Напиши програму, яка допоможе досліднику прийняти рішення.</p>
+  <p><b>1.</b> Створи список із трьох можливих знахідок:</p>
+  <ul><li>скриня</li><li>пастка</li><li>міст</li></ul>
+  <p><b>2.</b> За допомогою <code>random.choice()</code> випадково обери знахідку.</p>
+  <p><b>3.</b> За допомогою <code>if/elif/else</code> визнач дію дослідника:</p>
+  <ul><li>скриня — відкрити</li><li>пастка — обійти</li><li>міст — перейти</li></ul>
+  <h3>Вхідні дані</h3><p>Знахідку випадково обирає комп'ютер.</p>
+  <h3>Вихідні дані</h3>
+  <ul><li><code>Знахідка: назва</code></li><li><code>Дія: назва</code></li><li><code>Результат: повідомлення</code></li></ul>
+ </div>
 </section>
 
 <h3 class="editor-title">💻 Редактор Python</h3>
 <textarea id="pythonEditor"></textarea>
 
 <div class="controls">
-    <button class="run-button" id="runButton" onclick="runCode()">
-        ▶ Запустити програму
-    </button>
-
-    <button class="clear-button" onclick="clearCode()">
-        Очистити редактор
-    </button>
+ <button class="run-button" id="runButton" onclick="runCode()">▶ Запустити програму</button>
+ <button class="clear-button" onclick="clearCode()">Очистити редактор</button>
 </div>
 
 <div class="console">
-    <h3>📟 Консоль — введення та виведення</h3>
-
-    <div id="inputArea" class="input-area">
-        <label for="userInput">Введи напрямок удару для input():</label>
-        <input id="userInput" type="text" placeholder="Наприклад: нижній правий">
-    </div>
-
-    <pre id="output">Тут з'явиться результат роботи твоєї програми.</pre>
+ <h3>📟 Консоль — введення та виведення</h3>
+ <div id="inputArea" class="input-area">
+  <label for="userInput">Введи напрямок удару для input():</label>
+  <input id="userInput" type="text" placeholder="Наприклад: нижній правий">
+ </div>
+ <pre id="output">Тут з'явиться результат роботи твоєї програми.</pre>
 </div>
 
 <div id="status" class="status">Завантаження середовища Python...</div>
 
-<!-- АНІМАЦІЯ ПЕНАЛЬТІ -->
-
 <div id="penaltyGame" class="game">
-    <h3>⚽ Результат пенальті</h3>
-
-    <div id="footballField" class="football-field">
-        <div class="goal"></div>
-        <div class="keeper" id="keeper">🧤</div>
-        <div class="ball" id="ball">⚽</div>
-    </div>
-
-    <div id="penaltyMessage" class="game-message"></div>
+ <h3>⚽ Результат пенальті</h3>
+ <div id="footballField" class="football-field">
+  <div class="goal"></div>
+  <div class="keeper" id="keeper">🧤</div>
+  <div class="ball" id="ball">⚽</div>
+ </div>
+ <div id="penaltyMessage" class="game-message"></div>
 </div>
 
-<!-- УНІВЕРСАЛЬНА АНІМАЦІЯ ІНШИХ МІСІЙ -->
-
 <div id="otherGame" class="game">
-    <h3 id="otherGameTitle">🎮 Результат місії</h3>
+ <h3 id="otherGameTitle">🎮 Результат місії</h3>
+ <div id="otherScene" class="scene">
+  <div id="eventIcon" class="scene-icon">🌧️</div>
+  <div class="scene-arrow">➜</div>
+  <div id="actionIcon" class="scene-icon">🏕️</div>
+  <div id="sceneResult" class="scene-result"></div>
+ </div>
+ <div id="otherMessage" class="game-message"></div>
+</div>
 
-    <div id="otherScene" class="scene">
-        <div id="eventIcon" class="scene-icon">🌧️</div>
-        <div class="scene-arrow">➜</div>
-        <div id="actionIcon" class="scene-icon">🏕️</div>
-        <div id="sceneResult" class="scene-result"></div>
-    </div>
-
-    <div id="otherMessage" class="game-message"></div>
+<div id="completion" class="completion">
+ <h3>🏆 Вітаємо! Усі місії завершено!</h3>
+ <p id="completionText"></p>
+ <p>Твій результат збережено в журналі. Дякуємо за участь!</p>
 </div>
 
 </main>
 </div>
 </div>
 
+<!-- ВІДНОВЛЕННЯ РОБОТИ -->
+<div class="restore-overlay" id="restoreOverlay" role="dialog" aria-modal="true">
+ <div class="restore-card">
+  <h2>💾 Знайдено збережену роботу</h2>
+  <p id="restoreStudent"></p>
+  <p id="restoreDetails"></p>
+  <p>Можеш продовжити з того місця, де зупинився, або розпочати нову спробу.</p>
+  <div class="restore-actions">
+   <button class="restore-continue" onclick="continueSavedWork()">Продовжити роботу</button>
+   <button class="restore-new" onclick="startNewAttempt()">Почати нову спробу</button>
+  </div>
+ </div>
+</div>
+
+<footer style="text-align:center;padding:25px 10px;color:#71869d;font-size:12px">
+ Кабінет інформатики · Python — ігрова практика
+</footer>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
 
 <script>
+/* НАЛАШТУВАННЯ ЖУРНАЛУ */
+const RESULTS_WEB_APP_URL="https://script.google.com/macros/s/AKfycbwI6jESt5PyQp5Zei4ZNFGjiAYC7RwUcW9n4uYUGMHRh9xOCrKluwsAbO2ewjlqXw0P/exec";
+const EXERCISE_NAME="Python — ігрова практика";
+const TOTAL_MISSIONS=5;
+const MAX_POINTS=50;
+const STORAGE_KEY="python_game_practice_saved_v1";
+
+/* СТАН */
 let editor;
-let currentTask = 1;
+let currentTask=1;
+let savedCode={1:"",2:"",3:"",4:"",5:""};
+let pyodide=null;
+let pythonReady=false;
+let running=false;
 
-let savedCode = {
-    1: "",
-    2: "",
-    3: "",
-    4: "",
-    5: ""
-};
+let student=null;
+let startedAt=null;
+let attemptId=null;
+let attemptFinished=false;
+let completed=new Set();
+let points=0;
+let saveQueue=Promise.resolve();
+let savedDraftOnLoad=null;
+let completionShown=false;
 
-let pyodide = null;
-let pythonReady = false;
-let running = false;
-
-const output = document.getElementById("output");
-const status = document.getElementById("status");
-const runButton = document.getElementById("runButton");
+const output=document.getElementById("output");
+const status=document.getElementById("status");
+const runButton=document.getElementById("runButton");
+const saveButton=document.getElementById("saveButton");
 
 /* СНІЖИНКИ */
-
-function createSnowflakes() {
-    const snow = document.getElementById("snow");
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return;
-    }
-
-    for (let i = 0; i < 28; i++) {
-        const flake = document.createElement("div");
-        flake.className = "snowflake";
-        flake.textContent = Math.random() > 0.5 ? "❄" : "❅";
-
-        flake.style.left = Math.random() * 100 + "%";
-        flake.style.fontSize = (10 + Math.random() * 13) + "px";
-        flake.style.animationDuration = (9 + Math.random() * 13) + "s";
-        flake.style.animationDelay = (-Math.random() * 20) + "s";
-        flake.style.opacity = (0.25 + Math.random() * 0.55).toFixed(2);
-
-        snow.appendChild(flake);
-    }
+function createSnowflakes(){
+ const snow=document.getElementById("snow");
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ for(let i=0;i<28;i++){
+  const flake=document.createElement("div");
+  flake.className="snowflake";
+  flake.textContent=Math.random()>.5?"❄":"❅";
+  flake.style.left=Math.random()*100+"%";
+  flake.style.fontSize=(10+Math.random()*13)+"px";
+  flake.style.animationDuration=(9+Math.random()*13)+"s";
+  flake.style.animationDelay=(-Math.random()*20)+"s";
+  flake.style.opacity=(.25+Math.random()*.55).toFixed(2);
+  snow.appendChild(flake);
+ }
 }
 
-/* ЗАВАНТАЖЕННЯ PYTHON */
+/* ІДЕНТИФІКАТОР СПРОБИ */
+function createAttemptId(){
+ if(window.crypto&&typeof window.crypto.randomUUID==="function"){
+  return window.crypto.randomUUID();
+ }
+ return "python-game-"+Date.now()+"-"+Math.random().toString(36).substring(2,12);
+}
 
-window.addEventListener("load", async function() {
+/* PYTHON */
+window.addEventListener("load",async function(){
+ createSnowflakes();
 
-    createSnowflakes();
+ editor=CodeMirror.fromTextArea(document.getElementById("pythonEditor"),{
+  mode:"python",lineNumbers:true,indentUnit:4,tabSize:4,
+  lineWrapping:true,theme:"default"
+ });
+ editor.setSize("100%",350);
 
-    editor = CodeMirror.fromTextArea(
-        document.getElementById("pythonEditor"),
-        {
-            mode: "python",
-            lineNumbers: true,
-            indentUnit: 4,
-            tabSize: 4,
-            lineWrapping: true,
-            theme: "default"
-        }
-    );
-
-    editor.setSize("100%", 350);
-
-    try {
-        pyodide = await loadPyodide();
-
-        pythonReady = true;
-        status.textContent = "Середовище Python готове до роботи.";
-
-    } catch (error) {
-        status.textContent =
-            "Не вдалося завантажити Python. Перевір підключення до інтернету.";
-        console.error(error);
-    }
+ try{
+  pyodide=await loadPyodide();
+  pythonReady=true;
+  status.textContent="Середовище Python готове до роботи.";
+ }catch(error){
+  status.textContent="Не вдалося завантажити Python. Перевір підключення до інтернету.";
+  console.error(error);
+ }
 });
 
+function saveCurrentCode(){
+ if(editor)savedCode[currentTask]=editor.getValue();
+}
+
+/* РЕЄСТРАЦІЯ */
+function startLab(event){
+ event.preventDefault();
+
+ const form=document.getElementById("studentForm");
+ if(!form.reportValidity())return;
+
+ student={
+  surname:document.getElementById("studentSurname").value.trim(),
+  firstName:document.getElementById("studentFirstName").value.trim(),
+  studentClass:document.getElementById("studentClass").value
+ };
+
+ if(!student.surname||!student.firstName||!student.studentClass){
+  alert("Заповни, будь ласка, усі поля.");
+  return;
+ }
+
+ startedAt=Date.now();
+ attemptId=createAttemptId();
+ currentTask=1;
+ completed=new Set();
+ points=0;
+ attemptFinished=false;
+ completionShown=false;
+ savedCode={1:"",2:"",3:"",4:"",5:""};
+
+ document.body.classList.add("started");
+ editor.setValue("");
+ updateProgress();
+ selectTask(1);
+ saveDraft();
+ sendProgress("У процесі");
+
+ document.getElementById("saveMessage").textContent=
+  "Роботу розпочато. Прогрес і код автоматично зберігаються в цьому браузері.";
+}
+
+/* ЗБЕРЕЖЕННЯ В БРАУЗЕРІ */
+function getSavedDraft(){
+ saveCurrentCode();
+ return {
+  version:1,
+  student:student,
+  startedAt:startedAt,
+  attemptId:attemptId,
+  attemptFinished:attemptFinished,
+  currentTask:currentTask,
+  completed:Array.from(completed),
+  points:points,
+  codes:savedCode,
+  savedAt:Date.now()
+ };
+}
+
+function saveDraft(){
+ if(!student||!attemptId||!editor)return;
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(getSavedDraft()));
+  const message=document.getElementById("saveMessage");
+  if(message)message.textContent="💾 Прогрес і код автоматично збережено в цьому браузері.";
+ }catch(error){
+  console.warn("Не вдалося зберегти роботу:",error);
+ }
+}
+
+function readSavedDraft(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(!raw)return null;
+  const data=JSON.parse(raw);
+  if(!data||!data.student||!data.attemptId||!data.codes||data.version!==1)return null;
+  return data;
+ }catch(error){
+  console.warn("Не вдалося прочитати збережену роботу:",error);
+  return null;
+ }
+}
+
+function checkForSavedDraft(){
+ savedDraftOnLoad=readSavedDraft();
+ if(!savedDraftOnLoad)return;
+
+ const data=savedDraftOnLoad;
+ document.getElementById("restoreStudent").textContent=
+  [data.student.surname,data.student.firstName,data.student.studentClass].filter(Boolean).join(" · ");
+
+ const date=data.savedAt?new Date(data.savedAt).toLocaleString("uk-UA"):"раніше";
+ const done=Array.isArray(data.completed)?data.completed.length:0;
+
+ document.getElementById("restoreDetails").textContent=
+  "Останнє збереження: "+date+". Виконано місій: "+done+" із "+TOTAL_MISSIONS+".";
+
+ document.getElementById("restoreOverlay").classList.add("show");
+}
+
+function continueSavedWork(){
+ const data=savedDraftOnLoad||readSavedDraft();
+ if(!data)return;
+
+ student=data.student;
+ startedAt=Number(data.startedAt)||Date.now();
+ attemptId=data.attemptId;
+ attemptFinished=!!data.attemptFinished;
+
+ currentTask=Math.max(1,Math.min(TOTAL_MISSIONS,Number(data.currentTask)||1));
+ completed=new Set((Array.isArray(data.completed)?data.completed:[])
+  .map(Number).filter(n=>n>=1&&n<=TOTAL_MISSIONS));
+ points=Number(data.points)||completed.size*10;
+
+ for(let i=1;i<=TOTAL_MISSIONS;i++){
+  savedCode[i]=typeof data.codes[i]==="string"?data.codes[i]:"";
+ }
+
+ document.getElementById("restoreOverlay").classList.remove("show");
+ document.body.classList.add("started");
+
+ selectTask(currentTask);
+ editor.setValue(savedCode[currentTask]);
+ updateProgress();
+ saveDraft();
+
+ document.getElementById("saveMessage").textContent=
+  "💾 Попередню роботу відновлено.";
+
+ if(!attemptFinished)sendProgress("У процесі");
+ savedDraftOnLoad=null;
+}
+
+function startNewAttempt(){
+ try{localStorage.removeItem(STORAGE_KEY);}catch(error){console.warn(error);}
+
+ savedDraftOnLoad=null;
+ student=null;
+ startedAt=null;
+ attemptId=null;
+ attemptFinished=false;
+ completed=new Set();
+ points=0;
+ currentTask=1;
+ completionShown=false;
+ savedCode={1:"",2:"",3:"",4:"",5:""};
+
+ document.getElementById("restoreOverlay").classList.remove("show");
+ document.body.classList.remove("started");
+ document.getElementById("studentForm").reset();
+
+ updateProgress();
+}
+
+/* ВІДПРАВЛЕННЯ ДО GOOGLE ТАБЛИЦІ */
+function createPayload(state){
+ return {
+  surname:student.surname,
+  firstName:student.firstName,
+  studentClass:student.studentClass,
+  exercise:EXERCISE_NAME,
+  completed:completed.size,
+  total:TOTAL_MISSIONS,
+  points:points,
+  maxPoints:MAX_POINTS,
+  duration:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),
+  attemptId:attemptId,
+  status:state
+ };
+}
+
+function sendProgress(state){
+ if(!student||!startedAt||!attemptId)return Promise.resolve();
+
+ const payload=createPayload(state);
+ saveQueue=saveQueue.catch(()=>{}).then(()=>sendRequest(payload));
+ return saveQueue;
+}
+
+function sendRequest(payload){
+ const message=document.getElementById("saveMessage");
+ const formData=new URLSearchParams();
+ formData.append("data",JSON.stringify(payload));
+
+ message.textContent="Надсилаємо результат до журналу...";
+
+ return fetch(RESULTS_WEB_APP_URL,{
+  method:"POST",
+  mode:"no-cors",
+  body:formData
+ })
+ .then(function(){
+  message.textContent="Запит на збереження надіслано до журналу.";
+ })
+ .catch(function(error){
+  console.error("Помилка надсилання:",error);
+  message.textContent="Не вдалося надіслати результат. Перевір інтернет і натисни «Зберегти результат».";
+ });
+}
+
+function manualSave(){
+ if(!student||!attemptId)return;
+ saveDraft();
+ sendProgress(attemptFinished?"Завершено":"У процесі");
+}
+
 /* ПЕРЕМИКАННЯ МІСІЙ */
+function selectTask(number){
+ if(running||!editor||!student)return;
 
-function saveCurrentCode() {
-    if (!editor) return;
-    savedCode[currentTask] = editor.getValue();
+ saveCurrentCode();
+ currentTask=number;
+
+ for(let i=1;i<=TOTAL_MISSIONS;i++){
+  document.getElementById("task"+i).style.display=i===number?"block":"none";
+  const button=document.getElementById("taskBtn"+i);
+  button.classList.toggle("active",i===number);
+  button.classList.toggle("done",completed.has(i));
+ }
+
+ document.getElementById("inputArea").style.display=number===1?"block":"none";
+ editor.setValue(savedCode[number]||"");
+
+ output.textContent="Тут з'явиться результат роботи твоєї програми.";
+ hideGames();
+
+ document.getElementById("completion").classList.toggle(
+  "show",completed.size===TOTAL_MISSIONS
+ );
+
+ setTimeout(()=>editor.refresh(),50);
+ saveDraft();
 }
 
-function selectTask(number) {
+function clearCode(){
+ if(running||!editor)return;
+ if(!confirm("Очистити код у цій місії?"))return;
 
-    if (running || !editor) return;
-
-    saveCurrentCode();
-    currentTask = number;
-
-    for (let i = 1; i <= 5; i++) {
-        document.getElementById("task" + i).style.display =
-            i === number ? "block" : "none";
-
-        document.getElementById("taskBtn" + i).classList.toggle(
-            "active", i === number
-        );
-    }
-
-    document.getElementById("inputArea").style.display =
-        number === 1 ? "block" : "none";
-
-    editor.setValue(savedCode[number]);
-
-    output.textContent = "Тут з'явиться результат роботи твоєї програми.";
-
-    hideGames();
-
-    setTimeout(function() {
-        editor.refresh();
-    }, 50);
+ editor.setValue("");
+ savedCode[currentTask]="";
+ output.textContent="Редактор очищено.";
+ hideGames();
+ saveDraft();
 }
 
-function clearCode() {
-
-    if (running || !editor) return;
-
-    editor.setValue("");
-    savedCode[currentTask] = "";
-
-    output.textContent = "Редактор очищено.";
-    hideGames();
+function hideGames(){
+ document.getElementById("penaltyGame").classList.remove("visible");
+ document.getElementById("otherGame").classList.remove("visible");
 }
 
-function hideGames() {
-    document.getElementById("penaltyGame").classList.remove("visible");
-    document.getElementById("otherGame").classList.remove("visible");
+/* ПРОГРЕС */
+function updateProgress(){
+ const count=completed.size;
+ document.getElementById("progressText").textContent=
+  "Виконано "+count+" із "+TOTAL_MISSIONS+" місій · "+points+"/"+MAX_POINTS+" балів";
+
+ document.getElementById("progressFill").style.width=
+  (count/TOTAL_MISSIONS*100)+"%";
+
+ for(let i=1;i<=TOTAL_MISSIONS;i++){
+  const button=document.getElementById("taskBtn"+i);
+  if(button)button.classList.toggle("done",completed.has(i));
+ }
+}
+
+/* ЗАВЕРШЕННЯ МІСІЇ */
+function completeMission(number){
+ if(completed.has(number))return;
+
+ completed.add(number);
+ points=completed.size*10;
+
+ updateProgress();
+ saveDraft();
+
+ if(completed.size===TOTAL_MISSIONS){
+  attemptFinished=true;
+  saveDraft();
+
+  document.getElementById("completion").classList.add("show");
+  document.getElementById("completionText").textContent=
+   "Ти успішно виконав усі п'ять місій і набрав "+points+" із "+MAX_POINTS+" балів.";
+
+  if(!completionShown){
+   completionShown=true;
+   alert("Вітаємо! Усі п'ять місій завершено. Твій результат: "+points+" із "+MAX_POINTS+" балів!");
+  }
+  sendProgress("Завершено");
+ }else{
+  sendProgress("У процесі");
+ }
 }
 
 /* ОТРИМАННЯ ЗНАЧЕННЯ З РЯДКА */
+function parseLine(text,label){
+ const lines=text.replace(/\r/g,"").split("\n");
+ const marker=label.toLowerCase()+":";
 
-function parseLine(text, label) {
-
-    const lines = text.replace(/\r/g, "").split("\n");
-    const marker = label.toLowerCase() + ":";
-
-    for (const line of lines) {
-        const position = line.toLowerCase().indexOf(marker);
-
-        if (position !== -1) {
-            return line.slice(position + marker.length).trim().toLowerCase();
-        }
-    }
-
-    return null;
+ for(const line of lines){
+  const position=line.toLowerCase().indexOf(marker);
+  if(position!==-1){
+   return line.slice(position+marker.length).trim().toLowerCase();
+  }
+ }
+ return null;
 }
 
 /* ЗАПУСК ПРОГРАМИ */
+async function runCode(){
+ if(!pythonReady){
+  output.textContent="Зачекай, середовище Python ще завантажується.";
+  return;
+ }
+ if(running)return;
 
-async function runCode() {
+ const code=editor.getValue();
+ if(!code.trim()){
+  output.textContent="Спочатку напиши програму в редакторі.";
+  return;
+ }
 
-    if (!pythonReady) {
-        output.textContent = "Зачекай, середовище Python ще завантажується.";
-        return;
-    }
+ let inputBytes=null;
+ let inputPosition=0;
 
-    if (running) return;
+ if(currentTask===1){
+  const value=document.getElementById("userInput").value.trim();
+  if(!value){
+   output.textContent="Введи напрямок удару в поле введення.";
+   return;
+  }
+  inputBytes=new TextEncoder().encode(value+"\n");
+ }
 
-    const code = editor.getValue();
+ saveCurrentCode();
+ saveDraft();
 
-    if (!code.trim()) {
-        output.textContent = "Спочатку напиши програму в редакторі.";
-        return;
-    }
+ running=true;
+ runButton.disabled=true;
+ hideGames();
 
-    let inputBytes = null;
-    let inputPosition = 0;
+ output.textContent="";
+ status.textContent="Виконується програма...";
 
-    if (currentTask === 1) {
+ let outputBytes=[];
 
-        const value = document.getElementById("userInput").value.trim();
+ try{
+  pyodide.setStdout({raw:byte=>outputBytes.push(byte)});
+  pyodide.setStderr({raw:byte=>outputBytes.push(byte)});
 
-        if (!value) {
-            output.textContent = "Введи напрямок удару в поле введення.";
-            return;
-        }
+  pyodide.setStdin({
+   stdin:function(){
+    if(inputBytes===null)return null;
+    if(inputPosition>=inputBytes.length)return null;
+    return inputBytes[inputPosition++];
+   }
+  });
 
-        inputBytes = new TextEncoder().encode(value + "\n");
-    }
+  await pyodide.runPythonAsync(code);
 
-    saveCurrentCode();
+  const resultText=new TextDecoder("utf-8").decode(new Uint8Array(outputBytes));
+  output.textContent=resultText.trim()||"Програма виконалася, але нічого не вивела.";
 
-    running = true;
-    runButton.disabled = true;
+  let success=false;
 
-    hideGames();
+  if(currentTask===1){
+   success=animatePenalty(resultText);
+  }else{
+   success=animateMission(currentTask,resultText);
+  }
 
-    output.textContent = "";
-    status.textContent = "Виконується програма...";
+  if(success){
+   completeMission(currentTask);
+   status.textContent=completed.size===TOTAL_MISSIONS?
+    "Усі місії успішно завершено!":"Місію успішно виконано! Отримано 10 балів.";
+  }else{
+   status.textContent="Місію ще не зараховано. Перевір програму та спробуй ще раз.";
+  }
 
-    let outputBytes = [];
-
-    try {
-
-        pyodide.setStdout({
-            raw: function(byte) {
-                outputBytes.push(byte);
-            }
-        });
-
-        pyodide.setStderr({
-            raw: function(byte) {
-                outputBytes.push(byte);
-            }
-        });
-
-        pyodide.setStdin({
-            stdin: function() {
-
-                if (inputBytes === null) return null;
-
-                if (inputPosition >= inputBytes.length) {
-                    return null;
-                }
-
-                return inputBytes[inputPosition++];
-            }
-        });
-
-        await pyodide.runPythonAsync(code);
-
-        const resultText = new TextDecoder("utf-8").decode(
-            new Uint8Array(outputBytes)
-        );
-
-        output.textContent = resultText.trim() ||
-            "Програма виконалася, але нічого не вивела.";
-
-        if (currentTask === 1) {
-            animatePenalty(resultText);
-        } else {
-            animateMission(currentTask, resultText);
-        }
-
-        if (status.textContent === "Виконується програма...") {
-            status.textContent = "Виконання завершено.";
-        }
-
-    } catch (error) {
-
-        const errorText = new TextDecoder("utf-8").decode(
-            new Uint8Array(outputBytes)
-        );
-
-        output.textContent =
-            (errorText ? errorText + "\n" : "") +
-            "Помилка Python:\n" + error;
-
-        status.textContent = "Під час виконання програми виникла помилка.";
-    }
-
-    running = false;
-    runButton.disabled = false;
+ }catch(error){
+  const errorText=new TextDecoder("utf-8").decode(new Uint8Array(outputBytes));
+  output.textContent=(errorText?errorText+"\n":"")+"Помилка Python:\n"+error;
+  status.textContent="Під час виконання програми виникла помилка.";
+ }finally{
+  running=false;
+  runButton.disabled=false;
+ }
 }
 
 /* МІСІЯ 1 — ПЕНАЛЬТІ */
+function animatePenalty(text){
+ const directions=[
+  "верхній лівий","верхній правий","нижній лівий","нижній правий"
+ ];
 
-function animatePenalty(text) {
+ const shot=parseLine(text,"Ваш удар");
+ const keeperDirection=parseLine(text,"Воротар стрибнув");
 
-    const directions = [
-        "верхній лівий",
-        "верхній правий",
-        "нижній лівий",
-        "нижній правий"
-    ];
+ if(!shot||!keeperDirection){
+  status.textContent="Не знайдено напрямки удару та стрибка. Перевір підписи у print().";
+  return false;
+ }
 
-    const shot = parseLine(text, "Ваш удар");
-    const keeperDirection = parseLine(text, "Воротар стрибнув");
+ if(!directions.includes(shot)||!directions.includes(keeperDirection)){
+  status.textContent="Перевір написання напрямків відповідно до умови.";
+  return false;
+ }
 
-    if (!shot || !keeperDirection) {
-        status.textContent =
-            "Не знайдено напрямки удару та стрибка. Перевір підписи у print().";
-        return;
-    }
+ const game=document.getElementById("penaltyGame");
+ const keeper=document.getElementById("keeper");
+ const ball=document.getElementById("ball");
+ const message=document.getElementById("penaltyMessage");
+ const field=document.getElementById("footballField");
 
-    if (!directions.includes(shot) || !directions.includes(keeperDirection)) {
-        status.textContent =
-            "Перевір написання напрямків відповідно до умови.";
-        return;
-    }
+ const positions={
+  "верхній лівий":{left:"34%",top:"48px"},
+  "верхній правий":{left:"66%",top:"48px"},
+  "нижній лівий":{left:"34%",top:"115px"},
+  "нижній правий":{left:"66%",top:"115px"}
+ };
 
-    const game = document.getElementById("penaltyGame");
-    const keeper = document.getElementById("keeper");
-    const ball = document.getElementById("ball");
-    const message = document.getElementById("penaltyMessage");
-    const field = document.getElementById("footballField");
+ const shotPosition=positions[shot];
+ const keeperPosition=positions[keeperDirection];
+ const isGoal=shot!==keeperDirection;
 
-    const positions = {
-        "верхній лівий": { left: "34%", top: "48px" },
-        "верхній правий": { left: "66%", top: "48px" },
-        "нижній лівий": { left: "34%", top: "115px" },
-        "нижній правий": { left: "66%", top: "115px" }
-    };
+ message.textContent=isGoal?"⚽ ГОЛ! М'яч у воротах!":"🧤 Воротар відбив м'яч!";
 
-    const shotPosition = positions[shot];
-    const keeperPosition = positions[keeperDirection];
+ keeper.style.transition="none";
+ ball.style.transition="none";
+ keeper.style.left="50%";
+ keeper.style.top="45px";
+ ball.style.left="50%";
+ ball.style.top="auto";
+ ball.style.bottom="20px";
 
-    const isGoal = shot !== keeperDirection;
+ game.classList.add("visible");
+ void field.offsetWidth;
 
-    message.textContent = isGoal
-        ? "⚽ ГОЛ! М'яч у воротах!"
-        : "🧤 Воротар відбив м'яч!";
+ setTimeout(function(){
+  keeper.style.transition="left 1s ease, top 1s ease";
+  ball.style.transition="left 1s ease, top 1s ease, bottom 1s ease";
+  keeper.style.left=keeperPosition.left;
+  keeper.style.top=keeperPosition.top;
+  ball.style.left=shotPosition.left;
+  ball.style.top=shotPosition.top;
+  ball.style.bottom="auto";
+ },100);
 
-    keeper.style.transition = "none";
-    ball.style.transition = "none";
-
-    keeper.style.left = "50%";
-    keeper.style.top = "45px";
-
-    ball.style.left = "50%";
-    ball.style.top = "auto";
-    ball.style.bottom = "20px";
-
-    game.classList.add("visible");
-
-    void field.offsetWidth;
-
-    setTimeout(function() {
-
-        keeper.style.transition = "left 1s ease, top 1s ease";
-        ball.style.transition = "left 1s ease, top 1s ease, bottom 1s ease";
-
-        keeper.style.left = keeperPosition.left;
-        keeper.style.top = keeperPosition.top;
-
-        ball.style.left = shotPosition.left;
-        ball.style.top = shotPosition.top;
-        ball.style.bottom = "auto";
-
-    }, 100);
+ return true;
 }
 
-/* МІСІЇ 2–5 */
-
-const missionSettings = {
-
-    2: {
-        title: "🚀 Космічна місія",
-        firstLabel: "Перешкода",
-        secondLabel: "Маневр",
-        mapping: {
-            "астероїд": "ліворуч",
-            "метеорит": "праворуч",
-            "космічне сміття": "угору"
-        },
-        icons: {
-            "астероїд": "🪨",
-            "метеорит": "☄️",
-            "космічне сміття": "🛰️"
-        },
-        actionIcons: {
-            "ліворуч": "⬅️",
-            "праворуч": "➡️",
-            "угору": "⬆️"
-        },
-        success: "🚀 Маневр виконано! Перешкоду подолано!",
-        failure: "💥 Неправильний маневр! Сталося зіткнення."
-    },
-
-    3: {
-        title: "🏕️ Експедиція",
-        firstLabel: "Погода",
-        secondLabel: "Дія",
-        mapping: {
-            "сильний дощ": "сховатися",
-            "спека": "шукати тінь",
-            "сніг": "одягнути куртку"
-        },
-        icons: {
-            "сильний дощ": "🌧️",
-            "спека": "☀️",
-            "сніг": "❄️"
-        },
-        actionIcons: {
-            "сховатися": "🏕️",
-            "шукати тінь": "🌳",
-            "одягнути куртку": "🧥"
-        },
-        success: "🏕️ Правильне рішення! Експедиція триває!",
-        failure: "🌧️ Невдале рішення! Мандрівнику загрожує небезпека."
-    },
-
-    4: {
-        title: "🤖 Робот-рятувальник",
-        firstLabel: "Сигнал",
-        secondLabel: "Команда",
-        mapping: {
-            "червоний": "зупинитися",
-            "зелений": "рухатися",
-            "синій": "зарядитися"
-        },
-        icons: {
-            "червоний": "🔴",
-            "зелений": "🟢",
-            "синій": "🔵"
-        },
-        actionIcons: {
-            "зупинитися": "🛑",
-            "рухатися": "🚶",
-            "зарядитися": "🔋"
-        },
-        success: "🤖 Команду виконано! Робот успішно працює!",
-        failure: "⚠️ Неправильна команда! Робот не виконав завдання."
-    },
-
-    5: {
-        title: "🏝️ Таємничий острів",
-        firstLabel: "Знахідка",
-        secondLabel: "Дія",
-        mapping: {
-            "скриня": "відкрити",
-            "пастка": "обійти",
-            "міст": "перейти"
-        },
-        icons: {
-            "скриня": "📦",
-            "пастка": "⚠️",
-            "міст": "🌉"
-        },
-        actionIcons: {
-            "відкрити": "🔑",
-            "обійти": "🚶",
-            "перейти": "🏃"
-        },
-        success: "🏝️ Правильне рішення! Дослідження триває!",
-        failure: "⚠️ Небезпечне рішення! Дослідник потрапив у халепу."
-    }
+/* НАЛАШТУВАННЯ МІСІЙ 2–5 */
+const missionSettings={
+ 2:{
+  title:"🚀 Космічна місія",firstLabel:"Перешкода",secondLabel:"Маневр",
+  mapping:{"астероїд":"ліворуч","метеорит":"праворуч","космічне сміття":"угору"},
+  icons:{"астероїд":"🪨","метеорит":"☄️","космічне сміття":"🛰️"},
+  actionIcons:{"ліворуч":"⬅️","праворуч":"➡️","угору":"⬆️"},
+  success:"🚀 Маневр виконано! Перешкоду подолано!",
+  failure:"💥 Неправильний маневр! Сталося зіткнення."
+ },
+ 3:{
+  title:"🏕️ Експедиція",firstLabel:"Погода",secondLabel:"Дія",
+  mapping:{"сильний дощ":"сховатися","спека":"шукати тінь","сніг":"одягнути куртку"},
+  icons:{"сильний дощ":"🌧️","спека":"☀️","сніг":"❄️"},
+  actionIcons:{"сховатися":"🏕️","шукати тінь":"🌳","одягнути куртку":"🧥"},
+  success:"🏕️ Правильне рішення! Експедиція триває!",
+  failure:"🌧️ Невдале рішення! Мандрівнику загрожує небезпека."
+ },
+ 4:{
+  title:"🤖 Робот-рятувальник",firstLabel:"Сигнал",secondLabel:"Команда",
+  mapping:{"червоний":"зупинитися","зелений":"рухатися","синій":"зарядитися"},
+  icons:{"червоний":"🔴","зелений":"🟢","синій":"🔵"},
+  actionIcons:{"зупинитися":"🛑","рухатися":"🚶","зарядитися":"🔋"},
+  success:"🤖 Команду виконано! Робот успішно працює!",
+  failure:"⚠️ Неправильна команда! Робот не виконав завдання."
+ },
+ 5:{
+  title:"🏝️ Таємничий острів",firstLabel:"Знахідка",secondLabel:"Дія",
+  mapping:{"скриня":"відкрити","пастка":"обійти","міст":"перейти"},
+  icons:{"скриня":"📦","пастка":"⚠️","міст":"🌉"},
+  actionIcons:{"відкрити":"🔑","обійти":"🚶","перейти":"🏃"},
+  success:"🏝️ Правильне рішення! Дослідження триває!",
+  failure:"⚠️ Небезпечне рішення! Дослідник потрапив у халепу."
+ }
 };
 
-function animateMission(number, text) {
+function animateMission(number,text){
+ const settings=missionSettings[number];
+ if(!settings)return false;
 
-    const settings = missionSettings[number];
+ const event=parseLine(text,settings.firstLabel);
+ const action=parseLine(text,settings.secondLabel);
 
-    if (!settings) return;
+ if(!event||!action){
+  status.textContent="Не знайдено потрібні рядки. Перевір підписи у print().";
+  return false;
+ }
 
-    const event = parseLine(text, settings.firstLabel);
-    const action = parseLine(text, settings.secondLabel);
+ if(!settings.mapping[event]||!settings.actionIcons[action]){
+  status.textContent="Перевір назви події та дії відповідно до умови завдання.";
+  return false;
+ }
 
-    if (!event || !action) {
-        status.textContent =
-            "Не знайдено потрібні рядки. Перевір підписи у print().";
-        return;
-    }
+ const success=settings.mapping[event]===action;
 
-    if (!settings.mapping[event] || !settings.actionIcons[action]) {
-        status.textContent =
-            "Перевір назви події та дії відповідно до умови завдання.";
-        return;
-    }
+ const game=document.getElementById("otherGame");
+ const scene=document.getElementById("otherScene");
 
-    const success = settings.mapping[event] === action;
+ document.getElementById("otherGameTitle").textContent=settings.title;
+ document.getElementById("eventIcon").textContent=settings.icons[event];
+ document.getElementById("actionIcon").textContent=settings.actionIcons[action];
+ document.getElementById("sceneResult").textContent=
+  settings.firstLabel+": "+event+" → "+settings.secondLabel+": "+action;
 
-    const game = document.getElementById("otherGame");
-    const scene = document.getElementById("otherScene");
+ document.getElementById("otherMessage").textContent=
+  success?settings.success:settings.failure;
 
-    document.getElementById("otherGameTitle").textContent = settings.title;
+ scene.classList.remove("success","failure");
+ game.classList.add("visible");
+ void scene.offsetWidth;
 
-    document.getElementById("eventIcon").textContent =
-        settings.icons[event];
+ setTimeout(function(){
+  scene.classList.add(success?"success":"failure");
+ },100);
 
-    document.getElementById("actionIcon").textContent =
-        settings.actionIcons[action];
-
-    document.getElementById("sceneResult").textContent =
-        settings.firstLabel + ": " + event + "  →  " +
-        settings.secondLabel + ": " + action;
-
-    document.getElementById("otherMessage").textContent =
-        success ? settings.success : settings.failure;
-
-    scene.classList.remove("success", "failure");
-
-    game.classList.add("visible");
-
-    void scene.offsetWidth;
-
-    setTimeout(function() {
-        scene.classList.add(success ? "success" : "failure");
-    }, 100);
+ return success;
 }
-</script>
 
+/* АВТОМАТИЧНЕ ЗБЕРЕЖЕННЯ */
+if(editor){
+ editor.addEventListener("change",saveDraft);
+}
+window.addEventListener("beforeunload",saveDraft);
+document.addEventListener("visibilitychange",function(){
+ if(document.visibilityState==="hidden")saveDraft();
+});
+
+/* ПЕРЕВІРКА ПОПЕРЕДНЬОЇ РОБОТИ */
+window.addEventListener("load",function(){
+ checkForSavedDraft();
+});
+</script>
 </body>
 </html>
