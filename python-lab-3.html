@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -1026,6 +1025,14 @@ async function loadPythonEngine(){
  catch(error){pyodideLoading=null;throw error;}
 }
 
+/*
+  Виконання програми учня.
+
+  Важлива зміна:
+  - числові результати збираються безпосередньо з аргументів print();
+  - текстові підписи та числа в тексті не сприймаються як результати;
+  - prompt у input() може бути будь-яким, зокрема input(120).
+*/
 async function executePython(studentCode,inputValues){
  const engine=await loadPythonEngine();
  const inputsProxy=engine.toPy(inputValues);
@@ -1036,48 +1043,82 @@ async function executePython(studentCode,inputValues){
  try{
   const rawResult=engine.runPython(`
 import ast, builtins, contextlib, io, json
-__result={"output":"","error":"","assigned":[],"used":[],"input_calls":0,"print_calls":0}
+
+__result={
+ "output":"",
+ "error":"",
+ "assigned":[],
+ "used":[],
+ "input_calls":0,
+ "print_calls":0,
+ "numeric_outputs":[]
+}
+
 try:
  __tree=ast.parse(__student_code)
  __assigned=set()
  __used=set()
  __input_calls=0
  __print_calls=0
+
  for __node in ast.walk(__tree):
   if isinstance(__node,ast.Name):
    if isinstance(__node.ctx,ast.Store):
     __assigned.add(__node.id)
    elif isinstance(__node.ctx,ast.Load):
     __used.add(__node.id)
+
   if isinstance(__node,ast.Call) and isinstance(__node.func,ast.Name):
    if __node.func.id=="input":
     __input_calls+=1
    elif __node.func.id=="print":
     __print_calls+=1
+
  __result["assigned"]=list(__assigned)
  __result["used"]=list(__used)
  __result["input_calls"]=__input_calls
  __result["print_calls"]=__print_calls
+
  __old_input=builtins.input
+ __old_print=builtins.print
  __input_iter=iter(__input_values)
+ __buffer=io.StringIO()
+ __numeric_outputs=[]
+
  def __test_input(prompt=""):
   try:
    return str(next(__input_iter))
   except StopIteration:
    raise EOFError("Програма намагається отримати більше даних, ніж передбачено умовою.")
- __buffer=io.StringIO()
+
+ def __test_print(*args,**kwargs):
+  for __value in args:
+   if isinstance(__value,(int,float)) and not isinstance(__value,bool):
+    __numeric_outputs.append(float(__value))
+  __old_print(*args,**kwargs)
+
  try:
   builtins.input=__test_input
+  builtins.print=__test_print
+
   with contextlib.redirect_stdout(__buffer):
    exec(compile(__student_code,"<student>","exec"),{"__name__":"__main__"})
+
  finally:
   builtins.input=__old_input
+  builtins.print=__old_print
+
  __result["output"]=__buffer.getvalue()
+ __result["numeric_outputs"]=__numeric_outputs
+
 except Exception as __err:
  __result["error"]=type(__err).__name__+": "+str(__err)
+
 json.dumps(__result,ensure_ascii=False)
 `);
+
   return JSON.parse(rawResult);
+
  }finally{
   engine.globals.delete("__student_code");
   engine.globals.delete("__input_values");
@@ -1085,57 +1126,83 @@ json.dumps(__result,ensure_ascii=False)
  }
 }
 
-function valuesMatch(output,expected){
- const matches=output.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g)||[];
- if(matches.length!==expected.length)return false;
+/* ПЕРЕВІРКА ЧИСЛОВИХ РЕЗУЛЬТАТІВ */
+function valuesMatch(actualValues,expected){
+ if(!Array.isArray(actualValues))return false;
+ if(actualValues.length!==expected.length)return false;
 
  for(let i=0;i<expected.length;i++){
-  const actual=Number(matches[i].replace(",","."));
+  const actual=Number(actualValues[i]);
   if(!Number.isFinite(actual))return false;
+
   const tolerance=0.00001*Math.max(1,Math.abs(expected[i]));
+
   if(Math.abs(actual-expected[i])>tolerance)return false;
  }
+
  return true;
 }
 
+/* ПЕРЕВІРКА РОЗВ'ЯЗКУ */
 async function validateSolution(code,mission){
  const analysis=await executePython(code,mission.tests[0].input);
 
  if(analysis.error){
-  return{ok:false,message:"Під час виконання програми виникла помилка:\n"+analysis.error};
+  return{
+   ok:false,
+   message:"Під час виконання програми виникла помилка:\n"+analysis.error
+  };
  }
 
  const assigned=new Set(analysis.assigned);
  const used=new Set(analysis.used);
- const missing=mission.variables.filter(name=>!assigned.has(name)||!used.has(name));
+
+ const missing=mission.variables.filter(name=>
+  !assigned.has(name)||!used.has(name)
+ );
 
  if(missing.length){
-  return{ok:false,message:"Перевір назви змінних. Потрібно створити та використати: "+missing.join(", ")+"."};
+  return{
+   ok:false,
+   message:"Перевір назви змінних. Потрібно створити та використати: "+
+   missing.join(", ")+"."
+  };
  }
 
  if(analysis.input_calls<mission.inputCount){
-  return{ok:false,message:"Програма повинна отримати всі потрібні дані від користувача за допомогою input()."};
+  return{
+   ok:false,
+   message:"Програма повинна отримати всі потрібні дані від користувача за допомогою input()."
+  };
  }
 
  if(analysis.print_calls<1){
-  return{ok:false,message:"Переконайся, що програма виводить результат за допомогою print()."};
+  return{
+   ok:false,
+   message:"Переконайся, що програма виводить результат за допомогою print()."
+  };
  }
 
- const outputs=[analysis.output];
+ const results=[analysis];
 
  for(let i=1;i<mission.tests.length;i++){
   const result=await executePython(code,mission.tests[i].input);
+
   if(result.error){
-   return{ok:false,message:"На одному з контрольних наборів даних виникла помилка:\n"+result.error};
+   return{
+    ok:false,
+    message:"На одному з контрольних наборів даних виникла помилка:\n"+result.error
+   };
   }
-  outputs.push(result.output);
+
+  results.push(result);
  }
 
  for(let i=0;i<mission.tests.length;i++){
-  if(!valuesMatch(outputs[i],mission.tests[i].expected)){
+  if(!valuesMatch(results[i].numeric_outputs,mission.tests[i].expected)){
    return{
     ok:false,
-    message:"Програма запускається, але результат одного або кількох тестів неправильний. Перевір обчислення та порядок виведення.",
+    message:"Програма запускається, але числовий результат одного або кількох тестів неправильний. Перевір обчислення та порядок виведення.",
     details:"Перевірено контрольних наборів: "+mission.tests.length+"."
    };
   }
@@ -1144,7 +1211,8 @@ async function validateSolution(code,mission){
  return{
   ok:true,
   message:"Усі контрольні тести пройдено!",
-  details:"Перевірено "+mission.tests.length+" набори даних. Назви змінних, введення, обчислення та виведення відповідають умові."
+  details:"Перевірено "+mission.tests.length+
+  " набори даних. Назви змінних, введення, обчислення та виведення відповідають умові."
  };
 }
 
@@ -1202,12 +1270,11 @@ function updateProgress(){
  const earned=quizPoints+completed.size*10;
 
  document.getElementById("progressText").textContent=
- (quizCompleted?"Тест: "+quizPoints+"/12 · ":"Тест: "+quizPoints+"/12 · ")+
+ "Тест: "+quizPoints+"/12 · "+
  completed.size+" із 5 задач · "+earned+" балів";
 
- const progress=quizPoints+completed.size*10;
  document.getElementById("progressFill").style.width=
- (progress/MAX_POINTS*100)+"%";
+ (earned/MAX_POINTS*100)+"%";
 }
 
 async function checkCode(){
@@ -1307,6 +1374,7 @@ editor.addEventListener("keydown",function(event){
   event.preventDefault();
   const start=this.selectionStart;
   const end=this.selectionEnd;
+
   this.value=this.value.substring(0,start)+"    "+this.value.substring(end);
   this.selectionStart=this.selectionEnd=start+4;
 
