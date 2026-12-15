@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="description" content="Шість новорічних і різдвяних лінійних задач з Python.">
 <title>Python Lab 9 — Новорічні та різдвяні пригоди</title>
+
 <style>
 :root{
  --bg:#07111f;--panel:#101e30;--panel2:#15263b;--border:#263b54;
@@ -184,9 +185,11 @@ body.started #registrationCard{display:none}
 }
 </style>
 </head>
+
 <body>
 <div class="snow-layer" id="snowLayer"></div>
 <div class="santa-track" aria-hidden="true">🎅🏻🛷✨</div>
+
 <header>
  <div class="logo">
   <div class="python-icon">Py</div>
@@ -197,25 +200,42 @@ body.started #registrationCard{display:none}
  </div>
  <a class="home-link" href="https://vlad2024-vv.github.io/interactives-/programming.html">← До матеріалів Python</a>
 </header>
+
 <div class="container">
  <section class="registration-card" id="registrationCard">
   <h2>🎄 Новорічні та різдвяні пригоди</h2>
   <p>На тебе чекають шість святкових задач. Використовуй змінні, введення даних, арифметичні дії та виведення результатів. Усі задачі лінійні — команди виконуються послідовно.</p>
+
   <form id="studentForm" onsubmit="startLab(event)">
    <div class="registration-grid">
-    <div class="registration-field"><label for="studentSurname">Прізвище</label><input id="studentSurname" name="surname" type="text" maxlength="60" required></div>
-    <div class="registration-field"><label for="studentFirstName">Ім’я</label><input id="studentFirstName" name="firstName" type="text" maxlength="60" required></div>
+    <div class="registration-field">
+     <label for="studentSurname">Прізвище</label>
+     <input id="studentSurname" name="surname" type="text" maxlength="60" required>
+    </div>
+
+    <div class="registration-field">
+     <label for="studentFirstName">Ім’я</label>
+     <input id="studentFirstName" name="firstName" type="text" maxlength="60" required>
+    </div>
+
     <div class="registration-field">
      <label for="studentClass">Клас</label>
      <select id="studentClass" name="studentClass" required>
       <option value="">Оберіть клас</option>
-      <option value="8-А">8-А</option><option value="8-Б">8-Б</option><option value="9-А">9-А</option>
-      <option value="10-А/П">10-А/П</option><option value="10-П/П">10-П/П</option>
-      <option value="10-Т/П">10-Т/П</option><option value="10-К">10-К</option>
-      <option value="10-А">10-А</option><option value="10-Х">10-Х</option><option value="10-У">10-У</option>
+      <option value="8-А">8-А</option>
+      <option value="8-Б">8-Б</option>
+      <option value="9-А">9-А</option>
+      <option value="10-А/П">10-А/П</option>
+      <option value="10-П/П">10-П/П</option>
+      <option value="10-Т/П">10-Т/П</option>
+      <option value="10-К">10-К</option>
+      <option value="10-А">10-А</option>
+      <option value="10-Х">10-Х</option>
+      <option value="10-У">10-У</option>
      </select>
     </div>
    </div>
+
    <button class="registration-submit" type="submit">Почати пригоди →</button>
    <div class="registration-note">Дані потрібні лише для ідентифікації результатів у журналі вчителя.</div>
   </form>
@@ -227,8 +247,15 @@ body.started #registrationCard{display:none}
  </section>
 
  <section class="progress-area">
-  <div class="progress-top"><span>Твій результат</span><strong id="progressText">Виконано 0 із 6 задач · 0/60 балів</strong></div>
-  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-top">
+   <span>Твій результат</span>
+   <strong id="progressText">Виконано 0 із 6 задач · 0/60 балів</strong>
+  </div>
+
+  <div class="progress-track">
+   <div class="progress-fill" id="progressFill"></div>
+  </div>
+
   <div class="save-controls">
    <span class="save-message" id="saveMessage">Після початку роботи результат можна буде зберегти до журналу.</span>
    <button type="button" class="save-button" id="saveButton" onclick="manualSave()" disabled>💾 Зберегти результат</button>
@@ -239,38 +266,61 @@ body.started #registrationCard{display:none}
   <aside class="sidebar">
    <div class="sidebar-title">🎄 Святкові задачі</div>
    <div class="mission-list" id="missionList"></div>
-   <div class="sidebar-note"><strong>Пам’ятай!</strong><br>У лінійній програмі команди виконуються одна за одною. Зчитай потрібні дані, обчисли результат і виведи його на екран.</div>
+   <div class="sidebar-note">
+    <strong>Пам’ятай!</strong><br>
+    У лінійній програмі команди виконуються одна за одною. Зчитай потрібні дані, обчисли результат і виведи його на екран.
+   </div>
   </aside>
+
   <main class="main-panel">
    <div class="task-header">
     <div class="task-label" id="taskLabel">Задача 1</div>
     <h2 id="taskTitle"></h2>
     <p id="taskDescription"></p>
    </div>
+
    <div class="task-content">
     <div class="instruction" id="taskInstruction"></div>
+
     <div class="editor-title">
      <div class="editor-dots"><span></span><span></span><span></span></div>
-     <span>main.py</span><span>Python</span>
+     <span>main.py</span>
+     <span>Python</span>
     </div>
+
     <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Редактор Python-коду"></textarea>
-    <div class="editor-help">Напиши програму самостійно. Tab додає чотири пробіли. Після введення коду натисни «Перевірити код». Текст запрошень у input() та підписи в print() можеш обирати самостійно.</div>
+
+    <div class="editor-help">
+     Напиши програму самостійно. Tab додає чотири пробіли. Після введення коду натисни «Перевірити код». Текст запрошень у input() та підписи в print() можеш обирати самостійно.
+    </div>
+
     <div class="actions">
      <button class="action run-btn" id="checkButton" onclick="checkCode()">▶ Перевірити код</button>
      <button class="action hint-btn" onclick="showHint()">💡 Підказка</button>
      <button class="action reset-btn" onclick="clearCode()">⌫ Очистити редактор</button>
     </div>
+
     <div class="console">
      <div class="console-head">▸ Результат виконання</div>
      <div class="console-body" id="consoleOutput">Очікування перевірки коду...</div>
     </div>
+
     <div class="feedback" id="feedback"></div>
     <div class="hint" id="hintBox"></div>
+
     <div class="bottom-info">
      <div class="info-card">
       <h3>⌨ Корисні команди</h3>
-      <p><code>input()</code> — введення даних.<br><code>int()</code> — перетворення на ціле число.<br><code>+</code> — додавання.<br><code>-</code> — віднімання.<br><code>*</code> — множення.<br><code>print()</code> — виведення результату.</p>
+      <p>
+       <code>input()</code> — введення даних.<br>
+       <code>int()</code> — перетворення на ціле число.<br>
+       <code>+</code> — додавання.<br>
+       <code>-</code> — віднімання.<br>
+       <code>*</code> — множення.<br>
+       <code>print()</code> — виведення результату.
+      </p>
      </div>
+
      <div class="info-card">
       <h3>🐍 Як працює перевірка?</h3>
       <p>Програма запускається в браузері на Python. Система перевіряє використання потрібних змінних, введення даних і числові результати на кількох наборах вхідних даних. За успішне виконання всіх перевірок задачі отримуєш 10 балів.</p>
@@ -284,23 +334,29 @@ body.started #registrationCard{display:none}
 <div class="restore-overlay" id="restoreOverlay" role="dialog" aria-modal="true" aria-labelledby="restoreTitle">
  <div class="restore-card">
   <h2 id="restoreTitle">💾 Знайдено збережену роботу</h2>
-  <p id="restoreStudent"></p><p id="restoreDetails">У браузері є попередній прогрес і код задач.</p>
+  <p id="restoreStudent"></p>
+  <p id="restoreDetails">У браузері є попередній прогрес і код задач.</p>
   <p>Можеш продовжити з того місця, де зупинився, або розпочати нову спробу.</p>
+
   <div class="restore-actions">
    <button type="button" class="restore-continue" onclick="continueSavedWork()">Продовжити роботу</button>
    <button type="button" class="restore-new" onclick="startNewAttempt()">Почати нову спробу</button>
   </div>
  </div>
 </div>
+
 <footer>Кабінет інформатики · Python Lab 9 · Новорічні та різдвяні пригоди</footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+
 <script>
 (function(){
  const layer=document.getElementById("snowLayer");
+
  for(let i=0;i<34;i++){
   const flake=document.createElement("span");
-  flake.className="snowflake";flake.textContent="❄";
+  flake.className="snowflake";
+  flake.textContent="❄";
   flake.style.left=(Math.random()*100)+"%";
   flake.style.fontSize=(10+Math.random()*13)+"px";
   flake.style.animationDuration=(9+Math.random()*14)+"s";
@@ -315,86 +371,111 @@ const MAX_POINTS=60;
 const STORAGE_KEY="python_lab_9_saved_work_v1";
 
 let savedDraftOnLoad=null;
-let student=null,startedAt=null,attemptId=null,attemptFinished=false;
-let saveQueue=Promise.resolve(),currentMission=0;
-let completed=new Set(),points=0,completionShown=false;
+let student=null;
+let startedAt=null;
+let attemptId=null;
+let attemptFinished=false;
+let saveQueue=Promise.resolve();
+let currentMission=0;
+let completed=new Set();
+let points=0;
+let completionShown=false;
 
 const missions=[
  {
   title:"Подарунки для всіх",
   description:"Порахуй, скільки подарунків підготували ельфи.",
-  requiredVars:["boxes","per_box","total"],inputCount:2,
+  requiredVars:["boxes","per_box","total"],
+  inputCount:2,
   instruction:"<strong>Майстерня Санти.</strong> Ельфи пакують подарунки. Вони підготували кілька коробок, у кожній з яких лежить однакова кількість подарунків.<br><br>Зчитай два цілі числа:<br>• <strong>boxes</strong> — кількість коробок;<br>• <strong>per_box</strong> — кількість подарунків в одній коробці.<br><br>Обчисли загальну кількість подарунків і збережи результат у змінну <strong>total</strong>. Виведи значення змінної <strong>total</strong>.",
   hint:"Загальна кількість подарунків дорівнює кількості коробок, помноженій на кількість подарунків в одній коробці.",
   tests:[
-   {input:["4","6"],expected:[24]},{input:["8","5"],expected:[40]},
-   {input:["1","12"],expected:[12]},{input:["10","3"],expected:[30]}
+   {input:["4","6"],expected:[24]},
+   {input:["8","5"],expected:[40]},
+   {input:["1","12"],expected:[12]},
+   {input:["10","3"],expected:[30]}
   ],
   success:"Чудово! Ти допоміг ельфам порахувати всі подарунки."
  },
  {
   title:"Різдвяне печиво",
   description:"Допоможи ельфам розрахувати кількість інгредієнтів.",
-  requiredVars:["batches","flour","sugar"],inputCount:1,
+  requiredVars:["batches","flour","sugar"],
+  inputCount:1,
   instruction:"<strong>Різдвяна кухня.</strong> Ельфи випікають печиво за одним рецептом. Для однієї порції потрібно 300 грамів борошна та 100 грамів цукру.<br><br>Зчитай ціле число <strong>batches</strong> — кількість порцій печива.<br><br>Обчисли:<br>• <strong>flour</strong> — загальну кількість борошна в грамах;<br>• <strong>sugar</strong> — загальну кількість цукру в грамах.<br><br>Виведи спочатку кількість борошна, а з нового рядка — кількість цукру.",
   hint:"Помнож кількість порцій на 300 для борошна та на 100 для цукру. Виведи обидва результати окремими командами print().",
   tests:[
-   {input:["1"],expected:[300,100]},{input:["2"],expected:[600,200]},
-   {input:["5"],expected:[1500,500]},{input:["8"],expected:[2400,800]}
+   {input:["1"],expected:[300,100]},
+   {input:["2"],expected:[600,200]},
+   {input:["5"],expected:[1500,500]},
+   {input:["8"],expected:[2400,800]}
   ],
   success:"Смачно! Тепер ельфи знають, скільки потрібно інгредієнтів."
  },
  {
   title:"Вогники на ялинці",
   description:"Обчисли кількість лампочок і загальну потужність гірлянд.",
-  requiredVars:["garlands","bulbs","power","total_bulbs","total_power"],inputCount:3,
+  requiredVars:["garlands","bulbs","power","total_bulbs","total_power"],
+  inputCount:3,
   instruction:"<strong>Прикрашаємо ялинку.</strong> На великій ялинці розміщують однакові електричні гірлянди. Кожна гірлянда має однакову кількість лампочок.<br><br>Зчитай три цілі числа:<br>• <strong>garlands</strong> — кількість гірлянд;<br>• <strong>bulbs</strong> — кількість лампочок в одній гірлянді;<br>• <strong>power</strong> — потужність однієї лампочки у ватах.<br><br>Обчисли:<br>• <strong>total_bulbs</strong> — загальну кількість лампочок;<br>• <strong>total_power</strong> — загальну потужність усіх лампочок у ватах.<br><br>Виведи спочатку кількість лампочок, потім загальну потужність — кожне значення з нового рядка.",
   hint:"Спочатку знайди загальну кількість лампочок: кількість гірлянд помнож на кількість лампочок в одній. Потім помнож отримане число на потужність однієї лампочки.",
   tests:[
-   {input:["3","20","2"],expected:[60,120]},{input:["5","10","3"],expected:[50,150]},
-   {input:["2","15","4"],expected:[30,120]},{input:["4","25","1"],expected:[100,100]}
+   {input:["3","20","2"],expected:[60,120]},
+   {input:["5","10","3"],expected:[50,150]},
+   {input:["2","15","4"],expected:[30,120]},
+   {input:["4","25","1"],expected:[100,100]}
   ],
   success:"Ялинка засяяла! Ти правильно виконав обчислення."
  },
  {
   title:"Подорож Санти",
   description:"Визнач, яку відстань подолає сани за певний час.",
-  requiredVars:["speed","hours","distance"],inputCount:2,
+  requiredVars:["speed","hours","distance"],
+  inputCount:2,
   instruction:"<strong>Доставка подарунків.</strong> Санта вирушив розвозити подарунки. Сани рухаються з постійною швидкістю.<br><br>Зчитай два цілі числа:<br>• <strong>speed</strong> — швидкість саней у кілометрах за годину;<br>• <strong>hours</strong> — час руху в годинах.<br><br>Обчисли відстань, яку подолають сани, та збережи її у змінну <strong>distance</strong>. Виведи значення змінної <strong>distance</strong>.",
   hint:"Щоб знайти відстань за постійної швидкості, помнож швидкість на час руху.",
   tests:[
-   {input:["80","2"],expected:[160]},{input:["100","3"],expected:[300]},
-   {input:["75","4"],expected:[300]},{input:["120","5"],expected:[600]}
+   {input:["80","2"],expected:[160]},
+   {input:["100","3"],expected:[300]},
+   {input:["75","4"],expected:[300]},
+   {input:["120","5"],expected:[600]}
   ],
   success:"Санта задоволений! Ти допоміг розрахувати маршрут."
  },
  {
   title:"Гарячий шоколад",
   description:"Порахуй, скільки напою потрібно приготувати для гостей.",
-  requiredVars:["guests","cups","marshmallows","total_drink","total_marshmallows"],inputCount:3,
+  requiredVars:["guests","cups","marshmallows","total_drink","total_marshmallows"],
+  inputCount:3,
   instruction:"<strong>Святкове частування.</strong> Після доставки подарунків Санта запросив помічників на гарячий шоколад. Для кожного гостя готують однакову порцію напою.<br><br>Зчитай три цілі числа:<br>• <strong>guests</strong> — кількість гостей;<br>• <strong>cups</strong> — кількість мілілітрів шоколаду для одного гостя;<br>• <strong>marshmallows</strong> — кількість маршмелоу для одного гостя.<br><br>Обчисли:<br>• <strong>total_drink</strong> — загальну кількість шоколаду в мілілітрах;<br>• <strong>total_marshmallows</strong> — загальну кількість маршмелоу.<br><br>Виведи два результати окремими рядками: спочатку об’єм напою, потім кількість маршмелоу.",
   hint:"Для кожного результату помнож кількість гостей на норму для одного гостя. Не забудь вивести результати у вказаному порядку.",
   tests:[
-   {input:["4","200","3"],expected:[800,12]},{input:["6","150","2"],expected:[900,12]},
-   {input:["10","250","1"],expected:[2500,10]},{input:["3","300","4"],expected:[900,12]}
+   {input:["4","200","3"],expected:[800,12]},
+   {input:["6","150","2"],expected:[900,12]},
+   {input:["10","250","1"],expected:[2500,10]},
+   {input:["3","300","4"],expected:[900,12]}
   ],
   success:"Чудово! Усім гостям вистачить святкового частування."
  },
  {
   title:"Новорічний бюджет",
   description:"Підрахуй витрати на подарунки та визнач залишок коштів.",
-  requiredVars:["budget","price","count","total","rest"],inputCount:3,
+  requiredVars:["budget","price","count","total","rest"],
+  inputCount:3,
   instruction:"<strong>Останні приготування.</strong> Ельфи мають обмежений бюджет на подарунки. Потрібно придбати однакові подарунки для дітей і оплатити пакування.<br><br>Зчитай три цілі числа:<br>• <strong>budget</strong> — сума грошей у бюджеті;<br>• <strong>price</strong> — ціна одного подарунка;<br>• <strong>count</strong> — кількість подарунків.<br><br>Пакування всіх подарунків коштує 200 гривень.<br><br>Обчисли:<br>• <strong>total</strong> — загальну вартість подарунків разом із пакуванням;<br>• <strong>rest</strong> — скільки грошей залишиться після покупок.<br><br>Виведи спочатку загальну вартість, а з нового рядка — залишок бюджету.",
   hint:"Помнож ціну одного подарунка на їх кількість. Додай 200 гривень за пакування. Від бюджету відніми отриману загальну вартість.",
   tests:[
-   {input:["3000","250","8"],expected:[2200,800]},{input:["5000","400","10"],expected:[4200,800]},
-   {input:["2000","150","6"],expected:[1100,900]},{input:["10000","700","12"],expected:[8600,1400]}
+   {input:["3000","250","8"],expected:[2200,800]},
+   {input:["5000","400","10"],expected:[4200,800]},
+   {input:["2000","150","6"],expected:[1100,900]},
+   {input:["10000","700","12"],expected:[8600,1400]}
   ],
   success:"Вітаємо! Усі покупки враховано, бюджет підраховано."
  }
 ];
 
 const missionCodes=missions.map(function(){return "";});
+
 const editor=document.getElementById("codeEditor");
 const consoleOutput=document.getElementById("consoleOutput");
 const feedback=document.getElementById("feedback");
@@ -402,126 +483,300 @@ const hintBox=document.getElementById("hintBox");
 const checkButton=document.getElementById("checkButton");
 
 function createAttemptId(){
- if(window.crypto&&typeof window.crypto.randomUUID==="function")return window.crypto.randomUUID();
+ if(window.crypto&&typeof window.crypto.randomUUID==="function"){
+  return window.crypto.randomUUID();
+ }
  return "python-lab-9-"+Date.now()+"-"+Math.random().toString(36).substring(2,12);
 }
+
 function getSavedDraft(){
- return {version:1,student:student,startedAt:startedAt,attemptId:attemptId,
-  attemptFinished:attemptFinished,currentMission:currentMission,
-  completed:Array.from(completed),points:points,codes:missionCodes.slice(),savedAt:Date.now()};
+ return {
+  version:1,
+  student:student,
+  startedAt:startedAt,
+  attemptId:attemptId,
+  attemptFinished:attemptFinished,
+  currentMission:currentMission,
+  completed:Array.from(completed),
+  points:points,
+  codes:missionCodes.slice(),
+  savedAt:Date.now()
+ };
 }
+
 function saveDraft(){
  if(!student||!startedAt||!attemptId)return;
+
  missionCodes[currentMission]=editor.value;
+
  try{
   localStorage.setItem(STORAGE_KEY,JSON.stringify(getSavedDraft()));
+
   const message=document.getElementById("saveMessage");
-  if(message)message.textContent="💾 Прогрес і код автоматично збережено в цьому браузері.";
- }catch(error){console.warn("Не вдалося зберегти роботу в браузері:",error);}
+  if(message){
+   message.textContent="💾 Прогрес і код автоматично збережено в цьому браузері.";
+  }
+ }catch(error){
+  console.warn("Не вдалося зберегти роботу в браузері:",error);
+ }
 }
+
 function readSavedDraft(){
  try{
-  const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return null;
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(!raw)return null;
+
   const data=JSON.parse(raw);
-  if(!data||!data.student||!data.attemptId||!Array.isArray(data.codes)||data.version!==1)return null;
+
+  if(!data||!data.student||!data.attemptId||
+     !Array.isArray(data.codes)||data.version!==1){
+   return null;
+  }
+
   return data;
- }catch(error){console.warn("Не вдалося прочитати збережену роботу:",error);return null;}
+ }catch(error){
+  console.warn("Не вдалося прочитати збережену роботу:",error);
+  return null;
+ }
 }
+
 function checkForSavedDraft(){
- savedDraftOnLoad=readSavedDraft();if(!savedDraftOnLoad)return;
+ savedDraftOnLoad=readSavedDraft();
+ if(!savedDraftOnLoad)return;
+
  const data=savedDraftOnLoad;
+
  document.getElementById("restoreStudent").textContent=
-  [data.student.surname,data.student.firstName,data.student.studentClass].filter(Boolean).join(" · ");
- const date=data.savedAt?new Date(data.savedAt).toLocaleString("uk-UA"):"раніше";
+  [data.student.surname,data.student.firstName,data.student.studentClass]
+  .filter(Boolean).join(" · ");
+
+ const date=data.savedAt?
+  new Date(data.savedAt).toLocaleString("uk-UA"):"раніше";
+
  const done=Array.isArray(data.completed)?data.completed.length:0;
+
  document.getElementById("restoreDetails").textContent=
   "Останнє збереження: "+date+". Виконано задач: "+done+" із "+missions.length+".";
+
  document.getElementById("restoreOverlay").classList.add("show");
 }
+
 function continueSavedWork(){
- const data=savedDraftOnLoad||readSavedDraft();if(!data)return;
- student=data.student;startedAt=Number(data.startedAt)||Date.now();
- attemptId=data.attemptId;attemptFinished=!!data.attemptFinished;
- currentMission=Math.max(0,Math.min(missions.length-1,Number(data.currentMission)||0));
- completed=new Set((Array.isArray(data.completed)?data.completed:[]).map(Number)
-  .filter(function(n){return n>=0&&n<missions.length;}));
+ const data=savedDraftOnLoad||readSavedDraft();
+ if(!data)return;
+
+ student=data.student;
+ startedAt=Number(data.startedAt)||Date.now();
+ attemptId=data.attemptId;
+ attemptFinished=!!data.attemptFinished;
+ completionShown=attemptFinished;
+
+ currentMission=Math.max(
+  0,
+  Math.min(missions.length-1,Number(data.currentMission)||0)
+ );
+
+ completed=new Set(
+  (Array.isArray(data.completed)?data.completed:[])
+  .map(Number)
+  .filter(function(n){
+   return Number.isInteger(n)&&n>=0&&n<missions.length;
+  })
+ );
+
  points=Number(data.points)||completed.size*10;
- for(let i=0;i<missions.length;i++)missionCodes[i]=typeof data.codes[i]==="string"?data.codes[i]:"";
+
+ for(let i=0;i<missions.length;i++){
+  missionCodes[i]=typeof data.codes[i]==="string"?data.codes[i]:"";
+ }
+
  document.getElementById("studentSurname").value=student.surname||"";
  document.getElementById("studentFirstName").value=student.firstName||"";
  document.getElementById("studentClass").value=student.studentClass||"";
+
  document.getElementById("restoreOverlay").classList.remove("show");
- document.body.classList.add("started");document.getElementById("saveButton").disabled=false;
- editor.value=missionCodes[currentMission];loadMission(currentMission);updateProgress();
- document.getElementById("saveMessage").textContent="💾 Відновлено попередню роботу. Код і прогрес збережені.";
- if(!attemptFinished)sendProgress("У процесі");
+ document.body.classList.add("started");
+ document.getElementById("saveButton").disabled=false;
+
+ editor.value=missionCodes[currentMission];
+
+ loadMission(currentMission);
+ updateProgress();
+
+ document.getElementById("saveMessage").textContent=
+  "💾 Відновлено попередню роботу. Код і прогрес збережені.";
+
+ if(!attemptFinished){
+  sendProgress("У процесі");
+ }
+
  savedDraftOnLoad=null;
 }
+
 function startNewAttempt(){
- try{localStorage.removeItem(STORAGE_KEY);}catch(error){console.warn(error);}
- savedDraftOnLoad=null;student=null;startedAt=null;attemptId=null;attemptFinished=false;
- currentMission=0;completed=new Set();points=0;completionShown=false;
- for(let i=0;i<missionCodes.length;i++)missionCodes[i]="";
- editor.value="";consoleOutput.textContent="Очікування перевірки коду...";
- feedback.className="feedback";feedback.textContent="";hintBox.style.display="none";
+ try{
+  localStorage.removeItem(STORAGE_KEY);
+ }catch(error){
+  console.warn(error);
+ }
+
+ savedDraftOnLoad=null;
+ student=null;
+ startedAt=null;
+ attemptId=null;
+ attemptFinished=false;
+ currentMission=0;
+ completed=new Set();
+ points=0;
+ completionShown=false;
+
+ for(let i=0;i<missionCodes.length;i++){
+  missionCodes[i]="";
+ }
+
+ editor.value="";
+ consoleOutput.textContent="Очікування перевірки коду...";
+ feedback.className="feedback";
+ feedback.textContent="";
+ hintBox.style.display="none";
+
  document.getElementById("restoreOverlay").classList.remove("show");
- document.body.classList.remove("started");document.getElementById("saveButton").disabled=true;
- document.getElementById("saveMessage").textContent="Після початку роботи результат можна буде зберегти до журналу.";
- document.getElementById("studentForm").reset();updateProgress();
+ document.body.classList.remove("started");
+ document.getElementById("saveButton").disabled=true;
+
+ document.getElementById("saveMessage").textContent=
+  "Після початку роботи результат можна буде зберегти до журналу.";
+
+ document.getElementById("studentForm").reset();
+ updateProgress();
 }
+
 function startLab(event){
  event.preventDefault();
- const form=document.getElementById("studentForm");if(!form.reportValidity())return;
+
+ const form=document.getElementById("studentForm");
+ if(!form.reportValidity())return;
+
  student={
   surname:document.getElementById("studentSurname").value.trim(),
   firstName:document.getElementById("studentFirstName").value.trim(),
   studentClass:document.getElementById("studentClass").value
  };
- if(!student.surname||!student.firstName||!student.studentClass){alert("Заповни, будь ласка, усі поля.");return;}
- startedAt=Date.now();attemptId=createAttemptId();
- document.body.classList.add("started");document.getElementById("saveButton").disabled=false;
- loadMission(0);updateProgress();
- document.getElementById("saveMessage").textContent="Роботу розпочато. Прогрес і код автоматично зберігатимуться в цьому браузері.";
- saveDraft();sendProgress("У процесі");
+
+ if(!student.surname||!student.firstName||!student.studentClass){
+  alert("Заповни, будь ласка, усі поля.");
+  return;
+ }
+
+ startedAt=Date.now();
+ attemptId=createAttemptId();
+
+ document.body.classList.add("started");
+ document.getElementById("saveButton").disabled=false;
+
+ loadMission(0);
+ updateProgress();
+
+ document.getElementById("saveMessage").textContent=
+  "Роботу розпочато. Прогрес і код автоматично зберігатимуться в цьому браузері.";
+
+ saveDraft();
+ sendProgress("У процесі");
 }
+
 function createPayload(status){
- return {surname:student.surname,firstName:student.firstName,studentClass:student.studentClass,
-  exercise:EXERCISE_NAME,completed:completed.size,total:missions.length,points:points,
-  maxPoints:MAX_POINTS,duration:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),
-  attemptId:attemptId,status:status};
+ return {
+  surname:student.surname,
+  firstName:student.firstName,
+  studentClass:student.studentClass,
+  exercise:EXERCISE_NAME,
+  completed:completed.size,
+  total:missions.length,
+  points:points,
+  maxPoints:MAX_POINTS,
+  duration:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),
+  attemptId:attemptId,
+  status:status
+ };
 }
+
 function sendProgress(status){
- if(!student||!startedAt||!attemptId)return Promise.resolve();
+ if(!student||!startedAt||!attemptId){
+  return Promise.resolve();
+ }
+
  const payload=createPayload(status);
- saveQueue=saveQueue.catch(function(){}).then(function(){return sendRequest(payload);});
+
+ saveQueue=saveQueue
+  .catch(function(){})
+  .then(function(){
+   return sendRequest(payload);
+  });
+
  return saveQueue;
 }
+
 function sendRequest(payload){
  const message=document.getElementById("saveMessage");
  const button=document.getElementById("saveButton");
- button.disabled=true;button.textContent="Надсилання...";
+
+ button.disabled=true;
+ button.textContent="Надсилання...";
  message.textContent="Надсилаємо поточний результат до журналу...";
- const formData=new URLSearchParams();formData.append("data",JSON.stringify(payload));
- return fetch(RESULTS_WEB_APP_URL,{method:"POST",mode:"no-cors",body:formData})
- .then(function(){message.textContent="Запит на збереження надіслано. Перевірити запис можна в журналі.";})
+
+ const formData=new URLSearchParams();
+ formData.append("data",JSON.stringify(payload));
+
+ return fetch(RESULTS_WEB_APP_URL,{
+  method:"POST",
+  mode:"no-cors",
+  body:formData
+ })
+ .then(function(){
+  message.textContent=
+   "Запит надіслано. Підтвердження запису недоступне через режим no-cors — перевір результат у журналі.";
+ })
  .catch(function(error){
   console.error("Помилка надсилання:",error);
-  message.textContent="Не вдалося надіслати запит. Перевір підключення та натисни «Зберегти результат» ще раз.";
+
+  message.textContent=
+   "Не вдалося надіслати запит. Перевір підключення та натисни «Зберегти результат» ще раз.";
  })
- .finally(function(){button.disabled=false;button.textContent="💾 Зберегти результат";});
-}
-function manualSave(){
- if(!student||!attemptId)return;saveDraft();sendProgress(attemptFinished?"Завершено":"У процесі");
+ .finally(function(){
+  button.disabled=false;
+  button.textContent="💾 Зберегти результат";
+ });
 }
 
-let pyodideInstance=null,pyodideLoading=null;
+function manualSave(){
+ if(!student||!attemptId)return;
+
+ saveDraft();
+ sendProgress(attemptFinished?"Завершено":"У процесі");
+}
+
+let pyodideInstance=null;
+let pyodideLoading=null;
+
 async function getPyodide(){
- if(pyodideInstance)return pyodideInstance;if(pyodideLoading)return pyodideLoading;
+ if(pyodideInstance)return pyodideInstance;
+ if(pyodideLoading)return pyodideLoading;
+
  pyodideLoading=(async function(){
-  if(typeof loadPyodide!=="function")throw new Error("Не вдалося завантажити Python. Перевір підключення до Інтернету.");
-  pyodideInstance=await loadPyodide();return pyodideInstance;
+  if(typeof loadPyodide!=="function"){
+   throw new Error("Не вдалося завантажити Python. Перевір підключення до Інтернету.");
+  }
+
+  pyodideInstance=await loadPyodide();
+  return pyodideInstance;
  })();
- try{return await pyodideLoading;}catch(error){pyodideLoading=null;throw error;}
+
+ try{
+  return await pyodideLoading;
+ }catch(error){
+  pyodideLoading=null;
+  throw error;
+ }
 }
 
 /*
@@ -533,6 +788,7 @@ async function getPyodide(){
 */
 async function analyzePythonCode(sourceCode,mission){
  const pyodide=await getPyodide();
+
  pyodide.globals.set("__student_source",sourceCode);
  pyodide.globals.set("__required_vars_json",JSON.stringify(mission.requiredVars));
  pyodide.globals.set("__required_inputs",mission.inputCount);
@@ -563,7 +819,7 @@ else:
 
     for node in ast.walk(tree):
         if isinstance(node, ast.Name):
-            if isinstance(node.ctx, (ast.Store, ast.Param)):
+            if isinstance(node.ctx, ast.Store):
                 assigned.add(node.id)
             elif isinstance(node.ctx, ast.Load):
                 used.add(node.id)
@@ -575,6 +831,7 @@ else:
                 print_count += 1
 
     missing = []
+
     for name in required_vars:
         if name not in assigned:
             missing.append("Не створено змінну " + name)
@@ -582,7 +839,10 @@ else:
             missing.append("Змінна " + name + " не використовується")
 
     if input_count < required_inputs:
-        missing.append("Потрібно використати input() щонайменше " + str(required_inputs) + " раз(и)")
+        missing.append(
+            "Потрібно використати input() щонайменше " +
+            str(required_inputs) + " раз(и)"
+        )
 
     if print_count < 1:
         missing.append("Потрібно вивести результат за допомогою print()")
@@ -597,6 +857,7 @@ else:
 
 json.dumps(result, ensure_ascii=False)
 `;
+
  const raw=await pyodide.runPythonAsync(analysisScript);
  return JSON.parse(raw);
 }
@@ -608,6 +869,7 @@ json.dumps(result, ensure_ascii=False)
 */
 async function runPythonTests(sourceCode,tests){
  const pyodide=await getPyodide();
+
  pyodide.globals.set("__student_source",sourceCode);
  pyodide.globals.set("__test_cases_json",JSON.stringify(tests));
 
@@ -630,20 +892,24 @@ for test in test_cases:
         try:
             return next(input_values)
         except StopIteration:
-            raise ValueError("Програма запросила більше значень, ніж передбачено умовою.")
+            raise ValueError(
+                "Програма запросила більше значень, ніж передбачено умовою."
+            )
 
     safe_builtins = dict(vars(builtins))
     safe_builtins["input"] = student_input
 
-    original_print = builtins.print
+    original_print = safe_builtins["print"]
 
     def checked_print(*args, **kwargs):
         for value in args:
             if isinstance(value, (int, float)) and not isinstance(value, bool):
                 numeric_outputs.append(float(value))
+
         original_print(*args, **kwargs)
 
     safe_builtins["print"] = checked_print
+
     student_namespace = {
         "__builtins__": safe_builtins,
         "__name__": "__main__"
@@ -651,7 +917,10 @@ for test in test_cases:
 
     try:
         with contextlib.redirect_stdout(output_buffer):
-            exec(compile(source, "<student_code>", "exec"), student_namespace)
+            exec(
+                compile(source, "<student_code>", "exec"),
+                student_namespace
+            )
 
         results.append({
             "ok": True,
@@ -669,120 +938,209 @@ for test in test_cases:
 
 json.dumps(results, ensure_ascii=False)
 `;
+
  const rawResult=await pyodide.runPythonAsync(pythonRunner);
  return JSON.parse(rawResult);
 }
 
-function normalizeOutput(value){
- return String(value).replace(/\r\n/g,"\n").trim();
-}
 function compareNumericOutput(actualValues,expectedValues){
- if(!Array.isArray(actualValues)||actualValues.length!==expectedValues.length)return false;
+ if(!Array.isArray(actualValues)||actualValues.length!==expectedValues.length){
+  return false;
+ }
 
  for(let i=0;i<expectedValues.length;i++){
   const actual=Number(actualValues[i]);
   const expected=Number(expectedValues[i]);
 
-  if(!Number.isFinite(actual)||!Number.isFinite(expected))return false;
+  if(!Number.isFinite(actual)||!Number.isFinite(expected)){
+   return false;
+  }
 
   const tolerance=0.00001*Math.max(1,Math.abs(expected));
-  if(Math.abs(actual-expected)>tolerance)return false;
+
+  if(Math.abs(actual-expected)>tolerance){
+   return false;
+  }
  }
+
  return true;
 }
+
 function compareTestResults(mission,results){
- const details=[];let allCorrect=true;
+ const details=[];
+ let allCorrect=true;
 
  mission.tests.forEach(function(test,index){
   const result=results[index];
 
   if(!result||!result.ok){
    allCorrect=false;
-   details.push("Перевірка "+(index+1)+" — помилка виконання:\n"+
-    (result&&result.error?result.error:"Невідома помилка"));
+
+   details.push(
+    "Перевірка "+(index+1)+" — помилка виконання:\n"+
+    (result&&result.error?result.error:"Невідома помилка")
+   );
+
    return;
   }
 
-  const actual=Array.isArray(result.numeric_outputs)?result.numeric_outputs:[];
+  const actual=Array.isArray(result.numeric_outputs)?
+   result.numeric_outputs:[];
   const expected=test.expected;
 
   if(compareNumericOutput(actual,expected)){
    details.push("Перевірка "+(index+1)+" — правильно ✓");
   }else{
    allCorrect=false;
-   const actualText=actual.length?actual.join(", "):"(числові результати не виведено)";
-   details.push("Перевірка "+(index+1)+" — неправильно ✗\n"+
+
+   const actualText=actual.length?
+    actual.join(", "):
+    "(числові результати не виведено)";
+
+   details.push(
+    "Перевірка "+(index+1)+" — неправильно ✗\n"+
     "Отримано числові значення: "+actualText+
-    "\nОчікувалося: "+expected.join(", "));
+    "\nОчікувалося: "+expected.join(", ")
+   );
   }
  });
 
- return {ok:allCorrect,details:details};
+ return {
+  ok:allCorrect,
+  details:details
+ };
 }
+
 function renderMissionList(){
- const list=document.getElementById("missionList");list.innerHTML="";
+ const list=document.getElementById("missionList");
+ list.innerHTML="";
+
  missions.forEach(function(mission,index){
-  const button=document.createElement("button");button.className="mission";
-  if(index===currentMission)button.classList.add("active");
-  if(completed.has(index))button.classList.add("done");
-  const number=document.createElement("span");number.className="mission-number";
+  const button=document.createElement("button");
+  button.className="mission";
+
+  if(index===currentMission){
+   button.classList.add("active");
+  }
+
+  if(completed.has(index)){
+   button.classList.add("done");
+  }
+
+  const number=document.createElement("span");
+  number.className="mission-number";
   number.textContent=completed.has(index)?"✓":index+1;
+
   const textWrap=document.createElement("span");
-  const name=document.createElement("span");name.className="mission-name";name.textContent=mission.title;
-  const status=document.createElement("span");status.className="mission-status";
+
+  const name=document.createElement("span");
+  name.className="mission-name";
+  name.textContent=mission.title;
+
+  const status=document.createElement("span");
+  status.className="mission-status";
   status.textContent=completed.has(index)?"Виконано":"Ще не виконано";
-  textWrap.appendChild(name);textWrap.appendChild(status);
-  button.appendChild(number);button.appendChild(textWrap);
-  button.addEventListener("click",function(){loadMission(index);});
+
+  textWrap.appendChild(name);
+  textWrap.appendChild(status);
+
+  button.appendChild(number);
+  button.appendChild(textWrap);
+
+  button.addEventListener("click",function(){
+   loadMission(index);
+  });
+
   list.appendChild(button);
  });
 }
+
 function loadMission(index){
- missionCodes[currentMission]=editor.value;currentMission=index;
+ missionCodes[currentMission]=editor.value;
+ currentMission=index;
+
  const mission=missions[index];
- document.getElementById("taskLabel").textContent="Задача "+(index+1)+" із "+missions.length;
+
+ document.getElementById("taskLabel").textContent=
+  "Задача "+(index+1)+" із "+missions.length;
+
  document.getElementById("taskTitle").textContent=mission.title;
  document.getElementById("taskDescription").textContent=mission.description;
  document.getElementById("taskInstruction").innerHTML=mission.instruction;
- editor.value=missionCodes[index];consoleOutput.textContent="Очікування запуску Python-коду...";
- feedback.className="feedback";feedback.textContent="";hintBox.style.display="none";
- renderMissionList();updateProgress();saveDraft();
+
+ editor.value=missionCodes[index];
+
+ consoleOutput.textContent="Очікування запуску Python-коду...";
+ feedback.className="feedback";
+ feedback.textContent="";
+ hintBox.style.display="none";
+
+ renderMissionList();
+ updateProgress();
+ saveDraft();
 }
+
 function clearCode(){
  if(!confirm("Очистити код у цій задачі?"))return;
- editor.value="";missionCodes[currentMission]="";
- consoleOutput.textContent="Редактор очищено.";feedback.className="feedback";feedback.textContent="";
- hintBox.style.display="none";editor.focus();saveDraft();
+
+ editor.value="";
+ missionCodes[currentMission]="";
+
+ consoleOutput.textContent="Редактор очищено.";
+ feedback.className="feedback";
+ feedback.textContent="";
+ hintBox.style.display="none";
+
+ editor.focus();
+ saveDraft();
 }
+
 function updateProgress(){
  const count=completed.size;
+
  document.getElementById("progressText").textContent=
-  "Виконано "+count+" із "+missions.length+" задач · "+points+"/"+MAX_POINTS+" балів";
- document.getElementById("progressFill").style.width=(count/missions.length*100)+"%";
+  "Виконано "+count+" із "+missions.length+" задач · "+
+  points+"/"+MAX_POINTS+" балів";
+
+ document.getElementById("progressFill").style.width=
+  (count/missions.length*100)+"%";
 }
 
 async function checkCode(){
  missionCodes[currentMission]=editor.value;
- const mission=missions[currentMission];const sourceCode=editor.value;
+
+ const mission=missions[currentMission];
+ const sourceCode=editor.value;
 
  if(!sourceCode.trim()){
   consoleOutput.textContent="Редактор порожній. Спочатку напиши програму.";
-  feedback.className="feedback error";feedback.textContent="✗ Додай код і спробуй ще раз.";return;
+  feedback.className="feedback error";
+  feedback.textContent="✗ Додай код і спробуй ще раз.";
+  return;
  }
 
- checkButton.disabled=true;checkButton.textContent="⏳ Перевірка...";
+ checkButton.disabled=true;
+ checkButton.textContent="⏳ Перевірка...";
+
  consoleOutput.textContent="Аналіз структури програми та виконання тестів...";
- feedback.className="feedback";feedback.textContent="";
+ feedback.className="feedback";
+ feedback.textContent="";
 
  try{
   // Спочатку перевіряємо структуру програми.
   const analysis=await analyzePythonCode(sourceCode,mission);
 
   if(!analysis.ok){
-   consoleOutput.textContent="Перевірка структури програми:\n\n"+
-    analysis.missing.map(function(item){return "• "+item;}).join("\n");
+   consoleOutput.textContent=
+    "Перевірка структури програми:\n\n"+
+    analysis.missing.map(function(item){
+     return "• "+item;
+    }).join("\n");
+
    feedback.className="feedback error";
-   feedback.textContent="✗ Програма поки не відповідає всім вимогам задачі. Виправ її та спробуй ще раз.";
+   feedback.textContent=
+    "✗ Програма поки не відповідає всім вимогам задачі. Виправ її та спробуй ще раз.";
+
    return;
   }
 
@@ -790,67 +1148,111 @@ async function checkCode(){
   const results=await runPythonTests(sourceCode,mission.tests);
   const comparison=compareTestResults(mission,results);
 
-  consoleOutput.textContent="Структура програми: правильно ✓\n"+
+  consoleOutput.textContent=
+   "Структура програми: правильно ✓\n"+
    "Використано input(): "+analysis.input_count+"\n\n"+
    comparison.details.join("\n\n");
 
   if(comparison.ok){
-   feedback.className="feedback success";feedback.textContent="✓ "+mission.success;
+   feedback.className="feedback success";
+   feedback.textContent="✓ "+mission.success;
 
    if(!completed.has(currentMission)){
-    completed.add(currentMission);points+=10;
-    renderMissionList();updateProgress();saveDraft();
+    completed.add(currentMission);
+    points+=10;
+
+    renderMissionList();
+    updateProgress();
+    saveDraft();
 
     if(completed.size===missions.length){
-     attemptFinished=true;saveDraft();
+     attemptFinished=true;
+     saveDraft();
 
      if(!completionShown){
       completionShown=true;
-      feedback.textContent+=" Загальний результат: "+points+" із "+MAX_POINTS+" балів.";
-      alert("Вітаємо! Ти завершив Python Lab 9 та набрав "+points+" балів із "+MAX_POINTS+"!");
+
+      feedback.textContent+=
+       " Загальний результат: "+points+" із "+MAX_POINTS+" балів.";
+
+      alert(
+       "Вітаємо! Ти завершив Python Lab 9 та набрав "+
+       points+" балів із "+MAX_POINTS+"!"
+      );
      }
+
      sendProgress("Завершено");
     }else{
      sendProgress("У процесі");
-     if(currentMission<missions.length-1)feedback.textContent+=" Можеш переходити до наступної задачі.";
+
+     if(currentMission<missions.length-1){
+      feedback.textContent+=" Можеш переходити до наступної задачі.";
+     }
     }
    }else{
     feedback.textContent+=" Цю задачу вже зараховано.";
    }
   }else{
    feedback.className="feedback error";
-   feedback.textContent="✗ Не всі перевірки пройдено. Переглянь результати, виправ програму та спробуй ще раз.";
+   feedback.textContent=
+    "✗ Не всі перевірки пройдено. Переглянь результати, виправ програму та спробуй ще раз.";
   }
 
  }catch(error){
   console.error("Помилка запуску Python:",error);
-  consoleOutput.textContent=error&&error.message?error.message:"Не вдалося запустити Python.";
+
+  consoleOutput.textContent=
+   error&&error.message?
+   error.message:
+   "Не вдалося запустити Python.";
+
   feedback.className="feedback error";
-  feedback.textContent="✗ Не вдалося запустити Python. Перевір підключення до Інтернету та спробуй оновити сторінку.";
+  feedback.textContent=
+   "✗ Не вдалося запустити Python. Перевір підключення до Інтернету та спробуй оновити сторінку.";
+
  }finally{
-  checkButton.disabled=false;checkButton.textContent="▶ Перевірити код";
+  checkButton.disabled=false;
+  checkButton.textContent="▶ Перевірити код";
  }
 }
+
 function showHint(){
  hintBox.textContent="💡 "+missions[currentMission].hint;
  hintBox.style.display="block";
 }
+
 editor.addEventListener("input",function(){
- missionCodes[currentMission]=this.value;saveDraft();
+ missionCodes[currentMission]=this.value;
+ saveDraft();
 });
+
 editor.addEventListener("keydown",function(event){
  if(event.key==="Tab"){
   event.preventDefault();
-  const start=this.selectionStart,end=this.selectionEnd;
-  this.value=this.value.substring(0,start)+"    "+this.value.substring(end);
+
+  const start=this.selectionStart;
+  const end=this.selectionEnd;
+
+  this.value=
+   this.value.substring(0,start)+
+   "    "+
+   this.value.substring(end);
+
   this.selectionStart=this.selectionEnd=start+4;
-  missionCodes[currentMission]=this.value;saveDraft();
+
+  missionCodes[currentMission]=this.value;
+  saveDraft();
  }
 });
+
 window.addEventListener("beforeunload",saveDraft);
+
 document.addEventListener("visibilitychange",function(){
- if(document.visibilityState==="hidden")saveDraft();
+ if(document.visibilityState==="hidden"){
+  saveDraft();
+ }
 });
+
 checkForSavedDraft();
 </script>
 </body>
