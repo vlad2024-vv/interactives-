@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -253,7 +254,7 @@ body.started #registrationCard{display:none}
      <span>main.py</span><span>Python</span>
     </div>
     <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Редактор Python-коду"></textarea>
-    <div class="editor-help">Напиши програму самостійно. Tab додає чотири пробіли. Після введення коду натисни «Перевірити код».</div>
+    <div class="editor-help">Напиши програму самостійно. Tab додає чотири пробіли. Після введення коду натисни «Перевірити код». Текст запрошень у input() та підписи в print() можеш обирати самостійно.</div>
     <div class="actions">
      <button class="action run-btn" id="checkButton" onclick="checkCode()">▶ Перевірити код</button>
      <button class="action hint-btn" onclick="showHint()">💡 Підказка</button>
@@ -272,7 +273,7 @@ body.started #registrationCard{display:none}
      </div>
      <div class="info-card">
       <h3>🐍 Як працює перевірка?</h3>
-      <p>Програма запускається в браузері на Python. Система перевіряє її на кількох наборах вхідних даних. За успішне виконання всіх перевірок задачі отримуєш 10 балів.</p>
+      <p>Програма запускається в браузері на Python. Система перевіряє використання потрібних змінних, введення даних і числові результати на кількох наборах вхідних даних. За успішне виконання всіх перевірок задачі отримуєш 10 балів.</p>
      </div>
     </div>
    </div>
@@ -322,66 +323,72 @@ const missions=[
  {
   title:"Подарунки для всіх",
   description:"Порахуй, скільки подарунків підготували ельфи.",
+  requiredVars:["boxes","per_box","total"],inputCount:2,
   instruction:"<strong>Майстерня Санти.</strong> Ельфи пакують подарунки. Вони підготували кілька коробок, у кожній з яких лежить однакова кількість подарунків.<br><br>Зчитай два цілі числа:<br>• <strong>boxes</strong> — кількість коробок;<br>• <strong>per_box</strong> — кількість подарунків в одній коробці.<br><br>Обчисли загальну кількість подарунків і збережи результат у змінну <strong>total</strong>. Виведи значення змінної <strong>total</strong>.",
   hint:"Загальна кількість подарунків дорівнює кількості коробок, помноженій на кількість подарунків в одній коробці.",
   tests:[
-   {input:["4","6"],expected:"24"},{input:["8","5"],expected:"40"},
-   {input:["1","12"],expected:"12"},{input:["10","3"],expected:"30"}
+   {input:["4","6"],expected:[24]},{input:["8","5"],expected:[40]},
+   {input:["1","12"],expected:[12]},{input:["10","3"],expected:[30]}
   ],
   success:"Чудово! Ти допоміг ельфам порахувати всі подарунки."
  },
  {
   title:"Різдвяне печиво",
   description:"Допоможи ельфам розрахувати кількість інгредієнтів.",
+  requiredVars:["batches","flour","sugar"],inputCount:1,
   instruction:"<strong>Різдвяна кухня.</strong> Ельфи випікають печиво за одним рецептом. Для однієї порції потрібно 300 грамів борошна та 100 грамів цукру.<br><br>Зчитай ціле число <strong>batches</strong> — кількість порцій печива.<br><br>Обчисли:<br>• <strong>flour</strong> — загальну кількість борошна в грамах;<br>• <strong>sugar</strong> — загальну кількість цукру в грамах.<br><br>Виведи спочатку кількість борошна, а з нового рядка — кількість цукру.",
   hint:"Помнож кількість порцій на 300 для борошна та на 100 для цукру. Виведи обидва результати окремими командами print().",
   tests:[
-   {input:["1"],expected:"300\n100"},{input:["2"],expected:"600\n200"},
-   {input:["5"],expected:"1500\n500"},{input:["8"],expected:"2400\n800"}
+   {input:["1"],expected:[300,100]},{input:["2"],expected:[600,200]},
+   {input:["5"],expected:[1500,500]},{input:["8"],expected:[2400,800]}
   ],
   success:"Смачно! Тепер ельфи знають, скільки потрібно інгредієнтів."
  },
  {
   title:"Вогники на ялинці",
   description:"Обчисли кількість лампочок і загальну потужність гірлянд.",
+  requiredVars:["garlands","bulbs","power","total_bulbs","total_power"],inputCount:3,
   instruction:"<strong>Прикрашаємо ялинку.</strong> На великій ялинці розміщують однакові електричні гірлянди. Кожна гірлянда має однакову кількість лампочок.<br><br>Зчитай три цілі числа:<br>• <strong>garlands</strong> — кількість гірлянд;<br>• <strong>bulbs</strong> — кількість лампочок в одній гірлянді;<br>• <strong>power</strong> — потужність однієї лампочки у ватах.<br><br>Обчисли:<br>• <strong>total_bulbs</strong> — загальну кількість лампочок;<br>• <strong>total_power</strong> — загальну потужність усіх лампочок у ватах.<br><br>Виведи спочатку кількість лампочок, потім загальну потужність — кожне значення з нового рядка.",
   hint:"Спочатку знайди загальну кількість лампочок: кількість гірлянд помнож на кількість лампочок в одній. Потім помнож отримане число на потужність однієї лампочки.",
   tests:[
-   {input:["3","20","2"],expected:"60\n120"},{input:["5","10","3"],expected:"50\n150"},
-   {input:["2","15","4"],expected:"30\n120"},{input:["4","25","1"],expected:"100\n100"}
+   {input:["3","20","2"],expected:[60,120]},{input:["5","10","3"],expected:[50,150]},
+   {input:["2","15","4"],expected:[30,120]},{input:["4","25","1"],expected:[100,100]}
   ],
   success:"Ялинка засяяла! Ти правильно виконав обчислення."
  },
  {
   title:"Подорож Санти",
   description:"Визнач, яку відстань подолає сани за певний час.",
+  requiredVars:["speed","hours","distance"],inputCount:2,
   instruction:"<strong>Доставка подарунків.</strong> Санта вирушив розвозити подарунки. Сани рухаються з постійною швидкістю.<br><br>Зчитай два цілі числа:<br>• <strong>speed</strong> — швидкість саней у кілометрах за годину;<br>• <strong>hours</strong> — час руху в годинах.<br><br>Обчисли відстань, яку подолають сани, та збережи її у змінну <strong>distance</strong>. Виведи значення змінної <strong>distance</strong>.",
   hint:"Щоб знайти відстань за постійної швидкості, помнож швидкість на час руху.",
   tests:[
-   {input:["80","2"],expected:"160"},{input:["100","3"],expected:"300"},
-   {input:["75","4"],expected:"300"},{input:["120","5"],expected:"600"}
+   {input:["80","2"],expected:[160]},{input:["100","3"],expected:[300]},
+   {input:["75","4"],expected:[300]},{input:["120","5"],expected:[600]}
   ],
   success:"Санта задоволений! Ти допоміг розрахувати маршрут."
  },
  {
   title:"Гарячий шоколад",
   description:"Порахуй, скільки напою потрібно приготувати для гостей.",
+  requiredVars:["guests","cups","marshmallows","total_drink","total_marshmallows"],inputCount:3,
   instruction:"<strong>Святкове частування.</strong> Після доставки подарунків Санта запросив помічників на гарячий шоколад. Для кожного гостя готують однакову порцію напою.<br><br>Зчитай три цілі числа:<br>• <strong>guests</strong> — кількість гостей;<br>• <strong>cups</strong> — кількість мілілітрів шоколаду для одного гостя;<br>• <strong>marshmallows</strong> — кількість маршмелоу для одного гостя.<br><br>Обчисли:<br>• <strong>total_drink</strong> — загальну кількість шоколаду в мілілітрах;<br>• <strong>total_marshmallows</strong> — загальну кількість маршмелоу.<br><br>Виведи два результати окремими рядками: спочатку об’єм напою, потім кількість маршмелоу.",
   hint:"Для кожного результату помнож кількість гостей на норму для одного гостя. Не забудь вивести результати у вказаному порядку.",
   tests:[
-   {input:["4","200","3"],expected:"800\n12"},{input:["6","150","2"],expected:"900\n12"},
-   {input:["10","250","1"],expected:"2500\n10"},{input:["3","300","4"],expected:"900\n12"}
+   {input:["4","200","3"],expected:[800,12]},{input:["6","150","2"],expected:[900,12]},
+   {input:["10","250","1"],expected:[2500,10]},{input:["3","300","4"],expected:[900,12]}
   ],
   success:"Чудово! Усім гостям вистачить святкового частування."
  },
  {
   title:"Новорічний бюджет",
   description:"Підрахуй витрати на подарунки та визнач залишок коштів.",
+  requiredVars:["budget","price","count","total","rest"],inputCount:3,
   instruction:"<strong>Останні приготування.</strong> Ельфи мають обмежений бюджет на подарунки. Потрібно придбати однакові подарунки для дітей і оплатити пакування.<br><br>Зчитай три цілі числа:<br>• <strong>budget</strong> — сума грошей у бюджеті;<br>• <strong>price</strong> — ціна одного подарунка;<br>• <strong>count</strong> — кількість подарунків.<br><br>Пакування всіх подарунків коштує 200 гривень.<br><br>Обчисли:<br>• <strong>total</strong> — загальну вартість подарунків разом із пакуванням;<br>• <strong>rest</strong> — скільки грошей залишиться після покупок.<br><br>Виведи спочатку загальну вартість, а з нового рядка — залишок бюджету.",
   hint:"Помнож ціну одного подарунка на їх кількість. Додай 200 гривень за пакування. Від бюджету відніми отриману загальну вартість.",
   tests:[
-   {input:["3000","250","8"],expected:"2200\n800"},{input:["5000","400","10"],expected:"4200\n800"},
-   {input:["2000","150","6"],expected:"1100\n900"},{input:["10000","700","12"],expected:"8600\n1400"}
+   {input:["3000","250","8"],expected:[2200,800]},{input:["5000","400","10"],expected:[4200,800]},
+   {input:["2000","150","6"],expected:[1100,900]},{input:["10000","700","12"],expected:[8600,1400]}
   ],
   success:"Вітаємо! Усі покупки враховано, бюджет підраховано."
  }
@@ -516,10 +523,94 @@ async function getPyodide(){
  })();
  try{return await pyodideLoading;}catch(error){pyodideLoading=null;throw error;}
 }
+
+/*
+ Перевірка структури:
+ - усі змінні з умови мають бути присвоєні та використані;
+ - кількість input() має відповідати умові;
+ - має бути хоча б один print().
+ Значення prompt у input() і текстові підписи print() не обмежуються.
+*/
+async function analyzePythonCode(sourceCode,mission){
+ const pyodide=await getPyodide();
+ pyodide.globals.set("__student_source",sourceCode);
+ pyodide.globals.set("__required_vars_json",JSON.stringify(mission.requiredVars));
+ pyodide.globals.set("__required_inputs",mission.inputCount);
+
+ const analysisScript=`
+import ast
+import json
+
+source = __student_source
+required_vars = json.loads(__required_vars_json)
+required_inputs = int(__required_inputs)
+
+try:
+    tree = ast.parse(source)
+except SyntaxError as error:
+    result = {
+        "ok": False,
+        "error": "Синтаксична помилка: " + str(error),
+        "missing": [],
+        "input_count": 0,
+        "print_count": 0
+    }
+else:
+    assigned = set()
+    used = set()
+    input_count = 0
+    print_count = 0
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name):
+            if isinstance(node.ctx, (ast.Store, ast.Param)):
+                assigned.add(node.id)
+            elif isinstance(node.ctx, ast.Load):
+                used.add(node.id)
+
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+            if node.func.id == "input":
+                input_count += 1
+            elif node.func.id == "print":
+                print_count += 1
+
+    missing = []
+    for name in required_vars:
+        if name not in assigned:
+            missing.append("Не створено змінну " + name)
+        elif name not in used:
+            missing.append("Змінна " + name + " не використовується")
+
+    if input_count < required_inputs:
+        missing.append("Потрібно використати input() щонайменше " + str(required_inputs) + " раз(и)")
+
+    if print_count < 1:
+        missing.append("Потрібно вивести результат за допомогою print()")
+
+    result = {
+        "ok": len(missing) == 0,
+        "error": "",
+        "missing": missing,
+        "input_count": input_count,
+        "print_count": print_count
+    }
+
+json.dumps(result, ensure_ascii=False)
+`;
+ const raw=await pyodide.runPythonAsync(analysisScript);
+ return JSON.parse(raw);
+}
+
+/*
+ Виконання тестів.
+ Перевіряються саме числові аргументи, передані у print(),
+ а не числа, випадково знайдені в текстових підписах.
+*/
 async function runPythonTests(sourceCode,tests){
  const pyodide=await getPyodide();
  pyodide.globals.set("__student_source",sourceCode);
  pyodide.globals.set("__test_cases_json",JSON.stringify(tests));
+
  const pythonRunner=`
 import builtins
 import contextlib
@@ -532,68 +623,100 @@ results = []
 
 for test in test_cases:
     output_buffer = io.StringIO()
+    numeric_outputs = []
     input_values = iter([str(value) for value in test["input"]])
 
     def student_input(prompt=""):
-        return next(input_values)
+        try:
+            return next(input_values)
+        except StopIteration:
+            raise ValueError("Програма запросила більше значень, ніж передбачено умовою.")
 
     safe_builtins = dict(vars(builtins))
     safe_builtins["input"] = student_input
-    student_namespace = {"__builtins__": safe_builtins, "__name__": "__main__"}
+
+    original_print = builtins.print
+
+    def checked_print(*args, **kwargs):
+        for value in args:
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                numeric_outputs.append(float(value))
+        original_print(*args, **kwargs)
+
+    safe_builtins["print"] = checked_print
+    student_namespace = {
+        "__builtins__": safe_builtins,
+        "__name__": "__main__"
+    }
 
     try:
         with contextlib.redirect_stdout(output_buffer):
             exec(compile(source, "<student_code>", "exec"), student_namespace)
-        results.append({"ok": True, "output": output_buffer.getvalue().strip()})
+
+        results.append({
+            "ok": True,
+            "output": output_buffer.getvalue().strip(),
+            "numeric_outputs": numeric_outputs
+        })
+
     except Exception as error:
-        results.append({"ok": False,
+        results.append({
+            "ok": False,
             "error": type(error).__name__ + ": " + str(error),
-            "output": output_buffer.getvalue().strip()})
+            "output": output_buffer.getvalue().strip(),
+            "numeric_outputs": numeric_outputs
+        })
 
 json.dumps(results, ensure_ascii=False)
 `;
  const rawResult=await pyodide.runPythonAsync(pythonRunner);
  return JSON.parse(rawResult);
 }
+
 function normalizeOutput(value){
  return String(value).replace(/\r\n/g,"\n").trim();
 }
-function extractNumbers(value){
- const matches=String(value).match(/[-+]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][-+]?\d+)?/g)||[];
- return matches.map(function(item){return Number(item.replace(",", "."));});
-}
-function compareNumericOutput(actualOutput,expectedOutput){
- const actual=extractNumbers(actualOutput);
- const expected=extractNumbers(expectedOutput);
- if(actual.length!==expected.length)return false;
- for(let i=0;i<expected.length;i++){
-  if(!Number.isFinite(actual[i])||!Number.isFinite(expected[i]))return false;
-  const tolerance=0.00001*Math.max(1,Math.abs(expected[i]));
-  if(Math.abs(actual[i]-expected[i])>tolerance)return false;
+function compareNumericOutput(actualValues,expectedValues){
+ if(!Array.isArray(actualValues)||actualValues.length!==expectedValues.length)return false;
+
+ for(let i=0;i<expectedValues.length;i++){
+  const actual=Number(actualValues[i]);
+  const expected=Number(expectedValues[i]);
+
+  if(!Number.isFinite(actual)||!Number.isFinite(expected))return false;
+
+  const tolerance=0.00001*Math.max(1,Math.abs(expected));
+  if(Math.abs(actual-expected)>tolerance)return false;
  }
  return true;
 }
 function compareTestResults(mission,results){
  const details=[];let allCorrect=true;
+
  mission.tests.forEach(function(test,index){
   const result=results[index];
-  const expected=normalizeOutput(test.expected);
+
   if(!result||!result.ok){
    allCorrect=false;
    details.push("Перевірка "+(index+1)+" — помилка виконання:\n"+
     (result&&result.error?result.error:"Невідома помилка"));
    return;
   }
-  const actual=normalizeOutput(result.output);
-  if(actual!==""&&compareNumericOutput(actual,expected)){
+
+  const actual=Array.isArray(result.numeric_outputs)?result.numeric_outputs:[];
+  const expected=test.expected;
+
+  if(compareNumericOutput(actual,expected)){
    details.push("Перевірка "+(index+1)+" — правильно ✓");
   }else{
    allCorrect=false;
+   const actualText=actual.length?actual.join(", "):"(числові результати не виведено)";
    details.push("Перевірка "+(index+1)+" — неправильно ✗\n"+
-    "Отримано: "+(actual===""?"(нічого не виведено)":actual)+
-    "\nОчікувалося: "+expected);
+    "Отримано числові значення: "+actualText+
+    "\nОчікувалося: "+expected.join(", "));
   }
  });
+
  return {ok:allCorrect,details:details};
 }
 function renderMissionList(){
@@ -637,28 +760,53 @@ function updateProgress(){
   "Виконано "+count+" із "+missions.length+" задач · "+points+"/"+MAX_POINTS+" балів";
  document.getElementById("progressFill").style.width=(count/missions.length*100)+"%";
 }
+
 async function checkCode(){
  missionCodes[currentMission]=editor.value;
  const mission=missions[currentMission];const sourceCode=editor.value;
+
  if(!sourceCode.trim()){
   consoleOutput.textContent="Редактор порожній. Спочатку напиши програму.";
   feedback.className="feedback error";feedback.textContent="✗ Додай код і спробуй ще раз.";return;
  }
- checkButton.disabled=true;checkButton.textContent="⏳ Запуск Python...";
- consoleOutput.textContent="Завантаження Python та виконання перевірок...";
+
+ checkButton.disabled=true;checkButton.textContent="⏳ Перевірка...";
+ consoleOutput.textContent="Аналіз структури програми та виконання тестів...";
  feedback.className="feedback";feedback.textContent="";
+
  try{
+  // Спочатку перевіряємо структуру програми.
+  const analysis=await analyzePythonCode(sourceCode,mission);
+
+  if(!analysis.ok){
+   consoleOutput.textContent="Перевірка структури програми:\n\n"+
+    analysis.missing.map(function(item){return "• "+item;}).join("\n");
+   feedback.className="feedback error";
+   feedback.textContent="✗ Програма поки не відповідає всім вимогам задачі. Виправ її та спробуй ще раз.";
+   return;
+  }
+
+  // Якщо структура правильна, запускаємо всі тестові набори.
   const results=await runPythonTests(sourceCode,mission.tests);
   const comparison=compareTestResults(mission,results);
-  consoleOutput.textContent=comparison.details.join("\n\n");
+
+  consoleOutput.textContent="Структура програми: правильно ✓\n"+
+   "Використано input(): "+analysis.input_count+"\n\n"+
+   comparison.details.join("\n\n");
+
   if(comparison.ok){
    feedback.className="feedback success";feedback.textContent="✓ "+mission.success;
+
    if(!completed.has(currentMission)){
-    completed.add(currentMission);points+=10;renderMissionList();updateProgress();saveDraft();
+    completed.add(currentMission);points+=10;
+    renderMissionList();updateProgress();saveDraft();
+
     if(completed.size===missions.length){
      attemptFinished=true;saveDraft();
+
      if(!completionShown){
-      completionShown=true;feedback.textContent+=" Загальний результат: "+points+" із "+MAX_POINTS+" балів.";
+      completionShown=true;
+      feedback.textContent+=" Загальний результат: "+points+" із "+MAX_POINTS+" балів.";
       alert("Вітаємо! Ти завершив Python Lab 9 та набрав "+points+" балів із "+MAX_POINTS+"!");
      }
      sendProgress("Завершено");
@@ -666,11 +814,14 @@ async function checkCode(){
      sendProgress("У процесі");
      if(currentMission<missions.length-1)feedback.textContent+=" Можеш переходити до наступної задачі.";
     }
-   }else feedback.textContent+=" Цю задачу вже зараховано.";
+   }else{
+    feedback.textContent+=" Цю задачу вже зараховано.";
+   }
   }else{
    feedback.className="feedback error";
    feedback.textContent="✗ Не всі перевірки пройдено. Переглянь результати, виправ програму та спробуй ще раз.";
   }
+
  }catch(error){
   console.error("Помилка запуску Python:",error);
   consoleOutput.textContent=error&&error.message?error.message:"Не вдалося запустити Python.";
@@ -680,17 +831,26 @@ async function checkCode(){
   checkButton.disabled=false;checkButton.textContent="▶ Перевірити код";
  }
 }
-function showHint(){hintBox.textContent="💡 "+missions[currentMission].hint;hintBox.style.display="block";}
-editor.addEventListener("input",function(){missionCodes[currentMission]=editor.value;saveDraft();});
+function showHint(){
+ hintBox.textContent="💡 "+missions[currentMission].hint;
+ hintBox.style.display="block";
+}
+editor.addEventListener("input",function(){
+ missionCodes[currentMission]=this.value;saveDraft();
+});
 editor.addEventListener("keydown",function(event){
  if(event.key==="Tab"){
-  event.preventDefault();const start=this.selectionStart,end=this.selectionEnd;
+  event.preventDefault();
+  const start=this.selectionStart,end=this.selectionEnd;
   this.value=this.value.substring(0,start)+"    "+this.value.substring(end);
-  this.selectionStart=this.selectionEnd=start+4;missionCodes[currentMission]=this.value;saveDraft();
+  this.selectionStart=this.selectionEnd=start+4;
+  missionCodes[currentMission]=this.value;saveDraft();
  }
 });
 window.addEventListener("beforeunload",saveDraft);
-document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")saveDraft();});
+document.addEventListener("visibilitychange",function(){
+ if(document.visibilityState==="hidden")saveDraft();
+});
 checkForSavedDraft();
 </script>
 </body>
