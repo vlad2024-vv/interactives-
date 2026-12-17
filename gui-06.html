@@ -877,7 +877,11 @@ async function getPyodide(){
         return pyodideInstance;
     })();
     try{return await pyodideLoading}
-    catch(error){pyodideLoading=null;throw error}
+    catch(error){
+        pyodideLoading=null;
+        const detail=error&&error.message?error.message:String(error);
+        throw new Error("PYODIDE_LOAD_ERROR: "+detail);
+    }
 }
 
 /* Навчальна реалізація Tkinter */
@@ -909,7 +913,7 @@ class FakeCanvas:
     def create_polygon(self,*coords,**kwargs):
         created_items.append({"type":"polygon","coords":list(coords),"options":kwargs})
     def create_text(self,*coords,**kwargs):
-        created_items.append({"type":"text","coords":list(coords),"options":kwargs)
+        created_items.append({"type":"text","coords":list(coords),"options":kwargs})
 
 fake_tkinter=types.ModuleType("tkinter")
 fake_tkinter.Tk=FakeTk
@@ -925,8 +929,20 @@ except Exception as error:
 
 json.dumps(result,ensure_ascii=False)
 `;
-    const rawResult=await pyodide.runPythonAsync(pythonRunner);
-    return JSON.parse(rawResult);
+    let rawResult;
+    try{
+        rawResult=await pyodide.runPythonAsync(pythonRunner);
+    }catch(error){
+        const detail=error&&error.message?error.message:String(error);
+        throw new Error("ENVIRONMENT_CODE_ERROR: "+detail);
+    }
+
+    try{
+        return JSON.parse(rawResult);
+    }catch(error){
+        const detail=error&&error.message?error.message:String(error);
+        throw new Error("ENVIRONMENT_RESULT_ERROR: "+detail);
+    }
 }
 
 /* Малювання Canvas у браузері */
@@ -1321,9 +1337,17 @@ async function checkCode(){
         saveLocalWork();
     }catch(error){
         console.error("Помилка запуску Python:",error);
-        consoleOutput.textContent=error&&error.message?error.message:"Не вдалося запустити Python.";
+        const errorMessage=error&&error.message?error.message:String(error);
+        consoleOutput.textContent=errorMessage;
         feedback.className="feedback error";
-        feedback.textContent="✗ Не вдалося запустити Python. Перевір підключення до Інтернету та онови сторінку.";
+
+        if(errorMessage.startsWith("PYODIDE_LOAD_ERROR:")){
+            feedback.textContent="✗ Не вдалося завантажити Python. Перевір підключення до Інтернету та спробуй оновити сторінку. Твій код збережено.";
+        }else if(errorMessage.startsWith("ENVIRONMENT_CODE_ERROR:")||errorMessage.startsWith("ENVIRONMENT_RESULT_ERROR:")){
+            feedback.textContent="✗ Внутрішня помилка навчального середовища. Це не помилка твого коду. Твоя робота збережена — повідом учителя.";
+        }else{
+            feedback.textContent="✗ Сталася помилка під час запуску. Твій код збережено. Перевір повідомлення в консолі або звернися до вчителя.";
+        }
     }finally{
         checkButton.disabled=false;
         checkButton.textContent="▶ Запустити та перевірити";
