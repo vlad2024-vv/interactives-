@@ -347,7 +347,11 @@ body.practice-started #quizPanel{display:none}
             </div>
 
             <button class="registration-submit" type="submit">Почати роботу →</button>
-            <div class="registration-note">Дані потрібні лише для ідентифікації результатів у журналі вчителя.</div>
+            <button class="registration-submit" id="resumeButton" type="button"
+                onclick="resumeSavedWork()" style="display:none;margin-top:10px;background:#168b78;">
+                ↩ Продовжити збережену роботу
+            </button>
+            <div class="registration-note">Дані потрібні лише для ідентифікації результатів у журналі вчителя. Виконання автоматично зберігається в цьому браузері.</div>
         </form>
     </section>
 
@@ -491,6 +495,88 @@ let quizChecked = false;
 let quizPoints = 0;
 let practiceStarted = false;
 
+const LOCAL_SAVE_KEY = "pythonLab6_savedWork_v1";
+let localSaveTimer = null;
+
+function saveLocalState(){
+    if(!student || !attemptId) return;
+
+    const state = {
+        version: 1,
+        student: student,
+        startedAt: startedAt,
+        attemptId: attemptId,
+        attemptFinished: attemptFinished,
+        quizChecked: quizChecked,
+        quizPoints: quizPoints,
+        practiceStarted: practiceStarted,
+        quizAnswers: questions.map(function(question,index){
+            const selected = document.querySelector(
+                'input[name="question-' + index + '"]:checked'
+            );
+            return selected ? Number(selected.value) : null;
+        }),
+        currentMission: currentMission,
+        completed: Array.from(completed),
+        points: points,
+        missionCodes: missionCodes.slice(),
+        completionShown: completionShown,
+        savedAt: Date.now()
+    };
+
+    try{
+        localStorage.setItem(LOCAL_SAVE_KEY,JSON.stringify(state));
+    }catch(error){
+        console.warn("Не вдалося зберегти роботу в браузері:",error);
+    }
+}
+
+function scheduleLocalSave(){
+    if(localSaveTimer) clearTimeout(localSaveTimer);
+    localSaveTimer = setTimeout(saveLocalState,250);
+}
+
+function readLocalState(){
+    try{
+        const raw = localStorage.getItem(LOCAL_SAVE_KEY);
+        if(!raw) return null;
+        const state = JSON.parse(raw);
+
+        if(!state || state.version !== 1 || !state.student ||
+           !state.attemptId || !Array.isArray(state.missionCodes) ||
+           state.missionCodes.length !== missions.length){
+            return null;
+        }
+        return state;
+    }catch(error){
+        console.warn("Не вдалося прочитати збережену роботу:",error);
+        return null;
+    }
+}
+
+function clearLocalState(){
+    try{
+        localStorage.removeItem(LOCAL_SAVE_KEY);
+    }catch(error){
+        console.warn("Не вдалося очистити локальне збереження:",error);
+    }
+}
+
+function showResumeOption(){
+    const state = readLocalState();
+    const button = document.getElementById("resumeButton");
+    if(!button) return;
+
+    if(state && !state.attemptFinished){
+        button.style.display = "block";
+        document.getElementById("studentSurname").value = state.student.surname || "";
+        document.getElementById("studentFirstName").value = state.student.firstName || "";
+        document.getElementById("studentClass").value = state.student.studentClass || "";
+    }else{
+        button.style.display = "none";
+    }
+}
+
 /* Реєстрація */
 function startLab(event){
     event.preventDefault();
@@ -509,6 +595,7 @@ function startLab(event){
         return;
     }
 
+    clearLocalState();
     startedAt = Date.now();
     attemptId = createAttemptId();
 
@@ -519,7 +606,8 @@ function startLab(event){
     updateProgress();
 
     document.getElementById("saveMessage").textContent =
-        "Роботу розпочато. Після тестування результат буде надіслано до журналу вчителя.";
+        "Роботу розпочато. Прогрес автоматично зберігається в цьому браузері.";
+    saveLocalState();
 }
 
 function createAttemptId(){
@@ -651,6 +739,7 @@ function renderQuiz(){
             radio.type = "radio";
             radio.name = "question-" + index;
             radio.value = optionIndex;
+            radio.addEventListener("change",scheduleLocalSave);
 
             const text = document.createElement("span");
             text.textContent = option;
@@ -724,7 +813,8 @@ function checkQuiz(){
     button.onclick = startPractice;
 
     updateProgress();
-    sendProgress("Тест виконано");
+    saveLocalState();
+    if(!skipJournalSend) sendProgress("Тест виконано");
 }
 
 /* Перехід до практики */
@@ -738,7 +828,8 @@ function startPractice(){
     updateProgress();
 
     document.getElementById("saveMessage").textContent =
-        "Тест перевірено. Виконуй практичні завдання.";
+        "Тест перевірено. Виконуй практичні завдання. Прогрес зберігається автоматично.";
+    saveLocalState();
 }
 
 /* Практичні завдання */
@@ -888,6 +979,7 @@ function createPayload(status){
 function sendProgress(status){
     if(!student || !startedAt || !attemptId) return Promise.resolve();
 
+    saveLocalState();
     const payload = createPayload(status);
 
     saveQueue = saveQueue.catch(function(){}).then(function(){
@@ -930,6 +1022,7 @@ function sendRequest(payload){
 
 function manualSave(){
     if(!student || !attemptId) return;
+    saveLocalState();
     const status = attemptFinished ? "Завершено" : "У процесі";
     sendProgress(status);
 }
@@ -1099,6 +1192,7 @@ function loadMission(index){
 
     /* Перед переходом зберігаємо те, що учень написав */
     missionCodes[currentMission] = editor.value;
+    saveLocalState();
 
     currentMission = index;
     const mission = missions[index];
@@ -1122,6 +1216,7 @@ function loadMission(index){
 
     renderMissionList();
     updateProgress();
+    saveLocalState();
 }
 
 /* Очищення лише поточного редактора */
@@ -1130,6 +1225,7 @@ function clearCode(){
 
     editor.value = "";
     missionCodes[currentMission] = "";
+    saveLocalState();
 
     consoleOutput.textContent = "Редактор очищено.";
     feedback.className = "feedback";
@@ -1189,6 +1285,7 @@ async function checkCode(){
             if(!completed.has(currentMission)){
                 completed.add(currentMission);
                 points += 10;
+                saveLocalState();
 
                 renderMissionList();
                 updateProgress();
@@ -1245,9 +1342,71 @@ function showHint(){
     hintBox.style.display = "block";
 }
 
+/* Відновлення роботи після повторного відкриття сторінки */
+function resumeSavedWork(){
+    const state = readLocalState();
+    if(!state){
+        alert("Збережену роботу не знайдено. Почни роботу заново.");
+        showResumeOption();
+        return;
+    }
+
+    student = state.student;
+    startedAt = Number(state.startedAt) || Date.now();
+    attemptId = state.attemptId;
+    attemptFinished = Boolean(state.attemptFinished);
+    quizChecked = Boolean(state.quizChecked);
+    quizPoints = Number(state.quizPoints) || 0;
+    practiceStarted = Boolean(state.practiceStarted);
+    currentMission = Math.max(0,Math.min(missions.length-1,Number(state.currentMission)||0));
+    completed = new Set(Array.isArray(state.completed) ? state.completed : []);
+    points = Number(state.points) || 0;
+    completionShown = Boolean(state.completionShown);
+
+    for(let i=0;i<missions.length;i++){
+        missionCodes[i] = typeof state.missionCodes[i] === "string" ? state.missionCodes[i] : "";
+    }
+
+    document.body.classList.add("started");
+    document.getElementById("saveButton").disabled = false;
+    document.getElementById("registrationCard").style.display = "none";
+
+    renderQuiz();
+
+    if(Array.isArray(state.quizAnswers)){
+        state.quizAnswers.forEach(function(answer,index){
+            if(answer === null || answer === undefined) return;
+            const radio = document.querySelector(
+                'input[name="question-' + index + '"][value="' + Number(answer) + '"]'
+            );
+            if(radio) radio.checked = true;
+        });
+    }
+
+    if(quizChecked){
+        checkQuiz(true);
+    }
+
+    if(practiceStarted){
+        document.body.classList.add("practice-started");
+        loadMission(currentMission);
+    }
+
+    renderMissionList();
+    updateProgress();
+
+    document.getElementById("saveMessage").textContent =
+        "Збережену роботу відновлено. Продовжуй із того місця, де зупинився.";
+    saveLocalState();
+}
+
+window.addEventListener("beforeunload",saveLocalState);
+window.addEventListener("DOMContentLoaded",showResumeOption);
+
 /* Редактор: Tab та автоматичні відступи */
 editor.addEventListener("input",function(){
     missionCodes[currentMission] = editor.value;
+    scheduleLocalSave();
 });
 
 editor.addEventListener("keydown",function(event){
@@ -1266,6 +1425,7 @@ editor.addEventListener("keydown",function(event){
         this.selectionStart = this.selectionEnd = start+4;
 
         missionCodes[currentMission] = this.value;
+        scheduleLocalSave();
         return;
     }
 
@@ -1298,6 +1458,7 @@ editor.addEventListener("keydown",function(event){
         this.selectionStart = this.selectionEnd = newPosition;
 
         missionCodes[currentMission] = this.value;
+        scheduleLocalSave();
     }
 });
 </script>
