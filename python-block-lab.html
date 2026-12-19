@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="description" content="Власний покроковий конструктор алгоритмів Python.">
-<title>Python Конструктор — практична робота</title>
+<title>Python Конструктор — лінійні алгоритми</title>
 
 <style>
 :root{
@@ -156,6 +156,35 @@ body.started #registrationCard{display:none}
 .task-header h2{margin:7px 0;font-size:25px}
 .task-header p{color:var(--muted);line-height:1.6;margin:0}
 .task-content{padding:21px}
+.workbench{
+    display:grid;
+    grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);
+    gap:20px;
+    align-items:start;
+}
+.builder-column{min-width:0}
+.code-column{min-width:0}
+.code-panel{
+    margin-top:0;
+    position:sticky;
+    top:16px;
+    box-shadow:0 12px 30px rgba(0,0,0,.18);
+}
+.generated-code{
+    min-height:280px;
+    max-height:65vh;
+    overflow:auto;
+    white-space:pre;
+    overflow-wrap:normal;
+    tab-size:4;
+}
+.category-card:disabled{
+    opacity:.35;
+    cursor:not-allowed;
+    transform:none;
+}
+.category-card:disabled:hover{border-color:var(--border);background:#14263b}
+
 .instruction{
     padding:15px 17px;background:#14283e;
     border-left:4px solid var(--blue);border-radius:8px;
@@ -283,6 +312,23 @@ code{
     overflow-wrap:anywhere;min-height:110px;
 }
 .code-note{padding:11px 14px;background:#14283e;color:#b9cce0;font-size:12px;line-height:1.5}
+
+/* Права частина робочого вікна: повний згенерований код */
+.code-column{min-width:0}
+.code-column .code-panel{
+    margin-top:0;
+    position:sticky;
+    top:16px;
+    box-shadow:0 12px 30px rgba(0,0,0,.18);
+}
+.code-column .generated-code{
+    min-height:280px;
+    max-height:65vh;
+    overflow:auto;
+    white-space:pre;
+    overflow-wrap:normal;
+    tab-size:4;
+}
 .hint{
     display:none;margin-top:15px;background:#332d1e;
     border:1px solid #75603a;color:#ffe0a7;
@@ -304,6 +350,11 @@ code{
 .info-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
 footer{text-align:center;padding:24px;color:#71869d;font-size:12px}
 
+@media(max-width:1100px){
+    .workbench{grid-template-columns:1fr}
+    .code-panel{position:static}
+    .generated-code{max-height:none;min-height:180px}
+}
 @media(max-width:850px){
     .workspace{grid-template-columns:1fr}
     .mission-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -332,7 +383,7 @@ footer{text-align:center;padding:24px;color:#71869d;font-size:12px}
         <div class="python-icon">Py</div>
         <div>
             <h1>Python Конструктор</h1>
-            <p>Практична робота · Лінійні алгоритми</p>
+            <p>Лінійні алгоритми · Візуальний конструктор</p>
         </div>
     </div>
     <a class="home-link" href="programming.html">← На головну</a>
@@ -379,11 +430,11 @@ footer{text-align:center;padding:24px;color:#71869d;font-size:12px}
 </section>
 
 <section class="intro">
-    <h2>Збираємо алгоритм крок за кроком</h2>
+    <h2>Створюй алгоритм і відразу бачиш код</h2>
     <p>
-        Спочатку спробуй самостійно зрозуміти задачу. Якщо потрібна допомога,
-        скористайся конструктором. Обирай категорії команд, налаштовуй їх
-        і спостерігай, як формується програма Python.
+        Обирай команди та налаштовуй їх у лівій частині робочого вікна.
+        Праворуч автоматично формується повний код Python. Можеш змінювати
+        порядок команд, редагувати їх або видаляти.
     </p>
 </section>
 
@@ -425,9 +476,11 @@ footer{text-align:center;padding:24px;color:#71869d;font-size:12px}
         </div>
 
         <div class="task-content">
-            <div class="instruction" id="taskInstruction"></div>
+            <div class="workbench">
+                <div class="builder-column">
+                    <div class="instruction" id="taskInstruction"></div>
 
-            <h3 class="section-title">Конструктор алгоритму</h3>
+                    <h3 class="section-title">Конструктор алгоритму</h3>
 
             <div class="builder">
                 <div class="builder-head">
@@ -496,19 +549,7 @@ footer{text-align:center;padding:24px;color:#71869d;font-size:12px}
                 <button class="clear-btn" onclick="clearBuilder()">Очистити конструктор</button>
             </div>
 
-            <div class="code-panel">
-                <div class="code-head">🐍 Згенерований код Python · main.py</div>
-                <div class="generated-code" id="generatedCode">
-                    Додай команди, щоб побачити програму Python.
-                </div>
-                <div class="code-note">
-                    Перенеси сформований код у Python Online, запусти програму
-                    та перевір результат. Конструктор не замінює самостійне
-                    написання й перевірку програми.
-                </div>
-            </div>
-
-            <div class="hint" id="hintBox"></div>
+                    <div class="hint" id="hintBox"></div>
             <div class="feedback" id="feedback"></div>
 
             <div class="builder-actions">
@@ -535,6 +576,19 @@ footer{text-align:center;padding:24px;color:#71869d;font-size:12px}
                         8 балів. Саме відкриття конструктора балів не знижує.
                     </p>
                 </div>
+                    </div>
+                </div>
+
+                <aside class="code-column">
+                    <div class="code-panel">
+                        <div class="code-head">🐍 Згенерований код Python · main.py</div>
+                        <div class="generated-code" id="generatedCode">Додай команди, щоб побачити програму Python.</div>
+                        <div class="code-note">
+                            Код формується автоматично після кожної зміни конструктора.
+                            Скопіюй його та запусти в Python Online, щоб перевірити роботу програми.
+                        </div>
+                    </div>
+                </aside>
             </div>
         </div>
     </main>
@@ -813,6 +867,12 @@ function loadMission(index){
     document.getElementById("taskDescription").textContent = mission.description;
     document.getElementById("taskInstruction").innerHTML = mission.instruction;
 
+    const calculateCard = document.getElementById("categoryCalculate");
+    calculateCard.disabled = mission.calculations.length === 0;
+    calculateCard.title = calculateCard.disabled
+        ? "У цьому завданні немає змінної для обчислення"
+        : "Додати команду обчислення";
+
     closeConfig();
     renderSteps();
     showGeneratedCode();
@@ -864,6 +924,12 @@ function renderMissionList(){
 ===================================================== */
 
 function selectCategory(category){
+    if(category === "calculate" && missions[currentMission].calculations.length === 0){
+        feedback.className = "feedback info";
+        feedback.textContent = "У цьому завданні обчислення не передбачені. Обери введення або виведення даних.";
+        return;
+    }
+
     selectedCategory = category;
     editingIndex = null;
 
