@@ -1,11 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="Інтерактивний конструктор Python для вчителя.">
-<title>Python Конструктор — інструмент учителя</title>
+<meta name="description" content="Python Конструктор — інструмент учителя для побудови та пояснення лінійних алгоритмів.">
+<title>Python Конструктор</title>
 
 <style>
 :root{
@@ -15,1255 +16,1251 @@
     --border:#263b54;
     --text:#e8f0fa;
     --muted:#9aadc3;
-    --green:#55d68b;
     --blue:#55aaff;
+    --green:#55d68b;
+    --orange:#ffbd69;
+    --red:#ff7777;
 }
 *{box-sizing:border-box}
 body{
     margin:0;
-    background:
-        radial-gradient(circle at 15% 10%,#12365b 0,transparent 30%),
-        radial-gradient(circle at 90% 85%,#18284c 0,transparent 28%),
-        var(--bg);
+    min-height:100vh;
     color:var(--text);
     font-family:"Segoe UI",Arial,sans-serif;
-    min-height:100vh;
+    background:
+        radial-gradient(circle at 15% 5%,#12365b 0,transparent 30%),
+        radial-gradient(circle at 90% 90%,#18284c 0,transparent 28%),
+        var(--bg);
 }
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
 header{
-    padding:20px 5%;
+    padding:17px 4%;
     border-bottom:1px solid var(--border);
-    background:rgba(7,17,31,.9);
+    background:rgba(7,17,31,.92);
     display:flex;
-    align-items:center;
     justify-content:space-between;
+    align-items:center;
     gap:15px;
     flex-wrap:wrap;
 }
 .logo{display:flex;align-items:center;gap:13px}
 .python-icon{
-    width:48px;height:48px;border-radius:13px;
-    display:grid;place-items:center;font-size:25px;
+    width:46px;height:46px;border-radius:13px;
+    display:grid;place-items:center;font-size:24px;
     background:linear-gradient(135deg,#3776ab,#ffd343);
     color:#102033;font-weight:900;
 }
-.logo h1{margin:0;font-size:22px}
-.logo p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.logo h1{font-size:21px;margin:0}
+.logo p{font-size:12px;color:var(--muted);margin:4px 0 0}
 .home-link{
     text-decoration:none;color:var(--text);
     border:1px solid var(--border);
-    padding:10px 16px;border-radius:9px;
+    padding:9px 14px;border-radius:8px;
 }
-.container{max-width:1550px;margin:auto;padding:25px 3%}
+.home-link:hover{border-color:var(--blue)}
+.container{max-width:1600px;margin:auto;padding:24px 3%}
 .intro{margin-bottom:20px}
-.intro h2{font-size:clamp(25px,4vw,34px);margin:0 0 9px}
+.intro h2{font-size:clamp(24px,3vw,32px);margin:0 0 8px}
 .intro p{color:var(--muted);line-height:1.6;margin:0;max-width:950px}
-
-.mode-info{
+.panel{
     background:var(--panel);
     border:1px solid var(--border);
-    border-radius:12px;
-    padding:14px 18px;
-    margin-bottom:20px;
-    display:flex;
-    justify-content:space-between;
-    gap:10px;
-    flex-wrap:wrap;
+    border-radius:13px;
+    overflow:hidden;
 }
-.mode-info strong{color:var(--green)}
-
+.toolbar{
+    display:flex;gap:9px;flex-wrap:wrap;
+    align-items:center;margin:18px 0;
+}
+.btn{
+    border:1px solid var(--border);
+    border-radius:8px;padding:10px 14px;
+    background:#172a40;color:var(--text);
+    font-weight:650;font-size:13px;
+}
+.btn:hover{filter:brightness(1.2);border-color:#559bd4}
+.btn.primary{background:#216da9;border-color:#3889d6;color:white}
+.btn.green{background:#185b43;border-color:#267d5c;color:#caffdf}
+.btn.danger{background:#512b35;border-color:#8b4552;color:#ffd9df}
+.btn.small{padding:7px 10px;font-size:12px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.status{
+    color:var(--muted);font-size:12px;margin-left:auto;
+}
 .workspace{
     display:grid;
-    grid-template-columns:250px minmax(0,1fr);
-    gap:18px;
-    align-items:start;
+    grid-template-columns:280px minmax(0,1fr);
+    gap:18px;align-items:start;
 }
-.sidebar,.main-panel{
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:14px;
-    overflow:hidden;
-    min-width:0;
+.sidebar,.main-panel{min-width:0}
+.sidebar-head{
+    padding:16px;border-bottom:1px solid var(--border);
+    display:flex;justify-content:space-between;
+    align-items:center;gap:8px;
 }
-.sidebar-title{
-    padding:17px;
-    border-bottom:1px solid var(--border);
-    font-weight:700;
-}
-.mission-list{padding:10px}
-.mission{
-    width:100%;
-    display:flex;
-    align-items:center;
-    gap:11px;
-    text-align:left;
+.sidebar-head strong{font-size:15px}
+.task-list{padding:10px}
+.task-item{
+    width:100%;display:flex;align-items:center;
+    gap:9px;text-align:left;
+    padding:11px;border-radius:8px;
     border:1px solid transparent;
-    border-radius:9px;
-    background:transparent;
-    color:var(--text);
-    padding:12px;
-    cursor:pointer;
+    background:transparent;color:var(--text);
     margin-bottom:5px;
 }
-.mission:hover{background:var(--panel2)}
-.mission.active{
-    background:#183452;
-    border-color:#3679b7;
+.task-item:hover{background:var(--panel2)}
+.task-item.active{
+    background:#183452;border-color:#3679b7;
 }
-.mission-number{
-    width:32px;height:32px;
-    flex-shrink:0;
-    display:grid;
-    place-items:center;
-    border-radius:9px;
-    background:#263b54;
-    color:#b9d9fa;
-    font-weight:700;
+.task-icon{
+    width:29px;height:29px;flex-shrink:0;
+    display:grid;place-items:center;
+    border-radius:8px;background:#263b54;color:#b9d9fa;
 }
-.mission-name{font-size:13px;font-weight:700}
-.mission-status{
-    display:block;
-    color:var(--muted);
-    font-size:11px;
-    margin-top:4px;
+.task-item span:last-child{
+    overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;font-size:13px;font-weight:650;
 }
 .sidebar-note{
-    margin:10px;
-    padding:13px;
-    border-radius:9px;
-    background:#122a3c;
-    color:#b8d5ed;
-    font-size:12px;
-    line-height:1.7;
+    margin:10px;padding:12px;
+    border-radius:8px;background:#122a3c;
+    color:#b8d5ed;font-size:12px;line-height:1.6;
 }
-.task-header{
-    padding:20px;
-    border-bottom:1px solid var(--border);
+.main-panel{overflow:hidden}
+.task-editor{padding:19px;border-bottom:1px solid var(--border)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+.field label{
+    color:#c9d9eb;font-size:12px;font-weight:700;
 }
-.task-label{
-    color:var(--green);
-    text-transform:uppercase;
-    font-size:11px;
-    font-weight:800;
-    letter-spacing:1px;
+.field input,.field textarea,.field select{
+    width:100%;padding:11px 12px;
+    border:1px solid var(--border);
+    border-radius:8px;background:#08121e;
+    color:var(--text);outline:none;
 }
-.task-header h2{margin:7px 0;font-size:25px}
-.task-header p{
-    color:var(--muted);
-    line-height:1.6;
-    margin:0;
+.field input:focus,.field textarea:focus,.field select:focus{
+    border-color:var(--blue);
 }
-.task-content{padding:20px}
-
-.workbench{
-    display:grid;
-    grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr);
-    gap:20px;
-    align-items:start;
+.field textarea{resize:vertical;min-height:75px;line-height:1.5}
+.field textarea.condition{min-height:105px}
+.field textarea.analysis{min-height:75px}
+.task-fields{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.task-fields .wide{grid-column:1/-1}
+.section-heading{
+    display:flex;justify-content:space-between;
+    align-items:center;gap:10px;flex-wrap:wrap;
+    margin:0 0 12px;font-size:16px;
+}
+.workspace-content{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.85fr);
+    gap:16px;padding:16px;align-items:start;
 }
 .builder-column,.code-column{min-width:0}
-
-.instruction{
-    padding:15px 17px;
-    background:#14283e;
-    border-left:4px solid var(--blue);
-    border-radius:8px;
-    line-height:1.7;
-    margin-bottom:19px;
-}
-.section-title{font-size:17px;margin:22px 0 11px}
-code{
-    color:#ffd58b;
-    font-family:Consolas,monospace;
-    background:rgba(255,213,139,.08);
-    padding:2px 4px;
-    border-radius:4px;
-}
-.builder{
+.subpanel{
     border:1px solid var(--border);
-    border-radius:11px;
-    overflow:hidden;
-    background:#0b1725;
+    border-radius:11px;background:#0b1725;
+    overflow:hidden;margin-bottom:15px;
 }
-.builder-head{
-    padding:13px 15px;
-    background:#14283e;
-    display:flex;
-    justify-content:space-between;
-    gap:10px;
-    flex-wrap:wrap;
-    align-items:center;
-    font-weight:700;
+.subpanel-head{
+    padding:13px 14px;background:#14283e;
+    border-bottom:1px solid var(--border);
+    display:flex;justify-content:space-between;
+    align-items:center;gap:10px;flex-wrap:wrap;
 }
-.builder-head small{font-weight:400;color:var(--muted)}
-.builder-tools{padding:15px}
-.category-title{
-    font-size:13px;
-    color:#c5d8eb;
-    font-weight:700;
-    margin:0 0 11px;
+.subpanel-head strong{font-size:14px}
+.subpanel-head small{font-size:11px;color:var(--muted)}
+.subpanel-body{padding:14px}
+.instruction{
+    padding:12px 14px;background:#14283e;
+    border-left:4px solid var(--blue);
+    border-radius:7px;color:#d8e9f8;
+    line-height:1.6;font-size:13px;margin-bottom:14px;
 }
 .category-grid{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:10px;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:9px;
 }
 .category-card{
+    min-height:100px;text-align:left;
     border:1px solid var(--border);
-    border-radius:10px;
-    background:#14263b;
-    color:var(--text);
-    padding:15px 10px;
-    text-align:left;
-    cursor:pointer;
-    transition:.2s;
-    min-height:100px;
+    border-radius:9px;background:#14263b;
+    color:var(--text);padding:12px 10px;
 }
-.category-card:hover{
-    border-color:#559bd4;
-    background:#193653;
-    transform:translateY(-2px);
+.category-card:hover{border-color:#559bd4;background:#193653}
+.category-card.active{
+    border-color:var(--blue);background:#183d5d;
+    box-shadow:0 0 0 1px var(--blue) inset;
 }
-.category-card.selected{
-    border-color:#55aaff;
-    background:#183d5d;
-    box-shadow:0 0 0 1px #55aaff inset;
-}
-.category-card:disabled{
-    opacity:.35;
-    cursor:not-allowed;
-    transform:none;
-}
-.category-icon{font-size:24px;display:block;margin-bottom:8px}
-.category-card strong{font-size:13px;display:block}
+.category-icon{font-size:22px;display:block;margin-bottom:7px}
+.category-card strong{font-size:12px;display:block}
 .category-card small{
-    display:block;
-    color:var(--muted);
-    font-size:11px;
-    line-height:1.4;
-    margin-top:5px;
+    color:var(--muted);font-size:10px;
+    display:block;line-height:1.4;margin-top:5px;
 }
 .config-panel{
-    display:none;
-    margin-top:15px;
-    padding:15px;
-    border:1px solid #365879;
-    border-radius:10px;
-    background:#11243a;
+    display:none;margin-top:13px;
+    padding:14px;border:1px solid #365879;
+    border-radius:9px;background:#11243a;
 }
 .config-panel.visible{display:block}
-.config-heading{font-size:14px;font-weight:700;margin-bottom:5px}
-.config-description{
-    font-size:12px;
-    color:var(--muted);
-    line-height:1.5;
-    margin-bottom:13px;
+.config-title{font-size:14px;font-weight:700;margin-bottom:5px}
+.config-help{font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.config-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:11px;
 }
-.config-fields{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:12px;
-}
-.config-fields .wide{grid-column:1/-1}
+.config-grid .wide{grid-column:1/-1}
 .config-field label{
-    font-size:12px;
-    color:#c5d8eb;
-    display:block;
-    margin-bottom:6px;
+    display:block;font-size:11px;
+    color:#c5d8eb;margin-bottom:5px;
 }
-.builder-select,.builder-input{
-    width:100%;
-    padding:11px;
-    border:1px solid #36516d;
-    border-radius:7px;
-    background:#091827;
-    color:#e8f0fa;
-    font-size:13px;
+.config-field input,.config-field select{
+    width:100%;padding:10px;
+    background:#08121e;color:var(--text);
+    border:1px solid var(--border);border-radius:7px;
 }
-.config-actions{
-    display:flex;
-    gap:9px;
-    flex-wrap:wrap;
-    margin-top:14px;
-}
-.add-btn,.cancel-btn{
-    border:0;
-    border-radius:8px;
-    padding:11px 15px;
-    font-weight:700;
-    cursor:pointer;
-    font-size:13px;
-}
-.add-btn{background:#2679b8;color:white}
-.cancel-btn{background:#29384b;color:#d6e0ec}
-.add-btn:hover,.cancel-btn:hover{filter:brightness(1.15)}
-
-.steps{padding:0 15px 15px}
+.config-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.steps{display:flex;flex-direction:column;gap:8px}
 .step{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    background:#14263b;
-    border:1px solid #29415c;
-    border-radius:8px;
-    padding:11px;
-    margin-top:8px;
+    display:grid;grid-template-columns:31px minmax(0,1fr) auto;
+    align-items:center;gap:9px;
+    padding:10px;background:#14263b;
+    border:1px solid #29415c;border-radius:9px;
 }
 .step-number{
-    width:27px;height:27px;
-    flex-shrink:0;
-    display:grid;
-    place-items:center;
-    border-radius:7px;
-    background:#245b87;
-    font-weight:700;
+    width:29px;height:29px;border-radius:8px;
+    display:grid;place-items:center;
+    background:#263b54;color:#b9d9fa;font-weight:700;
     font-size:12px;
 }
+.step-main{min-width:0}
+.step-name{font-size:12px;font-weight:700;margin-bottom:4px}
 .step-description{
-    flex:1;
-    font-size:13px;
-    line-height:1.5;
-    overflow-wrap:anywhere;
+    color:var(--muted);font-size:11px;
+    line-height:1.45;overflow-wrap:anywhere;
 }
-.step-code{
-    display:block;
-    color:#a9d5ff;
-    font-family:Consolas,monospace;
-    font-size:12px;
-    margin-top:3px;
-    overflow-wrap:anywhere;
-}
-.step-actions{display:flex;gap:4px;flex-shrink:0}
-.step-action{
-    border:0;
-    border-radius:6px;
-    padding:7px 8px;
-    background:#293e55;
-    color:#e0efff;
-    cursor:pointer;
-}
-.step-action:hover{background:#365b7d}
-.step-action.delete{background:#542d37;color:#ffd0d5}
-.step-action:disabled{opacity:.3;cursor:not-allowed}
-.empty-steps{
-    color:var(--muted);
-    font-size:13px;
-    text-align:center;
-    padding:20px 10px;
-    border:1px dashed #39516b;
-    border-radius:8px;
-}
-.builder-actions{
-    display:flex;
-    gap:9px;
-    flex-wrap:wrap;
-    margin-top:13px;
-}
-.secondary-btn,.hint-btn,.clear-btn{
-    border:0;
-    border-radius:8px;
-    padding:11px 15px;
-    font-weight:700;
-    cursor:pointer;
+.step-actions{display:flex;gap:4px}
+.icon-btn{
+    width:29px;height:29px;border:1px solid var(--border);
+    border-radius:6px;background:#1a3049;color:#dbeafa;
     font-size:13px;
 }
-.secondary-btn{background:#245b87;color:white}
-.hint-btn{background:#594522;color:#ffe0a7}
-.clear-btn{background:#29384b;color:#d6e0ec}
-
-.code-panel{
-    border:1px solid #263b54;
-    border-radius:10px;
-    overflow:hidden;
-    position:sticky;
-    top:16px;
-    box-shadow:0 12px 30px rgba(0,0,0,.18);
+.icon-btn:hover{border-color:var(--blue)}
+.empty{
+    text-align:center;padding:25px 12px;
+    color:var(--muted);font-size:13px;line-height:1.6;
+    border:1px dashed #344b64;border-radius:9px;
 }
-.code-head{
-    padding:12px 15px;
-    background:#132235;
-    color:#b8cce1;
-    font-size:13px;
+.code-box{
+    background:#06101c;border:1px solid #263b54;
+    border-radius:9px;overflow:hidden;
 }
-.generated-code{
-    padding:16px;
-    background:#08121e;
-    color:#d8eaff;
-    font:14px/1.7 Consolas,monospace;
+.code-top{
+    padding:10px 13px;background:#101e30;
+    display:flex;justify-content:space-between;
+    align-items:center;gap:8px;
+}
+.code-top span{font-size:12px;color:#c9d9eb;font-weight:700}
+.code-box pre{
+    margin:0;padding:17px;min-height:230px;
+    overflow:auto;color:#d8e8fa;
+    font:13px/1.7 Consolas,"Courier New",monospace;
     white-space:pre;
-    overflow:auto;
-    min-height:280px;
-    max-height:65vh;
-    tab-size:4;
 }
-.code-note{
-    padding:11px 14px;
-    background:#14283e;
-    color:#b9cce0;
-    font-size:12px;
-    line-height:1.5;
+.code-box code{font:inherit;background:none;padding:0;color:inherit}
+.validation{
+    margin-top:12px;padding:12px;
+    border-radius:8px;font-size:12px;line-height:1.6;
+}
+.validation.good{background:#123b2d;color:#baf5d4;border:1px solid #28694d}
+.validation.bad{background:#482630;color:#ffd1d8;border:1px solid #80404e}
+.validation.info{background:#14283e;color:#c6def4;border:1px solid #294d6c}
+.analysis-box{
+    padding:13px;background:#12283d;
+    border-radius:8px;margin-bottom:14px;
+    color:#d4e6f6;font-size:12px;line-height:1.6;
+}
+.analysis-box strong{color:#8ecaff}
+.variable-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.variable-chip{
+    padding:5px 8px;border-radius:6px;
+    background:#1b3650;border:1px solid #315879;
+    font:11px Consolas,monospace;color:#bfe1ff;
 }
 .hint{
-    display:none;
-    margin-top:15px;
-    background:#332d1e;
-    border:1px solid #75603a;
-    color:#ffe0a7;
-    padding:15px;
-    border-radius:9px;
-    line-height:1.6;
-}
-.feedback{
-    display:none;
-    margin-top:15px;
-    padding:13px;
-    border-radius:9px;
-    line-height:1.6;
-    font-size:13px;
-}
-.feedback.info{
-    display:block;
-    background:#14283e;
-    border:1px solid #3679b7;
-    color:#c9e5ff;
-}
-.bottom-info{margin-top:20px}
-.info-card{
-    background:var(--panel2);
-    border:1px solid var(--border);
-    border-radius:10px;
-    padding:15px;
-}
-.info-card h3{margin:0 0 8px;font-size:14px}
-.info-card p{
-    margin:0;
-    color:var(--muted);
-    font-size:12px;
-    line-height:1.7;
+    color:var(--muted);font-size:11px;line-height:1.5;
+    margin-top:9px;
 }
 footer{
-    text-align:center;
-    padding:24px;
-    color:#71869d;
-    font-size:12px;
+    text-align:center;color:#71869e;
+    font-size:11px;padding:20px;
 }
-
-@media(max-width:1100px){
-    .workbench{grid-template-columns:1fr}
-    .code-panel{position:static}
-    .generated-code{max-height:none;min-height:180px}
+.hidden{display:none!important}
+@media(max-width:1050px){
+    .workspace{grid-template-columns:230px minmax(0,1fr)}
+    .workspace-content{grid-template-columns:1fr}
 }
-@media(max-width:850px){
+@media(max-width:700px){
+    .container{padding:16px 3%}
     .workspace{grid-template-columns:1fr}
-    .mission-list{
-        display:grid;
-        grid-template-columns:repeat(2,minmax(0,1fr));
-    }
+    .task-fields,.config-grid{grid-template-columns:1fr}
+    .task-fields .wide,.config-grid .wide{grid-column:auto}
+    .category-grid{grid-template-columns:1fr 1fr}
+    .status{width:100%;margin:3px 0}
 }
-@media(max-width:540px){
-    header{padding:15px 4%}
-    .logo h1{font-size:18px}
-    .container{padding:18px 3%}
-    .config-fields,.category-grid{grid-template-columns:1fr}
-    .config-fields .wide{grid-column:auto}
-    .mission-list{grid-template-columns:1fr}
-    .task-content{padding:14px}
-    .step{align-items:flex-start;flex-wrap:wrap}
-    .step-actions{margin-left:auto}
+@media print{
+    body{background:white;color:#111}
+    header,.sidebar,.toolbar,.category-grid,.config-panel,
+    .step-actions,.task-editor .btn,.status,footer{display:none!important}
+    .container{max-width:none;padding:0}
+    .workspace{display:block}
+    .panel,.subpanel{background:white;border:1px solid #bbb}
+    .workspace-content{display:block}
+    .code-box{background:white}
+    .code-box pre{color:#111}
+    .intro p,.step-description,.analysis-box{color:#333}
 }
 </style>
 </head>
 
 <body>
-
 <header>
     <div class="logo">
         <div class="python-icon">Py</div>
         <div>
             <h1>Python Конструктор</h1>
-            <p>Інструмент учителя · Візуальне пояснення алгоритмів</p>
+            <p>Інструмент учителя · Побудова та пояснення алгоритмів</p>
         </div>
     </div>
-    <a class="home-link" href="programming.html">← На головну</a>
+    <a class="home-link" href="programming.html">← До матеріалів</a>
 </header>
 
 <div class="container">
-
     <section class="intro">
-        <h2>Пояснюйте Python на прикладах</h2>
+        <h2>Створюємо алгоритм крок за кроком</h2>
         <p>
-            Оберіть приклад, розберіть його з учнями та сформуйте алгоритм
-            за допомогою блоків ліворуч. Праворуч одразу відображатиметься
-            відповідний код Python. Команди можна додавати, редагувати,
-            переміщувати та видаляти.
+            Створіть власну умову задачі, визначте потрібні дані,
+            побудуйте послідовність команд і продемонструйте учням,
+            як із блоків утворюється програма Python.
         </p>
     </section>
 
-    <section class="mode-info">
-        <span><strong>Режим учителя</strong> · Інтерактивне пояснення алгоритмів</span>
-        <span style="color:var(--muted);font-size:13px">
-            Без реєстрації, оцінювання та учнівського журналу
-        </span>
-    </section>
+    <div class="toolbar">
+        <button class="btn primary" id="newTaskBtn">＋ Нова задача</button>
+        <button class="btn" id="copyCodeBtn">Копіювати код</button>
+        <button class="btn" id="exportBtn">Зберегти резервну копію</button>
+        <button class="btn" id="importBtn">Відновити з копії</button>
+        <button class="btn" id="printBtn">Друк</button>
+        <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+        <span class="status" id="saveStatus">Автозбереження увімкнено</span>
+    </div>
 
     <div class="workspace">
-
-        <aside class="sidebar">
-            <div class="sidebar-title">Приклади для пояснення</div>
-            <div class="mission-list" id="missionList"></div>
+        <aside class="sidebar panel">
+            <div class="sidebar-head">
+                <strong>Мої задачі</strong>
+                <button class="btn small primary" id="sideNewBtn">＋</button>
+            </div>
+            <div class="task-list" id="taskList"></div>
             <div class="sidebar-note">
-                <strong>Як працювати:</strong><br>
-                1. Оберіть приклад.<br>
-                2. Розберіть умову з учнями.<br>
-                3. Побудуйте алгоритм із блоків.<br>
-                4. Покажіть згенерований код.
+                Тут зберігаються ваші задачі. Створюйте власні умови
+                та повертайтеся до них у будь-який час із цього браузера.
             </div>
         </aside>
 
-        <main class="main-panel">
-            <div class="task-header">
-                <div class="task-label" id="taskLabel">Приклад 1 із 5</div>
-                <h2 id="taskTitle"></h2>
-                <p id="taskDescription"></p>
+        <main class="main-panel panel">
+            <div class="task-editor">
+                <div class="section-heading">
+                    <span>Умова та аналіз задачі</span>
+                    <div>
+                        <button class="btn small" id="renameBtn">Перейменувати</button>
+                        <button class="btn small danger" id="deleteBtn">Видалити</button>
+                    </div>
+                </div>
+
+                <div class="task-fields">
+                    <div class="field">
+                        <label for="taskTitle">Назва задачі</label>
+                        <input id="taskTitle" placeholder="Наприклад: Вартість покупки">
+                    </div>
+                    <div class="field">
+                        <label for="taskGoal">Що потрібно знайти?</label>
+                        <input id="taskGoal" placeholder="Наприклад: загальну вартість">
+                    </div>
+                    <div class="field wide">
+                        <label for="taskCondition">Умова задачі</label>
+                        <textarea id="taskCondition" class="condition"
+                            placeholder="Запишіть повну умову задачі для демонстрації учням..."></textarea>
+                    </div>
+                    <div class="field wide">
+                        <label for="taskAnalysis">Аналіз умови / пояснення вчителя</label>
+                        <textarea id="taskAnalysis" class="analysis"
+                            placeholder="Що відомо? Які дані потрібно ввести? Які обчислення виконати? Який результат отримати?"></textarea>
+                    </div>
+                </div>
+                <div class="hint">Зміни зберігаються автоматично. Ці поля можна використовувати як план пояснення перед побудовою алгоритму.</div>
             </div>
 
-            <div class="task-content">
-                <div class="workbench">
+            <div class="workspace-content">
+                <section class="builder-column">
+                    <div class="section-heading">
+                        <span>Конструктор алгоритму</span>
+                        <button class="btn small" id="clearStepsBtn">Очистити алгоритм</button>
+                    </div>
 
-                    <div class="builder-column">
-                        <div class="instruction" id="taskInstruction"></div>
+                    <div class="analysis-box" id="goalBox">
+                        <strong>Мета програми:</strong>
+                        <span id="goalPreview">Ще не визначено.</span>
+                    </div>
 
-                        <h3 class="section-title">Конструктор алгоритму</h3>
-
-                        <div class="builder">
-                            <div class="builder-head">
-                                <span>🧩 Оберіть команду</span>
-                                <small>Побудова алгоритму</small>
-                            </div>
-
-                            <div class="builder-tools">
-                                <p class="category-title">Категорії команд</p>
-
-                                <div class="category-grid">
-                                    <button class="category-card" id="categoryInput"
-                                            onclick="selectCategory('input')">
-                                        <span class="category-icon">⌨️</span>
-                                        <strong>Введення даних</strong>
-                                        <small>Отримати інформацію від користувача</small>
-                                    </button>
-
-                                    <button class="category-card" id="categoryCalculate"
-                                            onclick="selectCategory('calculate')">
-                                        <span class="category-icon">🧮</span>
-                                        <strong>Обчислення</strong>
-                                        <small>Виконати математичну дію</small>
-                                    </button>
-
-                                    <button class="category-card" id="categoryPrint"
-                                            onclick="selectCategory('print')">
-                                        <span class="category-icon">📤</span>
-                                        <strong>Виведення</strong>
-                                        <small>Показати результат програми</small>
-                                    </button>
-                                </div>
-
-                                <div class="config-panel" id="configPanel">
-                                    <div class="config-heading" id="configHeading"></div>
-                                    <div class="config-description" id="configDescription"></div>
-                                    <div class="config-fields" id="configFields"></div>
-                                    <div class="config-actions">
-                                        <button class="add-btn" id="addCommandButton"
-                                                onclick="addCommand()">＋ Додати команду</button>
-                                        <button class="cancel-btn" onclick="closeConfig()">Скасувати</button>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="builder-head">
-                                <span>📋 Послідовність команд</span>
-                                <small id="stepCount">0 команд</small>
-                            </div>
-
-                            <div class="steps" id="stepsList">
-                                <div class="empty-steps">
-                                    Тут з’являтимуться додані команди.
-                                    Почніть із вибору категорії вище.
-                                </div>
-                            </div>
+                    <div class="subpanel">
+                        <div class="subpanel-head">
+                            <strong>1. Оберіть тип команди</strong>
+                            <small>Додайте потрібний блок</small>
                         </div>
+                        <div class="subpanel-body">
+                            <div class="category-grid">
+                                <button class="category-card" data-type="input">
+                                    <span class="category-icon">⌨️</span>
+                                    <strong>Введення даних</strong>
+                                    <small>input() та створення змінної</small>
+                                </button>
+                                <button class="category-card" data-type="calculate">
+                                    <span class="category-icon">🧮</span>
+                                    <strong>Обчислення</strong>
+                                    <small>Формула та арифметична дія</small>
+                                </button>
+                                <button class="category-card" data-type="print">
+                                    <span class="category-icon">📤</span>
+                                    <strong>Виведення</strong>
+                                    <small>print() та результат</small>
+                                </button>
+                            </div>
 
-                        <div class="builder-actions">
-                            <button class="secondary-btn" onclick="showGeneratedCode()">
-                                Оновити код
-                            </button>
-                            <button class="hint-btn" onclick="showHint()">💡 Підказка</button>
-                            <button class="clear-btn" onclick="clearBuilder()">Очистити конструктор</button>
-                        </div>
-
-                        <div class="hint" id="hintBox"></div>
-                        <div class="feedback" id="feedback"></div>
-
-                        <div class="bottom-info">
-                            <div class="info-card">
-                                <h3>⌨ Корисні команди Python</h3>
-                                <p>
-                                    <code>input()</code> — введення даних.<br>
-                                    <code>int()</code> — ціле число.<br>
-                                    <code>float()</code> — дійсне число.<br>
-                                    <code>print()</code> — виведення результату.
-                                </p>
+                            <div class="config-panel" id="configPanel">
+                                <div class="config-title" id="configTitle">Налаштування команди</div>
+                                <div class="config-help" id="configHelp"></div>
+                                <div id="configFields"></div>
+                                <div class="config-actions">
+                                    <button class="btn primary" id="saveStepBtn">Додати команду</button>
+                                    <button class="btn" id="cancelStepBtn">Скасувати</button>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <aside class="code-column">
-                        <div class="code-panel">
-                            <div class="code-head">🐍 Згенерований код Python · main.py</div>
-                            <div class="generated-code" id="generatedCode">Додайте команди, щоб побачити програму Python.</div>
-                            <div class="code-note">
-                                Код формується автоматично після кожної зміни конструктора.
-                                Скопіюйте його та запустіть у Python Online, щоб перевірити роботу програми.
+                    <div class="subpanel">
+                        <div class="subpanel-head">
+                            <strong>2. Послідовність команд</strong>
+                            <small id="stepCount">0 команд</small>
+                        </div>
+                        <div class="subpanel-body">
+                            <div class="steps" id="stepsList"></div>
+                            <div class="hint">
+                                Використовуйте стрілки, щоб змінити порядок виконання.
+                                Порядок команд має значення: спочатку створюємо змінні,
+                                потім використовуємо їх.
                             </div>
                         </div>
-                    </aside>
+                    </div>
+                </section>
 
-                </div>
+                <section class="code-column">
+                    <div class="section-heading">
+                        <span>Python-код</span>
+                        <span class="badge" id="codeState"></span>
+                    </div>
+
+                    <div class="code-box">
+                        <div class="code-top">
+                            <span>main.py</span>
+                            <button class="btn small" id="copyCodeBtn2">Копіювати</button>
+                        </div>
+                        <pre><code id="pythonCode"># Тут з'явиться ваш Python-код</code></pre>
+                    </div>
+
+                    <div class="validation info" id="validationBox">
+                        Додайте команди, щоб побудувати програму.
+                    </div>
+
+                    <div class="subpanel" style="margin-top:15px">
+                        <div class="subpanel-head">
+                            <strong>Змінні алгоритму</strong>
+                            <small>Поточний перелік</small>
+                        </div>
+                        <div class="subpanel-body">
+                            <div class="variable-list" id="variableList">
+                                <span class="hint">Змінні з'являться після додавання команд.</span>
+                            </div>
+                            <div class="hint">
+                                Змінна — це іменована ділянка пам'яті, у якій зберігається значення.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subpanel">
+                        <div class="subpanel-head">
+                            <strong>План виконання</strong>
+                        </div>
+                        <div class="subpanel-body" id="algorithmPlan">
+                            <div class="empty">Після додавання команд тут з'явиться послідовність дій програми.</div>
+                        </div>
+                    </div>
+                </section>
             </div>
         </main>
     </div>
 </div>
 
-<footer>Кабінет інформатики · Python Конструктор</footer>
+<footer>Python Конструктор · Інструмент для пояснення лінійних алгоритмів</footer>
 
 <script>
-/* =====================================================
-   ПРИКЛАДИ ДЛЯ ПОЯСНЕННЯ
-===================================================== */
+"use strict";
 
-const missions = [
-{
-    title:"Привітання",
-    description:"Створення програми, яка запитує ім’я користувача та вітається з ним.",
-    instruction:`
-        Програма отримує від користувача ім’я та виводить привітання.<br><br>
-        Змінна <code>name</code> зберігатиме введене ім’я.
-        Результат має містити слово «Привіт» та ім’я користувача.
-    `,
-    hint:"Спочатку отримуємо текст від користувача та зберігаємо його у змінній name. Після цього виводимо привітання.",
-    variables:[
-        {name:"name",label:"Ім’я",type:"text",prompt:"Введіть своє ім’я"}
-    ],
-    calculations:[],
-    outputs:["name"]
-},
-{
-    title:"Вік через п’ять років",
-    description:"Обчислення віку людини через п’ять років.",
-    instruction:`
-        Програма запитує вік людини та визначає,
-        скільки їй буде років через п’ять років.<br><br>
-        <code>age</code> — теперішній вік;<br>
-        <code>future_age</code> — вік через п’ять років.
-    `,
-    hint:"Отримуємо вік користувача як ціле число. Створюємо нову змінну, значення якої буде на п’ять більше.",
-    variables:[
-        {name:"age",label:"Вік",type:"int",prompt:"Скільки вам років?"}
-    ],
-    calculations:[
-        {name:"future_age",label:"Вік через п’ять років"}
-    ],
-    outputs:["age","future_age"]
-},
-{
-    title:"Вартість покупки",
-    description:"Обчислення загальної вартості покупки однакових товарів.",
-    instruction:`
-        Покупець придбав декілька однакових товарів.
-        Програма визначає загальну вартість покупки.<br><br>
-        <code>price</code> — ціна одного товару;<br>
-        <code>quantity</code> — кількість товарів;<br>
-        <code>total</code> — загальна вартість покупки.
-    `,
-    hint:"Отримуємо ціну та кількість товарів. Потім обчислюємо загальну вартість множенням.",
-    variables:[
-        {name:"price",label:"Ціна товару",type:"float",prompt:"Введіть ціну товару"},
-        {name:"quantity",label:"Кількість",type:"int",prompt:"Введіть кількість товарів"}
-    ],
-    calculations:[
-        {name:"total",label:"Загальна вартість"}
-    ],
-    outputs:["price","quantity","total"]
-},
-{
-    title:"Подорож автомобілем",
-    description:"Обчислення відстані, яку подолає автомобіль за вказаний час.",
-    instruction:`
-        Автомобіль рухається з постійною швидкістю.
-        Програма визначає відстань, яку він подолає за вказаний час.<br><br>
-        <code>speed</code> — швидкість руху;<br>
-        <code>time</code> — час руху;<br>
-        <code>distance</code> — подолана відстань.
-    `,
-    hint:"Отримуємо швидкість і час як числа. Щоб знайти відстань, потрібно виконати множення.",
-    variables:[
-        {name:"speed",label:"Швидкість",type:"float",prompt:"Введіть швидкість"},
-        {name:"time",label:"Час",type:"float",prompt:"Введіть час руху"}
-    ],
-    calculations:[
-        {name:"distance",label:"Відстань"}
-    ],
-    outputs:["speed","time","distance"]
-},
-{
-    title:"Бюджет екскурсії",
-    description:"Обчислення загальної вартості екскурсії для групи учнів.",
-    instruction:`
-        Клас планує екскурсію. Відома вартість участі одного учасника
-        та кількість учнів. Потрібно визначити загальний бюджет.<br><br>
-        <code>ticket_price</code> — вартість для одного учасника;<br>
-        <code>students</code> — кількість учнів;<br>
-        <code>total_cost</code> — загальна вартість екскурсії.
-    `,
-    hint:"Отримуємо вартість для одного учасника та кількість учнів. Загальний бюджет залежить від обох значень.",
-    variables:[
-        {name:"ticket_price",label:"Вартість для одного учня",type:"float",prompt:"Введіть вартість екскурсії"},
-        {name:"students",label:"Кількість учнів",type:"int",prompt:"Введіть кількість учнів"}
-    ],
-    calculations:[
-        {name:"total_cost",label:"Загальна вартість"}
-    ],
-    outputs:["ticket_price","students","total_cost"]
-}
-];
+const STORAGE_KEY = "pythonTeacherConstructor_v1";
 
-/* =====================================================
-   СТАН КОНСТРУКТОРА
-===================================================== */
+const $ = id => document.getElementById(id);
 
-let currentMission = 0;
-let taskSteps = missions.map(() => []);
-let selectedCategory = null;
-let editingIndex = null;
+let tasks = [];
+let activeTaskId = null;
+let selectedType = null;
+let editingStepId = null;
 
-const configPanel = document.getElementById("configPanel");
-const configFields = document.getElementById("configFields");
-const stepsList = document.getElementById("stepsList");
-const generatedCode = document.getElementById("generatedCode");
-const feedback = document.getElementById("feedback");
-const hintBox = document.getElementById("hintBox");
-
-/* =====================================================
-   ВІДОБРАЖЕННЯ ПРИКЛАДУ
-===================================================== */
-
-function loadMission(index){
-    currentMission = index;
-    const mission = missions[index];
-
-    document.getElementById("taskLabel").textContent =
-        "Приклад " + (index+1) + " із " + missions.length;
-
-    document.getElementById("taskTitle").textContent = mission.title;
-    document.getElementById("taskDescription").textContent = mission.description;
-    document.getElementById("taskInstruction").innerHTML = mission.instruction;
-
-    const calculateCard = document.getElementById("categoryCalculate");
-    calculateCard.disabled = mission.calculations.length === 0;
-
-    closeConfig();
-    renderSteps();
-    showGeneratedCode();
-
-    feedback.className = "feedback";
-    feedback.textContent = "";
-    hintBox.style.display = "none";
-
-    renderMissionList();
+function makeId(){
+    return "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2,8);
 }
 
-function renderMissionList(){
-    const list = document.getElementById("missionList");
+function createTask(){
+    return {
+        id: makeId(),
+        title: "Нова задача",
+        goal: "",
+        condition: "",
+        analysis: "",
+        steps: []
+    };
+}
+
+function activeTask(){
+    return tasks.find(t => t.id === activeTaskId);
+}
+
+function saveAll(){
+    try{
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            version:1,
+            tasks,
+            activeTaskId
+        }));
+        $("saveStatus").textContent = "✓ Збережено автоматично";
+    }catch(error){
+        $("saveStatus").textContent = "Не вдалося зберегти дані";
+    }
+}
+
+function loadAll(){
+    try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(raw){
+            const data = JSON.parse(raw);
+            if(data && Array.isArray(data.tasks)){
+                tasks = data.tasks;
+                activeTaskId = data.activeTaskId;
+            }
+        }
+    }catch(error){
+        tasks = [];
+    }
+
+    if(!tasks.length){
+        const first = createTask();
+        first.title = "Приклад: Вартість покупки";
+        first.goal = "Загальну вартість покупки";
+        first.condition = "У магазині придбали кілька однакових зошитів. Відома ціна одного зошита та кількість зошитів. Складіть програму для обчислення загальної вартості покупки.";
+        first.analysis = "Відомі дані: ціна одного зошита та кількість зошитів.\nПотрібно ввести два значення.\nДля обчислення використаємо множення:\nвартість = ціна × кількість.\nРезультат потрібно вивести на екран.";
+        first.steps = [
+            {id:makeId(),type:"input",variable:"price",prompt:"Введіть ціну одного зошита",dataType:"float"},
+            {id:makeId(),type:"input",variable:"quantity",prompt:"Введіть кількість зошитів",dataType:"int"},
+            {id:makeId(),type:"calculate",target:"total",left:"price",operator:"*",right:"quantity"},
+            {id:makeId(),type:"print",variable:"total",prefix:"Загальна вартість:"}
+        ];
+        tasks = [first];
+        activeTaskId = first.id;
+        saveAll();
+    }
+
+    if(!tasks.some(t => t.id === activeTaskId)){
+        activeTaskId = tasks[0].id;
+    }
+}
+
+function renderTaskList(){
+    const list = $("taskList");
     list.innerHTML = "";
 
-    missions.forEach(function(mission,index){
+    tasks.forEach((task,index)=>{
         const button = document.createElement("button");
-        button.className = "mission";
+        button.className = "task-item" + (task.id === activeTaskId ? " active" : "");
+        const icon = document.createElement("span");
+        icon.className = "task-icon";
+        icon.textContent = index + 1;
 
-        if(index === currentMission) button.classList.add("active");
+        const name = document.createElement("span");
+        name.textContent = task.title || "Без назви";
 
-        button.innerHTML = `
-            <span class="mission-number">${index+1}</span>
-            <span>
-                <span class="mission-name">${mission.title}</span>
-                <span class="mission-status">Відкрити приклад</span>
-            </span>
-        `;
-
-        button.addEventListener("click",function(){
-            loadMission(index);
+        button.append(icon,name);
+        button.title = task.title || "Без назви";
+        button.addEventListener("click",()=>{
+            activeTaskId = task.id;
+            closeConfig();
+            renderAll();
+            saveAll();
         });
-
         list.appendChild(button);
     });
 }
 
-/* =====================================================
-   ВИБІР КАТЕГОРІЇ
-===================================================== */
+function renderTaskFields(){
+    const task = activeTask();
+    if(!task) return;
 
-function selectCategory(category){
-    if(category === "calculate" &&
-       missions[currentMission].calculations.length === 0){
-        showFeedback("У цьому прикладі немає окремої змінної для обчислення.");
-        return;
+    $("taskTitle").value = task.title || "";
+    $("taskGoal").value = task.goal || "";
+    $("taskCondition").value = task.condition || "";
+    $("taskAnalysis").value = task.analysis || "";
+    $("goalPreview").textContent = task.goal || "Ще не визначено.";
+}
+
+function renderAll(){
+    renderTaskList();
+    renderTaskFields();
+    renderSteps();
+    renderCode();
+}
+
+function updateTaskField(field,value){
+    const task = activeTask();
+    if(!task) return;
+    task[field] = value;
+    if(field === "title") renderTaskList();
+    if(field === "goal") $("goalPreview").textContent = value || "Ще не визначено.";
+    saveAll();
+}
+
+["taskTitle","taskGoal","taskCondition","taskAnalysis"].forEach(id=>{
+    $(id).addEventListener("input",()=>{
+        const field = {
+            taskTitle:"title",
+            taskGoal:"goal",
+            taskCondition:"condition",
+            taskAnalysis:"analysis"
+        }[id];
+        updateTaskField(field,$(id).value);
+    });
+});
+
+function addNewTask(){
+    const task = createTask();
+    tasks.push(task);
+    activeTaskId = task.id;
+    closeConfig();
+    renderAll();
+    saveAll();
+    $("taskTitle").focus();
+    $("taskTitle").select();
+}
+
+function deleteTask(){
+    const task = activeTask();
+    if(!task) return;
+    if(!confirm("Видалити задачу «" + task.title + "» разом із побудованим алгоритмом?")) return;
+
+    tasks = tasks.filter(t=>t.id !== task.id);
+    if(!tasks.length){
+        const fresh = createTask();
+        tasks.push(fresh);
     }
+    activeTaskId = tasks[0].id;
+    closeConfig();
+    renderAll();
+    saveAll();
+}
 
-    selectedCategory = category;
-    editingIndex = null;
+function renameTask(){
+    const task = activeTask();
+    if(!task) return;
+    const name = prompt("Нова назва задачі:",task.title);
+    if(name === null) return;
+    task.title = name.trim() || "Без назви";
+    renderAll();
+    saveAll();
+}
 
-    document.querySelectorAll(".category-card").forEach(function(card){
-        card.classList.remove("selected");
+function openConfig(type,step=null){
+    selectedType = type;
+    editingStepId = step ? step.id : null;
+
+    document.querySelectorAll(".category-card").forEach(card=>{
+        card.classList.toggle("active",card.dataset.type === type);
     });
 
-    const cardId = {
-        input:"categoryInput",
-        calculate:"categoryCalculate",
-        print:"categoryPrint"
-    }[category];
+    const isEdit = !!step;
+    const titles = {
+        input:"⌨️ Введення даних",
+        calculate:"🧮 Обчислення",
+        print:"📤 Виведення результату"
+    };
+    const help = {
+        input:"Створіть змінну та визначте, яке значення користувач має ввести. Тип даних визначає, як Python опрацює введене значення.",
+        calculate:"Вкажіть змінну, у яку потрібно записати результат, лівий і правий операнди та арифметичну дію. Операндами можуть бути назви змінних або числа.",
+        print:"Оберіть змінну, значення якої потрібно вивести. За бажанням додайте текст перед результатом."
+    };
 
-    document.getElementById(cardId).classList.add("selected");
-    configPanel.classList.add("visible");
+    $("configTitle").textContent = titles[type] + (isEdit ? " — редагування" : "");
+    $("configHelp").textContent = help[type];
+    $("saveStepBtn").textContent = isEdit ? "Зберегти зміни" : "Додати команду";
 
-    const heading = document.getElementById("configHeading");
-    const description = document.getElementById("configDescription");
-
-    if(category === "input"){
-        heading.textContent = "⌨ Налаштування введення даних";
-        description.textContent =
-            "Оберіть змінну, у якій потрібно зберегти відповідь користувача.";
+    if(type === "input"){
+        $("configFields").innerHTML = `
+            <div class="config-grid">
+                <div class="config-field">
+                    <label>Назва змінної</label>
+                    <input id="cfgVariable" placeholder="Наприклад: price">
+                </div>
+                <div class="config-field">
+                    <label>Тип даних</label>
+                    <select id="cfgDataType">
+                        <option value="int">Ціле число (int)</option>
+                        <option value="float">Дійсне число (float)</option>
+                        <option value="str">Текст (str)</option>
+                    </select>
+                </div>
+                <div class="config-field wide">
+                    <label>Підказка для користувача</label>
+                    <input id="cfgPrompt" placeholder="Наприклад: Введіть ціну товару">
+                </div>
+            </div>`;
+        $("cfgVariable").value = step?.variable || "";
+        $("cfgDataType").value = step?.dataType || "int";
+        $("cfgPrompt").value = step?.prompt || "";
     }
 
-    if(category === "calculate"){
-        heading.textContent = "🧮 Налаштування обчислення";
-        description.textContent =
-            "Оберіть змінну для результату, два значення та математичну дію.";
+    if(type === "calculate"){
+        $("configFields").innerHTML = `
+            <div class="config-grid">
+                <div class="config-field wide">
+                    <label>Змінна для результату</label>
+                    <input id="cfgTarget" placeholder="Наприклад: total">
+                </div>
+                <div class="config-field">
+                    <label>Лівий операнд</label>
+                    <input id="cfgLeft" placeholder="Змінна або число">
+                </div>
+                <div class="config-field">
+                    <label>Арифметична дія</label>
+                    <select id="cfgOperator">
+                        <option value="+">Додавання (+)</option>
+                        <option value="-">Віднімання (-)</option>
+                        <option value="*">Множення (*)</option>
+                        <option value="/">Ділення (/)</option>
+                        <option value="//">Цілочисельне ділення (//)</option>
+                        <option value="%">Остача від ділення (%)</option>
+                        <option value="**">Піднесення до степеня (**)</option>
+                    </select>
+                </div>
+                <div class="config-field wide">
+                    <label>Правий операнд</label>
+                    <input id="cfgRight" placeholder="Змінна або число">
+                </div>
+            </div>`;
+        $("cfgTarget").value = step?.target || "";
+        $("cfgLeft").value = step?.left || "";
+        $("cfgOperator").value = step?.operator || "+";
+        $("cfgRight").value = step?.right || "";
     }
 
-    if(category === "print"){
-        heading.textContent = "📤 Налаштування виведення";
-        description.textContent =
-            "Оберіть, яку змінну потрібно показати користувачу.";
+    if(type === "print"){
+        $("configFields").innerHTML = `
+            <div class="config-grid">
+                <div class="config-field wide">
+                    <label>Назва змінної для виведення</label>
+                    <input id="cfgPrintVariable" placeholder="Наприклад: total">
+                </div>
+                <div class="config-field wide">
+                    <label>Текст перед результатом (необов'язково)</label>
+                    <input id="cfgPrefix" placeholder="Наприклад: Загальна вартість:">
+                </div>
+            </div>`;
+        $("cfgPrintVariable").value = step?.variable || "";
+        $("cfgPrefix").value = step?.prefix || "";
     }
 
-    renderConfigFields();
+    $("configPanel").classList.add("visible");
 }
 
 function closeConfig(){
-    configPanel.classList.remove("visible");
-
-    document.querySelectorAll(".category-card").forEach(function(card){
-        card.classList.remove("selected");
-    });
-
-    selectedCategory = null;
-    editingIndex = null;
+    selectedType = null;
+    editingStepId = null;
+    $("configPanel").classList.remove("visible");
+    document.querySelectorAll(".category-card").forEach(c=>c.classList.remove("active"));
 }
 
-/* =====================================================
-   ДОПОМІЖНІ ФУНКЦІЇ
-===================================================== */
-
-function makeSelect(id,items,selectedValue){
-    return `
-        <select class="builder-select" id="${id}">
-            ${items.map(function(item){
-                return `<option value="${item.value}"
-                    ${item.value===selectedValue ? "selected" : ""}>
-                    ${item.label}
-                </option>`;
-            }).join("")}
-        </select>
-    `;
-}
-
-function getAllVariables(){
-    const mission = missions[currentMission];
-
-    return mission.variables.concat(
-        mission.calculations.map(function(v){
-            return {name:v.name,label:v.label};
-        })
-    );
-}
-
-function renderConfigFields(existingStep){
-    const mission = missions[currentMission];
-    const step = existingStep || {};
-
-    if(selectedCategory === "input"){
-        const variables = mission.variables.map(function(v){
-            return {
-                value:v.name,
-                label:v.label+" ("+v.name+")"
-            };
-        });
-
-        configFields.innerHTML = `
-            <div class="config-field wide">
-                <label for="inputVariable">Яку змінну заповнити?</label>
-                ${makeSelect("inputVariable",variables,step.variable || variables[0].value)}
-            </div>
-        `;
-    }
-
-    if(selectedCategory === "calculate"){
-        const targets = mission.calculations.map(function(v){
-            return {
-                value:v.name,
-                label:v.label+" ("+v.name+")"
-            };
-        });
-
-        const allVariables = getAllVariables().map(function(v){
-            return {value:v.name,label:v.name};
-        });
-
-        const operators = [
-            {value:"+",label:"Додавання (+)"},
-            {value:"-",label:"Віднімання (-)"},
-            {value:"*",label:"Множення (*)"},
-            {value:"/",label:"Ділення (/)"}
-        ];
-
-        configFields.innerHTML = `
-            <div class="config-field wide">
-                <label for="targetVariable">Куди записати результат?</label>
-                ${makeSelect("targetVariable",targets,step.target || targets[0].value)}
-            </div>
-            <div class="config-field">
-                <label for="leftVariable">Перше значення</label>
-                ${makeSelect("leftVariable",allVariables,step.left || allVariables[0].value)}
-            </div>
-            <div class="config-field">
-                <label for="mathOperator">Математична дія</label>
-                ${makeSelect("mathOperator",operators,step.operator || "*")}
-            </div>
-            <div class="config-field wide">
-                <label for="rightVariable">Друге значення</label>
-                ${makeSelect("rightVariable",allVariables,step.right || allVariables[0].value)}
-            </div>
-        `;
-    }
-
-    if(selectedCategory === "print"){
-        const allVariables = getAllVariables().map(function(v){
-            return {
-                value:v.name,
-                label:v.label+" ("+v.name+")"
-            };
-        });
-
-        configFields.innerHTML = `
-            <div class="config-field wide">
-                <label for="printVariable">Що потрібно вивести?</label>
-                ${makeSelect("printVariable",allVariables,step.variable || allVariables[0].value)}
-            </div>
-            <div class="config-field wide">
-                <label for="printText">Текст перед значенням (необов’язково)</label>
-                <input class="builder-input" id="printText" type="text"
-                    maxlength="100"
-                    placeholder="Наприклад: Результат: "
-                    value="${escapeAttribute(step.prefix || "")}">
-            </div>
-        `;
-    }
-
-    document.getElementById("addCommandButton").textContent =
-        editingIndex === null ? "＋ Додати команду" : "Зберегти зміни";
-}
-
-function escapeAttribute(value){
-    return String(value)
-        .replace(/&/g,"&amp;")
-        .replace(/"/g,"&quot;")
-        .replace(/</g,"&lt;")
-        .replace(/>/g,"&gt;");
-}
-
-function showFeedback(message){
-    feedback.className = "feedback info";
-    feedback.textContent = message;
-}
-
-/* =====================================================
-   ДОДАВАННЯ АБО РЕДАГУВАННЯ КОМАНДИ
-===================================================== */
-
-function addCommand(){
-    if(!selectedCategory) return;
-
-    let step = null;
-
-    if(selectedCategory === "input"){
-        const variable = document.getElementById("inputVariable");
-
-        const definition = missions[currentMission].variables.find(
-            v=>v.name===variable.value
-        );
-
-        if(!definition) return;
-
-        step = {
+function readConfig(){
+    if(selectedType === "input"){
+        return {
             type:"input",
-            variable:definition.name,
-            valueType:definition.type,
-            prompt:definition.prompt
+            variable:$("cfgVariable").value.trim(),
+            dataType:$("cfgDataType").value,
+            prompt:$("cfgPrompt").value.trim()
         };
     }
-
-    if(selectedCategory === "calculate"){
-        step = {
+    if(selectedType === "calculate"){
+        return {
             type:"calculate",
-            target:document.getElementById("targetVariable").value,
-            left:document.getElementById("leftVariable").value,
-            right:document.getElementById("rightVariable").value,
-            operator:document.getElementById("mathOperator").value
+            target:$("cfgTarget").value.trim(),
+            left:$("cfgLeft").value.trim(),
+            operator:$("cfgOperator").value,
+            right:$("cfgRight").value.trim()
         };
     }
-
-    if(selectedCategory === "print"){
-        step = {
+    if(selectedType === "print"){
+        return {
             type:"print",
-            variable:document.getElementById("printVariable").value,
-            prefix:document.getElementById("printText").value
+            variable:$("cfgPrintVariable").value.trim(),
+            prefix:$("cfgPrefix").value.trim()
         };
     }
+    return null;
+}
 
-    if(!step) return;
+const PYTHON_KEYWORDS = new Set([
+    "False","None","True","and","as","assert","async","await","break",
+    "class","continue","def","del","elif","else","except","finally",
+    "for","from","global","if","import","in","is","lambda","nonlocal",
+    "not","or","pass","raise","return","try","while","with","yield"
+]);
 
-    if(editingIndex !== null){
-        taskSteps[currentMission][editingIndex] = step;
-        showFeedback("Команду оновлено.");
+function validIdentifier(value){
+    return /^[A-Za-z_][A-Za-z0-9_]*$/.test(value) && !PYTHON_KEYWORDS.has(value);
+}
+
+function isNumber(value){
+    return /^-?(?:\d+\.?\d*|\.\d+)$/.test(value);
+}
+
+function validOperand(value){
+    return validIdentifier(value) || isNumber(value);
+}
+
+function saveStep(){
+    const task = activeTask();
+    if(!task || !selectedType) return;
+
+    const data = readConfig();
+    let error = "";
+
+    if(data.type === "input"){
+        if(!validIdentifier(data.variable)){
+            error = "Назва змінної має починатися з латинської літери або символу підкреслення. Пробіли та українські літери не допускаються.";
+        }
+    }
+
+    if(data.type === "calculate"){
+        if(!validIdentifier(data.target)) error = "Перевірте назву змінної для результату.";
+        else if(!validOperand(data.left)) error = "Лівий операнд має бути назвою змінної або числом.";
+        else if(!validOperand(data.right)) error = "Правий операнд має бути назвою змінної або числом.";
+    }
+
+    if(data.type === "print" && !validIdentifier(data.variable)){
+        error = "Вкажіть коректну назву змінної.";
+    }
+
+    if(error){
+        alert(error);
+        return;
+    }
+
+    if(editingStepId){
+        const index = task.steps.findIndex(s=>s.id === editingStepId);
+        if(index !== -1) task.steps[index] = {...task.steps[index],...data};
     }else{
-        taskSteps[currentMission].push(step);
-        showFeedback("Команду додано до програми.");
+        task.steps.push({id:makeId(),...data});
     }
 
     closeConfig();
     renderSteps();
-    showGeneratedCode();
+    renderCode();
+    saveAll();
 }
-
-/* =====================================================
-   РЕДАГУВАННЯ КОМАНДИ
-===================================================== */
-
-function editStep(index){
-    const step = taskSteps[currentMission][index];
-    if(!step) return;
-
-    selectCategory(step.type);
-    editingIndex = index;
-
-    renderConfigFields(step);
-
-    document.getElementById("addCommandButton").textContent = "Зберегти зміни";
-    document.getElementById("configHeading").textContent =
-        "✏️ Редагування команди";
-}
-
-/* =====================================================
-   ПЕРЕМІЩЕННЯ КОМАНД
-===================================================== */
-
-function moveStep(index,direction){
-    const steps = taskSteps[currentMission];
-    const newIndex = index + direction;
-
-    if(newIndex < 0 || newIndex >= steps.length) return;
-
-    const temp = steps[index];
-    steps[index] = steps[newIndex];
-    steps[newIndex] = temp;
-
-    renderSteps();
-    showGeneratedCode();
-}
-
-/* =====================================================
-   ОПИС КОМАНД І ГЕНЕРАЦІЯ PYTHON-КОДУ
-===================================================== */
 
 function describeStep(step){
     if(step.type === "input"){
+        const types = {int:"ціле число",float:"дійсне число",str:"текст"};
         return {
-            title:"Введення даних: "+step.variable,
-            code:step.variable+" = "+step.valueType+
-                "(input("+JSON.stringify(step.prompt)+"))"
+            name:"Введення даних",
+            description:`Створити змінну ${step.variable} та отримати ${types[step.dataType] || "значення"} від користувача.`
         };
     }
-
     if(step.type === "calculate"){
         return {
-            title:"Обчислення: "+step.target,
-            code:step.target+" = "+step.left+" "+
-                step.operator+" "+step.right
+            name:"Обчислення",
+            description:`Обчислити ${step.left} ${step.operator} ${step.right} та записати результат у ${step.target}.`
         };
     }
-
     return {
-        title:"Виведення: "+step.variable,
-        code:"print("+(
-            step.prefix
-                ? JSON.stringify(step.prefix)+" + str("+step.variable+")"
-                : step.variable
-        )+")"
+        name:"Виведення результату",
+        description:`Вивести значення змінної ${step.variable}.`
     };
 }
 
-/* =====================================================
-   ВІДОБРАЖЕННЯ ПОСЛІДОВНОСТІ КОМАНД
-===================================================== */
-
 function renderSteps(){
-    const steps = taskSteps[currentMission];
+    const task = activeTask();
+    const box = $("stepsList");
+    box.innerHTML = "";
 
-    document.getElementById("stepCount").textContent =
-        steps.length+" команд";
-
-    if(!steps.length){
-        stepsList.innerHTML =
-            '<div class="empty-steps">Тут з’являтимуться додані команди. Почніть із вибору категорії вище.</div>';
+    if(!task || !task.steps.length){
+        box.innerHTML = `<div class="empty">Алгоритм поки порожній.<br>Оберіть тип команди вище та додайте перший крок.</div>`;
+        $("stepCount").textContent = "0 команд";
         return;
     }
 
-    stepsList.innerHTML = "";
+    $("stepCount").textContent = task.steps.length + " команд";
 
-    steps.forEach(function(step,index){
+    task.steps.forEach((step,index)=>{
         const info = describeStep(step);
-        const item = document.createElement("div");
-        item.className = "step";
+        const row = document.createElement("div");
+        row.className = "step";
 
-        const number = document.createElement("span");
+        const number = document.createElement("div");
         number.className = "step-number";
-        number.textContent = index+1;
+        number.textContent = index + 1;
 
-        const description = document.createElement("div");
-        description.className = "step-description";
+        const main = document.createElement("div");
+        main.className = "step-main";
 
-        const title = document.createElement("strong");
-        title.textContent = info.title;
+        const name = document.createElement("div");
+        name.className = "step-name";
+        name.textContent = info.name;
 
-        const code = document.createElement("span");
-        code.className = "step-code";
-        code.textContent = info.code;
+        const desc = document.createElement("div");
+        desc.className = "step-description";
+        desc.textContent = info.description;
 
-        description.appendChild(title);
-        description.appendChild(code);
+        main.append(name,desc);
 
         const actions = document.createElement("div");
         actions.className = "step-actions";
 
         const up = document.createElement("button");
-        up.className = "step-action";
-        up.type = "button";
+        up.className = "icon-btn";
         up.textContent = "↑";
-        up.title = "Перемістити вгору";
+        up.title = "Перемістити вище";
         up.disabled = index === 0;
-        up.onclick = function(){moveStep(index,-1)};
+        up.addEventListener("click",()=>moveStep(index,-1));
 
         const down = document.createElement("button");
-        down.className = "step-action";
-        down.type = "button";
+        down.className = "icon-btn";
         down.textContent = "↓";
-        down.title = "Перемістити вниз";
-        down.disabled = index === steps.length-1;
-        down.onclick = function(){moveStep(index,1)};
+        down.title = "Перемістити нижче";
+        down.disabled = index === task.steps.length-1;
+        down.addEventListener("click",()=>moveStep(index,1));
 
         const edit = document.createElement("button");
-        edit.className = "step-action";
-        edit.type = "button";
+        edit.className = "icon-btn";
         edit.textContent = "✎";
         edit.title = "Редагувати";
-        edit.onclick = function(){editStep(index)};
+        edit.addEventListener("click",()=>openConfig(step.type,step));
 
-        const remove = document.createElement("button");
-        remove.className = "step-action delete";
-        remove.type = "button";
-        remove.textContent = "✕";
-        remove.title = "Видалити";
-        remove.onclick = function(){removeStep(index)};
+        const del = document.createElement("button");
+        del.className = "icon-btn";
+        del.textContent = "×";
+        del.title = "Видалити";
+        del.addEventListener("click",()=>deleteStep(step.id));
 
-        actions.appendChild(up);
-        actions.appendChild(down);
-        actions.appendChild(edit);
-        actions.appendChild(remove);
-
-        item.appendChild(number);
-        item.appendChild(description);
-        item.appendChild(actions);
-
-        stepsList.appendChild(item);
+        actions.append(up,down,edit,del);
+        row.append(number,main,actions);
+        box.appendChild(row);
     });
 }
 
-function removeStep(index){
-    taskSteps[currentMission].splice(index,1);
+function moveStep(index,direction){
+    const task = activeTask();
+    if(!task) return;
+    const target = index + direction;
+    if(target < 0 || target >= task.steps.length) return;
+
+    [task.steps[index],task.steps[target]] =
+        [task.steps[target],task.steps[index]];
+
     renderSteps();
-    showGeneratedCode();
+    renderCode();
+    saveAll();
 }
 
-/* =====================================================
-   ВІДОБРАЖЕННЯ PYTHON-КОДУ
-===================================================== */
-
-function buildPythonCode(index){
-    const steps = taskSteps[index];
-
-    if(!steps.length) return "";
-
-    return steps.map(function(step){
-        return describeStep(step).code;
-    }).join("\n");
-}
-
-function showGeneratedCode(){
-    const code = buildPythonCode(currentMission);
-
-    generatedCode.textContent = code ||
-        "Додайте команди, щоб побачити програму Python.";
-}
-
-/* =====================================================
-   ОЧИЩЕННЯ КОНСТРУКТОРА
-===================================================== */
-
-function clearBuilder(){
-    if(!confirm("Очистити всі додані команди цього прикладу?")) return;
-
-    taskSteps[currentMission] = [];
-
-    closeConfig();
+function deleteStep(id){
+    const task = activeTask();
+    if(!task) return;
+    task.steps = task.steps.filter(s=>s.id !== id);
     renderSteps();
-    showGeneratedCode();
-
-    showFeedback("Конструктор очищено. Можна побудувати алгоритм заново.");
+    renderCode();
+    saveAll();
 }
 
-/* =====================================================
-   ПІДКАЗКА
-===================================================== */
-
-function showHint(){
-    hintBox.textContent = "💡 "+missions[currentMission].hint;
-    hintBox.style.display = "block";
+function pythonString(value){
+    return JSON.stringify(value || "");
 }
 
-/* =====================================================
-   ПОЧАТКОВИЙ СТАН
-===================================================== */
+function buildCode(task){
+    const lines = [];
+    lines.push("# " + (task.title || "Python-програма"));
+    lines.push("# Лінійний алгоритм");
+    lines.push("");
 
-loadMission(0);
+    task.steps.forEach((step,index)=>{
+        lines.push("# Крок " + (index+1));
 
+        if(step.type === "input"){
+            const prompt = step.prompt ? step.prompt + ": " : "";
+            if(step.dataType === "str"){
+                lines.push(step.variable + " = input(" + pythonString(prompt) + ")");
+            }else{
+                lines.push(step.variable + " = " + step.dataType +
+                    "(input(" + pythonString(prompt) + "))");
+            }
+        }
+
+        if(step.type === "calculate"){
+            lines.push(step.target + " = " + step.left + " " +
+                step.operator + " " + step.right);
+        }
+
+        if(step.type === "print"){
+            if(step.prefix){
+                lines.push("print(" + pythonString(step.prefix + " ") +
+                    ", " + step.variable + ")");
+            }else{
+                lines.push("print(" + step.variable + ")");
+            }
+        }
+        lines.push("");
+    });
+
+    if(!task.steps.length){
+        return "# Додайте команди в конструктор";
+    }
+    return lines.join("\n").trimEnd();
+}
+
+function validateSteps(task){
+    const defined = new Set();
+    const errors = [];
+    const warnings = [];
+    const variables = [];
+
+    task.steps.forEach((step,index)=>{
+        const n = index + 1;
+
+        if(step.type === "input"){
+            if(defined.has(step.variable)){
+                warnings.push(`Крок ${n}: змінна ${step.variable} уже існує. Її значення буде замінено.`);
+            }
+            defined.add(step.variable);
+            if(!variables.includes(step.variable)) variables.push(step.variable);
+        }
+
+        if(step.type === "calculate"){
+            [step.left,step.right].forEach(operand=>{
+                if(validIdentifier(operand) && !defined.has(operand)){
+                    errors.push(`Крок ${n}: змінна «${operand}» використовується раніше, ніж їй надано значення.`);
+                }
+            });
+            if(!defined.has(step.target) && !variables.includes(step.target)){
+                variables.push(step.target);
+            }
+            defined.add(step.target);
+        }
+
+        if(step.type === "print" && !defined.has(step.variable)){
+            errors.push(`Крок ${n}: змінна «${step.variable}» ще не має значення.`);
+        }
+    });
+
+    return {errors,warnings,variables};
+}
+
+function renderCode(){
+    const task = activeTask();
+    if(!task) return;
+
+    $("pythonCode").textContent = buildCode(task);
+
+    const result = validateSteps(task);
+    const box = $("validationBox");
+    const state = $("codeState");
+
+    if(result.errors.length){
+        box.className = "validation bad";
+        box.innerHTML = "<strong>Потрібно виправити:</strong><br>" +
+            result.errors.map(e=>escapeHtml(e)).join("<br>");
+        state.textContent = "Є помилки";
+        state.style.color = "#ff9999";
+    }else if(result.warnings.length){
+        box.className = "validation info";
+        box.innerHTML = "<strong>Зауваження:</strong><br>" +
+            result.warnings.map(e=>escapeHtml(e)).join("<br>") +
+            "<br>Порядок використання змінних правильний.";
+        state.textContent = "Перевірте";
+        state.style.color = "#ffbd69";
+    }else if(task.steps.length){
+        box.className = "validation good";
+        box.textContent = "✓ Послідовність команд перевірена. Усі змінні використовуються після створення.";
+        state.textContent = "Без помилок";
+        state.style.color = "#55d68b";
+    }else{
+        box.className = "validation info";
+        box.textContent = "Додайте команди, щоб побудувати програму.";
+        state.textContent = "Очікування";
+        state.style.color = "#9aadc3";
+    }
+
+    $("variableList").innerHTML = "";
+    if(result.variables.length){
+        result.variables.forEach(v=>{
+            const chip = document.createElement("span");
+            chip.className = "variable-chip";
+            chip.textContent = v;
+            $("variableList").appendChild(chip);
+        });
+    }else{
+        $("variableList").innerHTML = '<span class="hint">Змінні з’являться після додавання команд.</span>';
+    }
+
+    const plan = $("algorithmPlan");
+    if(!task.steps.length){
+        plan.innerHTML = '<div class="empty">Після додавання команд тут з’явиться послідовність дій програми.</div>';
+    }else{
+        plan.innerHTML = "";
+        task.steps.forEach((step,index)=>{
+            const info = describeStep(step);
+            const item = document.createElement("div");
+            item.style.cssText = "padding:8px 0;border-bottom:1px solid #263b54;font-size:12px;line-height:1.5";
+            const strong = document.createElement("strong");
+            strong.style.color = "#8ecaff";
+            strong.textContent = (index+1) + ". " + info.name + ": ";
+            const span = document.createElement("span");
+            span.textContent = info.description;
+            item.append(strong,span);
+            plan.appendChild(item);
+        });
+    }
+}
+
+function escapeHtml(value){
+    return String(value).replace(/[&<>"']/g,char=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    }[char]));
+}
+
+async function copyCode(){
+    const code = $("pythonCode").textContent;
+    try{
+        await navigator.clipboard.writeText(code);
+        $("saveStatus").textContent = "✓ Код скопійовано";
+    }catch(error){
+        const area = document.createElement("textarea");
+        area.value = code;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+        $("saveStatus").textContent = "✓ Код скопійовано";
+    }
+}
+
+function exportBackup(){
+    const data = {
+        app:"Python Constructor",
+        version:1,
+        exportedAt:new Date().toISOString(),
+        tasks,
+        activeTaskId
+    };
+    const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "python-constructor-backup.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    $("saveStatus").textContent = "Резервну копію підготовлено";
+}
+
+function importBackup(file){
+    const reader = new FileReader();
+    reader.onload = ()=>{
+        try{
+            const data = JSON.parse(reader.result);
+            if(!data || !Array.isArray(data.tasks)){
+                throw new Error("Невірний формат");
+            }
+            if(!confirm("Імпорт замінить поточний список задач. Продовжити?")) return;
+
+            tasks = data.tasks.map(task=>({
+                id:task.id || makeId(),
+                title:task.title || "Без назви",
+                goal:task.goal || "",
+                condition:task.condition || "",
+                analysis:task.analysis || "",
+                steps:Array.isArray(task.steps) ? task.steps : []
+            }));
+            if(!tasks.length) tasks = [createTask()];
+            activeTaskId = tasks.some(t=>t.id === data.activeTaskId)
+                ? data.activeTaskId : tasks[0].id;
+
+            closeConfig();
+            renderAll();
+            saveAll();
+            $("saveStatus").textContent = "✓ Резервну копію відновлено";
+        }catch(error){
+            alert("Не вдалося відкрити файл. Перевірте, чи це резервна копія Python Конструктора.");
+        }
+    };
+    reader.readAsText(file);
+}
+
+$("newTaskBtn").addEventListener("click",addNewTask);
+$("sideNewBtn").addEventListener("click",addNewTask);
+$("deleteBtn").addEventListener("click",deleteTask);
+$("renameBtn").addEventListener("click",renameTask);
+$("saveStepBtn").addEventListener("click",saveStep);
+$("cancelStepBtn").addEventListener("click",closeConfig);
+$("clearStepsBtn").addEventListener("click",()=>{
+    const task = activeTask();
+    if(!task || !task.steps.length) return;
+    if(!confirm("Очистити всі команди цього алгоритму?")) return;
+    task.steps = [];
+    renderSteps();
+    renderCode();
+    saveAll();
+});
+document.querySelectorAll(".category-card").forEach(card=>{
+    card.addEventListener("click",()=>openConfig(card.dataset.type));
+});
+$("copyCodeBtn").addEventListener("click",copyCode);
+$("copyCodeBtn2").addEventListener("click",copyCode);
+$("exportBtn").addEventListener("click",exportBackup);
+$("importBtn").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",event=>{
+    const file = event.target.files[0];
+    if(file) importBackup(file);
+    event.target.value = "";
+});
+$("printBtn").addEventListener("click",()=>window.print());
+
+loadAll();
+renderAll();
 </script>
 </body>
 </html>
