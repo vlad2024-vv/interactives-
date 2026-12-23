@@ -627,8 +627,8 @@ footer{
      <h3>🐍 Як працює перевірка?</h3>
      <p>
       Програма запускається в окремому потоці браузера на Python.
-      Система перевіряє використання змінних, введення, розгалуження
-      та результати на кількох контрольних наборах даних.
+      Система перевіряє введення, структуру розгалуження
+      та фактичні результати на кількох контрольних наборах даних.
      </p>
     </div>
    </div>
@@ -683,11 +683,11 @@ const missions = [
  {
   title: "Температура",
   level: "Проста задача",
-  description: "Визнач, чи температура не нижче нуля.",
+  description: "Визнач, чи температура нижче нуля.",
 
-  variables: ["temperature", "result"],
   inputCount: 1,
-  minIfCount: 1,
+  minElifCount: 0,
+  requireElse: true,
 
   tests: [
    {input:["-5"], expected:"Нижче нуля"},
@@ -701,21 +701,20 @@ const missions = [
    Користувач вводить температуру повітря в градусах Цельсія.
    Створи програму, яка визначить, чи температура нижче нуля.<br><br>
 
-   Використай змінні:
-   <ul>
-    <li><span class="var">temperature</span> — введена температура;</li>
-    <li><span class="var">result</span> — текстовий результат.</li>
-   </ul>
-
-   Якщо температура менша за 0, програма повинна вивести
+   Якщо температура менша за 0, виведи
    <strong>«Нижче нуля»</strong>.<br>
    В іншому випадку виведи <strong>«Не нижче нуля»</strong>.<br><br>
 
-   Використай конструкцію <code>if ... else</code>.
-   Результат виведи за допомогою <code>print()</code>.
+   Отримай температуру за допомогою <code>input()</code>.
+   Використай конструкцію <code>if ... else</code>.<br><br>
+
+   <strong>Спосіб виведення обирай самостійно:</strong>
+   можеш вивести повідомлення безпосередньо всередині відповідної гілки
+   або присвоїти його змінній і вивести після розгалуження.
+   Назви змінних можеш обирати сам.
   `,
 
-  hint: "Порівняй temperature з нулем. Якщо значення менше за 0 — присвой result текст «Нижче нуля». В іншому випадку присвой інший текст. Наприкінці виведи result.",
+  hint: "Порівняй введену температуру з нулем. Якщо вона менша за 0 — виведи «Нижче нуля», інакше — «Не нижче нуля». Можеш використати print() у кожній гілці або зберегти текст у змінній і вивести його після розгалуження.",
 
   success: "Чудово! Умова if/else працює правильно."
  },
@@ -725,9 +724,9 @@ const missions = [
   level: "Середня задача",
   description: "Визнач вартість квитка залежно від віку відвідувача.",
 
-  variables: ["age", "price"],
   inputCount: 1,
-  minIfCount: 2,
+  minElifCount: 1,
+  requireElse: true,
 
   tests: [
    {input:["5"], expected:"0"},
@@ -750,18 +749,17 @@ const missions = [
     <li>від 18 років — 200 грн.</li>
    </ul>
 
-   Використай змінні:
-   <ul>
-    <li><span class="var">age</span> — вік відвідувача;</li>
-    <li><span class="var">price</span> — вартість квитка.</li>
-   </ul>
-
    Отримай вік за допомогою <code>input()</code>.
-   Для вибору ціни використай <code>if</code>, <code>elif</code> та <code>else</code>.
-   Виведи значення <strong>price</strong>.
+   Для вибору ціни використай ланцюжок
+   <code>if</code>, <code>elif</code> та <code>else</code>.<br><br>
+
+   Виведи правильну вартість квитка.
+   Можеш виводити її безпосередньо у відповідній гілці
+   або зберегти у змінній і вивести після розгалуження.
+   Назви змінних обирай самостійно.
   `,
 
-  hint: "Спочатку перевір, чи вік менший за 7. Наступною умовою перевір, чи вік менший за 18. Якщо обидві умови хибні — встанови повну вартість квитка.",
+  hint: "Спочатку перевір, чи вік менший за 7. Якщо ні — перевір, чи він менший за 18. Для решти випадків використай else. У кожній гілці потрібно вивести відповідну ціну; назву змінної, якщо вона потрібна, обирай сам.",
 
   success: "Правильно! Програма враховує всі три вікові категорії."
  },
@@ -771,9 +769,9 @@ const missions = [
   level: "Складніша задача",
   description: "Визнач рівень результату за кількістю набраних балів.",
 
-  variables: ["score", "grade"],
   inputCount: 1,
-  minIfCount: 3,
+  minElifCount: 2,
+  requireElse: true,
 
   tests: [
    {input:["100"], expected:"Відмінно"},
@@ -798,19 +796,17 @@ const missions = [
     <li>менше ніж 60 балів — «Потрібно попрацювати».</li>
    </ul>
 
-   Використай змінні:
-   <ul>
-    <li><span class="var">score</span> — кількість набраних балів;</li>
-    <li><span class="var">grade</span> — текстова оцінка результату.</li>
-   </ul>
-
    Отримай кількість балів від користувача.
    Послідовно перевір умови за допомогою
-   <code>if</code>, <code>elif</code> та <code>else</code>.
-   Виведи значення <strong>grade</strong>.
+   <code>if</code>, двох <code>elif</code> та <code>else</code>.<br><br>
+
+   Виведи відповідний текстовий результат.
+   Можеш виводити його безпосередньо у відповідній гілці
+   або зберегти у змінній і вивести після розгалуження.
+   Назви змінних обирай самостійно.
   `,
 
-  hint: "Починай із найбільшого порога: спочатку перевір score >= 90. Потім послідовно перевір пороги 75 і 60. Для всіх інших значень використай else.",
+  hint: "Починай із найбільшого порога: спочатку перевір score >= 90, потім — score >= 75 і score >= 60. Для решти значень використай else. У кожній гілці виведи відповідний текст або збережи його у змінній для подальшого виведення.",
 
   success: "Відмінно! Ти правильно побудував ланцюжок умов if/elif/else."
  }
@@ -1187,31 +1183,19 @@ import json
 result = {
  "output": "",
  "error": "",
- "assigned": [],
- "used": [],
  "input_calls": 0,
  "print_calls": 0,
- "if_count": 0
+ "if_chains": []
 }
 
 try:
  tree = ast.parse(__student_code)
 
- assigned = set()
- used = set()
  input_calls = 0
  print_calls = 0
- if_count = 0
+ if_chains = []
 
  for node in ast.walk(tree):
-  if isinstance(node, ast.Name):
-   if isinstance(node.ctx, ast.Store):
-    assigned.add(node.id)
-   elif isinstance(node.ctx, ast.Load):
-    used.add(node.id)
-
-  if isinstance(node, ast.If):
-   if_count += 1
 
   if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
    if node.func.id == "input":
@@ -1219,11 +1203,27 @@ try:
    elif node.func.id == "print":
     print_calls += 1
 
- result["assigned"] = list(assigned)
- result["used"] = list(used)
+  if isinstance(node, ast.If):
+   current = node
+   elif_count = 0
+
+   while (
+    len(current.orelse) == 1
+    and isinstance(current.orelse[0], ast.If)
+   ):
+    elif_count += 1
+    current = current.orelse[0]
+
+   has_else = len(current.orelse) > 0
+
+   if_chains.append({
+    "elif_count": elif_count,
+    "has_else": has_else
+   })
+
  result["input_calls"] = input_calls
  result["print_calls"] = print_calls
- result["if_count"] = if_count
+ result["if_chains"] = if_chains
 
  old_input = builtins.input
  input_iter = iter(__input_values)
@@ -1379,11 +1379,11 @@ function runPythonTests(code, tests){
 
 function normalizeOutput(value){
  return String(value)
-  .replace(/\\r\\n/g, "\\n")
-  .split("\\n")
+  .replace(/\r\n/g, "\n")
+  .split("\n")
   .map(line => line.trim())
   .filter(line => line.length > 0)
-  .pop() || "";
+  .join("\n");
 }
 
 async function validateSolution(code, mission){
@@ -1393,23 +1393,7 @@ async function validateSolution(code, mission){
  if(first.error){
   return {
    ok: false,
-   message: "Під час виконання програми виникла помилка:\\n" + first.error
-  };
- }
-
- const assigned = new Set(first.assigned);
- const used = new Set(first.used);
-
- const missing = mission.variables.filter(name =>
-  !assigned.has(name) || !used.has(name)
- );
-
- if(missing.length){
-  return {
-   ok: false,
-   message:
-    "Перевір назви змінних. Потрібно створити та використати: " +
-    missing.join(", ") + "."
+   message: "Під час виконання програми виникла помилка:\n" + first.error
   };
  }
 
@@ -1417,7 +1401,7 @@ async function validateSolution(code, mission){
   return {
    ok: false,
    message:
-    "Програма повинна отримати всі потрібні дані за допомогою input()."
+    "Програма повинна отримати потрібні дані за допомогою input()."
   };
  }
 
@@ -1429,12 +1413,25 @@ async function validateSolution(code, mission){
   };
  }
 
- if(first.if_count < mission.minIfCount){
+ const hasRequiredBranch = first.if_chains.some(chain =>
+  chain.elif_count >= mission.minElifCount &&
+  (!mission.requireElse || chain.has_else)
+ );
+
+ if(!hasRequiredBranch){
+  let requirement = "if ... else";
+
+  if(mission.minElifCount === 1){
+   requirement = "if ... elif ... else";
+  }else if(mission.minElifCount >= 2){
+   requirement = "if ... elif ... elif ... else";
+  }
+
   return {
    ok: false,
    message:
-    "У програмі потрібно використати розгалуження відповідної складності. " +
-    "Перевір вимогу щодо if, elif та else в умові задачі."
+    "Перевір структуру розгалуження. Для цієї задачі потрібно використати " +
+    requirement + "."
   };
  }
 
@@ -1445,7 +1442,7 @@ async function validateSolution(code, mission){
    return {
     ok: false,
     message:
-     "На одному з контрольних наборів даних виникла помилка:\\n" +
+     "На одному з контрольних наборів даних виникла помилка:\n" +
      result.error
    };
   }
@@ -1472,7 +1469,7 @@ async function validateSolution(code, mission){
   message: "Усі контрольні тести пройдено!",
   details:
    "Перевірено " + mission.tests.length +
-   " наборів даних. Змінні, введення, розгалуження та результат відповідають умові."
+   " наборів даних. Введення, структура розгалуження та фактичний результат відповідають умові."
  };
 }
 
@@ -1623,7 +1620,7 @@ async function checkCode(){
 
   consoleOutput.textContent =
    result.details
-    ? result.message + "\\n" + result.details
+    ? result.message + "\n" + result.details
     : result.message;
 
   if(result.ok){
