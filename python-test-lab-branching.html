@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Python Test Lab — три практичні задачі на розгалуження if, elif, else.">
+<title>Python Test Lab — Розгалуження</title>
+
+<style>
+:root{
+ --bg:#07111f;
+ --panel:#101e30;
+ --panel2:#15263b;
+ --border:#263b54;
+ --text:#e8f0fa;
+ --muted:#9aadc3;
+ --green:#55d68b;
+ --blue:#55aaff;
+ --orange:#ffbd69;
+ --red:#ff7777;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:
+  radial-gradient(circle at 15% 10%,#12365b 0,transparent 30%),
+  radial-gradient(circle at 90% 85%,#18284c 0,transparent 28%),
+  var(--bg);
+ color:var(--text);
+ font-family:"Segoe UI",Arial,sans-serif;
+}
+header{
+ position:relative;
+ z-index:2;
+ display:flex;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+ padding:22px 5%;
+ border-bottom:1px solid var(--border);
+ background:rgba(7,17,31,.94);
+}
+header:after{
+ content:"";
+ position:absolute;
+ left:0;right:0;top:0;
+ height:4px;
+ background:linear-gradient(90deg,#3776ab,#55aaff,#55d68b,#ffd343);
+}
+.logo{display:flex;align-items:center;gap:13px}
+.python-icon{
+ width:48px;height:48px;
+ display:grid;place-items:center;
+ border-radius:13px;
+ background:linear-gradient(135deg,#3776ab,#ffd343);
+ color:#102033;
+ font-size:25px;font-weight:900;
+}
+.logo h1{margin:0;font-size:23px}
+.logo p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.home-link{
+ margin-left:auto;
+ padding:10px 16px;
+ border:1px solid #397bb5;
+ border-radius:9px;
+ background:#183b5b;
+ color:#e1f1ff;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:700;
+}
+.container{
+ max-width:1450px;
+ margin:auto;
+ padding:28px 4%;
+}
+.intro{margin-bottom:22px}
+.intro h2{font-size:clamp(25px,4vw,36px);margin:0 0 10px}
+.intro p{color:var(--muted);line-height:1.6;max-width:950px;margin:0}
+.registration-card{
+ max-width:680px;
+ margin:8px auto 30px;
+ padding:28px;
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:16px;
+ box-shadow:0 18px 45px #0003;
+}
+.registration-card h2{margin:0 0 9px;font-size:25px}
+.registration-card>p{color:var(--muted);line-height:1.6;margin:0 0 22px}
+.registration-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:16px;
+}
+.registration-field{display:flex;flex-direction:column;gap:7px}
+.registration-field label{color:#c9d9eb;font-size:13px;font-weight:700}
+.registration-field input,
+.registration-field select{
+ width:100%;
+ min-height:46px;
+ padding:11px 13px;
+ border:1px solid var(--border);
+ border-radius:9px;
+ outline:none;
+ background:#08121e;
+ color:var(--text);
+ font:inherit;
+}
+.registration-submit{
+ width:100%;
+ margin-top:20px;
+ min-height:48px;
+ border:0;
+ border-radius:9px;
+ background:linear-gradient(135deg,#3889d6,#2675b9);
+ color:white;
+ font-size:15px;
+ font-weight:700;
+ cursor:pointer;
+}
+.registration-note,.editor-help,.save-message{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.5;
+}
+.registration-note{margin-top:13px}
+.resume-box{
+ display:none;
+ margin:0 0 18px;
+ padding:14px;
+ border:1px solid #397bb5;
+ border-radius:10px;
+ background:#14283e;
+ color:#c9e5ff;
+ line-height:1.5;
+}
+.resume-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.resume-actions button,.save-button{
+ padding:9px 13px;
+ border:1px solid #397bb5;
+ border-radius:8px;
+ background:#183b5b;
+ color:#e1f1ff;
+ font-weight:700;
+ cursor:pointer;
+}
+.resume-actions .new-attempt{background:#29384b;border-color:#53677e}
+.progress-area,.sidebar,.main-panel{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:14px;
+ overflow:hidden;
+}
+.progress-area{padding:17px 20px;margin-bottom:22px}
+.progress-top{
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-bottom:12px;
+}
+.progress-top strong{color:var(--green)}
+.progress-track{
+ height:9px;
+ background:#26364a;
+ border-radius:20px;
+ overflow:hidden;
+}
+.progress-fill{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#3889d6,#55d68b);
+ transition:width .4s;
+}
+.save-controls{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:14px;
+}
+.save-message{flex:1;min-width:180px}
+.save-button{padding:10px 16px}
+.save-button:disabled{opacity:.55;cursor:not-allowed}
+.workspace{
+ display:grid;
+ grid-template-columns:270px minmax(0,1fr);
+ gap:20px;
+ align-items:start;
+}
+.sidebar-title{
+ padding:18px;
+ border-bottom:1px solid var(--border);
+ font-weight:700;
+}
+.mission-list{padding:10px}
+.mission{
+ width:100%;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:13px 11px;
+ margin-bottom:5px;
+ border:1px solid transparent;
+ border-radius:10px;
+ background:transparent;
+ color:var(--text);
+ text-align:left;
+ cursor:pointer;
+}
+.mission:hover{background:var(--panel2)}
+.mission.active{background:#183452;border-color:#3679b7}
+.mission-number{
+ width:32px;height:32px;
+ flex-shrink:0;
+ display:grid;place-items:center;
+ border-radius:9px;
+ background:#263b54;
+ color:#b9d9fa;
+ font-weight:700;
+}
+.mission.done .mission-number{background:#1d6949;color:#a9ffd0}
+.mission-name{font-size:14px;font-weight:600}
+.mission-status{
+ display:block;
+ margin-top:4px;
+ color:var(--muted);
+ font-size:11px;
+}
+.sidebar-note{
+ margin:10px;
+ padding:13px;
+ border-radius:10px;
+ background:#122a3c;
+ color:#b8d5ed;
+ font-size:12px;
+ line-height:1.5;
+}
+.task-header{padding:21px 23px;border-bottom:1px solid var(--border)}
+.task-label{
+ color:var(--green);
+ text-transform:uppercase;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1.2px;
+}
+.task-header h2{margin:7px 0;font-size:25px}
+.task-header p{color:var(--muted);line-height:1.6;margin:0}
+.task-content{padding:22px}
+.instruction{
+ padding:15px 17px;
+ margin-bottom:20px;
+ border-left:4px solid var(--blue);
+ border-radius:8px;
+ background:#14283e;
+ line-height:1.7;
+}
+.instruction strong{color:#8ecaff}
+.instruction .var{
+ color:#ffd58b;
+ font-weight:800;
+ font-family:Consolas,monospace;
+ background:#ffd58b17;
+ padding:1px 5px;
+ border-radius:4px;
+}
+.editor-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+ padding:12px 15px;
+ border:1px solid #263b54;
+ border-bottom:0;
+ border-radius:10px 10px 0 0;
+ background:#0b1725;
+ color:#b9cce0;
+ font-size:13px;
+}
+.editor-dots{display:flex;gap:6px}
+.editor-dots span{width:9px;height:9px;border-radius:50%;background:#ff7777}
+.editor-dots span:nth-child(2){background:#ffbd69}
+.editor-dots span:nth-child(3){background:#55d68b}
+textarea.code-editor{
+ display:block;
+ width:100%;
+ min-height:290px;
+ resize:vertical;
+ padding:19px;
+ border:1px solid #263b54;
+ border-radius:0 0 10px 10px;
+ outline:none;
+ background:#08121e;
+ color:#d8eaff;
+ font-family:Consolas,"Courier New",monospace;
+ font-size:15px;
+ line-height:1.7;
+ tab-size:4;
+}
+.editor-help{margin:9px 0 17px}
+.actions{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:16px 0 20px;
+}
+button.action{
+ padding:12px 19px;
+ border:0;
+ border-radius:9px;
+ font-size:14px;
+ font-weight:700;
+ cursor:pointer;
+}
+.run-btn{background:var(--green);color:#082218}
+.hint-btn{background:#244667;color:#d8ecff}
+.clear-btn{background:#29384b;color:#d6e0ec}
+button.action:disabled{opacity:.55;cursor:not-allowed}
+.console{
+ border:1px solid #263b54;
+ border-radius:10px;
+ overflow:hidden;
+ background:#07111b;
+}
+.console-head{
+ padding:11px 15px;
+ background:#132235;
+ color:#b8cce1;
+ font-size:13px;
+ font-weight:700;
+}
+.console-body{
+ min-height:110px;
+ padding:17px;
+ color:#a9f2c4;
+ font-family:Consolas,monospace;
+ font-size:14px;
+ line-height:1.7;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.feedback{
+ display:none;
+ margin-top:17px;
+ padding:15px;
+ border-radius:9px;
+ line-height:1.6;
+}
+.feedback.success{
+ display:block;
+ background:#123b2c;
+ border:1px solid #27784f;
+ color:#b5f5d0;
+}
+.feedback.error{
+ display:block;
+ background:#3c2228;
+ border:1px solid #82404b;
+ color:#ffc2c8;
+}
+.feedback.info{
+ display:block;
+ background:#14283e;
+ border:1px solid #3679b7;
+ color:#c9e5ff;
+}
+.hint{
+ display:none;
+ margin-top:15px;
+ padding:15px;
+ border:1px solid #75603a;
+ border-radius:9px;
+ background:#332d1e;
+ color:#ffe0a7;
+ line-height:1.6;
+}
+.bottom-info{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;
+ margin-top:20px;
+}
+.info-card{
+ padding:16px;
+ border:1px solid var(--border);
+ border-radius:11px;
+ background:var(--panel2);
+}
+.info-card h3{margin:0 0 9px;font-size:15px}
+.info-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+code{color:#ffd58b;font-family:Consolas,monospace}
+body:not(.started) .intro,
+body:not(.started) .progress-area,
+body:not(.started) .workspace{display:none}
+body.started #registrationCard{display:none}
+footer{
+ padding:25px 15px;
+ color:#71869d;
+ font-size:12px;
+ text-align:center;
+}
+.snow-layer{
+ position:fixed;
+ inset:0;
+ z-index:20;
+ overflow:hidden;
+ pointer-events:none;
+}
+.snowflake{
+ position:absolute;
+ top:-25px;
+ color:#eaf6ff;
+ opacity:.65;
+ text-shadow:0 0 8px #bee1ff8c;
+ user-select:none;
+ animation:snowFall linear infinite;
+}
+@keyframes snowFall{
+ to{transform:translate3d(45px,110vh,0) rotate(360deg)}
+}
+@media(max-width:850px){
+ .workspace{grid-template-columns:1fr}
+ .mission-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ header{padding:15px 4%}
+ .logo h1{font-size:19px}
+ .container{padding:20px 3%}
+ .task-content{padding:15px}
+ .mission-list,.registration-grid,.bottom-info{grid-template-columns:1fr}
+ .registration-card{padding:20px 16px}
+ textarea.code-editor{font-size:13px;min-height:250px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+ }
+}
+</style>
+</head>
+
+<body>
+<div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+<header>
+ <div class="logo">
+  <div class="python-icon">Py</div>
+  <div>
+   <h1>Python Test Lab</h1>
+   <p>3 практичні задачі · розгалуження · 30 балів</p>
+  </div>
+ </div>
+ <a class="home-link" href="https://vlad2024-vv.github.io/interactives-/">← На головну</a>
+</header>
+
+<div class="container">
+
+<section class="registration-card" id="registrationCard">
+ <h2>Початок роботи</h2>
+ <p>Вкажи свої дані. Виконай три практичні задачі на розгалуження в Python.</p>
+
+ <div class="resume-box" id="resumeBox">
+  <strong>Знайдено збережену роботу на цьому пристрої.</strong>
+  <div id="resumeInfo"></div>
+  <div class="resume-actions">
+   <button type="button" onclick="resumeSavedWork()">Продовжити роботу</button>
+   <button type="button" class="new-attempt" onclick="discardSavedWork()">Почати нову спробу</button>
+  </div>
+ </div>
+
+ <form id="studentForm" onsubmit="startLab(event)">
+  <div class="registration-grid">
+   <div class="registration-field">
+    <label for="studentSurname">Прізвище</label>
+    <input id="studentSurname" name="surname" type="text" maxlength="60" autocomplete="family-name" required>
+   </div>
+
+   <div class="registration-field">
+    <label for="studentFirstName">Ім’я</label>
+    <input id="studentFirstName" name="firstName" type="text" maxlength="60" autocomplete="given-name" required>
+   </div>
+
+   <div class="registration-field">
+    <label for="studentClass">Клас</label>
+    <select id="studentClass" name="studentClass" required>
+     <option value="">Оберіть клас</option>
+     <option>8-А</option>
+     <option>8-Б</option>
+     <option>9-А</option>
+     <option>10-А/П</option>
+     <option>10-П/П</option>
+     <option>10-Т/П</option>
+     <option>10-К</option>
+     <option>10-А</option>
+     <option>10-Х</option>
+     <option>10-У</option>
+     <option>11-Т</option>
+    </select>
+   </div>
+  </div>
+
+  <button class="registration-submit" type="submit">Почати Python Test Lab →</button>
+
+  <div class="registration-note">
+   Код і прогрес автоматично зберігаються в цьому браузері.
+   Після успішної перевірки кожної задачі прогрес надсилається до журналу вчителя.
+  </div>
+ </form>
+</section>
+
+<section class="intro">
+ <h2>Розгалуження в Python</h2>
+ <p>
+  Навчися використовувати <code>if</code>, <code>elif</code> та <code>else</code>.
+  Починай із простої умови й поступово переходь до складніших алгоритмів.
+ </p>
+</section>
+
+<section class="progress-area">
+ <div class="progress-top">
+  <span>Твій прогрес</span>
+  <strong id="progressText">Виконано 0 із 3 задач · 0/30 балів</strong>
+ </div>
+
+ <div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+ </div>
+
+ <div class="save-controls">
+  <span class="save-message" id="saveMessage">
+   Після початку роботи код зберігатиметься автоматично.
+  </span>
+  <button type="button" class="save-button" id="saveButton" onclick="manualSave()" disabled>
+   💾 Зберегти результат
+  </button>
+ </div>
+</section>
+
+<div class="workspace" id="practicalWorkspace">
+
+ <aside class="sidebar">
+  <div class="sidebar-title">Практичні задачі</div>
+  <div class="mission-list" id="missionList"></div>
+
+  <div class="sidebar-note">
+   <strong>Пам’ятай!</strong><br>
+   <code>if</code> — перевіряє умову.<br>
+   <code>elif</code> — перевіряє наступну умову, якщо попередня хибна.<br>
+   <code>else</code> — виконується, якщо жодна попередня умова не підійшла.
+   <br><br>
+   Після успішної перевірки задача отримує 10 балів.
+  </div>
+ </aside>
+
+ <main class="main-panel">
+  <div class="task-header">
+   <div class="task-label" id="taskLabel">Задача 1 із 3 · 10 балів</div>
+   <h2 id="taskTitle">Температура</h2>
+   <p id="taskDescription"></p>
+  </div>
+
+  <div class="task-content">
+   <div class="instruction" id="taskInstruction"></div>
+
+   <div class="editor-title">
+    <div class="editor-dots"><span></span><span></span><span></span></div>
+    <span>main.py</span>
+    <span>Python</span>
+   </div>
+
+   <textarea
+    class="code-editor"
+    id="codeEditor"
+    spellcheck="false"
+    autocapitalize="off"
+    autocomplete="off"
+    autocorrect="off"
+    placeholder="# Напиши свою програму тут..."
+   ></textarea>
+
+   <div class="editor-help" id="editorHelp">
+    Напиши програму. Код автоматично зберігається на цьому пристрої.
+    Можеш додавати власні повідомлення в input() і print().
+   </div>
+
+   <div class="actions">
+    <button class="action run-btn" id="runButton" onclick="checkCode()">
+     ▶ Запустити й перевірити
+    </button>
+    <button class="action hint-btn" id="hintButton" onclick="showHint()">
+     💡 Підказка
+    </button>
+    <button class="action clear-btn" id="clearButton" onclick="clearCode()">
+     ⌫ Очистити редактор
+    </button>
+   </div>
+
+   <div class="console">
+    <div class="console-head">▸ Консоль Python / результат перевірки</div>
+    <div class="console-body" id="consoleOutput">
+     Напиши програму та натисни «Запустити й перевірити».
+    </div>
+   </div>
+
+   <div class="feedback" id="feedback"></div>
+   <div class="hint" id="hintBox"></div>
+
+   <div class="bottom-info">
+    <div class="info-card">
+     <h3>⌨ Корисні команди</h3>
+     <p>
+      <code>input()</code> — введення даних.<br>
+      <code>int()</code> — перетворення на ціле число.<br>
+      <code>print()</code> — виведення результату.<br>
+      <code>if</code>, <code>elif</code>, <code>else</code> — розгалуження.
+     </p>
+    </div>
+
+    <div class="info-card">
+     <h3>🐍 Як працює перевірка?</h3>
+     <p>
+      Програма запускається в окремому потоці браузера на Python.
+      Система перевіряє використання змінних, введення, розгалуження
+      та результати на кількох контрольних наборах даних.
+     </p>
+    </div>
+   </div>
+  </div>
+ </main>
+</div>
+</div>
+
+<footer>Кабінет інформатики · Python Test Lab</footer>
+
+<script>
+"use strict";
+
+/* =========================================================
+   НАЛАШТУВАННЯ ТА ІНТЕГРАЦІЯ
+========================================================= */
+
+const RESULTS_WEB_APP_URL =
+ "https://script.google.com/macros/s/AKfycbwI6jESt5PyQp5Zei4ZNFGjiAYC7RwUcW9n4uYUGMHRh9xOCrKluwsAbO2ewjlqXw0P/exec";
+
+const EXERCISE_NAME = "Python Test Lab — Розгалуження";
+const MAX_POINTS = 30;
+const POINTS_PER_MISSION = 10;
+const STORAGE_KEY = "python_test_lab_branching_saved_work_v1";
+
+let student = null;
+let startedAt = null;
+let attemptId = null;
+let attemptFinished = false;
+let sendingResult = false;
+let saveQueue = Promise.resolve();
+
+let currentMission = 0;
+let completed = new Set();
+let points = 0;
+let codeByMission = {};
+
+let pythonWorker = null;
+let workerRequestId = 0;
+let workerPending = new Map();
+let workerBusy = false;
+let runInProgress = false;
+let savedDraftAvailable = false;
+let completionShown = false;
+
+/* =========================================================
+   ТРИ ПРАКТИЧНІ ЗАДАЧІ
+========================================================= */
+
+const missions = [
+
+ {
+  title: "Температура",
+  level: "Проста задача",
+  description: "Визнач, чи температура не нижче нуля.",
+
+  variables: ["temperature", "result"],
+  inputCount: 1,
+  minIfCount: 1,
+
+  tests: [
+   {input:["-5"], expected:"Нижче нуля"},
+   {input:["0"], expected:"Не нижче нуля"},
+   {input:["12"], expected:"Не нижче нуля"},
+   {input:["-1"], expected:"Нижче нуля"}
+  ],
+
+  instruction: `
+   <strong>Умова.</strong><br>
+   Користувач вводить температуру повітря в градусах Цельсія.
+   Створи програму, яка визначить, чи температура нижче нуля.<br><br>
+
+   Використай змінні:
+   <ul>
+    <li><span class="var">temperature</span> — введена температура;</li>
+    <li><span class="var">result</span> — текстовий результат.</li>
+   </ul>
+
+   Якщо температура менша за 0, програма повинна вивести
+   <strong>«Нижче нуля»</strong>.<br>
+   В іншому випадку виведи <strong>«Не нижче нуля»</strong>.<br><br>
+
+   Використай конструкцію <code>if ... else</code>.
+   Результат виведи за допомогою <code>print()</code>.
+  `,
+
+  hint: "Порівняй temperature з нулем. Якщо значення менше за 0 — присвой result текст «Нижче нуля». В іншому випадку присвой інший текст. Наприкінці виведи result.",
+
+  success: "Чудово! Умова if/else працює правильно."
+ },
+
+ {
+  title: "Вартість квитка",
+  level: "Середня задача",
+  description: "Визнач вартість квитка залежно від віку відвідувача.",
+
+  variables: ["age", "price"],
+  inputCount: 1,
+  minIfCount: 2,
+
+  tests: [
+   {input:["5"], expected:"0"},
+   {input:["7"], expected:"100"},
+   {input:["12"], expected:"100"},
+   {input:["17"], expected:"100"},
+   {input:["18"], expected:"200"},
+   {input:["65"], expected:"200"}
+  ],
+
+  instruction: `
+   <strong>Умова.</strong><br>
+   У кінотеатрі вартість квитка залежить від віку відвідувача.
+   Створи програму, яка визначить ціну квитка.<br><br>
+
+   Правила:
+   <ul>
+    <li>діти молодші за 7 років — безкоштовно (0 грн);</li>
+    <li>від 7 до 17 років включно — 100 грн;</li>
+    <li>від 18 років — 200 грн.</li>
+   </ul>
+
+   Використай змінні:
+   <ul>
+    <li><span class="var">age</span> — вік відвідувача;</li>
+    <li><span class="var">price</span> — вартість квитка.</li>
+   </ul>
+
+   Отримай вік за допомогою <code>input()</code>.
+   Для вибору ціни використай <code>if</code>, <code>elif</code> та <code>else</code>.
+   Виведи значення <strong>price</strong>.
+  `,
+
+  hint: "Спочатку перевір, чи вік менший за 7. Наступною умовою перевір, чи вік менший за 18. Якщо обидві умови хибні — встанови повну вартість квитка.",
+
+  success: "Правильно! Програма враховує всі три вікові категорії."
+ },
+
+ {
+  title: "Оцінка за результатом",
+  level: "Складніша задача",
+  description: "Визнач рівень результату за кількістю набраних балів.",
+
+  variables: ["score", "grade"],
+  inputCount: 1,
+  minIfCount: 3,
+
+  tests: [
+   {input:["100"], expected:"Відмінно"},
+   {input:["90"], expected:"Відмінно"},
+   {input:["89"], expected:"Добре"},
+   {input:["75"], expected:"Добре"},
+   {input:["74"], expected:"Задовільно"},
+   {input:["60"], expected:"Задовільно"},
+   {input:["59"], expected:"Потрібно попрацювати"}
+  ],
+
+  instruction: `
+   <strong>Умова.</strong><br>
+   Після виконання навчальної роботи учень отримав певну кількість балів.
+   Створи програму, яка визначить рівень результату.<br><br>
+
+   Використай такі правила:
+   <ul>
+    <li>90–100 балів — «Відмінно»;</li>
+    <li>75–89 балів — «Добре»;</li>
+    <li>60–74 бали — «Задовільно»;</li>
+    <li>менше ніж 60 балів — «Потрібно попрацювати».</li>
+   </ul>
+
+   Використай змінні:
+   <ul>
+    <li><span class="var">score</span> — кількість набраних балів;</li>
+    <li><span class="var">grade</span> — текстова оцінка результату.</li>
+   </ul>
+
+   Отримай кількість балів від користувача.
+   Послідовно перевір умови за допомогою
+   <code>if</code>, <code>elif</code> та <code>else</code>.
+   Виведи значення <strong>grade</strong>.
+  `,
+
+  hint: "Починай із найбільшого порога: спочатку перевір score >= 90. Потім послідовно перевір пороги 75 і 60. Для всіх інших значень використай else.",
+
+  success: "Відмінно! Ти правильно побудував ланцюжок умов if/elif/else."
+ }
+
+];
+
+/* =========================================================
+   ЕЛЕМЕНТИ СТОРІНКИ
+========================================================= */
+
+const editor = document.getElementById("codeEditor");
+const consoleOutput = document.getElementById("consoleOutput");
+const feedback = document.getElementById("feedback");
+const hintBox = document.getElementById("hintBox");
+const runButton = document.getElementById("runButton");
+
+/* =========================================================
+   ЛОКАЛЬНЕ ЗБЕРЕЖЕННЯ
+========================================================= */
+
+function createAttemptId(){
+ if(window.crypto && typeof window.crypto.randomUUID === "function"){
+  return window.crypto.randomUUID();
+ }
+
+ return "python-branching-" +
+  Date.now() + "-" +
+  Math.random().toString(36).substring(2,12);
+}
+
+function getDraft(){
+ codeByMission[currentMission] = editor.value;
+
+ return {
+  version: 1,
+  student,
+  startedAt,
+  attemptId,
+  attemptFinished,
+  currentMission,
+  completed: Array.from(completed),
+  points,
+  codes: codeByMission,
+  updatedAt: Date.now()
+ };
+}
+
+function saveDraft(){
+ if(!student || !attemptId) return;
+
+ try{
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(getDraft()));
+
+  const message = document.getElementById("saveMessage");
+  if(message){
+   message.textContent =
+    "Код і прогрес автоматично збережено на цьому пристрої.";
+  }
+ }catch(error){
+  console.warn("Не вдалося зберегти роботу:", error);
+
+  const message = document.getElementById("saveMessage");
+  if(message){
+   message.textContent =
+    "Браузер не дозволив локальне збереження. Не закривай сторінку.";
+  }
+ }
+}
+
+function readDraft(){
+ try{
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw) return null;
+
+  const data = JSON.parse(raw);
+
+  if(
+   !data ||
+   !data.student ||
+   !data.attemptId ||
+   !data.codes ||
+   typeof data.codes !== "object"
+  ){
+   return null;
+  }
+
+  return data;
+ }catch(error){
+  console.warn("Не вдалося прочитати чернетку:", error);
+  return null;
+ }
+}
+
+function checkForSavedDraft(){
+ const data = readDraft();
+ if(!data) return;
+
+ savedDraftAvailable = true;
+
+ document.getElementById("resumeBox").style.display = "block";
+
+ const date = new Date(data.updatedAt || Date.now());
+
+ document.getElementById("resumeInfo").textContent =
+  "Учень: " +
+  (data.student.surname || "") + " " +
+  (data.student.firstName || "") +
+  ", клас " + (data.student.studentClass || "") +
+  ". Останнє збереження: " +
+  date.toLocaleString("uk-UA") + ".";
+
+ document.getElementById("studentSurname").value =
+  data.student.surname || "";
+
+ document.getElementById("studentFirstName").value =
+  data.student.firstName || "";
+
+ document.getElementById("studentClass").value =
+  data.student.studentClass || "";
+}
+
+function resumeSavedWork(){
+ const data = readDraft();
+ if(!data) return;
+
+ student = data.student;
+ startedAt = Number(data.startedAt) || Date.now();
+ attemptId = data.attemptId;
+ attemptFinished = !!data.attemptFinished;
+
+ currentMission = Math.max(
+  0,
+  Math.min(missions.length - 1, Number(data.currentMission) || 0)
+ );
+
+ completed = new Set(
+  (Array.isArray(data.completed) ? data.completed : [])
+   .map(Number)
+   .filter(n => n >= 0 && n < missions.length)
+ );
+
+ points = completed.size * POINTS_PER_MISSION;
+
+ codeByMission = {};
+
+ for(let i = 0; i < missions.length; i++){
+  codeByMission[i] =
+   typeof data.codes[i] === "string" ? data.codes[i] : "";
+ }
+
+ document.body.classList.add("started");
+
+ document.getElementById("resumeBox").style.display = "none";
+ document.getElementById("saveButton").disabled = false;
+
+ renderMissionList();
+ loadMission(currentMission, false);
+ updateProgress();
+
+ document.getElementById("saveMessage").textContent =
+  "Попередню роботу відновлено. Можеш продовжувати.";
+
+ savedDraftAvailable = false;
+
+ if(!attemptFinished){
+  sendProgress("У процесі");
+ }
+}
+
+function discardSavedWork(){
+ if(!confirm("Видалити збережену роботу на цьому пристрої та почати спочатку?")){
+  return;
+ }
+
+ localStorage.removeItem(STORAGE_KEY);
+ savedDraftAvailable = false;
+
+ document.getElementById("resumeBox").style.display = "none";
+ document.getElementById("studentForm").reset();
+}
+
+/* =========================================================
+   ПОЧАТОК НОВОЇ СПРОБИ
+========================================================= */
+
+function startLab(event){
+ event.preventDefault();
+
+ const form = document.getElementById("studentForm");
+ if(!form.reportValidity()) return;
+
+ if(
+  savedDraftAvailable &&
+  readDraft() &&
+  !confirm("Почати нову спробу? Попередня збережена робота буде замінена.")
+ ){
+  return;
+ }
+
+ student = {
+  surname: document.getElementById("studentSurname").value.trim(),
+  firstName: document.getElementById("studentFirstName").value.trim(),
+  studentClass: document.getElementById("studentClass").value
+ };
+
+ if(!student.surname || !student.firstName || !student.studentClass){
+  alert("Заповни, будь ласка, усі поля.");
+  return;
+ }
+
+ startedAt = Date.now();
+ attemptId = createAttemptId();
+ attemptFinished = false;
+
+ currentMission = 0;
+ completed = new Set();
+ points = 0;
+ codeByMission = {};
+ completionShown = false;
+
+ document.body.classList.add("started");
+
+ document.getElementById("saveButton").disabled = false;
+ document.getElementById("resumeBox").style.display = "none";
+
+ renderMissionList();
+ loadMission(0, false);
+ updateProgress();
+ saveDraft();
+
+ document.getElementById("saveMessage").textContent =
+  "Роботу розпочато. Код і прогрес зберігаються автоматично.";
+
+ sendProgress("У процесі");
+}
+
+/* =========================================================
+   ПЕРЕДАВАННЯ РЕЗУЛЬТАТУ ДО GOOGLE SHEETS
+========================================================= */
+
+function createPayload(status){
+ return {
+  surname: student.surname,
+  firstName: student.firstName,
+  studentClass: student.studentClass,
+  exercise: EXERCISE_NAME,
+  completed: completed.size,
+  total: missions.length,
+  points: points,
+  maxPoints: MAX_POINTS,
+  duration: Math.max(0, Math.floor((Date.now() - startedAt) / 1000)),
+  attemptId: attemptId,
+  status: status
+ };
+}
+
+function sendProgress(status){
+ if(!student || !startedAt || !attemptId){
+  return Promise.resolve();
+ }
+
+ const payload = createPayload(status);
+
+ saveQueue = saveQueue
+  .catch(() => {})
+  .then(() => sendRequest(payload));
+
+ return saveQueue;
+}
+
+function sendRequest(payload){
+ const message = document.getElementById("saveMessage");
+ const button = document.getElementById("saveButton");
+
+ sendingResult = true;
+
+ button.disabled = true;
+ button.textContent = "Надсилання...";
+
+ message.textContent =
+  "Надсилаємо поточний результат до журналу вчителя...";
+
+ const formData = new URLSearchParams();
+ formData.append("data", JSON.stringify(payload));
+
+ return fetch(RESULTS_WEB_APP_URL, {
+  method: "POST",
+  mode: "no-cors",
+  body: formData
+ })
+ .then(() => {
+  message.textContent =
+   "Запит на збереження надіслано. Запис можна перевірити в журналі вчителя.";
+ })
+ .catch(error => {
+  console.error("Помилка надсилання результату:", error);
+
+  message.textContent =
+   "Не вдалося надіслати результат. Перевір Інтернет і спробуй зберегти ще раз.";
+ })
+ .finally(() => {
+  sendingResult = false;
+  button.disabled = false;
+  button.textContent = "💾 Зберегти результат";
+ });
+}
+
+function manualSave(){
+ if(!student || !attemptId || sendingResult) return;
+
+ saveDraft();
+
+ sendProgress(
+  attemptFinished ? "Завершено" : "У процесі"
+ );
+}
+
+/* =========================================================
+   PYTHON WORKER — PYODIDE
+========================================================= */
+
+function createPythonWorker(){
+ const workerCode = `
+"use strict";
+
+let pyodide = null;
+let pyodideLoading = null;
+
+async function getPython(){
+ if(pyodide) return pyodide;
+ if(pyodideLoading) return pyodideLoading;
+
+ pyodideLoading = (async () => {
+  importScripts(
+   "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"
+  );
+
+  pyodide = await loadPyodide({
+   indexURL: "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/"
+  });
+
+  return pyodide;
+ })();
+
+ try{
+  return await pyodideLoading;
+ }catch(error){
+  pyodideLoading = null;
+  throw error;
+ }
+}
+
+self.onmessage = async function(event){
+ const data = event.data;
+
+ try{
+  const engine = await getPython();
+  const results = [];
+
+  for(const test of data.tests){
+   const inputProxy = engine.toPy(test.input);
+
+   engine.globals.set("__student_code", data.code);
+   engine.globals.set("__input_values", inputProxy);
+
+   try{
+    const raw = engine.runPython(\`
+import ast
+import builtins
+import contextlib
+import io
+import json
+
+result = {
+ "output": "",
+ "error": "",
+ "assigned": [],
+ "used": [],
+ "input_calls": 0,
+ "print_calls": 0,
+ "if_count": 0
+}
+
+try:
+ tree = ast.parse(__student_code)
+
+ assigned = set()
+ used = set()
+ input_calls = 0
+ print_calls = 0
+ if_count = 0
+
+ for node in ast.walk(tree):
+  if isinstance(node, ast.Name):
+   if isinstance(node.ctx, ast.Store):
+    assigned.add(node.id)
+   elif isinstance(node.ctx, ast.Load):
+    used.add(node.id)
+
+  if isinstance(node, ast.If):
+   if_count += 1
+
+  if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+   if node.func.id == "input":
+    input_calls += 1
+   elif node.func.id == "print":
+    print_calls += 1
+
+ result["assigned"] = list(assigned)
+ result["used"] = list(used)
+ result["input_calls"] = input_calls
+ result["print_calls"] = print_calls
+ result["if_count"] = if_count
+
+ old_input = builtins.input
+ input_iter = iter(__input_values)
+
+ def test_input(prompt=""):
+  try:
+   return str(next(input_iter))
+  except StopIteration:
+   raise EOFError(
+    "Програма намагається отримати більше даних, ніж передбачено умовою."
+   )
+
+ output_buffer = io.StringIO()
+
+ try:
+  builtins.input = test_input
+
+  with contextlib.redirect_stdout(output_buffer):
+   exec(
+    compile(__student_code, "<student>", "exec"),
+    {"__name__": "__main__"}
+   )
+ finally:
+  builtins.input = old_input
+
+ result["output"] = output_buffer.getvalue()
+
+except Exception as error:
+ result["error"] = type(error).__name__ + ": " + str(error)
+
+json.dumps(result, ensure_ascii=False)
+\`);
+
+    results.push(JSON.parse(raw));
+
+   }finally{
+    engine.globals.delete("__student_code");
+    engine.globals.delete("__input_values");
+    inputProxy.destroy();
+   }
+  }
+
+  self.postMessage({
+   id: data.id,
+   success: true,
+   results: results
+  });
+
+ }catch(error){
+  self.postMessage({
+   id: data.id,
+   success: false,
+   error: error && error.message ? error.message : String(error)
+  });
+ }
+};
+`;
+
+ const blob = new Blob([workerCode], {type:"text/javascript"});
+ const url = URL.createObjectURL(blob);
+ const worker = new Worker(url);
+
+ worker._objectUrl = url;
+
+ worker.onmessage = event => {
+  const data = event.data;
+  const pending = workerPending.get(data.id);
+
+  if(!pending) return;
+
+  clearTimeout(pending.timer);
+  workerPending.delete(data.id);
+  workerBusy = false;
+
+  if(data.success){
+   pending.resolve(data.results);
+  }else{
+   pending.reject(new Error(data.error || "Помилка виконання Python."));
+  }
+ };
+
+ worker.onerror = event => {
+  console.error("Python Worker:", event.message);
+
+  for(const pending of workerPending.values()){
+   clearTimeout(pending.timer);
+   pending.reject(new Error("Помилка в окремому процесі Python."));
+  }
+
+  workerPending.clear();
+  workerBusy = false;
+  destroyPythonWorker();
+ };
+
+ return worker;
+}
+
+function destroyPythonWorker(){
+ if(!pythonWorker) return;
+
+ pythonWorker.terminate();
+
+ if(pythonWorker._objectUrl){
+  URL.revokeObjectURL(pythonWorker._objectUrl);
+ }
+
+ pythonWorker = null;
+}
+
+function runPythonTests(code, tests){
+ return new Promise((resolve, reject) => {
+
+  if(workerBusy){
+   reject(new Error("Попередня перевірка ще виконується. Зачекай."));
+   return;
+  }
+
+  if(!pythonWorker){
+   pythonWorker = createPythonWorker();
+  }
+
+  workerBusy = true;
+
+  const id = ++workerRequestId;
+
+  const timer = setTimeout(() => {
+   workerPending.delete(id);
+   workerBusy = false;
+   destroyPythonWorker();
+
+   reject(new Error(
+    "Час виконання перевищено. Перевір програму та спробуй ще раз."
+   ));
+  }, 20000);
+
+  workerPending.set(id, {
+   resolve,
+   reject,
+   timer
+  });
+
+  pythonWorker.postMessage({
+   id,
+   code,
+   tests
+  });
+ });
+}
+
+/* =========================================================
+   ПЕРЕВІРКА РЕЗУЛЬТАТІВ
+========================================================= */
+
+function normalizeOutput(value){
+ return String(value)
+  .replace(/\\r\\n/g, "\\n")
+  .split("\\n")
+  .map(line => line.trim())
+  .filter(line => line.length > 0)
+  .pop() || "";
+}
+
+async function validateSolution(code, mission){
+ const results = await runPythonTests(code, mission.tests);
+ const first = results[0];
+
+ if(first.error){
+  return {
+   ok: false,
+   message: "Під час виконання програми виникла помилка:\\n" + first.error
+  };
+ }
+
+ const assigned = new Set(first.assigned);
+ const used = new Set(first.used);
+
+ const missing = mission.variables.filter(name =>
+  !assigned.has(name) || !used.has(name)
+ );
+
+ if(missing.length){
+  return {
+   ok: false,
+   message:
+    "Перевір назви змінних. Потрібно створити та використати: " +
+    missing.join(", ") + "."
+  };
+ }
+
+ if(first.input_calls < mission.inputCount){
+  return {
+   ok: false,
+   message:
+    "Програма повинна отримати всі потрібні дані за допомогою input()."
+  };
+ }
+
+ if(first.print_calls < 1){
+  return {
+   ok: false,
+   message:
+    "Переконайся, що програма виводить результат за допомогою print()."
+  };
+ }
+
+ if(first.if_count < mission.minIfCount){
+  return {
+   ok: false,
+   message:
+    "У програмі потрібно використати розгалуження відповідної складності. " +
+    "Перевір вимогу щодо if, elif та else в умові задачі."
+  };
+ }
+
+ for(let i = 0; i < mission.tests.length; i++){
+  const result = results[i];
+
+  if(result.error){
+   return {
+    ok: false,
+    message:
+     "На одному з контрольних наборів даних виникла помилка:\\n" +
+     result.error
+   };
+  }
+
+  const actual = normalizeOutput(result.output);
+  const expected = String(mission.tests[i].expected).trim();
+
+  if(actual !== expected){
+   return {
+    ok: false,
+    message:
+     "Програма запускається, але результат одного або кількох тестів неправильний. " +
+     "Перевір умови та порядок їх перевірки.",
+    details:
+     "Перевірка " + (i + 1) + " із " + mission.tests.length +
+     ". Отримано: " + (actual || "(нічого не виведено)") +
+     ". Очікувалося: " + expected + "."
+   };
+  }
+ }
+
+ return {
+  ok: true,
+  message: "Усі контрольні тести пройдено!",
+  details:
+   "Перевірено " + mission.tests.length +
+   " наборів даних. Змінні, введення, розгалуження та результат відповідають умові."
+ };
+}
+
+/* =========================================================
+   СПИСОК ЗАДАЧ
+========================================================= */
+
+function renderMissionList(){
+ const list = document.getElementById("missionList");
+ list.innerHTML = "";
+
+ missions.forEach((mission, index) => {
+  const button = document.createElement("button");
+  button.className = "mission";
+
+  if(index === currentMission){
+   button.classList.add("active");
+  }
+
+  if(completed.has(index)){
+   button.classList.add("done");
+  }
+
+  button.innerHTML = `
+   <span class="mission-number">
+    ${completed.has(index) ? "✓" : index + 1}
+   </span>
+   <span>
+    <span class="mission-name">${mission.title}</span>
+    <span class="mission-status">
+     ${completed.has(index) ? "Виконано · 10 балів" : mission.level}
+    </span>
+   </span>
+  `;
+
+  button.addEventListener("click", () => {
+   loadMission(index);
+  });
+
+  list.appendChild(button);
+ });
+}
+
+/* =========================================================
+   ЗАВАНТАЖЕННЯ ЗАДАЧІ
+========================================================= */
+
+function loadMission(index, saveCurrent = true){
+ if(index < 0 || index >= missions.length) return;
+
+ if(saveCurrent && missions[currentMission]){
+  codeByMission[currentMission] = editor.value;
+ }
+
+ currentMission = index;
+
+ const mission = missions[index];
+
+ document.getElementById("taskLabel").textContent =
+  "Задача " + (index + 1) + " із " + missions.length +
+  " · 10 балів · " + mission.level;
+
+ document.getElementById("taskTitle").textContent = mission.title;
+ document.getElementById("taskDescription").textContent = mission.description;
+ document.getElementById("taskInstruction").innerHTML = mission.instruction;
+
+ editor.value = codeByMission[index] || "";
+
+ consoleOutput.textContent = completed.has(index)
+  ? "✓ Задачу вже зараховано. Можеш переглянути або змінити код."
+  : "Напиши програму та натисни «Запустити й перевірити».";
+
+ feedback.className = "feedback";
+ feedback.textContent = "";
+
+ hintBox.style.display = "none";
+
+ document.getElementById("editorHelp").textContent =
+  completed.has(index)
+   ? "✓ Цю задачу вже зараховано. Повторні запуски дозволені, але додаткові бали не нараховуються."
+   : "Код автоматично зберігається на цьому пристрої. Після успішної перевірки задача отримає 10 балів.";
+
+ if(completed.has(index)){
+  feedback.className = "feedback success";
+  feedback.textContent =
+   "✓ Цю задачу вже зараховано. Отримано 10 балів. Повторна перевірка не змінює результат.";
+ }
+
+ renderMissionList();
+ updateProgress();
+ saveDraft();
+}
+
+/* =========================================================
+   ПРОГРЕС ТА ОЦІНЮВАННЯ
+========================================================= */
+
+function updateProgress(){
+ const done = completed.size;
+
+ points = done * POINTS_PER_MISSION;
+
+ document.getElementById("progressText").textContent =
+  "Виконано " + done + " із " + missions.length +
+  " задач · " + points + "/" + MAX_POINTS + " балів";
+
+ document.getElementById("progressFill").style.width =
+  (points / MAX_POINTS * 100) + "%";
+}
+
+/* =========================================================
+   ЗАПУСК І ПЕРЕВІРКА КОДУ
+========================================================= */
+
+async function checkCode(){
+ if(runInProgress) return;
+
+ const code = editor.value;
+
+ if(!code.trim()){
+  feedback.className = "feedback error";
+  feedback.textContent = "✗ Спочатку напиши програму в редакторі.";
+  consoleOutput.textContent = "Редактор порожній.";
+  return;
+ }
+
+ runInProgress = true;
+
+ const missionIndex = currentMission;
+ const mission = missions[missionIndex];
+
+ codeByMission[missionIndex] = code;
+ saveDraft();
+
+ runButton.disabled = true;
+ runButton.textContent = "⏳ Виконується...";
+
+ consoleOutput.textContent =
+  "Завантаження Python та виконання контрольних тестів...";
+
+ feedback.className = "feedback info";
+ feedback.textContent = "Зачекай, перевіряємо програму.";
+
+ try{
+  const result = await validateSolution(code, mission);
+
+  if(missionIndex !== currentMission) return;
+
+  consoleOutput.textContent =
+   result.details
+    ? result.message + "\\n" + result.details
+    : result.message;
+
+  if(result.ok){
+
+   feedback.className = "feedback success";
+
+   if(!completed.has(missionIndex)){
+    completed.add(missionIndex);
+
+    updateProgress();
+    renderMissionList();
+    saveDraft();
+
+    feedback.textContent =
+     "✓ " + mission.success +
+     " Задачу зараховано — 10 балів.";
+
+    if(completed.size === missions.length){
+     attemptFinished = true;
+
+     if(!completionShown){
+      completionShown = true;
+      saveDraft();
+
+      feedback.textContent +=
+       " Вітаємо! Усі три задачі виконано. Загальний результат: " +
+       points + " із " + MAX_POINTS + " балів.";
+
+      sendProgress("Завершено");
+
+      alert(
+       "Вітаємо! Ти завершив Python Test Lab на розгалуження. " +
+       "Набрано " + points + " із " + MAX_POINTS + " балів!"
+      );
+     }
+    }else{
+     sendProgress("У процесі");
+
+     feedback.textContent += " Можеш переходити до наступної задачі.";
+    }
+
+   }else{
+    feedback.textContent =
+     "✓ " + mission.success +
+     " Цю задачу вже було зараховано раніше. Додаткові бали не нараховуються.";
+   }
+
+  }else{
+   feedback.className = "feedback error";
+
+   feedback.textContent =
+    "✗ Задачу ще не зараховано. Прочитай повідомлення в консолі, " +
+    "виправ програму та спробуй ще раз.";
+  }
+
+ }catch(error){
+  console.error("Помилка запуску Python:", error);
+
+  consoleOutput.textContent =
+   error && error.message ? error.message : String(error);
+
+  feedback.className = "feedback error";
+  feedback.textContent =
+   "Не вдалося завершити перевірку. Перевір код або підключення до Інтернету та спробуй ще раз.";
+
+ }finally{
+  runInProgress = false;
+  runButton.disabled = false;
+  runButton.textContent = "▶ Запустити й перевірити";
+ }
+}
+
+/* =========================================================
+   ПІДКАЗКА ТА ОЧИЩЕННЯ РЕДАКТОРА
+========================================================= */
+
+function showHint(){
+ hintBox.textContent = "💡 " + missions[currentMission].hint;
+ hintBox.style.display = "block";
+}
+
+function clearCode(){
+ if(!confirm("Очистити код у цій задачі?")) return;
+
+ editor.value = "";
+ codeByMission[currentMission] = "";
+
+ saveDraft();
+
+ consoleOutput.textContent = "Редактор очищено. Напиши власну програму.";
+
+ feedback.className = "feedback";
+ feedback.textContent = "";
+
+ hintBox.style.display = "none";
+ editor.focus();
+}
+
+/* =========================================================
+   АВТОЗБЕРЕЖЕННЯ
+========================================================= */
+
+editor.addEventListener("input", () => {
+ if(!student || !attemptId) return;
+
+ codeByMission[currentMission] = editor.value;
+ saveDraft();
+});
+
+editor.addEventListener("keydown", function(event){
+ if(event.key === "Tab"){
+  event.preventDefault();
+
+  const start = this.selectionStart;
+  const end = this.selectionEnd;
+
+  this.value =
+   this.value.substring(0, start) +
+   "    " +
+   this.value.substring(end);
+
+  this.selectionStart = this.selectionEnd = start + 4;
+
+  if(student && attemptId){
+   codeByMission[currentMission] = this.value;
+   saveDraft();
+  }
+ }
+});
+
+window.addEventListener("beforeunload", () => {
+ if(student && attemptId){
+  codeByMission[currentMission] = editor.value;
+  saveDraft();
+ }
+});
+
+document.addEventListener("visibilitychange", () => {
+ if(document.visibilityState === "hidden" && student && attemptId){
+  codeByMission[currentMission] = editor.value;
+  saveDraft();
+ }
+});
+
+/* =========================================================
+   ДЕКОРАТИВНА АНІМАЦІЯ
+========================================================= */
+
+(function(){
+ const layer = document.getElementById("snowLayer");
+
+ if(
+  !layer ||
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+ ){
+  return;
+ }
+
+ const symbols = ["❄","✦","·"];
+
+ for(let i = 0; i < 22; i++){
+  const flake = document.createElement("span");
+
+  flake.className = "snowflake";
+  flake.textContent = symbols[i % symbols.length];
+
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.animationDuration = 10 + Math.random() * 13 + "s";
+  flake.style.animationDelay = -Math.random() * 18 + "s";
+  flake.style.fontSize = 9 + Math.random() * 12 + "px";
+
+  layer.appendChild(flake);
+ }
+})();
+
+/* =========================================================
+   ПОЧАТКОВЕ ЗАВАНТАЖЕННЯ
+========================================================= */
+
+renderMissionList();
+updateProgress();
+checkForSavedDraft();
+
+</script>
+</body>
+</html>
