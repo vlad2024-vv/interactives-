@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Онлайн-середовище для написання та запуску програм Python.">
+<title>Python Online — Кабінет інформатики</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 15px;
+    font-family: Arial, sans-serif;
+    color: #eaf2ff;
+    background:
+        radial-gradient(circle at 15% 10%, #15345a 0, transparent 35%),
+        radial-gradient(circle at 85% 85%, #281b52 0, transparent 35%),
+        #071426;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+h1 {
+    margin: 18px 0 8px;
+    font-size: 32px;
+}
+
+.home-link {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 16px;
+    color: #eaf2ff;
+    background: rgba(49, 92, 163, 0.28);
+    border: 1px solid #4774b5;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.home-link:hover {
+    background: rgba(49, 92, 163, 0.48);
+    border-color: #6b9ce5;
+    transform: translateY(-1px);
+}
+
+.subtitle {
+    color: #aabbd3;
+    font-size: 15px;
+}
+
+.panel {
+    background: rgba(17, 35, 61, 0.94);
+    border: 1px solid #29466c;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.panel h2 {
+    margin: 0 0 15px;
+    font-size: 19px;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+button {
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 17px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.run-button {
+    background: linear-gradient(135deg, #16a36a, #087d54);
+    color: white;
+}
+
+.clear-button,
+.console-button {
+    background: #334b6b;
+    color: white;
+}
+
+.input-clear-button {
+    background: #8b3d4b;
+    color: white;
+}
+
+.download-button {
+    background: #315ca3;
+    color: white;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.9fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.workspace-main,
+.workspace-side {
+    min-width: 0;
+}
+
+.workspace .panel {
+    margin-bottom: 0;
+}
+
+.workspace-side {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.CodeMirror {
+    height: 520px;
+    font-size: 15px;
+    line-height: 1.55;
+    border-radius: 8px;
+    border: 1px solid #395575;
+}
+
+.hint {
+    color: #aabbd3;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+.input-data {
+    width: 100%;
+    min-height: 145px;
+    resize: vertical;
+    padding: 12px;
+    color: #eaf2ff;
+    background: #071426;
+    border: 1px solid #395575;
+    border-radius: 8px;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+}
+
+.console {
+    min-height: 260px;
+    max-height: 420px;
+    overflow: auto;
+    padding: 15px;
+    color: #b9f6ca;
+    background: #050d18;
+    border: 1px solid #29466c;
+    border-radius: 8px;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    margin-top: 12px;
+    color: #9db6d5;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    color: #8297b2;
+    font-size: 13px;
+    padding: 15px 0;
+}
+
+@media (max-width: 900px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .workspace-side {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 18px 10px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    .workspace-side {
+        display: flex;
+    }
+
+    .CodeMirror {
+        height: 360px;
+        font-size: 13px;
+    }
+
+    button {
+        flex: 1;
+    }
+
+    .toolbar button {
+        min-width: 135px;
+    }
+
+    .console {
+        min-height: 190px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <h1>🐍 Python Online</h1>
+    <div class="subtitle">
+        Онлайн-середовище для написання та запуску програм Python
+    </div>
+
+    <a class="home-link" href="../../index.html">← На головну сторінку</a>
+</header>
+
+<div class="workspace">
+
+    <div class="workspace-main">
+        <section class="panel">
+            <h2>💻 Редактор Python</h2>
+
+            <div class="toolbar">
+                <button class="run-button" id="runButton" disabled>
+                    ▶ Запустити програму
+                </button>
+
+                <button class="clear-button" id="clearCodeButton">
+                    🗑 Очистити код
+                </button>
+
+                <button class="download-button" id="downloadButton">
+                    ⬇ Завантажити .py
+                </button>
+            </div>
+
+            <textarea id="codeEditor"># Моя перша програма Python
+
+ім_я = input("Як тебе звати? ")
+
+print("Привіт,", ім_я)
+print("Вітаю у Python Online!")</textarea>
+
+            <div class="hint">
+                <strong>Швидкі клавіші:</strong>
+                Ctrl + Enter — запустити програму;
+                Ctrl + Пробіл — відкрити підказки коду.
+                Почніть вводити команду або назву змінної — редактор запропонує варіанти.
+            </div>
+        </section>
+    </div>
+
+    <div class="workspace-side">
+
+        <section class="panel">
+            <h2>⌨ Вхідні дані</h2>
+
+            <textarea
+                class="input-data"
+                id="inputData"
+                placeholder="Введіть дані для input(). Кожне значення з нового рядка."
+            ></textarea>
+
+            <div class="toolbar" style="margin-top: 10px; margin-bottom: 0;">
+                <button class="input-clear-button" id="clearInputButton" type="button">
+                    🧹 Очистити вхідні дані
+                </button>
+            </div>
+
+            <div class="hint">
+                Якщо програма використовує input(), введіть потрібні значення тут.
+                Кожне значення має бути з нового рядка.
+                Після запуску поле очищується автоматично.
+                Для швидкого очищення натисніть Ctrl + Backspace.
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>🖥 Результат виконання</h2>
+
+            <div class="toolbar">
+                <button class="console-button" id="clearConsoleButton">
+                    Очистити консоль
+                </button>
+            </div>
+
+            <div class="console" id="console">Очікування запуску програми...</div>
+
+            <div class="status" id="status">
+                Завантаження Python...
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<footer>© 2026 Кабінет інформатики</footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.29.5/full/pyodide.js"></script>
+
+<script>
+
+// ==================================================
+// 1. НАЛАШТУВАННЯ РЕДАКТОРА
+// ==================================================
+
+const STORAGE_CODE = "python_online_code";
+
+const editor = CodeMirror.fromTextArea(
+    document.getElementById("codeEditor"),
+    {
+        mode: "python",
+        theme: "material-darker",
+        lineNumbers: true,
+        indentUnit: 4,
+        tabSize: 4,
+        indentWithTabs: false,
+        lineWrapping: true,
+        extraKeys: {
+            "Ctrl-Enter": runPython,
+            "Cmd-Enter": runPython,
+            "Ctrl-Space": "autocomplete"
+        }
+    }
+);
+
+// Список команд Python для автопідказок.
+const pythonSuggestions = [
+    "print", "input", "int", "float", "str", "bool", "len",
+    "range", "sum", "min", "max", "abs", "round", "type",
+    "list", "map", "if", "elif", "else", "for", "while",
+    "in", "not", "and", "or", "True", "False", "None",
+    "break", "continue", "def", "return", "import", "from",
+    "as", "class", "try", "except"
+];
+
+CodeMirror.registerHelper("hint", "python", function(cm) {
+    const cursor = cm.getCursor();
+    const token = cm.getTokenAt(cursor);
+    const start = token.start;
+    const end = cursor.ch;
+    const currentWord = token.string.slice(0, end - start);
+
+    const allCode = cm.getValue();
+
+    const variableMatches =
+        allCode.match(/[\p{L}_][\p{L}\p{N}_]*/gu) || [];
+
+    const suggestions = Array.from(
+        new Set(pythonSuggestions.concat(variableMatches))
+    );
+
+    const lowerWord = currentWord.toLocaleLowerCase();
+
+    const list = suggestions
+        .filter(word =>
+            word.toLocaleLowerCase().startsWith(lowerWord) &&
+            word !== currentWord
+        )
+        .sort((a, b) => a.localeCompare(b, "uk"));
+
+    return {
+        list: list,
+        from: CodeMirror.Pos(cursor.line, start),
+        to: CodeMirror.Pos(cursor.line, end)
+    };
+});
+
+CodeMirror.commands.autocomplete = function(cm) {
+    CodeMirror.showHint(
+        cm,
+        CodeMirror.hint.python,
+        { completeSingle: false }
+    );
+};
+
+editor.on("inputRead", function(cm, change) {
+    if (
+        change.text &&
+        change.text.some(part => /[\p{L}\p{N}_]/u.test(part))
+    ) {
+        CodeMirror.commands.autocomplete(cm);
+    }
+});
+
+const inputArea = document.getElementById("inputData");
+const consoleElement = document.getElementById("console");
+const statusElement = document.getElementById("status");
+const runButton = document.getElementById("runButton");
+
+let pyodide = null;
+let isRunning = false;
+
+
+// ==================================================
+// 2. ЗБЕРЕЖЕННЯ КОДУ
+// ==================================================
+
+const savedCode = localStorage.getItem(STORAGE_CODE);
+
+if (savedCode !== null) {
+    editor.setValue(savedCode);
+}
+
+editor.on("change", function() {
+    localStorage.setItem(STORAGE_CODE, editor.getValue());
+});
+
+
+// ==================================================
+// 3. КОНСОЛЬ
+// ==================================================
+
+function writeConsole(text) {
+    consoleElement.textContent += text;
+    consoleElement.scrollTop = consoleElement.scrollHeight;
+}
+
+
+// ==================================================
+// 4. ЗАВАНТАЖЕННЯ PYTHON
+// ==================================================
+
+async function initializePython() {
+    try {
+        statusElement.textContent = "Завантаження Python...";
+
+        pyodide = await loadPyodide();
+
+        pyodide.setStdout({
+            batched: function(text) {
+                writeConsole(text + "\n");
+            }
+        });
+
+        pyodide.setStderr({
+            batched: function(text) {
+                writeConsole(text + "\n");
+            }
+        });
+
+        runButton.disabled = false;
+
+        statusElement.textContent = "Python готовий до роботи!";
+
+    } catch (error) {
+        statusElement.textContent = "Не вдалося завантажити Python.";
+        consoleElement.textContent = error.message;
+    }
+}
+
+
+// ==================================================
+// 5. ЗАПУСК ПРОГРАМИ
+// ==================================================
+
+async function runPython() {
+    if (!pyodide || isRunning) {
+        return;
+    }
+
+    const code = editor.getValue();
+    const inputData = inputArea.value;
+
+    if (code.trim() === "") {
+        consoleElement.textContent = "Спочатку введіть програму!";
+        return;
+    }
+
+    isRunning = true;
+    runButton.disabled = true;
+
+    consoleElement.textContent = "Запуск програми...\n";
+    statusElement.textContent = "Програма виконується...";
+
+    let runGlobals = null;
+
+    try {
+        const preparedCode =
+            "import sys\n" +
+            "import io\n" +
+            "sys.stdin = io.StringIO(" +
+            JSON.stringify(inputData) +
+            ")\n" +
+            "def input(prompt=''):\n" +
+            "    if prompt:\n" +
+            "        print(prompt, end='')\n" +
+            "    value = sys.stdin.readline()\n" +
+            "    if value == '':\n" +
+            "        raise EOFError('Не вистачає вхідних даних. Перевірте поле введення.')\n" +
+            "    value = value.rstrip('\\r\\n')\n" +
+            "    print(value)\n" +
+            "    return value\n\n" +
+            code;
+
+        // Новий простір імен для кожного запуску.
+        runGlobals = pyodide.globals.get("dict")();
+
+        await pyodide.runPythonAsync(
+            preparedCode,
+            { globals: runGlobals }
+        );
+
+        writeConsole("\nПрограму завершено.");
+        statusElement.textContent = "Виконання завершено успішно.";
+
+    } catch (error) {
+        writeConsole("\nПОМИЛКА:\n" + error.message);
+        statusElement.textContent = "Під час виконання виникла помилка.";
+
+    } finally {
+        if (runGlobals) {
+            runGlobals.destroy();
+        }
+
+        // Вхідні дані очищуються після запуску.
+        inputArea.value = "";
+        localStorage.removeItem("python_online_input");
+
+        isRunning = false;
+        runButton.disabled = false;
+    }
+}
+
+runButton.addEventListener("click", runPython);
+
+
+// ==================================================
+// 6. ІНШІ КНОПКИ
+// ==================================================
+
+document.getElementById("clearCodeButton").addEventListener("click", function() {
+    if (confirm("Очистити весь код у редакторі?")) {
+        editor.setValue("");
+        editor.focus();
+    }
+});
+
+document.getElementById("downloadButton").addEventListener("click", function() {
+    const code = editor.getValue();
+
+    const file = new Blob(
+        [code],
+        { type: "text/x-python;charset=utf-8" }
+    );
+
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "main.py";
+    link.click();
+
+    URL.revokeObjectURL(url);
+});
+
+document.getElementById("clearConsoleButton").addEventListener("click", function() {
+    consoleElement.textContent = "";
+});
+
+document.getElementById("clearInputButton").addEventListener("click", function() {
+    inputArea.value = "";
+    inputArea.focus();
+});
+
+// Ctrl + Backspace очищує поле вхідних даних.
+inputArea.addEventListener("keydown", function(event) {
+    if (event.ctrlKey && event.key === "Backspace") {
+        event.preventDefault();
+        inputArea.value = "";
+    }
+});
+
+
+// ==================================================
+// 7. ЗАПУСК
+// ==================================================
+
+initializePython();
+
+</script>
+</body>
+</html>

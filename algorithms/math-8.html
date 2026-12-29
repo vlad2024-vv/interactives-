@@ -1,0 +1,1365 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+
+<title>Від умови до програми | 8 клас</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #eaf2ff;
+    background:
+        radial-gradient(circle at 10% 5%, #15345a 0, transparent 35%),
+        radial-gradient(circle at 90% 90%, #281b52 0, transparent 35%),
+        #071426;
+    line-height: 1.65;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 25px 20px 40px;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.logo {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 20px;
+    font-size: 34px;
+    background: linear-gradient(135deg, #2563eb, #7045c5);
+    box-shadow: 0 10px 35px rgba(37, 99, 235, 0.3);
+}
+
+h1 {
+    margin: 0 0 12px;
+    font-size: clamp(27px, 5vw, 40px);
+    line-height: 1.2;
+}
+
+.subtitle {
+    max-width: 700px;
+    margin: auto;
+    color: #aabbd3;
+    font-size: 16px;
+}
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 10px 16px;
+    border: 1px solid #345477;
+    border-radius: 9px;
+    color: #dceaff;
+    text-decoration: none;
+    background: rgba(17, 35, 61, 0.8);
+    transition: 0.2s;
+}
+
+.back:hover {
+    background: #1c416b;
+    border-color: #6598d5;
+}
+
+.section {
+    margin-top: 25px;
+    padding: 25px;
+    border: 1px solid #29466c;
+    border-radius: 16px;
+    background: rgba(17, 35, 61, 0.88);
+}
+
+.section h2 {
+    margin: 0 0 17px;
+    font-size: 23px;
+}
+
+.section h3 {
+    margin: 22px 0 10px;
+    font-size: 18px;
+    color: #d8e8ff;
+}
+
+p {
+    color: #c2d1e5;
+    margin: 10px 0;
+}
+
+.definition {
+    margin: 18px 0;
+    padding: 17px 20px;
+    border-left: 4px solid #4b91f1;
+    border-radius: 10px;
+    background: rgba(37, 99, 235, 0.13);
+}
+
+.definition-title {
+    display: block;
+    margin-bottom: 7px;
+    color: #7db5ff;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.definition strong {
+    color: #ffffff;
+}
+
+.example {
+    margin-top: 18px;
+    padding: 20px;
+    border: 1px solid #365b82;
+    border-radius: 12px;
+    background: rgba(8, 24, 44, 0.8);
+}
+
+.example-title {
+    color: #8fc2ff;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.steps {
+    padding-left: 22px;
+    color: #c8d8ed;
+}
+
+.steps li {
+    margin: 8px 0;
+}
+
+.result {
+    margin-top: 15px;
+    padding: 13px;
+    border-radius: 9px;
+    background: rgba(34, 197, 94, 0.1);
+    color: #a7f3c0;
+}
+
+pre {
+    overflow-x: auto;
+    padding: 17px;
+    border: 1px solid #29466c;
+    border-radius: 10px;
+    background: #071426;
+    color: #b9dcff;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+code {
+    font-family: Consolas, monospace;
+}
+
+.note {
+    margin: 15px 0;
+    padding: 13px 16px;
+    border-radius: 9px;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #fcd78b;
+    font-size: 14px;
+}
+
+.question {
+    margin: 20px 0;
+    padding: 18px;
+    border: 1px solid #345477;
+    border-radius: 12px;
+    background: rgba(7, 20, 38, 0.65);
+}
+
+.question p {
+    color: #eef5ff;
+    font-weight: bold;
+}
+
+.options {
+    display: grid;
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.option {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #36577a;
+    border-radius: 9px;
+    color: #dceaff;
+    background: #112944;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.option:hover:not(:disabled) {
+    border-color: #6ba7f5;
+    background: #193c62;
+}
+
+.option:disabled {
+    cursor: default;
+    opacity: 0.9;
+}
+
+.option.correct {
+    border-color: #35bd79;
+    background: rgba(22, 163, 74, 0.2);
+}
+
+.option.wrong {
+    border-color: #e16b6b;
+    background: rgba(220, 38, 38, 0.16);
+}
+
+.feedback {
+    margin-top: 12px;
+    color: #aabbd3;
+    font-size: 14px;
+    min-height: 22px;
+}
+
+.feedback.good {
+    color: #86efac;
+}
+
+.feedback.bad {
+    color: #fca5a5;
+}
+
+.order-list {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #36577a;
+    border-radius: 9px;
+    background: #112944;
+}
+
+.order-text {
+    flex: 1;
+    color: #e4efff;
+    overflow-wrap: anywhere;
+}
+
+.order-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.order-buttons button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #52769c;
+    border-radius: 7px;
+    color: white;
+    background: #1c416b;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.order-buttons button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.action-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-top: 10px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    background: linear-gradient(135deg, #2563eb, #5140a9);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.action-button:hover {
+    filter: brightness(1.15);
+}
+
+.score {
+    margin-top: 15px;
+    padding: 13px 16px;
+    border-radius: 9px;
+    background: rgba(37, 99, 235, 0.13);
+    color: #b9d7ff;
+}
+
+footer {
+    margin-top: 45px;
+    padding: 20px 10px;
+    border-top: 1px solid #203955;
+    color: #8297b2;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+
+    header {
+        padding: 25px 5px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+
+    .order-item {
+        align-items: flex-start;
+    }
+
+    .order-buttons {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back" href="../index.html">← На головну</a>
+
+    <header>
+        <div class="logo">🧩</div>
+
+        <h1>Від умови до програми</h1>
+
+        <div class="subtitle">
+            Пригадаємо основи програмування, розберемося,
+            як працює програма, і навчимося поступово
+            переходити від умови задачі до її розв'язання.
+        </div>
+    </header>
+
+
+    <!-- 1. ПОВТОРЕННЯ ОСНОВ -->
+
+    <section class="section">
+
+        <h2>1. Пригадуємо основи</h2>
+
+        <p>
+            Перш ніж писати програму, пригадаємо кілька понять,
+            з якими ви вже знайомилися раніше.
+        </p>
+
+        <div class="definition">
+            <span class="definition-title">Визначення</span>
+            <strong>Інформатика</strong> — це наука про інформацію,
+            способи її отримання, зберігання, опрацювання та передавання
+            за допомогою комп'ютерів та інших пристроїв.
+        </div>
+
+        <div class="definition">
+            <span class="definition-title">Визначення</span>
+            <strong>Алгоритм</strong> — це скінченна послідовність
+            чітких команд, виконання яких приводить до розв'язання задачі.
+        </div>
+
+        <p>
+            Алгоритми трапляються не лише в програмуванні.
+            Наприклад, інструкція з користування пристроєм,
+            рецепт страви або порядок дій під час входу до електронної пошти —
+            це приклади алгоритмів.
+        </p>
+
+        <div class="example">
+            <div class="example-title">Приклад: алгоритм приготування чаю</div>
+
+            <ol class="steps">
+                <li>Налити воду в чайник.</li>
+                <li>Закип'ятити воду.</li>
+                <li>Покласти чай у чашку.</li>
+                <li>Залити чай гарячою водою.</li>
+                <li>Дочекатися, поки чай завариться.</li>
+            </ol>
+        </div>
+
+        <div class="definition">
+            <span class="definition-title">Визначення</span>
+            <strong>Виконавець алгоритму</strong> — це людина,
+            комп'ютер або інший пристрій, який виконує команди алгоритму.
+        </div>
+
+        <div class="definition">
+            <span class="definition-title">Визначення</span>
+            <strong>Команда</strong> — це вказівка виконавцю виконати
+            певну дію.
+        </div>
+
+    </section>
+
+
+    <!-- 2. МАТЕМАТИЧНІ ДІЇ -->
+
+    <section class="section">
+
+        <h2>2. Пригадуємо математичні дії</h2>
+
+        <p>
+            Комп'ютер може виконувати обчислення.
+            У Python для цього використовують спеціальні знаки —
+            оператори.
+        </p>
+
+        <div class="example">
+
+            <div class="example-title">Основні арифметичні оператори Python</div>
+
+            <ul class="steps">
+                <li><strong>+</strong> — додавання.</li>
+                <li><strong>-</strong> — віднімання.</li>
+                <li><strong>*</strong> — множення.</li>
+                <li><strong>/</strong> — ділення.</li>
+                <li><strong>//</strong> — цілочисельне ділення.</li>
+                <li><strong>%</strong> — остача від ділення.</li>
+                <li><strong>**</strong> — піднесення до степеня.</li>
+            </ul>
+
+        </div>
+
+        <div class="definition">
+            <span class="definition-title">Запам'ятай</span>
+            <strong>Оператор</strong> — це спеціальний знак або символ,
+            який указує комп'ютеру, яку дію потрібно виконати.
+        </div>
+
+        <h3>Приклади обчислень</h3>
+
+        <pre><code>print(8 + 4)    # 12
+print(8 - 4)    # 4
+print(8 * 4)    # 32
+print(8 / 4)    # 2.0
+print(9 // 2)   # 4
+print(9 % 2)    # 1
+print(2 ** 3)   # 8</code></pre>
+
+        <div class="note">
+            Зверніть увагу: у Python для множення використовується
+            символ *, а не знак ×. Для ділення використовується /.
+        </div>
+
+        <h3>Порядок виконання дій</h3>
+
+        <p>
+            Як і в математиці, спочатку виконуються дії в дужках,
+            потім множення та ділення, а після цього додавання і віднімання.
+        </p>
+
+        <pre><code>result = 5 + 3 * 2
+print(result)</code></pre>
+
+        <p>Результат буде 11, оскільки спочатку виконується множення.</p>
+
+    </section>
+
+
+    <!-- 3. ЗМІННІ -->
+
+    <section class="section">
+
+        <h2>3. Що таке змінна?</h2>
+
+        <p>
+            У програмі часто потрібно зберігати числа, слова
+            та інші значення. Для цього використовують змінні.
+        </p>
+
+        <div class="definition">
+            <span class="definition-title">Визначення</span>
+            <strong>Змінна</strong> — це іменована ділянка пам'яті,
+            у якій зберігається певне значення.
+        </div>
+
+        <p>
+            Змінній можна надати ім'я та записати в неї значення.
+            Для цього використовують знак присвоювання <strong>=</strong>.
+        </p>
+
+        <pre><code>age = 14
+name = "Олена"
+price = 25.5</code></pre>
+
+        <p>
+            У цьому прикладі створено три змінні:
+            <strong>age</strong>, <strong>name</strong> та <strong>price</strong>.
+        </p>
+
+        <div class="example">
+            <div class="example-title">Приклад використання змінних</div>
+
+            <pre><code>a = 10
+b = 5
+
+c = a + b
+
+print(c)</code></pre>
+
+            <div class="result">
+                Результат виконання програми: 15
+            </div>
+        </div>
+
+        <div class="note">
+            Важливо: знак = у програмуванні означає присвоювання значення,
+            а не перевірку рівності двох чисел.
+        </div>
+
+    </section>
+
+
+    <!-- 4. ТИПИ ДАНИХ -->
+
+    <section class="section">
+
+        <h2>4. Якими бувають дані?</h2>
+
+        <p>
+            Комп'ютер працює з різними видами даних.
+            У Python кожне значення має свій тип.
+        </p>
+
+        <div class="definition">
+            <span class="definition-title">Визначення</span>
+            <strong>Тип даних</strong> — це характеристика значення,
+            яка визначає, які дані зберігаються та які операції
+            з ними можна виконувати.
+        </div>
+
+        <div class="example">
+            <div class="example-title">Основні типи даних Python</div>
+
+            <ul class="steps">
+                <li><strong>int</strong> — цілі числа: 5, 12, -8.</li>
+                <li><strong>float</strong> — дійсні числа: 3.14, 2.5, -0.7.</li>
+                <li><strong>str</strong> — текст: "Привіт", "Python".</li>
+                <li><strong>bool</strong> — логічні значення: True або False.</li>
+            </ul>
+        </div>
+
+        <h3>Приклад</h3>
+
+        <pre><code>age = 14
+height = 1.65
+name = "Андрій"
+is_student = True
+
+print(age)
+print(height)
+print(name)
+print(is_student)</code></pre>
+
+        <p>
+            Зверніть увагу: текст записують у лапках,
+            а числа — без лапок.
+        </p>
+
+    </section>
+
+
+    <!-- 5. ВВЕДЕННЯ ТА ВИВЕДЕННЯ -->
+
+    <section class="section">
+
+        <h2>5. Введення та виведення даних</h2>
+
+        <p>
+            Програма може отримувати інформацію від користувача
+            та показувати результат своєї роботи.
+        </p>
+
+        <div class="definition">
+            <span class="definition-title">Запам'ятай</span>
+            <strong>Введення даних</strong> — це передавання інформації
+            програмі від користувача або іншого джерела.
+        </div>
+
+        <div class="definition">
+            <span class="definition-title">Запам'ятай</span>
+            <strong>Виведення даних</strong> — це показ результатів
+            роботи програми користувачеві.
+        </div>
+
+        <h3>Команда input()</h3>
+
+        <p>
+            Для введення даних у Python використовують команду
+            <strong>input()</strong>.
+        </p>
+
+        <pre><code>name = input("Як тебе звати? ")
+
+print("Привіт,", name)</code></pre>
+
+        <h3>Команда print()</h3>
+
+        <p>
+            Для виведення тексту, чисел та результатів обчислень
+            використовують команду <strong>print()</strong>.
+        </p>
+
+        <pre><code>print("Вітаю!")
+print(10 + 5)</code></pre>
+
+        <div class="note">
+            Команда input() за замовчуванням отримує введене значення
+            як текст. Якщо потрібно виконувати обчислення з числами,
+            текст потрібно перетворити на числовий тип.
+        </div>
+
+    </section>
+
+
+    <!-- 6. ПЕРЕТВОРЕННЯ ТИПІВ -->
+
+    <section class="section">
+
+        <h2>6. Як перетворити текст на число?</h2>
+
+        <p>
+            Коли користувач вводить число за допомогою input(),
+            Python сприймає його як текст. Тому перед обчисленнями
+            часто потрібно перетворити введене значення.
+        </p>
+
+        <div class="definition">
+            <span class="definition-title">Запам'ятай</span>
+            <strong>Перетворення типів</strong> — це зміна типу даних
+            з одного на інший.
+        </div>
+
+        <div class="example">
+            <div class="example-title">Два способи перетворення</div>
+
+            <p><strong>int()</strong> — перетворює значення на ціле число.</p>
+
+            <pre><code>age = int(input("Введіть вік: "))</code></pre>
+
+            <p><strong>float()</strong> — перетворює значення на дійсне число.</p>
+
+            <pre><code>price = float(input("Введіть ціну: "))</code></pre>
+        </div>
+
+        <h3>Приклад програми</h3>
+
+        <pre><code>a = int(input("Введіть перше число: "))
+b = int(input("Введіть друге число: "))
+
+s = a + b
+
+print("Сума:", s)</code></pre>
+
+        <p>
+            Якщо ввести 7 та 5, програма виведе 12.
+        </p>
+
+    </section>
+
+
+    <!-- 7. АНАЛІЗ ЗАДАЧІ -->
+
+    <section class="section">
+
+        <h2>7. Від умови до розв'язання</h2>
+
+        <p>
+            Тепер пригадаємо, як правильно підходити до розв'язування задач.
+            Не потрібно відразу писати програму. Спочатку розберімося
+            з умовою.
+        </p>
+
+        <div class="definition">
+            <span class="definition-title">Визначення</span>
+            <strong>Вхідні дані</strong> — це інформація,
+            яку ми отримуємо для розв'язання задачі.
+        </div>
+
+        <div class="definition">
+            <span class="definition-title">Визначення</span>
+            <strong>Вихідні дані</strong> — це результат,
+            який потрібно отримати після виконання задачі.
+        </div>
+
+        <div class="example">
+
+            <div class="example-title">Розглянемо задачу</div>
+
+            <p>
+                У магазині купили 3 кг яблук. Один кілограм коштує 35 грн.
+                Скільки потрібно заплатити?
+            </p>
+
+            <p><strong>Відомо:</strong></p>
+
+            <ul class="steps">
+                <li>Кількість яблук — 3 кг.</li>
+                <li>Ціна одного кілограма — 35 грн.</li>
+            </ul>
+
+            <p><strong>Потрібно знайти:</strong> загальну вартість.</p>
+
+            <p><strong>Математична дія:</strong></p>
+
+            <p>3 × 35 = 105</p>
+
+            <div class="result">
+                Відповідь: потрібно заплатити 105 грн.
+            </div>
+
+        </div>
+
+        <h3>Записуємо розв'язання мовою Python</h3>
+
+        <pre><code>weight = 3
+price = 35
+
+total = weight * price
+
+print("До сплати:", total, "грн")</code></pre>
+
+        <p>
+            Програма зберігає відомі значення у змінних,
+            обчислює вартість і виводить результат.
+        </p>
+
+    </section>
+
+
+    <!-- 8. ПОСЛІДОВНІСТЬ ДІЙ -->
+
+    <section class="section">
+
+        <h2>8. Як побудувати алгоритм?</h2>
+
+        <p>
+            Під час розв'язування задач важливо правильно визначити
+            послідовність дій.
+        </p>
+
+        <div class="definition">
+            <span class="definition-title">Запам'ятай</span>
+            <strong>Послідовний алгоритм</strong> — це алгоритм,
+            у якому команди виконуються одна за одною в установленому порядку.
+        </div>
+
+        <div class="example">
+            <div class="example-title">Приклад: обчислення площі прямокутника</div>
+
+            <ol class="steps">
+                <li>Отримати довжину прямокутника.</li>
+                <li>Отримати ширину прямокутника.</li>
+                <li>Помножити довжину на ширину.</li>
+                <li>Вивести площу.</li>
+            </ol>
+        </div>
+
+        <p>
+            Саме таку послідовність потрібно буде використати
+            під час написання програми.
+        </p>
+
+    </section>
+
+
+    <!-- 9. ІНТЕРАКТИВНИЙ ТЕСТ -->
+
+    <section class="section">
+
+        <h2>9. Перевір, що ти пригадав</h2>
+
+        <p>
+            Обери правильну відповідь. Після кожного запитання
+            з'явиться пояснення.
+        </p>
+
+        <div id="quiz"></div>
+
+        <div class="score" id="quizScore">
+            Правильних відповідей: 0 із 8
+        </div>
+
+        <button class="action-button" onclick="restartQuiz()">
+            Почати тест спочатку
+        </button>
+
+    </section>
+
+
+    <!-- 10. ВПОРЯДКУВАННЯ -->
+
+    <section class="section">
+
+        <h2>10. Побудуй алгоритм</h2>
+
+        <p>
+            Розташуй команди у правильному порядку.
+            Потрібно скласти алгоритм обчислення суми двох чисел.
+        </p>
+
+        <div class="definition">
+            <span class="definition-title">Завдання</span>
+            Переміщуй команди за допомогою стрілок,
+            щоб отримати правильну послідовність.
+        </div>
+
+        <div id="orderList" class="order-list"></div>
+
+        <button class="action-button" onclick="checkOrder()">
+            Перевірити порядок
+        </button>
+
+        <button class="action-button" onclick="resetOrder()">
+            Почати спочатку
+        </button>
+
+        <div id="orderFeedback" class="feedback"></div>
+
+    </section>
+
+
+    <!-- 11. СКЛАДАННЯ ПРОГРАМИ -->
+
+    <section class="section">
+
+        <h2>11. Склади програму</h2>
+
+        <p>
+            Частини програми Python переплуталися.
+            Розташуй їх у правильному порядку,
+            щоб програма обчислювала суму двох чисел.
+        </p>
+
+        <div id="codeList" class="order-list"></div>
+
+        <button class="action-button" onclick="checkCode()">
+            Перевірити програму
+        </button>
+
+        <button class="action-button" onclick="resetCode()">
+            Почати спочатку
+        </button>
+
+        <div id="codeFeedback" class="feedback"></div>
+
+    </section>
+
+
+    <!-- ПІДСУМОК -->
+
+    <section class="section">
+
+        <h2>12. Що ми пригадали?</h2>
+
+        <ul class="steps">
+            <li>Що таке алгоритм, команда та виконавець.</li>
+            <li>Як виконувати арифметичні дії в Python.</li>
+            <li>Що таке змінна та типи даних.</li>
+            <li>Для чого використовують input() і print().</li>
+            <li>Як перетворювати текст на число.</li>
+            <li>Як аналізувати умову задачі.</li>
+            <li>Як побудувати послідовність дій.</li>
+            <li>Як записати простий алгоритм мовою Python.</li>
+        </ul>
+
+        <div class="result">
+            Тепер можна переходити до практичного розв'язування задач
+            та поступово створювати власні програми!
+        </div>
+
+    </section>
+
+
+    <footer>
+        Кабінет інформатики · Ліцей імені Олександра Цинкаловського · 2026
+    </footer>
+
+</div>
+
+
+<script>
+
+/* ===================================
+   ТЕСТОВІ ЗАПИТАННЯ
+=================================== */
+
+const questions = [
+    {
+        question: "Що називають алгоритмом?",
+        answers: [
+            "Послідовність команд для розв'язання задачі",
+            "Будь-який текст на екрані",
+            "Назву комп'ютерної програми"
+        ],
+        correct: 0,
+        explanation: "Алгоритм — це послідовність чітких команд, які приводять до результату."
+    },
+    {
+        question: "Який знак у Python використовують для множення?",
+        answers: [
+            "×",
+            "*",
+            "x"
+        ],
+        correct: 1,
+        explanation: "Для множення в Python використовують зірочку *."
+    },
+    {
+        question: "Що таке змінна?",
+        answers: [
+            "Команда для виведення тексту",
+            "Помилка в програмі",
+            "Іменоване місце для зберігання значення"
+        ],
+        correct: 2,
+        explanation: "Змінна має ім'я та зберігає певне значення."
+    },
+    {
+        question: "Який тип даних використовують для цілих чисел?",
+        answers: [
+            "int",
+            "str",
+            "float"
+        ],
+        correct: 0,
+        explanation: "Тип int використовують для цілих чисел."
+    },
+    {
+        question: "Для чого використовують команду print()?",
+        answers: [
+            "Для введення даних",
+            "Для виведення інформації",
+            "Для створення змінної"
+        ],
+        correct: 1,
+        explanation: "Команда print() показує інформацію на екрані."
+    },
+    {
+        question: "Що робить команда input()?",
+        answers: [
+            "Виводить результат",
+            "Виконує множення",
+            "Отримує дані від користувача"
+        ],
+        correct: 2,
+        explanation: "Команда input() дає змогу користувачеві ввести дані."
+    },
+    {
+        question: "Що потрібно використати, щоб перетворити введений текст на ціле число?",
+        answers: [
+            "int()",
+            "print()",
+            "str()"
+        ],
+        correct: 0,
+        explanation: "Функція int() перетворює значення на ціле число."
+    },
+    {
+        question: "Що потрібно зробити перед написанням програми?",
+        answers: [
+            "Відразу запускати код",
+            "Проаналізувати умову задачі",
+            "Видалити всі змінні"
+        ],
+        correct: 1,
+        explanation: "Спочатку потрібно зрозуміти умову, визначити відомі дані та шуканий результат."
+    }
+];
+
+let quizScore = 0;
+let answeredQuestions = 0;
+
+function renderQuiz() {
+
+    const container = document.getElementById("quiz");
+    container.innerHTML = "";
+
+    questions.forEach((q, index) => {
+
+        const card = document.createElement("div");
+        card.className = "question";
+
+        const title = document.createElement("p");
+        title.textContent = (index + 1) + ". " + q.question;
+
+        const options = document.createElement("div");
+        options.className = "options";
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+
+        q.answers.forEach((answer, answerIndex) => {
+
+            const button = document.createElement("button");
+            button.className = "option";
+            button.textContent = answer;
+
+            button.addEventListener("click", () => {
+
+                if (card.dataset.answered === "true") {
+                    return;
+                }
+
+                card.dataset.answered = "true";
+                answeredQuestions++;
+
+                const allButtons = options.querySelectorAll("button");
+
+                allButtons.forEach((item, i) => {
+
+                    item.disabled = true;
+
+                    if (i === q.correct) {
+                        item.classList.add("correct");
+                    }
+
+                });
+
+                if (answerIndex === q.correct) {
+
+                    quizScore++;
+
+                    feedback.textContent =
+                        "Правильно! " + q.explanation;
+
+                    feedback.className = "feedback good";
+
+                } else {
+
+                    button.classList.add("wrong");
+
+                    feedback.textContent =
+                        "Не зовсім правильно. " + q.explanation;
+
+                    feedback.className = "feedback bad";
+
+                }
+
+                updateQuizScore();
+
+            });
+
+            options.appendChild(button);
+
+        });
+
+        card.appendChild(title);
+        card.appendChild(options);
+        card.appendChild(feedback);
+
+        container.appendChild(card);
+
+    });
+
+}
+
+function updateQuizScore() {
+
+    document.getElementById("quizScore").textContent =
+        "Правильних відповідей: " + quizScore +
+        " із 8. Виконано запитань: " +
+        answeredQuestions + " із 8.";
+
+}
+
+function restartQuiz() {
+
+    quizScore = 0;
+    answeredQuestions = 0;
+
+    updateQuizScore();
+    renderQuiz();
+
+}
+
+
+/* ===================================
+   ВПОРЯДКУВАННЯ АЛГОРИТМУ
+=================================== */
+
+const correctOrder = [
+    "Ввести перше число",
+    "Ввести друге число",
+    "Обчислити суму чисел",
+    "Вивести результат"
+];
+
+let orderItems = [
+    "Обчислити суму чисел",
+    "Вивести результат",
+    "Ввести перше число",
+    "Ввести друге число"
+];
+
+function renderOrder() {
+
+    const container = document.getElementById("orderList");
+    container.innerHTML = "";
+
+    orderItems.forEach((item, index) => {
+
+        const row = document.createElement("div");
+        row.className = "order-item";
+
+        const text = document.createElement("div");
+        text.className = "order-text";
+        text.textContent = (index + 1) + ". " + item;
+
+        const buttons = document.createElement("div");
+        buttons.className = "order-buttons";
+
+        const up = document.createElement("button");
+        up.textContent = "↑";
+        up.title = "Перемістити вгору";
+        up.disabled = index === 0;
+        up.onclick = () => moveOrder(index, -1);
+
+        const down = document.createElement("button");
+        down.textContent = "↓";
+        down.title = "Перемістити вниз";
+        down.disabled = index === orderItems.length - 1;
+        down.onclick = () => moveOrder(index, 1);
+
+        buttons.appendChild(up);
+        buttons.appendChild(down);
+
+        row.appendChild(text);
+        row.appendChild(buttons);
+
+        container.appendChild(row);
+
+    });
+
+}
+
+function moveOrder(index, direction) {
+
+    const newIndex = index + direction;
+
+    if (newIndex < 0 || newIndex >= orderItems.length) {
+        return;
+    }
+
+    [orderItems[index], orderItems[newIndex]] =
+        [orderItems[newIndex], orderItems[index]];
+
+    document.getElementById("orderFeedback").textContent = "";
+
+    renderOrder();
+
+}
+
+function checkOrder() {
+
+    const correct = orderItems.every((item, index) =>
+        item === correctOrder[index]
+    );
+
+    const feedback = document.getElementById("orderFeedback");
+
+    if (correct) {
+
+        feedback.textContent =
+            "Чудово! Ти правильно побудував алгоритм.";
+
+        feedback.className = "feedback good";
+
+    } else {
+
+        feedback.textContent =
+            "Порядок поки неправильний. Подумай, які дії потрібно виконати спочатку.";
+
+        feedback.className = "feedback bad";
+
+    }
+
+}
+
+function resetOrder() {
+
+    orderItems = [
+        "Обчислити суму чисел",
+        "Вивести результат",
+        "Ввести перше число",
+        "Ввести друге число"
+    ];
+
+    document.getElementById("orderFeedback").textContent = "";
+
+    renderOrder();
+
+}
+
+
+/* ===================================
+   СКЛАДАННЯ ПРОГРАМИ
+=================================== */
+
+const correctCode = [
+    'a = int(input("Введіть перше число: "))',
+    'b = int(input("Введіть друге число: "))',
+    's = a + b',
+    'print("Сума:", s)'
+];
+
+let codeItems = [
+    'print("Сума:", s)',
+    'b = int(input("Введіть друге число: "))',
+    's = a + b',
+    'a = int(input("Введіть перше число: "))'
+];
+
+function renderCode() {
+
+    const container = document.getElementById("codeList");
+    container.innerHTML = "";
+
+    codeItems.forEach((item, index) => {
+
+        const row = document.createElement("div");
+        row.className = "order-item";
+
+        const text = document.createElement("div");
+        text.className = "order-text";
+        text.style.fontFamily = "Consolas, monospace";
+        text.style.fontSize = "13px";
+        text.textContent = (index + 1) + ". " + item;
+
+        const buttons = document.createElement("div");
+        buttons.className = "order-buttons";
+
+        const up = document.createElement("button");
+        up.textContent = "↑";
+        up.disabled = index === 0;
+        up.title = "Перемістити вгору";
+        up.onclick = () => moveCode(index, -1);
+
+        const down = document.createElement("button");
+        down.textContent = "↓";
+        down.disabled = index === codeItems.length - 1;
+        down.title = "Перемістити вниз";
+        down.onclick = () => moveCode(index, 1);
+
+        buttons.appendChild(up);
+        buttons.appendChild(down);
+
+        row.appendChild(text);
+        row.appendChild(buttons);
+
+        container.appendChild(row);
+
+    });
+
+}
+
+function moveCode(index, direction) {
+
+    const newIndex = index + direction;
+
+    if (newIndex < 0 || newIndex >= codeItems.length) {
+        return;
+    }
+
+    [codeItems[index], codeItems[newIndex]] =
+        [codeItems[newIndex], codeItems[index]];
+
+    document.getElementById("codeFeedback").textContent = "";
+
+    renderCode();
+
+}
+
+function checkCode() {
+
+    const correct = codeItems.every((item, index) =>
+        item === correctCode[index]
+    );
+
+    const feedback = document.getElementById("codeFeedback");
+
+    if (correct) {
+
+        feedback.textContent =
+            "Правильно! Програма спочатку вводить числа, потім обчислює суму та виводить результат.";
+
+        feedback.className = "feedback good";
+
+    } else {
+
+        feedback.textContent =
+            "Є помилка в послідовності. Спочатку вводимо дані, потім виконуємо обчислення, а наприкінці виводимо результат.";
+
+        feedback.className = "feedback bad";
+
+    }
+
+}
+
+function resetCode() {
+
+    codeItems = [
+        'print("Сума:", s)',
+        'b = int(input("Введіть друге число: "))',
+        's = a + b',
+        'a = int(input("Введіть перше число: "))'
+    ];
+
+    document.getElementById("codeFeedback").textContent = "";
+
+    renderCode();
+
+}
+
+
+/* ===================================
+   ЗАПУСК ІНТЕРАКТИВІВ
+=================================== */
+
+renderQuiz();
+renderOrder();
+renderCode();
+
+</script>
+
+</body>
+</html>
