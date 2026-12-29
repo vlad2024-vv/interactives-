@@ -5,12 +5,14 @@
 
 <link rel="stylesheet" href="assets/catalogue.css">
 <script src="assets/catalogue.js" defer></script>
+<link rel="icon" type="image/png" href="assets/lyceum-favicon.png">
+<link rel="stylesheet" href="assets/lyceum-brand.css">
 </head>
 <body class="catalogue" data-root="./" style="--accent:#2dd4bf">
 <div class="site-shell">
-<div class="site-top"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌘</span><span>Кабінет інформатики<span class="brand-caption">Володимирський ліцей імені Олександра Цинкаловського</span></span></a><span class="top-link">Навчальні матеріали</span></div>
+<div class="site-top"><a class="brand" href="index.html"><span class="brand-mark lyceum-brand-mark" aria-hidden="true"><img src="assets/lyceum-logo.webp" alt="" width="48" height="48"></span><span>Кабінет інформатики<span class="brand-caption">Володимирський ліцей імені Олександра Цинкаловського</span></span></a><span class="top-link">Навчальні матеріали</span></div>
 
-<header class="site-hero"><div><div class="hero-label">Освітня платформа</div><h1>Кабінет інформатики</h1><p class="hero-description">Навчальні матеріали, інтерактивні тренажери та практичні завдання для вивчення інформатики. Оберіть потрібний напрям роботи.</p></div><span class="hero-icon" aria-hidden="true">✦</span></header>
+<header class="site-hero"><div><div class="hero-label">Освітня платформа</div><h1>Кабінет інформатики</h1><p class="hero-description">Навчальні матеріали, інтерактивні тренажери та практичні завдання для вивчення інформатики. Оберіть потрібний напрям роботи.</p></div><span class="hero-icon lyceum-hero-mark" aria-hidden="true"><img src="assets/lyceum-logo.webp" alt="" width="152" height="152"></span></header>
 <main>
 <section class="search-panel" aria-label="Пошук матеріалів"><div class="search-fields"><div><label for="catalog-query">Знайти матеріал на сайті</label><input id="catalog-query" type="search" placeholder="Наприклад: Python, Canvas, таблиці" autocomplete="off"></div><div><label for="catalog-type">Тип матеріалу</label><select id="catalog-type"><option value="">Усі типи</option><option>Зовнішній ресурс</option><option>Інструмент</option><option>Практична робота</option><option>Розділ</option><option>Теорія та вправи</option><option>Тест</option><option>Тренажер</option></select></div><button type="button" id="catalog-clear">Очистити</button></div><p class="search-tip">Пошук за назвою, описом і темою серед матеріалів у відкритій навігації сайту.</p><noscript><p>Пошук потребує JavaScript. Усі розділи доступні нижче.</p></noscript></section>
 <section class="search-results" id="catalog-results" hidden><h2>Результати пошуку</h2><p class="result-status" id="catalog-status" role="status" aria-live="polite"></p><div class="catalog-grid" id="catalog-list"></div></section>

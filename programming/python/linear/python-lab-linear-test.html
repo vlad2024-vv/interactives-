@@ -30,10 +30,12 @@ body:not(.started) .intro,body:not(.started) .progress-area,body:not(.started) .
 footer{text-align:center;padding:25px 15px;color:#71869d;font-size:12px}.snow-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}.snowflake{position:absolute;top:-25px;color:#eaf6ff;opacity:.7;text-shadow:0 0 8px #bee1ff8c;user-select:none;animation:snowFall linear infinite}@keyframes snowFall{to{transform:translate3d(45px,110vh,0) rotate(360deg)}}@media(max-width:850px){.workspace{grid-template-columns:1fr}.mission-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){header{padding:15px 4%}.logo h1{font-size:19px}.container{padding:20px 3%}.task-content{padding:15px}.mission-list,.registration-grid,.bottom-info{grid-template-columns:1fr}.registration-card{padding:20px 16px}textarea.code-editor{font-size:13px;min-height:250px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 header:after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:repeating-linear-gradient(90deg,#d94c4c 0 22px,#f4d06f 22px 44px,#55b98a 44px 66px,#6ca9e8 66px 88px);background-size:176px 4px;animation:lightMove 8s linear infinite}@keyframes lightMove{to{background-position:176px 0}}
 </style>
+<link rel="icon" type="image/png" href="../../../assets/lyceum-favicon.png">
+<link rel="stylesheet" href="../../../assets/lyceum-brand.css">
 </head>
 <body>
 <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
-<header><div class="logo"><div class="python-icon">Py</div><div><h1>Python Test Lab</h1><p>5 практичних задач · 12 тестових запитань · 62 бали</p></div></div><a class="home-link" href="../../../index.html">← На головну</a></header>
+<header><div class="logo"><div class="python-icon">Py</div><div><h1 class="lyceum-heading">Python Test Lab</h1><p>5 практичних задач · 12 тестових запитань · 62 бали</p></div></div><a class="home-link" href="../../../index.html">← На головну</a></header>
 <div class="container">
 <section class="registration-card" id="registrationCard">
 <h2>Початок роботи</h2><p>Вкажи свої дані. Спочатку виконай тест, а потім переходь до п’яти практичних задач на лінійні алгоритми.</p>
