@@ -763,8 +763,8 @@ function renderQuiz(){
 }
 
 /* Перевірка тесту — лише один раз */
-function checkQuiz(){
-    if(quizChecked) return;
+function checkQuiz(skipJournalSend = false){
+    if(quizChecked && !skipJournalSend) return;
 
     let correct = 0;
     let answered = 0;
@@ -1192,11 +1192,13 @@ function renderMissionList(){
 }
 
 /* Перехід між завданнями зі збереженням коду */
-function loadMission(index){
+function loadMission(index, saveCurrent = true){
 
-    /* Перед переходом зберігаємо те, що учень написав */
-    missionCodes[currentMission] = editor.value;
-    saveLocalState();
+    /* Під час відновлення не замінюємо збережений код порожнім редактором. */
+    if(saveCurrent){
+        missionCodes[currentMission] = editor.value;
+        saveLocalState();
+    }
 
     currentMission = index;
     const mission = missions[index];
@@ -1393,7 +1395,7 @@ function resumeSavedWork(){
 
     if(practiceStarted){
         document.body.classList.add("practice-started");
-        loadMission(currentMission);
+        loadMission(currentMission, false);
     }
 
     renderMissionList();
