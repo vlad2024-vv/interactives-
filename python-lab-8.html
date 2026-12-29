@@ -172,11 +172,11 @@ body:not(.started) .intro,body:not(.started) .progress-area,body:not(.started) .
                 <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
 
                 <div class="editor-help">
-                    Пиши код у редакторі. Звертай увагу на дужки, лапки, назви змінних і порядок команд.
+                    Пиши код у редакторі. Звертай увагу на дужки, лапки, назви змінних і порядок команд. У числових місіях виводь лише результат; підказки в input() дозволені.
                 </div>
 
                 <div class="actions">
-                    <button class="action run-btn" onclick="checkCode()">▶ Перевірити код</button>
+                    <button class="action run-btn" id="checkButton" onclick="checkCode()">▶ Перевірити код</button>
                     <button class="action hint-btn" onclick="showHint()">💡 Підказка</button>
                     <button class="action reset-btn" onclick="resetCode()">↻ Відновити код</button>
                 </div>
@@ -410,16 +410,8 @@ const missions = [
     instruction:"<strong>Завдання.</strong> Доповни програму так, щоб вона вивела два рядки: «Привіт, світе!» та «Я вивчаю Python!». Для виведення використай команду <code>print()</code>.",
     code:"# Моя перша програма\n\nprint(\"Привіт, світе!\")\n# Додай ще одну команду print()",
     hint:"Додай другу команду print(\"Я вивчаю Python!\").",
-    check:function(code){
-        const c=normalize(code);
-        const a=/\bprint\s*\(\s*["']Привіт,\s*світе!?["']\s*\)/i.test(c);
-        const b=/\bprint\s*\(\s*["']Я\s+вивчаю\s+Python!?["']\s*\)/i.test(c);
-        return{
-            ok:a&&b,
-            output:"Привіт, світе!\nЯ вивчаю Python!",
-            success:"Чудово! Ти правильно використав команду print(). Програма виводить два повідомлення."
-        };
-    }
+    tests:[{input:[],expected:"Привіт, світе!\nЯ вивчаю Python!",vars:{}}],
+    success:"Чудово! Ти правильно використав команду print(). Програма виводить два повідомлення."
 },
 {
     title:"Змінні та обчислення",
@@ -427,18 +419,8 @@ const missions = [
     instruction:"<strong>Завдання.</strong> У програмі вже задано змінні <code>a = 12</code> та <code>b = 8</code>. Створи змінну <code>suma</code>, обчисли в ній суму змінних <code>a</code> і <code>b</code>, а потім виведи значення змінної <code>suma</code> командою <code>print()</code>.",
     code:"# Задаємо значення змінних\na = 12\nb = 8\n\n# Обчисли суму у змінній suma\n\n# Виведи значення suma",
     hint:"Запиши саме так: suma = a + b. Наступним рядком — print(suma).",
-    check:function(code){
-        const c=normalize(code);
-        const a=/(?:^|\n)\s*a\s*=\s*12\s*(?:\n|$)/.test(c);
-        const b=/(?:^|\n)\s*b\s*=\s*8\s*(?:\n|$)/.test(c);
-        const s=/(?:^|\n)\s*suma\s*=\s*a\s*\+\s*b\s*(?:\n|$)/.test(c);
-        const p=/\bprint\s*\(\s*suma\s*\)/.test(c);
-        return{
-            ok:a&&b&&s&&p,
-            output:"20",
-            success:"Правильно! Ти використав задані змінні a і b, обчислив суму у змінній suma та вивів її."
-        };
-    }
+    tests:[{input:[],expected:20,vars:{a:12,b:8,suma:20}}],
+    success:"Правильно! Ти використав задані змінні a і b, обчислив суму у змінній suma та вивів її."
 },
 {
     title:"Введення даних",
@@ -446,17 +428,8 @@ const missions = [
     instruction:"<strong>Завдання.</strong> Створи програму, яка зчитує ціле число з клавіатури у змінну <code>chislo</code>, обчислює його подвоєне значення у змінній <code>rezultat</code> та виводить значення <code>rezultat</code>. Використай <code>input()</code>, <code>int()</code> і множення на 2.",
     code:"# Введення числа\nchislo = int(input())\n\n# Обчислення результату у змінній rezultat\n\n# Виведення rezultat",
     hint:"Створи змінну rezultat та присвой їй значення chislo * 2. Після цього виведи rezultat.",
-    check:function(code){
-        const c=normalize(code);
-        const input=/(?:^|\n)\s*chislo\s*=\s*int\s*\(\s*input\s*\(\s*\)\s*\)/.test(c);
-        const result=/(?:^|\n)\s*rezultat\s*=\s*chislo\s*\*\s*2\b/.test(c);
-        const p=/\bprint\s*\(\s*rezultat\s*\)/.test(c);
-        return{
-            ok:input&&result&&p,
-            output:"Наприклад, якщо введено 7:\n14",
-            success:"Відмінно! Програма отримує ціле число, обчислює його подвоєне значення у змінній rezultat та виводить результат."
-        };
-    }
+    tests:[{input:["7"],expected:14,vars:{chislo:7,rezultat:14}},{input:["-3"],expected:-6,vars:{chislo:-3,rezultat:-6}},{input:["0"],expected:0,vars:{chislo:0,rezultat:0}},{input:["12"],expected:24,vars:{chislo:12,rezultat:24}}],
+    success:"Відмінно! Програма отримує ціле число, обчислює його подвоєне значення у змінній rezultat та виводить результат."
 },
 {
     title:"Площа прямокутника",
@@ -464,18 +437,8 @@ const missions = [
     instruction:"<strong>Завдання.</strong> Напиши програму для обчислення площі прямокутника. Зчитай довжину прямокутника у змінну <code>a</code> та ширину у змінну <code>b</code> (обидва значення — цілі числа). Обчисли площу саме у змінній <code>s</code> за формулою <code>s = a * b</code> та виведи значення змінної <code>s</code> командою <code>print(s)</code>.",
     code:"# Введення довжини та ширини\na = int(input())\nb = int(input())\n\n# Обчислення площі у змінній s\n\n# Виведення значення s",
     hint:"Після введення двох сторін запиши s = a * b. Для виведення використай print(s).",
-    check:function(code){
-        const c=normalize(code);
-        const a=/(?:^|\n)\s*a\s*=\s*int\s*\(\s*input\s*\(\s*\)\s*\)/.test(c);
-        const b=/(?:^|\n)\s*b\s*=\s*int\s*\(\s*input\s*\(\s*\)\s*\)/.test(c);
-        const s=/(?:^|\n)\s*s\s*=\s*a\s*\*\s*b\b/.test(c);
-        const p=/\bprint\s*\(\s*s\s*\)/.test(c);
-        return{
-            ok:a&&b&&s&&p,
-            output:"Наприклад, якщо введено:\n5\n3\n\nРезультат:\n15",
-            success:"Правильно! Ти використав формулу площі прямокутника та побудував лінійний алгоритм."
-        };
-    }
+    tests:[{input:["5","3"],expected:15,vars:{a:5,b:3,s:15}},{input:["8","4"],expected:32,vars:{a:8,b:4,s:32}},{input:["2","7"],expected:14,vars:{a:2,b:7,s:14}}],
+    success:"Правильно! Ти використав формулу площі прямокутника та побудував лінійний алгоритм."
 },
 {
     title:"Фінальна місія: покупка",
@@ -483,18 +446,8 @@ const missions = [
     instruction:"<strong>Завдання.</strong> Покупець придбав 3 однакові зошити. Ціну одного зошита зчитай у змінну <code>cena</code> (дійсне число). Кількість зошитів збережи у змінній <code>kilkist</code> зі значенням 3. Обчисли загальну вартість у змінній <code>suma</code> за формулою <code>suma = cena * kilkist</code> і виведи значення <code>suma</code>.",
     code:"# Ціна одного зошита\ncena = float(input())\n\n# Кількість зошитів\nkilkist = 3\n\n# Обчисли загальну вартість у змінній suma\n\n# Виведи значення suma",
     hint:"Створи змінну suma = cena * kilkist. Потім виведи suma за допомогою print().",
-    check:function(code){
-        const c=normalize(code);
-        const price=/(?:^|\n)\s*cena\s*=\s*float\s*\(\s*input\s*\(\s*\)\s*\)/.test(c);
-        const count=/(?:^|\n)\s*kilkist\s*=\s*3\b/.test(c);
-        const sum=/(?:^|\n)\s*suma\s*=\s*cena\s*\*\s*kilkist\b/.test(c);
-        const p=/\bprint\s*\(\s*suma\s*\)/.test(c);
-        return{
-            ok:price&&count&&sum&&p,
-            output:"Наприклад, якщо ціна одного зошита 12.5:\n37.5",
-            success:"Вітаємо! Ти виконав фінальну місію. Твоя програма використовує введення даних, змінні, множення та виведення результату."
-        };
-    }
+    tests:[{input:["12.5"],expected:37.5,vars:{cena:12.5,kilkist:3,suma:37.5}},{input:["3.2"],expected:9.6,vars:{cena:3.2,kilkist:3,suma:9.6}},{input:["18"],expected:54,vars:{cena:18,kilkist:3,suma:54}}],
+    success:"Вітаємо! Ти виконав фінальну місію. Твоя програма використовує введення даних, змінні, множення та виведення результату."
 }
 ];
 
@@ -518,12 +471,157 @@ const hintBox = document.getElementById("hintBox");
    ДОПОМІЖНІ ФУНКЦІЇ
 ===================================================== */
 
-function normalize(code) {
-    return code
-        .split("\n")
-        .filter(line => !line.trim().startsWith("#"))
-        .join("\n")
-        .replace(/\r/g, "");
+let checking = false;
+let pythonWorker = null;
+let pythonReady = null;
+
+function pythonWorkerMain() {
+    let engine;
+    const runner = String.raw`
+import ast, builtins, contextlib, io, json, math, re
+request = json.loads(__lab8_request)
+source = request["code"]
+tests = request["tests"]
+results = []
+# Цей вступний тренажер перевіряє лише прості лінійні програми.
+allowed = (ast.Module, ast.Assign, ast.Expr, ast.Name, ast.Load, ast.Store,
+           ast.Constant, ast.BinOp, ast.UnaryOp, ast.Add, ast.Sub, ast.Mult,
+           ast.Div, ast.FloorDiv, ast.Mod, ast.Pow, ast.UAdd, ast.USub,
+           ast.Call, ast.keyword)
+functions = {"input", "print", "int", "float", "str", "round"}
+number_pattern = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?"
+def same_number(actual, expected):
+    return type(actual) in (int, float) and math.isfinite(actual) and math.isclose(actual, expected, rel_tol=1e-9, abs_tol=1e-9)
+try:
+    if len(source) > 20000:
+        raise ValueError("Код надто довгий для цієї вправи.")
+    tree = ast.parse(source)
+    for node in ast.walk(tree):
+        if not isinstance(node, allowed):
+            raise ValueError("У цій місії використовуй лише лінійні команди, змінні, арифметику, input() і print().")
+        if isinstance(node, ast.Call):
+            if not isinstance(node.func, ast.Name) or node.func.id not in functions:
+                raise ValueError("Використай уже вивчені команди Python.")
+        if isinstance(node, ast.Name) and node.id.startswith("__"):
+            raise ValueError("Використай звичайні назви змінних.")
+    if request["index"] == 1:
+        # У другій місії дані сталі, тому окремо перевіряємо, що сума
+        # обчислена зі змінних, а не вписана готовим числом.
+        assignments = [n for n in ast.walk(tree) if isinstance(n, ast.Assign)
+                       and any(isinstance(t, ast.Name) and t.id == "suma" for t in n.targets)]
+        if not assignments or not {"a", "b"} <= {n.id for n in ast.walk(assignments[-1].value) if isinstance(n, ast.Name)}:
+            raise ValueError("Обчисли suma з використанням a та b.")
+    compiled = compile(tree, "<student>", "exec")
+    for i, test in enumerate(tests):
+        buffer = io.StringIO()
+        values = iter(test["input"])
+        read_count = [0]
+        def student_input(prompt=""):
+            try:
+                value = next(values)
+            except StopIteration:
+                raise ValueError("Програма запросила забагато вхідних даних.")
+            read_count[0] += 1
+            return value
+        safe_builtins = {name: getattr(builtins, name) for name in functions}
+        safe_builtins["input"] = student_input
+        namespace = {"__builtins__": safe_builtins, "__name__": "__main__"}
+        try:
+            with contextlib.redirect_stdout(buffer):
+                exec(compiled, namespace)
+            output = buffer.getvalue().strip()
+            expected = test["expected"]
+            if isinstance(expected, str):
+                ok = output == expected
+            else:
+                ok = bool(re.fullmatch(number_pattern, output)) and same_number(float(output), expected)
+            if read_count[0] != len(test["input"]):
+                raise ValueError("Зчитай усі задані вхідні дані за допомогою input().")
+            for name, expected_value in test["vars"].items():
+                if not same_number(namespace.get(name), expected_value):
+                    raise ValueError("Перевір значення змінної " + name + ".")
+            results.append({"ok":ok,"output":output,"message":"" if ok else "Неправильний результат."})
+        except Exception as error:
+            results.append({"ok":False,"output":buffer.getvalue().strip(),"message":type(error).__name__ + ": " + str(error)})
+        if not results[-1]["ok"]:
+            break
+except Exception as error:
+    results.append({"ok":False,"output":"","message":type(error).__name__ + ": " + str(error)})
+json.dumps(results, ensure_ascii=False)
+`;
+    self.onmessage = async (event) => {
+        const {type, request} = event.data;
+        try {
+            if (type === "init") {
+                importScripts("https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js");
+                engine = await loadPyodide({indexURL:"https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"});
+                self.postMessage({ok:true});
+            } else {
+                engine.globals.set("__lab8_request", JSON.stringify(request));
+                try {
+                    const raw = await engine.runPythonAsync(runner);
+                    self.postMessage({ok:true, results:JSON.parse(raw)});
+                } finally {
+                    engine.globals.delete("__lab8_request");
+                }
+            }
+        } catch (error) {
+            self.postMessage({ok:false,error:String(error)});
+        }
+    };
+}
+
+function stopPythonWorker() {
+    if (pythonWorker) pythonWorker.terminate();
+    pythonWorker = null;
+    pythonReady = null;
+}
+
+function workerRequest(message, timeout) {
+    return new Promise((resolve,reject) => {
+        const worker = pythonWorker;
+        const timer = setTimeout(() => {
+            stopPythonWorker();
+            reject(new Error("Перевірка тривала надто довго. Спробуй ще раз або перевір програму."));
+        },timeout);
+        const finish = (error, value) => {
+            clearTimeout(timer);
+            worker.onmessage = null;
+            worker.onerror = null;
+            if (error) { stopPythonWorker(); reject(new Error(error)); }
+            else resolve(value);
+        };
+        worker.onmessage = (event) => {
+            if (event.data.ok) finish(null,event.data.results);
+            else finish(event.data.error || "Помилка запуску Python.");
+        };
+        worker.onerror = (event) => finish(event.message || "Не вдалося запустити Python.");
+        worker.postMessage(message);
+    });
+}
+
+async function runMissionTests(code, tests, index) {
+    if (!pythonWorker) {
+        const blob = new Blob(["(" + pythonWorkerMain.toString() + ")();"], {type:"application/javascript"});
+        const url = URL.createObjectURL(blob);
+        try {
+            pythonWorker = new Worker(url);
+        } finally {
+            URL.revokeObjectURL(url);
+        }
+        pythonReady = workerRequest({type:"init"},90000);
+    }
+    await pythonReady;
+    const results = await workerRequest({type:"run",request:{code,tests,index}},12000);
+    const details = results.map((result,i) => {
+        const test = tests[i];
+        const inputs = test.input.length ? test.input.join(", ") : "не потрібні";
+        return "Тест " + (i+1) + " — " + (result.ok ? "✓" : "✗") +
+            "\nВведення: " + inputs + "\nВивід: " + (result.output || "(порожньо)") +
+            (result.ok ? "" : "\nОчікувалося: " + test.expected + "\n" + result.message);
+    });
+    const ok = results.length === tests.length && results.every(result => result.ok);
+    return {ok,output:details.join("\n\n"),message:ok ? "" : results[results.length-1]?.message || "Перевір обчислення."};
 }
 
 
@@ -567,6 +665,7 @@ function renderMissionList() {
 ===================================================== */
 
 function loadMission(index) {
+    if (checking) return;
     currentMission = index;
 
     const mission = missions[index];
@@ -611,15 +710,37 @@ function updateProgress() {
    ПЕРЕВІРКА КОДУ
 ===================================================== */
 
-function checkCode() {
-    const mission = missions[currentMission];
-    const result = mission.check(editor.value);
+async function checkCode() {
+    if (checking) return;
+    checking = true;
+    const missionIndex = currentMission;
+    const mission = missions[missionIndex];
+    const submittedCode = editor.value;
+    const button = document.getElementById("checkButton");
+    button.disabled = true;
+    button.textContent = "Перевіряємо...";
+    editor.readOnly = true;
+    consoleOutput.textContent = "Запускаємо Python і перевіряємо контрольні дані...";
+    feedback.className = "feedback";
+    feedback.textContent = "";
+    let result;
+    try {
+        result = await runMissionTests(submittedCode, mission.tests, missionIndex);
+    } catch (error) {
+        result = {ok:false, output:"", message:error.message || String(error)};
+    } finally {
+        checking = false;
+        button.disabled = false;
+        button.textContent = "▶ Перевірити код";
+        editor.readOnly = false;
+    }
+    if (currentMission !== missionIndex || editor.value !== submittedCode) return;
 
     if (result.ok) {
         consoleOutput.textContent = result.output;
 
         feedback.className = "feedback success";
-        feedback.textContent = "✓ " + result.success;
+        feedback.textContent = "✓ " + mission.success + " (" + mission.tests.length + " із " + mission.tests.length + " тестів пройдено)";
 
         /*
            Бали додаються лише один раз за місію.
@@ -666,12 +787,12 @@ function checkCode() {
 
     } else {
         consoleOutput.textContent =
-            "Перевір програму та спробуй ще раз.";
+            result.output || "Програма нічого не вивела.";
 
         feedback.className = "feedback error";
 
         feedback.textContent =
-            "✗ Завдання ще не виконано. Перевір назви змінних, команди та порядок дій. За потреби скористайся підказкою.";
+            "✗ " + (result.message || "Завдання ще не виконано. Перевір обчислення та порядок дій.");
     }
 }
 
@@ -691,6 +812,7 @@ function showHint() {
 ===================================================== */
 
 function resetCode() {
+    if (checking) return;
     editor.value = missions[currentMission].code;
 
     consoleOutput.textContent =
@@ -734,3 +856,4 @@ updateProgress();
 </script>
 </body>
 </html>
+
