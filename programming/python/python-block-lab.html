@@ -152,6 +152,16 @@ body.drag-active .drop-slot[aria-disabled="true"]{opacity:.35}
 .drag-note{font-size:12px;color:#aabbd3;margin:8px 0;line-height:1.5}
 @media(min-width:1051px){.code-column{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin}}
 @media print{.drop-slot,.drag-handle,.drag-note{display:none!important}.code-column{position:static;max-height:none;overflow:visible}}
+
+/* Локальні дії: обираємо та налаштовуємо команду прямо в блоці. */
+.local-add-menu{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;margin:8px 0;border:1px solid #3b5875;border-radius:8px;background:#142a40}
+.local-add-menu[hidden]{display:none!important}
+.local-add-menu .btn{flex:1 1 118px;text-align:left;white-space:normal}
+.local-add-menu .local-caption{font-size:11px;color:#bcd1e9;flex:1 0 100%;font-weight:600}
+.local-config-host:empty{display:none}
+.local-config-host .config-panel{margin:8px 0 10px;scroll-margin-top:12px}
+.local-add-button{white-space:normal}
+@media print{.local-add-button,.local-add-menu,.local-config-host{display:none!important}}
 </style>
 </head>
 <body>
@@ -245,7 +255,7 @@ body.drag-active .drop-slot[aria-disabled="true"]{opacity:.35}
     <div class="subpanel-body">
       <p class="drag-note" id="dragNote" aria-live="polite">Перетягніть картку команди або ручку ⠿ на пунктирне місце. Можна також натиснути ручку, а потім місце вставки.</p>
       <div class="steps" id="stepsList"></div>
-      <div class="hint">Команди можна переносити між основним алгоритмом, гілками та тілом циклу. Стрілки ↑ ↓, редагування й видалення залишаються. Вкладені розгалуження та цикли поки не додаємо.</div>
+      <div class="hint">У гілці або тілі циклу натисніть «＋ Додати команду» й налаштуйте її на місці. Також можна перетягувати команди, переміщувати стрілками ↑ ↓, редагувати й видаляти. Вкладені блоки поки не додаємо.</div>
     </div>
   </div>
 </section>
@@ -291,6 +301,8 @@ let editingStepId = null;
 let activeBranch = null;
 let insertAt = null;
 let dragSource = null;
+let localMenuTarget = null;
+const configHome = $("configPanel").parentElement;
 const LOOP_BODY = "for-body";
 
 function makeId(){
@@ -900,15 +912,23 @@ function openConfig(type,step=null){
     ["cfgLoopStart","cfgLoopStop","cfgLoopStep"].forEach(wireRangeField);
   }
 
-  $("configPanel").classList.add("visible");
-  $("configPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
+  const panel=$("configPanel");
+  const host=activeBranch?localElement("local-config-host",activeBranch):null;
+  (host||configHome).append(panel);
+  panel.classList.add("visible");
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
 function closeConfig(){
   selectedType = null;
   editingStepId = null;
   insertAt = null;
-  $("configPanel").classList.remove("visible");
+  const panel=$("configPanel");
+  panel.classList.remove("visible");
+  if(panel.parentElement!==configHome)configHome.append(panel);
+  localMenuTarget=null;
+  document.querySelectorAll(".local-add-menu").forEach(m=>m.hidden=true);
+  document.querySelectorAll(".local-add-button").forEach(b=>{b.setAttribute("aria-expanded","false");b.textContent="＋ Додати команду"});
 
   document.querySelectorAll(".category-card").forEach(c => {
     c.classList.remove("active");
@@ -1237,6 +1257,50 @@ function dropSlot(target,index){
 function resetToRootEdit(type,s){
   closeConfig();activeBranch=null;openConfig(type,s);
 }
+/* Локальна палітра використовує той самий редактор, що й головна. */
+function localElement(cls,target){
+  return [...document.querySelectorAll("."+cls)].find(el=>el.dataset.groupId===target.stepId&&el.dataset.branchId===target.branchId);
+}
+function setLocalTarget(el,target){
+  el.dataset.groupId=target.stepId;el.dataset.branchId=target.branchId;
+  return el;
+}
+function localControls(target){
+  const opened=sameTarget(localMenuTarget,target);
+  const button=setLocalTarget(document.createElement("button"),target);
+  button.type="button";button.className="btn small primary local-add-button";
+  button.textContent=opened?"Закрити вибір":"＋ Додати команду";
+  button.setAttribute("aria-expanded",String(opened));
+  button.onclick=()=>{
+    if(selectedType){
+      $("dragNote").textContent="Спочатку збережіть або скасуйте відкриту команду.";
+      $("configPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
+      return;
+    }
+    clearDrag();closeConfig();
+    activeBranch=opened?null:target;
+    localMenuTarget=opened?null:target;
+    renderSteps();
+    localElement("local-add-button",target)?.focus({preventScroll:true});
+  };
+  const menu=setLocalTarget(document.createElement("div"),target);
+  menu.className="local-add-menu";menu.hidden=!opened;
+  const caption=document.createElement("span");caption.className="local-caption";
+  caption.textContent="Яку команду додати до цього блока?";
+  menu.append(caption);
+  for(const [type,title] of [["input","⌨️ Введення"],["assign","📝 Присвоєння"],["calculate","🧮 Обчислення"],["print","📤 Виведення"]]){
+    const b=document.createElement("button");b.type="button";b.className="btn small local-command";b.dataset.type=type;b.textContent=title;
+    b.onclick=()=>{
+      if(selectedType)return;
+      closeConfig();activeBranch=target;clearDrag();renderSteps();
+      openConfig(type);
+    };
+    menu.append(b);
+  }
+  const host=setLocalTarget(document.createElement("div"),target);
+  host.className="local-config-host";
+  return {button,menu,host};
+}
 function renderLoop(s,index){
   const wrap=document.createElement("div");wrap.className="step loop-step";wrap.style.display="block";
   const head=document.createElement("div");head.className="branch-head";
@@ -1252,11 +1316,10 @@ function renderLoop(s,index){
   if(activeBranch?.stepId===s.id)body.classList.add("branch-active");
   const bh=document.createElement("div");bh.className="branch-head";
   const label=document.createElement("span");label.className="branch-label";label.textContent="ТІЛО ЦИКЛУ";
-  const use=document.createElement("button");use.className="btn small primary";
+
   const target={stepId:s.id,branchId:LOOP_BODY};
-  use.textContent=sameTarget(activeBranch,target)?"✓ Команди додаються сюди":"Додавати команди сюди";
-  use.onclick=()=>{closeConfig();activeBranch=sameTarget(activeBranch,target)?null:target;renderSteps()};
-  bh.append(label,use);body.append(bh);
+  const controls=localControls(target);
+  bh.append(label,controls.button);body.append(bh,controls.menu,controls.host);
   const commands=document.createElement("div");commands.className="branch-commands";
   if(!s.steps.length){const empty=document.createElement("div");empty.className="branch-empty";empty.textContent="Додайте команди, які повторюються.";commands.append(empty)}
   commands.append(dropSlot(target,0));
@@ -1289,24 +1352,9 @@ function renderBranch(group,branch,groupIndex,branchIndex){
   const tools = document.createElement("div");
   tools.className = "branch-tools";
 
-  const use = document.createElement("button");
-  use.className = "btn small primary";
-  use.textContent =
-    activeBranch?.stepId === group.id && activeBranch?.branchId === branch.id
-      ? "✓ Команди додаються сюди"
-      : "Додавати команди сюди";
-
-  use.onclick = () => {
-    activeBranch =
-      activeBranch?.stepId === group.id && activeBranch?.branchId === branch.id
-        ? null
-        : {stepId:group.id,branchId:branch.id};
-
-    closeConfig();
-    renderSteps();
-  };
-
-  tools.append(use);
+  const target={stepId:group.id,branchId:branch.id};
+  const controls=localControls(target);
+  tools.append(controls.button);
 
   if(branch.kind !== "else"){
     const edit = document.createElement("button");
@@ -1326,6 +1374,7 @@ function renderBranch(group,branch,groupIndex,branchIndex){
     box.append(c);
   }
 
+  box.append(controls.menu,controls.host);
   const commands = document.createElement("div");
   commands.className = "branch-commands";
 
@@ -1336,7 +1385,6 @@ function renderBranch(group,branch,groupIndex,branchIndex){
     commands.append(empty);
   }
 
-  const target={stepId:group.id,branchId:branch.id};
   commands.append(dropSlot(target,0));
   branch.steps.forEach((s,i) => {
     const row = document.createElement("div");
@@ -1387,6 +1435,9 @@ function renderBranch(group,branch,groupIndex,branchIndex){
 function renderSteps(){
   const t = activeTask();
   const box = $("stepsList");
+  const panel=$("configPanel");
+  const wasLocal=box.contains(panel);
+  if(wasLocal)configHome.append(panel); // Не знищуємо введені поля під час перемальовування.
   box.innerHTML = "";
 
   if(!t || !t.steps.length){
@@ -1394,6 +1445,7 @@ function renderSteps(){
     box.append(dropSlot(null,0));
     $("stepCount").textContent = "0 команд";
     $("addModeLabel").textContent = "Додавання до основного алгоритму"+(insertAt!=null?" · позиція "+(insertAt+1):"");
+    if(wasLocal)closeConfig();
     updateDragMarks();
     return;
   }
@@ -1488,6 +1540,10 @@ function renderSteps(){
   $("addModeLabel").textContent = (activeBranch
     ? (getBranch(activeBranch.stepId,activeBranch.branchId).group?.type==="for"?"Додавання до тіла циклу":"Додавання до вибраної гілки")
     : "Додавання до основного алгоритму")+(insertAt!=null?" · позиція "+(insertAt+1):"");
+  if(wasLocal&&selectedType){
+    const host=activeBranch?localElement("local-config-host",activeBranch):null;
+    if(host)host.append(panel);else closeConfig();
+  }
   updateDragMarks();
 }
 
@@ -1525,6 +1581,8 @@ function editBranchCondition(group,branch){
 }
 
 function addElif(id){
+  if(selectedType){$("dragNote").textContent="Спочатку збережіть або скасуйте відкриту команду.";return;}
+  closeConfig();
   const t = activeTask();
   const g = t.steps.find(s => s.id === id);
 
@@ -1568,6 +1626,8 @@ function addElif(id){
 }
 
 function addElseBranch(id){
+  if(selectedType){$("dragNote").textContent="Спочатку збережіть або скасуйте відкриту команду.";return;}
+  closeConfig();
   const t = activeTask();
   const g = t.steps.find(s => s.id === id);
 
