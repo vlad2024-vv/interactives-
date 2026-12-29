@@ -130,13 +130,35 @@ footer{text-align:center;color:#71869e;font-size:10px;padding:18px}
 @media(max-width:1050px){.workspace{grid-template-columns:175px minmax(0,1fr)}.workspace-content{grid-template-columns:1fr}.code-box pre{max-height:400px}}
 @media(max-width:700px){.container{padding:13px 2%}header{padding:12px 3%}.logo h1{font-size:17px}.workspace{grid-template-columns:1fr}.sidebar{position:static}.task-list{max-height:180px}.task-fields,.config-grid{grid-template-columns:1fr}.field.wide,.config-grid .wide{grid-column:auto}.category-grid{grid-template-columns:1fr 1fr}.status{width:100%;margin:3px 0}.workspace-content{padding:9px}.step{grid-template-columns:27px minmax(0,1fr)}.step-actions{grid-column:2;justify-content:flex-end}}
 @media print{body{background:white;color:#111}header,.sidebar,.toolbar,.category-grid,.config-panel,.step-actions,footer,.task-editor,.code-top button{display:none!important}.container{max-width:none;padding:0}.workspace{display:block}.panel,.subpanel{background:white;border:1px solid #bbb}.workspace-content{display:block}.code-box{background:white}.code-box pre{color:#111;max-height:none}.step-description,.goal-display p{color:#333}}
+
+/* Перетягування: окремі ручки та явні місця вставки. */
+.step:not(.loop-step){grid-template-columns:30px 29px minmax(0,1fr) auto}
+.branch-command .desc{flex:1;min-width:0}
+@media(max-width:700px){.step:not(.loop-step){grid-template-columns:30px 27px minmax(0,1fr)}.step:not(.loop-step)>.step-actions{grid-column:3}.branch-command{flex-wrap:wrap}.branch-command .tools{margin-left:auto}}
+.drag-handle{flex:none;min-width:30px;min-height:32px;padding:3px 6px;border:1px solid var(--border);border-radius:7px;background:#1a3149;color:#bcd3eb;cursor:grab;font-size:18px;line-height:1}
+.drag-handle:active{cursor:grabbing}
+.drag-handle[aria-pressed="true"]{outline:2px solid #55aaff;color:#fff}
+.drop-slot{width:100%;min-height:22px;padding:2px 5px;border:1px dashed #365069;border-radius:6px;background:transparent;color:#8197b1;text-align:center;font-size:10px;line-height:1;cursor:pointer;display:block}
+.drop-slot:hover,.drop-slot.drag-over,.drop-slot.insertion-selected{border-color:#55aaff;background:#1e4263;color:#fff}
+body.drag-active .drop-slot{border-color:#55aaff;background:rgba(85,170,255,.06)}
+body.drag-active .drop-slot[aria-disabled="true"]{opacity:.35}
+.loop-step{border-color:#6a5a36!important}
+.loop-body{margin:9px 0 0;padding:10px;border:1px solid #685938;border-radius:10px;background:rgba(255,189,105,.05)}
+.loop-body .branch-label{color:#ffbd69}
+.loop-code{color:#ffdb9c;font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere;margin:6px 0}
+.category-card[data-type="for"]{border-color:#6a5a36}
+.category-grid .category-card{cursor:grab}
+.category-grid .category-card:active{cursor:grabbing}
+.drag-note{font-size:12px;color:#aabbd3;margin:8px 0;line-height:1.5}
+@media(min-width:1051px){.code-column{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin}}
+@media print{.drop-slot,.drag-handle,.drag-note{display:none!important}.code-column{position:static;max-height:none;overflow:visible}}
 </style>
 </head>
 <body>
 <header>
   <div class="logo">
     <div class="python-icon">Py</div>
-    <div><h1>Python Конструктор</h1><p>Спільне створення лінійних алгоритмів і розгалужень</p></div>
+    <div><h1>Python Конструктор</h1><p>Спільне створення лінійних алгоритмів, розгалужень і циклів з параметром</p></div>
   </div>
   <a class="home-link" href="../index.html">← До матеріалів</a>
 </header>
@@ -191,7 +213,7 @@ footer{text-align:center;color:#71869e;font-size:10px;padding:18px}
   </div>
 
   <div class="instruction">
-    <strong>Працюємо послідовно:</strong> додаємо введення даних, присвоєння значень, обчислення та виведення. Для розгалуження створюємо блок <b>if</b>, за потреби додаємо <b>elif</b> та <b>else</b>. Кожна гілка має власну послідовність команд.
+    <strong>Будуємо алгоритм:</strong> оберіть команду або перетягніть її на потрібне місце. Для розгалуження використовуйте <b>if / elif / else</b>, для повторень — <b>for / range()</b>. Python-код змінюється одразу після кожної дії.
   </div>
 
   <div class="subpanel">
@@ -203,6 +225,7 @@ footer{text-align:center;color:#71869e;font-size:10px;padding:18px}
         <button class="category-card" data-type="calculate"><span class="category-icon">🧮</span><strong>Обчислення</strong><small>Формула та арифметична дія</small></button>
         <button class="category-card" data-type="print"><span class="category-icon">📤</span><strong>Виведення</strong><small>Текст, змінна або обидва</small></button>
         <button class="category-card" data-type="if"><span class="category-icon">🔀</span><strong>Розгалуження</strong><small>if / elif / else</small></button>
+        <button class="category-card" data-type="for"><span class="category-icon">🔁</span><strong>Цикл з параметром</strong><small>for · range()</small></button>
       </div>
 
       <div class="config-panel" id="configPanel">
@@ -220,8 +243,9 @@ footer{text-align:center;color:#71869e;font-size:10px;padding:18px}
   <div class="subpanel">
     <div class="subpanel-head"><strong>2. Послідовність команд алгоритму</strong><small id="stepCount">0 команд</small></div>
     <div class="subpanel-body">
+      <p class="drag-note" id="dragNote" aria-live="polite">Перетягніть картку команди або ручку ⠿ на пунктирне місце. Можна також натиснути ручку, а потім місце вставки.</p>
       <div class="steps" id="stepsList"></div>
-      <div class="hint">Щоб додати команду всередину розгалуження, натисніть «Додавати команди сюди» у потрібній гілці. Команди можна переміщувати, редагувати й видаляти.</div>
+      <div class="hint">Команди можна переносити між основним алгоритмом, гілками та тілом циклу. Стрілки ↑ ↓, редагування й видалення залишаються. Вкладені розгалуження та цикли поки не додаємо.</div>
     </div>
   </div>
 </section>
@@ -238,7 +262,7 @@ footer{text-align:center;color:#71869e;font-size:10px;padding:18px}
     <div class="subpanel-head"><strong>Змінні алгоритму</strong><small>Автоматичний перелік</small></div>
     <div class="subpanel-body">
       <div class="variable-list" id="variableList"><span class="hint">Змінні з'являться після додавання команд.</span></div>
-      <div class="hint">Змінна, якій присвоєно значення лише в одній гілці, може бути недоступною після розгалуження. Якщо значення задано в усіх гілках, її можна використовувати далі.</div>
+      <div class="hint">Змінна з однієї гілки або з циклу, який може не виконатися, не завжди доступна після блока. Параметр циклу доступний у його тілі.</div>
     </div>
   </div>
 
@@ -265,6 +289,9 @@ let activeTaskId = null;
 let selectedType = null;
 let editingStepId = null;
 let activeBranch = null;
+let insertAt = null;
+let dragSource = null;
+const LOOP_BODY = "for-body";
 
 function makeId(){
   return "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2,8);
@@ -320,6 +347,12 @@ function normalizeSteps(steps){
       };
     }
 
+
+    if(s.type === "for"){
+      return {...s,variable:s.variable || "i",start:s.start ?? "0",startType:s.startType || "number",
+        stop:s.stop ?? "5",stopType:s.stopType || "number",increment:s.increment ?? "1",
+        incrementType:s.incrementType || "number",steps:normalizeSteps(s.steps || [])};
+    }
     /* Старі команди print зберігаємо без змін */
     if(s.type === "print" && !s.mode){
       return {...s,mode:"variable"};
@@ -332,7 +365,7 @@ function normalizeSteps(steps){
 function saveAll(){
   try{
     localStorage.setItem(STORAGE_KEY,JSON.stringify({
-      version:3,
+      version:4,
       tasks,
       activeTaskId
     }));
@@ -411,6 +444,7 @@ function renderTaskList(){
     b.title = t.title || "Без назви";
 
     b.onclick = () => {
+      clearDrag();
       activeTaskId = t.id;
       activeBranch = null;
       closeConfig();
@@ -472,6 +506,7 @@ function updateTaskField(f,v){
 });
 
 function addNewTask(){
+  clearDrag();
   const t = createTask();
   tasks.push(t);
   activeTaskId = t.id;
@@ -538,46 +573,91 @@ function pyString(v){
 }
 
 function getBranch(stepId,branchId){
-  const t = activeTask();
-  const group = t?.steps.find(s => s.id === stepId);
-
-  return {
-    group,
-    branch:group?.branches?.find(b => b.id === branchId)
-  };
+  const t=activeTask();
+  const group=t?.steps.find(s=>s.id===stepId);
+  return {group,branch:group?.type==="for"&&branchId===LOOP_BODY?group:group?.branches?.find(b=>b.id===branchId)};
 }
 
-function allDefinedBefore(steps,index){
-  const vars = [];
-
-  steps.slice(0,index).forEach(s => {
-    if(s.type === "input" || s.type === "assign" || s.type === "calculate"){
-      const n = s.type === "input" ? s.variable : s.type === "assign" ? s.target : s.target;
-      if(n && !vars.includes(n)) vars.push(n);
+function isIntegerLiteral(v){return /^[+-]?\d+$/.test(String(v))}
+function literalInteger(v){return BigInt(v).toString()}
+function rangeGuaranteedRuns(s){
+  if([s.startType,s.stopType,s.incrementType].some(x=>x==="variable"))return false;
+  if(![s.start,s.stop,s.increment].every(isIntegerLiteral))return false;
+  const a=BigInt(s.start),b=BigInt(s.stop),d=BigInt(s.increment);
+  return d>0n?a<b:d<0n?a>b:false;
+}
+function allDefinedBefore(steps,index,initial=[]){
+  let vars=new Set(initial);
+  steps.slice(0,index).forEach(s=>{
+    if(s.type==="input"||s.type==="assign"||s.type==="calculate"){
+      const n=s.type==="input"?s.variable:s.target;
+      if(n)vars.add(n);
+    }else if(s.type==="if"&&s.branches?.some(b=>b.kind==="else")){
+      const sets=s.branches.map(b=>new Set(allDefinedBefore(b.steps,b.steps.length,[...vars])));
+      if(sets.length)vars=new Set([...sets[0]].filter(v=>sets.every(set=>set.has(v))));
+    }else if(s.type==="for"&&rangeGuaranteedRuns(s)){
+      vars=new Set(allDefinedBefore(s.steps,s.steps.length,[...vars,s.variable]));
     }
   });
-
-  return vars;
+  return [...vars];
 }
-
+function targetList(target){
+  const t=activeTask();
+  return target?getBranch(target.stepId,target.branchId).branch?.steps:t?.steps;
+}
 function availableVars(){
-  const t = activeTask();
-  if(!t) return [];
-
-  if(activeBranch){
-    const groupIndex = t.steps.findIndex(s => s.id === activeBranch.stepId);
-    const before = allDefinedBefore(t.steps,groupIndex);
-    const found = getBranch(activeBranch.stepId,activeBranch.branchId);
-
-    if(found.group && found.branch){
-      return [...new Set([
-        ...before,
-        ...allDefinedBefore(found.branch.steps,found.branch.steps.length)
-      ])];
-    }
+  const t=activeTask();
+  if(!t)return [];
+  const list=targetList(activeBranch);
+  if(!list)return [];
+  let index=insertAt==null?list.length:Math.min(insertAt,list.length);
+  if(editingStepId){
+    const found=list.findIndex(s=>s.id===editingStepId);
+    if(found>=0)index=found;
   }
-
-  return allDefinedBefore(t.steps,t.steps.length);
+  if(activeBranch){
+    const groupIndex=t.steps.findIndex(s=>s.id===activeBranch.stepId);
+    const group=getBranch(activeBranch.stepId,activeBranch.branchId).group;
+    const before=allDefinedBefore(t.steps,groupIndex);
+    if(group?.type==="for"&&group.variable)before.push(group.variable);
+    return allDefinedBefore(list,index,before);
+  }
+  return allDefinedBefore(list,index);
+}
+function rangeField(id,label,vars,value,type){
+  return '<div class="config-field"><label for="'+id+'Mode">'+label+'</label>'+
+    '<select id="'+id+'Mode"><option value="number" '+(type!=="variable"?"selected":"")+'>Ціле число</option>'+
+    '<option value="variable" '+(type==="variable"?"selected":"")+'>Змінна</option></select>'+
+    '<div id="'+id+'VariableWrap" class="'+(type==="variable"?"":"hidden")+'" style="margin-top:7px"><select id="'+id+'Variable">'+optionMarkup(vars,type==="variable"?value:"")+'</select></div>'+
+    '<div id="'+id+'ConstantWrap" class="'+(type==="variable"?"hidden":"")+'" style="margin-top:7px"><input id="'+id+'Constant" type="text" inputmode="numeric" value="'+escapeHtml(type==="variable"?"":value)+'"></div></div>';
+}
+function wireRangeField(id){
+  $(id+"Mode").onchange=()=>{
+    const mode=$(id+"Mode").value;
+    $(id+"VariableWrap").classList.toggle("hidden",mode!=="variable");
+    $(id+"ConstantWrap").classList.toggle("hidden",mode==="variable");
+  };
+}
+function rangeValue(id){
+  const v=readValueField(id);
+  if(v.type==="number"&&isIntegerLiteral(v.value))v.value=literalInteger(v.value);
+  return v;
+}
+function rangeText(s){
+  const a=s.start,b=s.stop,d=s.increment;
+  const defStart=s.startType!=="variable"&&isIntegerLiteral(a)&&BigInt(a)===0n;
+  const defStep=s.incrementType!=="variable"&&isIntegerLiteral(d)&&BigInt(d)===1n;
+  return s.variable+" in range("+(defStep?(defStart?b:a+", "+b):a+", "+b+", "+d)+")";
+}
+function rangeError(s,scope){
+  if(!validIdentifier(s.variable))return "Введіть коректну назву параметра циклу.";
+  for(const [v,type,label] of [[s.start,s.startType,"Початок"],[s.stop,s.stopType,"Межа"],[s.increment,s.incrementType,"Крок"]]){
+    if(type==="variable"){
+      if(!validIdentifier(v)||!scope.has(v))return label+": оберіть змінну, визначену до циклу.";
+    }else if(!isIntegerLiteral(v))return label+": введіть ціле число.";
+  }
+  if(s.incrementType!=="variable"&&BigInt(s.increment)===0n)return "Крок range() не може дорівнювати нулю.";
+  return "";
 }
 
 function optionMarkup(vars,selected){
@@ -649,7 +729,8 @@ function openConfig(type,step=null){
     assign:"📝 Присвоєння значення змінній",
     calculate:"🧮 Обчислення",
     print:"📤 Виведення інформації",
-    if:"🔀 Створення розгалуження if"
+    if:"🔀 Створення розгалуження if",
+    for:"🔁 Цикл з параметром for"
   };
 
   const helps = {
@@ -657,7 +738,8 @@ function openConfig(type,step=null){
     assign:"Надаємо змінній початкове або нове значення. Це може бути число, текст або значення іншої змінної.",
     calculate:"Створюємо нову змінну та виконуємо арифметичну дію з двома операндами.",
     print:"Можна вивести звичайний текст, значення змінної або текст разом зі значенням.",
-    if:"Оберіть змінну, оператор порівняння та значення для першої умови. Далі можна додавати elif та else."
+    if:"Оберіть змінну, оператор порівняння та значення для першої умови. Далі можна додавати elif та else.",
+    for:"Параметр циклу автоматично змінюється. Кінцева межа range() не включається; крок не може бути 0."
   };
 
   $("configTitle").textContent = titles[type] + (step ? " — редагування" : "");
@@ -807,6 +889,17 @@ function openConfig(type,step=null){
     $("cfgCondType").value = b?.rightType === "str" || b?.rightType === "text" ? "text" : "number";
   }
 
+
+  if(type === "for"){
+    $("configFields").innerHTML =
+      '<div class="config-grid"><div class="config-field wide"><label for="cfgLoopVar">Параметр циклу</label><input id="cfgLoopVar" value="'+escapeHtml(step?.variable||"i")+'" placeholder="Наприклад: i"></div>'+
+      rangeField("cfgLoopStart","Початок (включно)",vars,step?.start??"0",step?.startType||"number")+
+      rangeField("cfgLoopStop","Кінцева межа (не включно)",vars,step?.stop??"5",step?.stopType||"number")+
+      rangeField("cfgLoopStep","Крок",vars,step?.increment??"1",step?.incrementType||"number")+
+      '</div><p class="hint">Наприклад, range(5) дає 0, 1, 2, 3, 4. Межі й крок можуть бути цілими змінними або константами.</p>';
+    ["cfgLoopStart","cfgLoopStop","cfgLoopStep"].forEach(wireRangeField);
+  }
+
   $("configPanel").classList.add("visible");
   $("configPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
@@ -814,6 +907,7 @@ function openConfig(type,step=null){
 function closeConfig(){
   selectedType = null;
   editingStepId = null;
+  insertAt = null;
   $("configPanel").classList.remove("visible");
 
   document.querySelectorAll(".category-card").forEach(c => {
@@ -881,6 +975,10 @@ function readConfig(){
     };
   }
 
+  if(selectedType==="for"){
+    const a=rangeValue("cfgLoopStart"),b=rangeValue("cfgLoopStop"),d=rangeValue("cfgLoopStep");
+    return {type:"for",variable:$("cfgLoopVar").value.trim(),start:a.value,startType:a.type,stop:b.value,stopType:b.type,increment:d.value,incrementType:d.type,steps:[]};
+  }
   return null;
 }
 
@@ -954,48 +1052,27 @@ function saveStep(){
     }
   }
 
+  if(d.type==="for")error=rangeError(d,new Set(availableVars()));
+
   if(error){
     alert(error);
     return;
   }
 
+  const list=targetList(activeBranch);
+  if(!list){alert("Не вдалося знайти область вставки.");return;}
   if(editingStepId){
-    if(activeBranch){
-      const found = getBranch(activeBranch.stepId,activeBranch.branchId);
-      const bi = found.branch?.steps.findIndex(s => s.id === editingStepId) ?? -1;
-
-      if(bi >= 0){
-        found.branch.steps[bi] = {...found.branch.steps[bi],...d};
-      }
-    }else{
-      const i = t.steps.findIndex(s => s.id === editingStepId);
-
-      if(i >= 0){
-        if(d.type === "if" && t.steps[i].type === "if"){
-          const old = t.steps[i];
-          old.branches[0] = {
-            ...old.branches[0],
-            ...d.branches[0],
-            steps:old.branches[0].steps
-          };
-        }else{
-          t.steps[i] = {...t.steps[i],...d};
-        }
-      }
-    }
-  }else if(d.type === "if"){
-    t.steps.push({id:makeId(),...d});
-  }else if(activeBranch){
-    const found = getBranch(activeBranch.stepId,activeBranch.branchId);
-
-    if(!found.branch){
-      alert("Не вдалося знайти вибрану гілку.");
-      return;
-    }
-
-    found.branch.steps.push({id:makeId(),...d});
+    const i=list.findIndex(s=>s.id===editingStepId);
+    if(i<0){alert("Команду не знайдено.");return;}
+    const old=list[i];
+    if(d.type==="if"&&old.type==="if"){
+      old.branches[0]={...old.branches[0],...d.branches[0],id:old.branches[0].id,steps:old.branches[0].steps};
+    }else if(d.type==="for"&&old.type==="for"){
+      list[i]={...old,...d,steps:old.steps};
+    }else list[i]={...old,...d};
   }else{
-    t.steps.push({id:makeId(),...d});
+    if(activeBranch&&["if","for"].includes(d.type)){alert("Вкладені блоки поки не підтримуються.");return;}
+    list.splice(insertAt==null?list.length:Math.min(insertAt,list.length),0,{id:makeId(),...d});
   }
 
   closeConfig();
@@ -1041,6 +1118,8 @@ function describeStep(s){
     };
   }
 
+  if(s.type==="for")return {name:"Цикл з параметром · for",description:"Повторюємо команди для "+rangeText(s)+"."};
+
   return {
     name:"Розгалуження · if / elif / else",
     description:"Перевіряємо умови та виконуємо команди відповідної гілки."
@@ -1065,6 +1144,135 @@ function makeIcon(text,title,fn,disabled=false){
   return b;
 }
 
+function sameTarget(a,b){return (a?.stepId||null)===(b?.stepId||null)&&(a?.branchId||null)===(b?.branchId||null)}
+function dropAllowed(source,target){
+  if(!source||source.taskId!==activeTaskId||!targetList(target))return false;
+  if(target&&["if","for"].includes(source.type))return false;
+  if(source.kind==="step"&&!targetList(source.target)?.some(s=>s.id===source.id))return false;
+  return true;
+}
+function updateDragMarks(){
+  document.body.classList.toggle("drag-active",!!dragSource);
+  document.querySelectorAll(".drag-handle").forEach(h=>h.setAttribute("aria-pressed",String(!!dragSource&&dragSource.kind==="step"&&h.dataset.stepId===dragSource.id)));
+  document.querySelectorAll(".drop-slot").forEach(z=>{
+    const target=z.dataset.groupId?{stepId:z.dataset.groupId,branchId:z.dataset.branchId}:null;
+    z.setAttribute("aria-disabled",String(!!dragSource&&!dropAllowed(dragSource,target)));
+    z.classList.remove("drag-over");
+  });
+}
+function clearDrag(){
+  dragSource=null;
+  updateDragMarks();
+}
+function startDrag(e,source){
+  if(selectedType){e.preventDefault();$("dragNote").textContent="Спочатку збережіть або скасуйте відкриту команду.";return}
+  dragSource={...source,taskId:activeTaskId};
+  if(e.dataTransfer){
+    e.dataTransfer.effectAllowed=source.kind==="palette"?"copy":"move";
+    e.dataTransfer.setData("text/plain",source.kind==="palette"?source.type:source.id);
+  }
+  updateDragMarks();
+}
+function makeHandle(s,target){
+  const b=document.createElement("button");
+  b.type="button";b.className="drag-handle";b.draggable=true;b.textContent="⠿";
+  b.dataset.stepId=s.id;b.title="Перетягнути команду або вибрати місце вставки";
+  b.setAttribute("aria-label","Перемістити "+describeStep(s).name);
+  b.setAttribute("aria-pressed","false");
+  const source={kind:"step",id:s.id,type:s.type,target};
+  b.addEventListener("dragstart",e=>startDrag(e,source));
+  b.addEventListener("dragend",clearDrag);
+  b.onclick=()=>{
+    if(selectedType){$("dragNote").textContent="Спочатку збережіть або скасуйте відкриту команду.";return;}
+    if(dragSource?.id===s.id){clearDrag();$("dragNote").textContent="Переміщення скасовано.";return;}
+    dragSource={...source,taskId:activeTaskId};updateDragMarks();
+    $("dragNote").textContent="Обрано команду. Натисніть пунктирне місце, куди її перемістити.";
+  };
+  return b;
+}
+function applyDrop(target,index){
+  const source=dragSource;
+  if(!dropAllowed(source,target))return;
+  clearDrag();
+  closeConfig();
+  if(source.kind==="palette"){
+    activeBranch=target;
+    insertAt=index;
+    renderSteps();
+    openConfig(source.type);
+    $("dragNote").textContent="Налаштуйте команду й натисніть «Додати команду». Вона з’явиться у вибраному місці.";
+    return;
+  }
+  const src=targetList(source.target),dst=targetList(target);
+  const from=src.findIndex(s=>s.id===source.id);
+  if(from<0||!dst)return;
+  const [moved]=src.splice(from,1);
+  if(src===dst&&from<index)index--;
+  dst.splice(Math.max(0,Math.min(index,dst.length)),0,moved);
+  activeBranch=target;
+  saveAll();renderSteps();renderCode();
+  $("dragNote").textContent="Команду переміщено. Код і план виконання оновлено.";
+}
+function dropSlot(target,index){
+  const slot=document.createElement("button");
+  slot.type="button";slot.className="drop-slot";slot.dataset.index=String(index);
+  if(target){slot.dataset.groupId=target.stepId;slot.dataset.branchId=target.branchId;}
+  slot.textContent="· · · + · · ·";slot.title="Місце для вставки команди";
+  slot.setAttribute("aria-label","Вставити команду в позицію "+(index+1));
+  if(insertAt===index&&sameTarget(target,activeBranch)){slot.classList.add("insertion-selected");slot.setAttribute("aria-current","true");}
+  slot.ondragover=e=>{
+    if(!dropAllowed(dragSource,target))return;
+    e.preventDefault();e.stopPropagation();
+    if(e.dataTransfer)e.dataTransfer.dropEffect=dragSource.kind==="palette"?"copy":"move";
+    slot.classList.add("drag-over");
+  };
+  slot.ondragleave=()=>slot.classList.remove("drag-over");
+  slot.ondrop=e=>{e.preventDefault();e.stopPropagation();applyDrop(target,index)};
+  slot.onclick=()=>{
+    if(dragSource){if(dropAllowed(dragSource,target))applyDrop(target,index);else $("dragNote").textContent="Цей блок не можна перенести в обрану область.";}
+    else{if(selectedType){$("dragNote").textContent="Спочатку збережіть або скасуйте відкриту команду.";return;}closeConfig();activeBranch=target;insertAt=index;renderSteps();$("dragNote").textContent="Місце вставки вибрано. Натисніть потрібний тип команди вище.";}
+  };
+  return slot;
+}
+function resetToRootEdit(type,s){
+  closeConfig();activeBranch=null;openConfig(type,s);
+}
+function renderLoop(s,index){
+  const wrap=document.createElement("div");wrap.className="step loop-step";wrap.style.display="block";
+  const head=document.createElement("div");head.className="branch-head";
+  const title=document.createElement("strong");title.className="step-name";title.textContent=(index+1)+". Цикл з параметром for";
+  const acts=document.createElement("span");acts.className="step-actions";
+  acts.append(makeIcon("↑","Перемістити вище",()=>moveStep(index,-1),index===0),
+    makeIcon("↓","Перемістити нижче",()=>moveStep(index,1),index===activeTask().steps.length-1),
+    makeIcon("✎","Редагувати цикл",()=>resetToRootEdit("for",s)),
+    makeIcon("×","Видалити цикл",()=>deleteStep(s.id)));
+  head.append(makeHandle(s,null),title,acts);wrap.append(head);
+  const code=document.createElement("div");code.className="loop-code";code.textContent="for "+rangeText(s)+":";wrap.append(code);
+  const body=document.createElement("div");body.className="branch-box loop-body";
+  if(activeBranch?.stepId===s.id)body.classList.add("branch-active");
+  const bh=document.createElement("div");bh.className="branch-head";
+  const label=document.createElement("span");label.className="branch-label";label.textContent="ТІЛО ЦИКЛУ";
+  const use=document.createElement("button");use.className="btn small primary";
+  const target={stepId:s.id,branchId:LOOP_BODY};
+  use.textContent=sameTarget(activeBranch,target)?"✓ Команди додаються сюди":"Додавати команди сюди";
+  use.onclick=()=>{closeConfig();activeBranch=sameTarget(activeBranch,target)?null:target;renderSteps()};
+  bh.append(label,use);body.append(bh);
+  const commands=document.createElement("div");commands.className="branch-commands";
+  if(!s.steps.length){const empty=document.createElement("div");empty.className="branch-empty";empty.textContent="Додайте команди, які повторюються.";commands.append(empty)}
+  commands.append(dropSlot(target,0));
+  s.steps.forEach((cmd,i)=>{
+    const row=document.createElement("div");row.className="branch-command";
+    const desc=document.createElement("span");desc.className="desc";desc.textContent=(i+1)+". "+describeStep(cmd).description;
+    const tools=document.createElement("span");tools.className="tools";
+    tools.append(makeIcon("↑","Перемістити вище",()=>moveBranchStep(s.id,LOOP_BODY,i,-1),i===0),
+      makeIcon("↓","Перемістити нижче",()=>moveBranchStep(s.id,LOOP_BODY,i,1),i===s.steps.length-1),
+      makeIcon("✎","Редагувати",()=>editBranchStep(s.id,LOOP_BODY,cmd)),
+      makeIcon("×","Видалити",()=>deleteBranchStep(s.id,LOOP_BODY,cmd.id)));
+    row.append(makeHandle(cmd,target),desc,tools);
+    commands.append(row,dropSlot(target,i+1));
+  });
+  body.append(commands);wrap.append(body);return wrap;
+}
 function renderBranch(group,branch,groupIndex,branchIndex){
   const box = document.createElement("div");
 
@@ -1128,6 +1336,8 @@ function renderBranch(group,branch,groupIndex,branchIndex){
     commands.append(empty);
   }
 
+  const target={stepId:group.id,branchId:branch.id};
+  commands.append(dropSlot(target,0));
   branch.steps.forEach((s,i) => {
     const row = document.createElement("div");
     row.className = "branch-command";
@@ -1146,8 +1356,8 @@ function renderBranch(group,branch,groupIndex,branchIndex){
       makeIcon("×","Видалити",() => deleteBranchStep(group.id,branch.id,s.id))
     );
 
-    row.append(desc,actions);
-    commands.append(row);
+    row.append(makeHandle(s,target),desc,actions);
+    commands.append(row,dropSlot(target,i+1));
   });
 
   box.append(commands);
@@ -1181,8 +1391,10 @@ function renderSteps(){
 
   if(!t || !t.steps.length){
     box.innerHTML = '<div class="empty">Алгоритм поки порожній.<br>Почніть із команди введення даних або створіть розгалуження.</div>';
+    box.append(dropSlot(null,0));
     $("stepCount").textContent = "0 команд";
-    $("addModeLabel").textContent = "Додавання до основного алгоритму";
+    $("addModeLabel").textContent = "Додавання до основного алгоритму"+(insertAt!=null?" · позиція "+(insertAt+1):"");
+    updateDragMarks();
     return;
   }
 
@@ -1191,12 +1403,16 @@ function renderSteps(){
   t.steps.forEach(s => {
     count += s.type === "if"
       ? 1 + s.branches.reduce((a,b) => a+b.steps.length,0)
-      : 1;
+      : s.type==="for"?1+s.steps.length:1;
   });
 
   $("stepCount").textContent = count+" елементів";
 
+  box.append(dropSlot(null,0));
   t.steps.forEach((s,index) => {
+    if(s.type==="for"){
+      box.append(renderLoop(s,index),dropSlot(null,index+1));return;
+    }
     if(s.type === "if"){
       const wrap = document.createElement("div");
       wrap.className = "step";
@@ -1215,11 +1431,11 @@ function renderSteps(){
       acts.append(
         makeIcon("↑","Перемістити вище",() => moveStep(index,-1),index===0),
         makeIcon("↓","Перемістити нижче",() => moveStep(index,1),index===t.steps.length-1),
-        makeIcon("✎","Редагувати першу умову",() => openConfig("if",s)),
+        makeIcon("✎","Редагувати першу умову",() => resetToRootEdit("if",s)),
         makeIcon("×","Видалити розгалуження",() => deleteStep(s.id))
       );
 
-      top.append(title,acts);
+      top.append(makeHandle(s,null),title,acts);
       wrap.append(top);
 
       s.branches.forEach((b,bi) => {
@@ -1231,7 +1447,7 @@ function renderSteps(){
       tip.textContent = "Гілки перевіряються зверху вниз. Виконується лише перша гілка, умова якої істинна.";
       wrap.append(tip);
 
-      box.append(wrap);
+      box.append(wrap,dropSlot(null,index+1));
     }else{
       const info = describeStep(s);
       const row = document.createElement("div");
@@ -1260,18 +1476,19 @@ function renderSteps(){
       actions.append(
         makeIcon("↑","Перемістити вище",() => moveStep(index,-1),index===0),
         makeIcon("↓","Перемістити нижче",() => moveStep(index,1),index===t.steps.length-1),
-        makeIcon("✎","Редагувати",() => openConfig(s.type,s)),
+        makeIcon("✎","Редагувати",() => resetToRootEdit(s.type,s)),
         makeIcon("×","Видалити",() => deleteStep(s.id))
       );
 
-      row.append(num,main,actions);
-      box.append(row);
+      row.append(makeHandle(s,null),num,main,actions);
+      box.append(row,dropSlot(null,index+1));
     }
   });
 
-  $("addModeLabel").textContent = activeBranch
-    ? "Додавання команди всередину вибраної гілки"
-    : "Додавання до основного алгоритму";
+  $("addModeLabel").textContent = (activeBranch
+    ? (getBranch(activeBranch.stepId,activeBranch.branchId).group?.type==="for"?"Додавання до тіла циклу":"Додавання до вибраної гілки")
+    : "Додавання до основного алгоритму")+(insertAt!=null?" · позиція "+(insertAt+1):"");
+  updateDragMarks();
 }
 
 function editBranchCondition(group,branch){
@@ -1376,11 +1593,12 @@ function editBranchStep(gid,bid,s){
   const found = getBranch(gid,bid);
   if(!found.branch) return;
 
-  activeBranch = {stepId:gid,branchId:bid};
+  closeConfig();activeBranch = {stepId:gid,branchId:bid};
   openConfig(s.type,s);
 }
 
 function deleteBranchStep(gid,bid,sid){
+  clearDrag();if(selectedType)closeConfig();
   const found = getBranch(gid,bid);
   if(!found.branch) return;
 
@@ -1420,6 +1638,8 @@ function moveStep(i,d){
 }
 
 function deleteStep(id){
+  clearDrag();
+  if(selectedType)closeConfig();
   const t = activeTask();
 
   t.steps = t.steps.filter(s => s.id !== id);
@@ -1478,6 +1698,11 @@ function emitSimple(s,indent,lines){
 
 function emitSteps(steps,indent,lines){
   steps.forEach(s => {
+    if(s.type==="for"){
+      lines.push("    ".repeat(indent)+"for "+rangeText(s)+":");
+      if(s.steps.length)emitSteps(s.steps,indent+1,lines);else lines.push("    ".repeat(indent+1)+"pass  # Додайте команди до циклу");
+      return;
+    }
     if(s.type !== "if"){
       emitSimple(s,indent,lines);
       return;
@@ -1579,6 +1804,16 @@ function validateSteps(t){
     steps.forEach((s,i) => {
       const tag = label+(i+1);
 
+      if(s.type==="for"){
+        const error=rangeError(s,current);if(error)errors.push("Цикл (крок "+tag+"): "+error);
+        const bodyScope=new Set(current);
+        if(validIdentifier(s.variable)){bodyScope.add(s.variable);allVars.add(s.variable)}
+        walk(s.steps,bodyScope,tag+".");
+        if(!s.steps.length)warnings.push("Цикл на кроці "+tag+" не містить команд.");
+        if(rangeGuaranteedRuns(s)&&!error)current=bodyScope;
+        else warnings.push("Цикл на кроці "+tag+" може не виконатися. Нові змінні з тіла циклу не гарантовано доступні після нього.");
+        return;
+      }
       if(s.type !== "if"){
         validateSimple(s,current,errors,"Крок "+tag,allVars);
         return;
@@ -1729,7 +1964,11 @@ function renderCode(){
 
       const span = document.createElement("span");
 
-      if(s.type === "if"){
+      if(s.type==="for"){
+        span.textContent="Повторення команд: for "+rangeText(s)+":";
+        item.append(strong,span);plan.append(item);
+        addPlan(s.steps,prefix+"    ");
+      }else if(s.type === "if"){
         span.textContent = "Перевірка розгалуження if / elif / else.";
         item.append(strong,span);
         plan.append(item);
@@ -1776,7 +2015,7 @@ async function copyCode(){
 function exportBackup(){
   const data = {
     app:"Python Constructor",
-    version:3,
+    version:4,
     exportedAt:new Date().toISOString(),
     tasks,
     activeTaskId
@@ -1862,14 +2101,19 @@ $("clearStepsBtn").onclick = () => {
 
 document.querySelectorAll(".category-card").forEach(c => {
   c.onclick = () => {
-    if(c.dataset.type === "if" && activeBranch){
-      alert("Розгалуження додається до основного алгоритму, а не всередину іншої гілки. Спочатку вийдіть із режиму додавання в гілку.");
+    if(["if","for"].includes(c.dataset.type) && activeBranch){
+      alert("Розгалуження й цикли додаються до основного алгоритму. Спочатку оберіть місце поза гілкою або тілом циклу.");
       return;
     }
 
+    clearDrag();
     openConfig(c.dataset.type);
   };
+  c.draggable=true;
+  c.addEventListener("dragstart",e=>startDrag(e,{kind:"palette",type:c.dataset.type}));
+  c.addEventListener("dragend",clearDrag);
 });
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&dragSource)clearDrag()});
 
 $("copyCodeBtn").onclick = copyCode;
 $("copyCodeBtn2").onclick = copyCode;
