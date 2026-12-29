@@ -1,0 +1,5 @@
+/* Compact, readable learning reminder; no positioning over controls. */
+.lyceum-integrity-note{display:block;box-sizing:border-box;width:100%;max-width:100%;padding:7px 10px;margin:8px 0;border:1px solid #a98242;border-left:3px solid #e6b562;border-radius:6px;background:#302719;color:#ffe2b7;font:normal 13.5px/1.4 "Segoe UI",Arial,sans-serif;text-align:left;white-space:normal;overflow-wrap:anywhere;letter-spacing:normal}
+.lyceum-integrity-note .lyceum-integrity-label{font-weight:700;color:#ffe2b7}
+.lyceum-integrity-note.lyceum-integrity-quiz{font-size:13px;padding:5px 8px;margin:5px 0}
+@media(max-width:520px){.lyceum-integrity-note{padding:7px 8px;font-size:13px}}
